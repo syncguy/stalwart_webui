@@ -158,6 +158,40 @@ const stage50ThirdDelta = [
     "reason": "Exact position review for two existing display calls after import addition."
   }
 ];
+// Stage50 fourth pass: exact reviewed source delta, earlier ledgers are unchanged.
+const stage50FourthDelta = [
+  {
+    "path": "src/components/layout/webuiRuNavPresentation.ts",
+    "beforeBlob": "22f7fd245ac7598ba64660b7d90772d48f7a7ecc",
+    "afterBlob": "d55675b4bb12f45b90aecb504c6d4632376dac13",
+    "before": "97989ec82ff3faa2404072c82abaa21c2b1860a5e50f93eef5d7f50b4902fcbd",
+    "after": "61accc650e1722c27b74bfd63a5c1bf6f22e02fd9e1ec5180c12adf0ced81047",
+    "reason": "Independent exact Encryption presentation guard; existing Sieve transform and raw navigation IDs retained."
+  },
+  {
+    "path": "src/i18n/webuiRuSchemaText.ts",
+    "beforeBlob": "44f331e398a399e610e2ef73d179a68dfadced94",
+    "afterBlob": "93d4cc09cce5cbce95874d0518e25e1a89981ce0",
+    "before": "e3aba5cb241e0df1f5e867a56708cc37e002f287a18e7eaac16bf3b8ece80f96",
+    "after": "bbde85982ca958ab1324e24449412ce215b87d2ad6212fef8e93d8e9e8780b6a",
+    "reason": "Nine guarded navigation-only translations and four local presentation labels; all earlier overlays remain replayable."
+  },
+  {
+    "path": "scripts/check-webuiRu-stage49-components.mjs",
+    "beforeBlob": "849818edb213e69026123258382128ce191f4e31",
+    "afterBlob": "dce41c3cae7133272ee50df8fb930f0c8f946c09",
+    "before": "90321273cad1420a6df652d575c58c27878aa821e242d9b70d36c74b92584886",
+    "after": "eaf02e8194a4c47863c5f28416f8bf3cbc6cdb247ecf64d2bfe5e4c093b6e49b",
+    "reason": "Replay previous overlays unchanged; independent exact Encryption topology, fallback, ACL/SSR and search identity checks."
+  }
+];
+
+function undoStage50FourthDigest(file, current) {
+  const entry = stage50FourthDelta.find(e => e.path === file);
+  if (!entry) return current;
+  assert.equal(current, entry.after, 'Unreviewed Stage50 fourth pass file drift: ' + file);
+  return entry.before;
+}
 function undoStage50ThirdDigest(file, current) {
   const entry = stage50ThirdDelta.find(e => e.path === file);
   if (!entry) return current;
@@ -185,6 +219,10 @@ export function loadWebuiRuStage49Review(root) {
 export function historicalSourceFor49(root, actual) {
   const packet = loadWebuiRuStage49Review(root);
   const historical = { ...actual };
+  for (const entry of stage50FourthDelta.filter(e => e.path.startsWith('src/'))) {
+    assert.equal(historical[entry.path], entry.afterBlob, 'Unreviewed Stage50 fourth pass source drift: ' + entry.path);
+    historical[entry.path] = entry.beforeBlob;
+  }
   for (const entry of stage50ThirdDelta.filter(e => e.path.startsWith('src/'))) {
     assert.equal(historical[entry.path], entry.afterBlob, 'Unreviewed Stage50 third pass source drift: ' + entry.path);
     if (entry.beforeBlob === null) delete historical[entry.path];
@@ -207,7 +245,7 @@ export function historicalSourceFor49(root, actual) {
   return historical;
 }
 export function historicalDigestFor49(root, file, current) {
-  current = undoStage50Digest(file, undoStage50SecondDigest(file, undoStage50ThirdDigest(file, current)));
+  current = undoStage50Digest(file, undoStage50SecondDigest(file, undoStage50ThirdDigest(file, undoStage50FourthDigest(file, current))));
   const entry = loadWebuiRuStage49Review(root).fileDelta.find(e => e.path === file);
   if (!entry) return current;
   assert.equal(current, entry.after, 'Непроверенное изменение файла: ' + file);
@@ -215,23 +253,27 @@ export function historicalDigestFor49(root, file, current) {
 }
 export function verifyWebuiRuStage49Files(root) {
   const packet = loadWebuiRuStage49Review(root);
+  for (const entry of stage50FourthDelta) {
+    assert.ok(entry.reason);
+    assert.equal(digest(fs.readFileSync(path.join(root,entry.path))),entry.after,'Unreviewed Stage50 fourth pass file drift: '+entry.path);
+  }
   for (const entry of stage50ThirdDelta) {
     assert.ok(entry.reason);
-    assert.equal(digest(fs.readFileSync(path.join(root,entry.path))),entry.after,"Unreviewed Stage50 third pass file drift: "+entry.path);
+    assert.equal(undoStage50FourthDigest(entry.path,digest(fs.readFileSync(path.join(root,entry.path)))),entry.after,"Unreviewed Stage50 third pass file drift: "+entry.path);
   }
   for (const entry of stage50SecondDelta) {
     assert.ok(entry.reason);
-    assert.equal(undoStage50ThirdDigest(entry.path,digest(fs.readFileSync(path.join(root,entry.path)))),entry.after,'Unreviewed Stage50 second pass file drift: '+entry.path);
+    assert.equal(undoStage50ThirdDigest(entry.path,undoStage50FourthDigest(entry.path,digest(fs.readFileSync(path.join(root,entry.path))))),entry.after,'Unreviewed Stage50 second pass file drift: '+entry.path);
   }
   for (const entry of stage50Delta) {
     assert.ok(entry.reason);
-    assert.equal(undoStage50SecondDigest(entry.path,undoStage50ThirdDigest(entry.path,digest(fs.readFileSync(path.join(root,entry.path))))),entry.after,'Unreviewed Stage50 file drift: '+entry.path);
+    assert.equal(undoStage50SecondDigest(entry.path,undoStage50ThirdDigest(entry.path,undoStage50FourthDigest(entry.path,digest(fs.readFileSync(path.join(root,entry.path)))))),entry.after,'Unreviewed Stage50 file drift: '+entry.path);
   }
   const seen = new Set();
   for (const entry of packet.fileDelta) {
     assert.ok(!seen.has(entry.path) && entry.reason, entry.path);
     seen.add(entry.path);
-    assert.equal(undoStage50Digest(entry.path,undoStage50SecondDigest(entry.path,undoStage50ThirdDigest(entry.path,digest(fs.readFileSync(path.join(root,entry.path)))))),entry.after,
+    assert.equal(undoStage50Digest(entry.path,undoStage50SecondDigest(entry.path,undoStage50ThirdDigest(entry.path,undoStage50FourthDigest(entry.path,digest(fs.readFileSync(path.join(root,entry.path))))))),entry.after,
       'Непроверенное изменение файла этапа 49: '+entry.path);
   }
   return packet;

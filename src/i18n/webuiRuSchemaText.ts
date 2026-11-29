@@ -918,7 +918,7 @@ export const webuiRuSieveNavLabels: Readonly<Record<string, { original: string; 
   'webuiRu.sieveNav.userScripts': { original: 'User', ru: 'Пользовательские' },
 };
 
-export function schemaText(hash: string | null, language: string, slot: string, original: string): string {
+export function stage50ThirdSchemaText(hash: string | null, language: string, slot: string, original: string): string {
   const prior = stage50SecondSchemaText(hash, language, slot, original);
   if (!canTranslateSchema(hash, language)) return prior;
   if (Object.hasOwn(webuiRuSieveNavLabels, slot)) {
@@ -927,6 +927,40 @@ export function schemaText(hash: string | null, language: string, slot: string, 
   }
   if (!Object.hasOwn(webuiRuStage50Editorial3, slot)) return prior;
   const entry = webuiRuStage50Editorial3[slot];
+  return entry.original === original && entry.before === prior ? entry.ru : prior;
+}
+
+// Stage50 fourth pass: menu-only revisions over the accepted three overlays.
+// Keep original and previous Russian values guarded; do not change page titles.
+export const webuiRuStage50Editorial4: Readonly<Record<string, { original: string; before: string; ru: string }>> = {
+  'nav/link/Management/x:Account/User': { original: 'Accounts', before: 'Учётные записи', ru: 'Пользователи' },
+  'nav/link/Settings/x:Jmap/JmapWebsocket': { original: 'WebSocket', before: 'Соединения WebSocket', ru: 'WebSocket' },
+  'nav/link/Settings/x:MtaStageConnect': { original: 'Connect Stage', before: 'Этап подключения', ru: 'Подключение' },
+  'nav/link/Settings/x:MtaSts': { original: 'MTA-STS', before: 'Политика MTA-STS', ru: 'MTA-STS' },
+  'nav/link/Settings/x:MtaInboundThrottle': { original: 'Inbound Rate Limits', before: 'Лимиты приёма', ru: 'Приём' },
+  'nav/link/Settings/x:MtaOutboundThrottle': { original: 'Outbound Rate Limits', before: 'Лимиты отправки', ru: 'Отправка' },
+  'nav/link/Settings/x:MtaQueueQuota': { original: 'Queue Quotas', before: 'Квоты очередей', ru: 'Очереди' },
+  'nav/link/Settings/x:Encryption/EncryptionStorage': { original: 'Encryption at Rest', before: 'Хранение', ru: 'Хранение писем' },
+  'nav/link/Settings/x:SymmetricKey': { original: 'Symmetric Keys', before: 'Симметричные ключи', ru: 'Ключи хранилища' },
+};
+
+// UI-50-04: only emitted by the exact Encryption presentation transform.
+export const webuiRuEncryptionNavLabels: Readonly<Record<string, { original: string; ru: string }>> = {
+  'webuiRu.encryptionNav.gateway': { original: 'Encryption Gateway', ru: 'Шлюз шифрования' },
+  'webuiRu.encryptionNav.settings': { original: 'Settings', ru: 'Настройки' },
+  'webuiRu.encryptionNav.externalKeys': { original: 'External Keys', ru: 'Внешние ключи' },
+  'webuiRu.encryptionNav.pendingChanges': { original: 'Pending Key Changes', ru: 'Замена ключей' },
+};
+
+export function schemaText(hash: string | null, language: string, slot: string, original: string): string {
+  const prior = stage50ThirdSchemaText(hash, language, slot, original);
+  if (!canTranslateSchema(hash, language)) return prior;
+  if (Object.hasOwn(webuiRuEncryptionNavLabels, slot)) {
+    const entry = webuiRuEncryptionNavLabels[slot];
+    return entry.original === original ? entry.ru : prior;
+  }
+  if (!Object.hasOwn(webuiRuStage50Editorial4, slot)) return prior;
+  const entry = webuiRuStage50Editorial4[slot];
   return entry.original === original && entry.before === prior ? entry.ru : prior;
 }
 

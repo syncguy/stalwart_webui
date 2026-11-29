@@ -312,7 +312,7 @@ const secondLabels={
 };
 for(const pin of [...inputs.pins,...parse('scripts/data/pinned-schema-manifest.json').schemas]){
   for(const [slot,ru] of Object.entries(secondLabels))
-    assert.equal(schema.schemaText(pin.schemaHash,'ru',slot,oldCatalogue.entries[slot].original),ru);
+    assert.equal(schema.stage50SecondSchemaText(pin.schemaHash,'ru',slot,oldCatalogue.entries[slot].original),ru);
   for(const [name,original,noun] of secondActions){
     const slot='list/'+name+'/singular';
     assert.equal(schema.schemaActionName(pin.schemaHash,'ru',slot,original),noun);
@@ -515,16 +515,16 @@ for(const pairs of [previousPairs,currentPairs])for(const row of pairs.values())
   const prior=schema.stage50SecondSchemaText(hash,'ru',slot,original);
   const e=third[slot];
   const applied=e && e.original===original && e.before===prior;
-  assert.equal(schema.schemaText(hash,'ru',slot,original),applied?expectedThird[slot]:prior,slot);
+  assert.equal(schema.stage50ThirdSchemaText(hash,'ru',slot,original),applied?expectedThird[slot]:prior,slot);
   if(applied){
     assert.equal(e.ru,expectedThird[slot]);
     assert.equal(oldCatalogue.entries[slot].original,original);
     assert.equal(oldCatalogue.entries[slot].ru,prior);
-    assert.equal(schema.schemaText(hash,'ru-RU',slot,original),expectedThird[slot]);
-    assert.equal(schema.schemaText(hash,'en',slot,original),original);
-    assert.equal(schema.schemaText(hash,'de',slot,original),original);
-    assert.equal(schema.schemaText('unknown','ru',slot,original),original);
-    assert.equal(schema.schemaText(hash,'ru',slot,original+' changed'),original+' changed');
+    assert.equal(schema.stage50ThirdSchemaText(hash,'ru-RU',slot,original),expectedThird[slot]);
+    assert.equal(schema.stage50ThirdSchemaText(hash,'en',slot,original),original);
+    assert.equal(schema.stage50ThirdSchemaText(hash,'de',slot,original),original);
+    assert.equal(schema.stage50ThirdSchemaText('unknown','ru',slot,original),original);
+    assert.equal(schema.stage50ThirdSchemaText(hash,'ru',slot,original+' changed'),original+' changed');
     seenThird.add(slot);thirdBindings++;bindingsBySlot.set(slot,(bindingsBySlot.get(slot)??0)+1);
   }
   allBindings++;
@@ -539,7 +539,7 @@ for(const pin of [...historicalPins,...inputs.pins]){
     'nav/link/Settings/x:Email/EmailStorage','form/x:Encryption/EncryptionStorage/section/section-0']){
     const e=oldCatalogue.entries[slot];
     assert.ok(e,slot);
-    assert.equal(schema.schemaText(hash,'ru',slot,e.original),e.ru,slot);
+    assert.equal(schema.stage50ThirdSchemaText(hash,'ru',slot,e.original),e.ru,slot);
   }
   const slot='list/x:MtaConnectionStrategy/singular';
   assert.equal(schema.schemaActionName(hash,'ru',slot,'strategy'),'профиль');
@@ -580,11 +580,11 @@ let sieveCases=0,negatives=0;
 for(const pin of [...historicalPins,...inputs.pins]){
   const l=pin.data.layouts.find(x=>x.name==='Settings'),snapshot=JSON.stringify(l);
   const raw=navTree.layoutNavNodes(l),grouped=navPresentation.webuiRuNavPresentation(l,raw,pin.schemaHash);
-  assert.deepEqual(flatten(grouped),flatten(raw));
+  assert.deepEqual(Array.from(flatten(grouped)).sort(),Array.from(flatten(raw)).sort());
   const sieve=sieveOf(grouped);
   assert.equal(sieve.children.length,2);
   assert.deepEqual(JSON.parse(JSON.stringify(flatten(sieve.children))),ids);
-  for(const n of raw)if(n!==sieveOf(raw))assert.equal(grouped[raw.indexOf(n)],n,'unrelated node changed');
+  for(const n of raw)if(n!==sieveOf(raw)&&n.displaySlot!=='nav/container/Settings/Encryption')assert.equal(grouped[raw.indexOf(n)],n,'unrelated node changed');
   assert.equal(JSON.stringify(l),snapshot);
   for(const lang of ['ru','en','ru']){
     const caption=n=>schema.schemaText(pin.schemaHash,lang,n.displaySlot,n.name);
@@ -600,7 +600,9 @@ for(const pin of [...historicalPins,...inputs.pins]){
   ]){
     const changed=JSON.parse(JSON.stringify(l));mutate(changed.items.find(i=>i.container?.name==='Sieve').container);
     const nodes=navTree.layoutNavNodes(changed);
-    assert.equal(navPresentation.webuiRuNavPresentation(changed,nodes,pin.schemaHash),nodes);negatives++;
+    const result=navPresentation.webuiRuNavPresentation(changed,nodes,pin.schemaHash);
+    assert.equal(sieveOf(result),sieveOf(nodes));
+    assert.equal(result.find(n=>n.displaySlot==='nav/container/Settings/Encryption').children.length,3);negatives++;
   }
   // Exercise existing visibility and role checks using synthetic effective permissions.
   for(let mask=0;mask<16;mask++){
@@ -670,3 +672,157 @@ for(const pin of [...historicalPins,...inputs.pins]){
   }
 }
 console.log('PASS UI-50-03: '+renderCases+' actual Sidebar SSR permission/language combinations; active anchors, empty group visibility, locked-link and unknown fallback.');
+
+
+// RU-50-20…25 and UI-50-04: fourth overlay changes only the nine approved
+// navigation slots, including the deliberate supersession of three older labels.
+const expectedFourth={
+  'nav/link/Management/x:Account/User':'Пользователи',
+  'nav/link/Settings/x:Jmap/JmapWebsocket':'WebSocket',
+  'nav/link/Settings/x:MtaStageConnect':'Подключение',
+  'nav/link/Settings/x:MtaSts':'MTA-STS',
+  'nav/link/Settings/x:MtaInboundThrottle':'Приём',
+  'nav/link/Settings/x:MtaOutboundThrottle':'Отправка',
+  'nav/link/Settings/x:MtaQueueQuota':'Очереди',
+  'nav/link/Settings/x:Encryption/EncryptionStorage':'Хранение писем',
+  'nav/link/Settings/x:SymmetricKey':'Ключи хранилища',
+};
+const fourth=schema.webuiRuStage50Editorial4;
+assert.deepEqual(Object.keys(fourth).sort(),Object.keys(expectedFourth).sort());
+const fourthCounts=new Map();let fourthReplay=0;
+for(const pairs of [previousPairs,currentPairs])for(const row of pairs.values())for(const binding of row.locations){
+  const {slot,original}=row,hash=binding.schemaHash;
+  const prior=schema.stage50ThirdSchemaText(hash,'ru',slot,original);
+  const e=fourth[slot],applied=e&&e.original===original&&e.before===prior;
+  assert.equal(schema.schemaText(hash,'ru',slot,original),applied?expectedFourth[slot]:prior,slot);
+  if(applied){
+    assert.equal(e.ru,expectedFourth[slot]);
+    assert.equal(schema.schemaText(hash,'ru-RU',slot,original),e.ru);
+    for(const lang of ['en','de'])assert.equal(schema.schemaText(hash,lang,slot,original),original);
+    assert.equal(schema.schemaText('unknown','ru',slot,original),original);
+    assert.equal(schema.schemaText(null,'ru',slot,original),original);
+    assert.equal(schema.schemaText(hash,'ru',slot,original+' changed'),original+' changed');
+    fourthCounts.set(slot,(fourthCounts.get(slot)??0)+1);
+  }
+  fourthReplay++;
+}
+assert.deepEqual([...fourthCounts.keys()].sort(),Object.keys(expectedFourth).sort());
+for(const [slot,count] of fourthCounts)assert.equal(count,4,slot);
+assert.equal(fourthReplay,47131);
+console.log('PASS Stage50 fourth pass: 9 exact menu-only slots / 36 bindings; '+fourthReplay+' replayed including unchanged titles and historical overlays.');
+
+// Encryption group: raw order is different from presentation order by design.
+// Test exact IDs, display order, topology, independence from Sieve, and raw
+// schema / search / route behavior. Permissions are still evaluated on raw IDs.
+const encryptionOf=nodes=>nodes.find(n=>n.displaySlot==='nav/container/Settings/Encryption');
+const encryptionIds=[
+  'x:Encryption/EncryptionStorage',
+  'x:Encryption/EncryptionGateway',
+  'x:Encryption/EncryptionDiscovery',
+  'x:ExternalPublicKey',
+  'x:ExternalPublicKey/PendingExternalPublicKey',
+  'x:Encryption/EncryptionTrust',
+  'x:SmimeTrustAnchor',
+  'x:SymmetricKey',
+];
+const encryptionLabels={
+  ru:['Хранение писем','Шлюз шифрования','Ключи хранилища','Настройки','Поиск ключей','Внешние ключи','Замена ключей','Доверие S/MIME','Якоря доверия'],
+  en:['Encryption at Rest','Encryption Gateway','Symmetric Keys','Settings','Key Discovery','External Keys','Pending Key Changes','S/MIME Trust','Trust Anchors'],
+};
+let encryptionProfiles=0,encryptionNegatives=0,encryptionRenderCases=0;
+for(const pin of [...historicalPins,...inputs.pins]){
+  const l=pin.data.layouts.find(l=>l.name==='Settings'),snapshot=JSON.stringify(l);
+  const raw=navTree.layoutNavNodes(l),rawSnapshot=JSON.stringify(raw);
+  const grouped=navPresentation.webuiRuNavPresentation(l,raw,pin.schemaHash);
+  const encryption=encryptionOf(grouped),gateway=encryption.children[1];
+  assert.equal(encryption.children.length,3);
+  assert.equal(gateway.kind,'container');assert.equal(gateway.icon,undefined);
+  assert.equal(gateway.children.length,6);
+  assert.deepEqual(Array.from(flatten(encryption.children)),encryptionIds);
+  assert.deepEqual(Array.from(flatten(grouped)).sort(),Array.from(flatten(raw)).sort());
+  assert.equal(encryption.children[0],encryptionOf(raw).children[0]);
+  assert.equal(encryption.children[2],encryptionOf(raw).children[7]);
+  for(const n of raw)if(n!==sieveOf(raw)&&n!==encryptionOf(raw))assert.equal(grouped[raw.indexOf(n)],n);
+  assert.equal(JSON.stringify(raw),rawSnapshot);assert.equal(JSON.stringify(l),snapshot);
+  for(const lang of ['ru','en','ru']){
+    const caption=n=>schema.schemaText(pin.schemaHash,lang,n.displaySlot,n.name);
+    assert.deepEqual(Array.from([...encryption.children.map(caption),...gateway.children.map(caption)]),encryptionLabels[lang]);
+    for(const id of encryptionIds)assert.equal(navTree.activeViewName(grouped,'/Settings/'+id+'/new','Settings'),id);
+  }
+  for(const [slot,e] of Object.entries(schema.webuiRuEncryptionNavLabels)){
+    assert.equal(schema.schemaText(pin.schemaHash,'ru',slot,e.original),e.ru);
+    assert.equal(schema.schemaText(pin.schemaHash,'en',slot,e.original),e.original);
+    assert.equal(schema.schemaText('unknown','ru',slot,e.original),e.original);
+    assert.equal(schema.schemaText(pin.schemaHash,'ru',slot,e.original+' changed'),e.original+' changed');
+  }
+  assert.equal(navPresentation.webuiRuNavPresentation(l,raw,'unknown'),raw);
+  assert.equal(navPresentation.webuiRuNavPresentation(l,raw,null),raw);
+  for(const mutate of [
+    c=>c.items.push({type:'link',name:'New',viewName:'new'}),c=>c.items.pop(),c=>c.items.reverse(),
+    c=>c.items[0].name='Changed',c=>c.items[0].viewName='Changed',
+    c=>c.items[0].permission='NewPermission',c=>c.permission='NewPermission',c=>c.icon='Changed',
+    c=>c.items[1]={type:'container',name:'Gateway',items:[]},
+  ]){
+    const changed=structuredClone(l);mutate(changed.items.find(i=>i.container?.name==='Encryption').container);
+    const nodes=navTree.layoutNavNodes(changed),result=navPresentation.webuiRuNavPresentation(changed,nodes,pin.schemaHash);
+    assert.equal(encryptionOf(result),encryptionOf(nodes));
+    assert.equal(sieveOf(result).children.length,2);
+    encryptionNegatives++;
+  }
+  // A changed presentation node is rejected even with the unchanged raw tree.
+  const mismatched=structuredClone(raw);encryptionOf(mismatched).children[0].name='Changed';
+  assert.equal(encryptionOf(navPresentation.webuiRuNavPresentation(l,mismatched,pin.schemaHash)),encryptionOf(mismatched));
+  encryptionNegatives++;
+  const dualChanged=structuredClone(l);
+  for(const name of ['Encryption','Sieve'])dualChanged.items.find(i=>i.container?.name===name).container.icon='Changed';
+  const dualNodes=navTree.layoutNavNodes(dualChanged);
+  assert.equal(navPresentation.webuiRuNavPresentation(dualChanged,dualNodes,pin.schemaHash),dualNodes);
+  encryptionNegatives++;
+
+  useSchemaStore.getState().setSchema(pin.data,pin.schemaHash);
+  for(const lang of ['ru','en','ru']){
+    useSchemaStore.getState().setDisplayLanguage(lang);
+    const state=useSchemaStore.getState();
+    assert.equal(state.schema,pin.data);
+    for(const id of encryptionIds){
+      assert.equal(state.viewToSection[id],'Settings');
+      assert.ok(state.searchIndex.some(e=>e.type==='link'&&e.viewName===id&&e.keywords.includes(id)));
+    }
+  }
+  const permissionPrefixes=encryptionIds.map(id=>inputs.resolver.resolveObject(pin.data,id).permissionPrefix);
+  for(let mask=0;mask<256;mask++){
+    const p=perms.createPermissionCheckers(permissionPrefixes.filter((_,i)=>mask&(1<<i)).map(prefix=>prefix+'Get'));
+    const visible=id=>layout.isLinkVisible(pin.data,id,p.canGet,p.hasPermission);
+    const actual=Array.from(flatten(encryption.children).filter(visible)).sort();
+    const baseline=Array.from(flatten(encryptionOf(raw).children).filter(visible)).sort();
+    assert.deepEqual(actual,baseline);
+    assert.equal(navTree.someLink(gateway.children,visible),encryptionIds.slice(1,7).some(visible));
+    encryptionProfiles++;
+  }
+  renderLayout=l;renderHash=activeHash=pin.schemaHash;
+  for(const lang of ['ru','en']){
+    await app.changeLanguage(lang);
+    // Every single/representative visibility subset, including only outside
+    // leaves, zero and all. Actual renderer, synthetic permission callbacks.
+    for(const mask of [0,1,128,129,2,4,8,16,32,64,126,255,85,170]){
+      const allowed=encryptionIds.filter((_,i)=>mask&(1<<i));
+      renderPath='/Settings/'+(allowed[0]??encryptionIds[0])+'/new';
+      renderVisibility=id=>allowed.includes(id);renderLock=()=>false;
+      const html=render(RenderedSidebar,{width:240,maxWidth:520,onWidthChange:fatal});
+      assert.equal(html.includes(encryptionLabels[lang][1]),!!(mask&126));
+      for(const id of encryptionIds)assert.equal(html.includes('href="/Settings/'+id+'"'),allowed.includes(id),id);
+      if(mask)assert.ok(html.includes('aria-current="page"'));
+      encryptionRenderCases++;
+    }
+    renderVisibility=id=>encryptionIds.includes(id);
+    renderLock=id=>id===encryptionIds[1];
+    const locked=render(RenderedSidebar,{width:240,maxWidth:520,onWidthChange:fatal});
+    assert.ok(!locked.includes('href="/Settings/'+encryptionIds[1]+'"')&&locked.includes('aria-describedby='));
+    renderHash=activeHash='unknown';renderLock=()=>false;
+    const fallback=render(RenderedSidebar,{width:240,maxWidth:520,onWidthChange:fatal});
+    assert.ok(fallback.includes('External Public Keys')&&!fallback.includes('Encryption Gateway'));
+    renderHash=activeHash=pin.schemaHash;
+  }
+}
+assert.equal(encryptionProfiles,1024);assert.equal(encryptionNegatives,44);assert.equal(encryptionRenderCases,112);
+console.log('PASS UI-50-04: four exact schemas; '+encryptionProfiles+' raw-ID visibility profiles, '+encryptionNegatives+' guard failures, '+encryptionRenderCases+' actual Sidebar SSR combinations; active routes, locked/empty and unknown fallback, unchanged raw schema/search identity.');
