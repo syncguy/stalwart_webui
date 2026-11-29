@@ -89,8 +89,58 @@ function encryptionPresentation(layout: Layout, nodes: NavNode[]): NavNode[] {
   return nodes.map((node, i) => i === index ? { ...original, children: [storage, gatewayGroup, keys] } : node);
 }
 
-/** Re-review both exact-tree guards independently on new upstream menu/schema versions. */
+// UI-50-06: group the three domain list links, not the list records.
+const expectedSpamLists = [
+  ['Spam Traps', 'x:MemoryLookupKey/SpamTrap'],
+  ['Trusted Domains', 'x:MemoryLookupKey/SpamTrustedDomain'],
+  ['URL Redirectors', 'x:MemoryLookupKey/SpamUrlRedirector'],
+  ['Blocked Domains', 'x:MemoryLookupKey/SpamBlockedDomain'],
+  ['File Extensions', 'x:SpamFileExtension'],
+] as const;
+
+function spamDomainPresentation(layout: Layout, nodes: NavNode[]): NavNode[] {
+  const matches = layout.items.filter(item => 'container' in item && item.container.name === 'Spam Filter');
+  if (matches.length !== 1 || !('container' in matches[0])) return nodes;
+  const raw = matches[0];
+  const { container } = raw;
+  if (Object.keys(raw).length !== 1 || Object.keys(container).length !== 3 || container.icon !== 'shield-alert') return nodes;
+  const listMatches = container.items.filter(item => item.type === 'container' && item.name === 'Lists');
+  if (listMatches.length !== 1) return nodes;
+  const lists = listMatches[0];
+  if (lists.type !== 'container' || Object.keys(lists).length !== 3 ||
+      lists.items.length !== expectedSpamLists.length ||
+      !lists.items.every((item, i) => item.type === 'link' && Object.keys(item).length === 3 &&
+        item.name === expectedSpamLists[i][0] && item.viewName === expectedSpamLists[i][1])) return nodes;
+
+  const slot = 'nav/container/Settings/Spam Filter';
+  const listSlot = slot + '/Lists';
+  const index = nodes.findIndex(n => n.kind === 'container' && n.displaySlot === slot);
+  if (index < 0 || nodes.filter(n => n.displaySlot === slot).length !== 1) return nodes;
+  const spam = nodes[index];
+  if (spam.kind !== 'container') return nodes;
+  const listIndex = spam.children.findIndex(n => n.kind === 'container' && n.displaySlot === listSlot);
+  if (listIndex < 0 || spam.children.filter(n => n.displaySlot === listSlot).length !== 1) return nodes;
+  const original = spam.children[listIndex];
+  if (original.kind !== 'container' || original.children.length !== expectedSpamLists.length ||
+      !original.children.every((n, i) => n.kind === 'link' && n.name === expectedSpamLists[i][0] &&
+        n.viewName === expectedSpamLists[i][1] && n.displaySlot === 'nav/link/Settings/' + expectedSpamLists[i][1])) return nodes;
+
+  const [traps, trusted, redirects, blocked, extensions] = original.children;
+  const group: NavNode = {
+    kind: 'container', name: 'Domains', displaySlot: 'webuiRu.spamDomainNav.domains',
+    children: [
+      { ...trusted, name: 'Trusted', displaySlot: 'webuiRu.spamDomainNav.trusted' },
+      { ...blocked, name: 'Blocked', displaySlot: 'webuiRu.spamDomainNav.blocked' },
+      { ...redirects, name: 'Redirectors', displaySlot: 'webuiRu.spamDomainNav.redirectors' },
+    ],
+  };
+  const nextSpam = { ...spam, children: spam.children.map((n, i) =>
+    i === listIndex ? { ...original, children: [traps, group, extensions] } : n) };
+  return nodes.map((node, i) => i === index ? nextSpam : node);
+}
+
+/** Re-review independent exact-tree guards on new upstream menu/schema versions. */
 export function webuiRuNavPresentation(layout: Layout, nodes: NavNode[], hash: string | null): NavNode[] {
   if (layout.name !== 'Settings' || !canTranslateSchema(hash, 'ru')) return nodes;
-  return encryptionPresentation(layout, sievePresentation(layout, nodes, hash));
+  return spamDomainPresentation(layout, encryptionPresentation(layout, sievePresentation(layout, nodes, hash)));
 }

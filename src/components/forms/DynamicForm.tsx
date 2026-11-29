@@ -62,6 +62,10 @@ function useFormTitle(model: DynamicFormModel): string {
   const rawName = resolved.list?.singularName ?? resolved.object.objectType.description;
   const name = actionNameFor(resolved.list ? `list/${listKey}/singular` : `object/${objectKey}/description`, rawName);
   if (mode === 'create') return name === null ? t('common.create', 'Create') : t('form.createTitle', 'Create {{name}}', { name });
+  if (resolved.object.viewName === 'x:ExternalPublicKey/PendingExternalPublicKey' && rawName === 'pending key change') {
+    const reviewTitle = display('webuiRu.pendingKey.editTitle', rawName);
+    if (reviewTitle !== rawName) return reviewTitle;
+  }
   const labelProperty = resolved.list?.labelProperty;
   const value = labelProperty ? coerceLabel(state.data[labelProperty], '') : '';
   if (name === null) {
@@ -287,6 +291,8 @@ export function DynamicForm({
             readOnly={readOnly}
             recordLabel={model.recordLabel}
             baseline={state.original}
+            webuiRuPendingKeyReview={viewName === 'x:ExternalPublicKey/PendingExternalPublicKey' &&
+              mode === 'edit' && state.original?.status === 'pendingApproval'}
             tenantId={typeof tenantValue === 'string' ? tenantValue : null}
           >
             <FormSections

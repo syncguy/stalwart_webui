@@ -47,10 +47,18 @@ export function EnumWidget({ type, formField, value, onChange, readOnly, control
   const { t } = useTranslation();
   const display = useSchemaText();
   const canTranslate = useCanTranslateSchema();
+  const { webuiRuPendingKeyReview } = useFormContext();
   const variants = useEnumVariants(type.enumName);
   const options: ComboboxOption[] = variants.map((v) => {
     const translated = display(`enum/${type.enumName}/${v.name}/label`, v.label);
     let label = translated;
+    if (canTranslate && webuiRuPendingKeyReview && type.enumName === 'ExternalPublicKeyStatus' && formField.name === 'status') {
+      const contextual = v.name === 'active' ? display('webuiRu.pendingKey.status.active', v.label)
+        : v.name === 'rejected' ? display('webuiRu.pendingKey.status.rejected', v.label)
+          : v.name === 'disabled' ? display('webuiRu.pendingKey.status.disabled', v.label)
+            : v.name === 'pendingApproval' ? display('webuiRu.pendingKey.status.pendingApproval', v.label) : v.label;
+      if (contextual !== v.label) label = contextual;
+    }
     if (canTranslate && formField.name === 'headerProtection') {
       label = headerProtectionOptionLabel(translated);
     }

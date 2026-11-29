@@ -145,7 +145,7 @@ console.log('PASS Stage49: actual custom rule editor and field row SSR, exact ow
 // RU-49-01: actual list create button and form create/edit title. Synthetic
 // stores and leaf controls only; all mutation callbacks remain traps.
 const fatal=()=>{throw new Error('Запрещена реальная мутация в SSR');};
-let formModel,resolved,pending,massProps,rowProps,formConfirm,selectedCount=1;
+let formModel,resolved,pending,massProps,rowProps,formConfirm,selectedCount=1,formProviderProps,allowCreate=true;
 const clicks=[],navigations=[];
 const button=p=>{clicks.push(p);return h('button',{onClick:p.onClick},p.children);};
 const {DynamicForm}=component('src/components/forms/DynamicForm.tsx',{
@@ -153,7 +153,7 @@ const {DynamicForm}=component('src/components/forms/DynamicForm.tsx',{
   '@/components/common/ConfirmDialog':{ConfirmDialog:p=>{formConfirm=p;return null;}},
   '@/components/common/FloatingActionBar':{FloatingActionBar:passthrough,FloatingActionDivider:passthrough,FloatingActionDot:passthrough},
   '@/hooks/usePermissions':{useCanAccess:()=>true},'@/lib/objectOptions':{coerceLabel:String},'@/lib/schemaResolver':inputs.resolver,
-  '@/components/forms/CreatedValuesDialog':{CreatedValuesDialog:()=>null},'@/components/forms/FormProvider':{FormProvider:passthrough},
+  '@/components/forms/CreatedValuesDialog':{CreatedValuesDialog:()=>null},'@/components/forms/FormProvider':{FormProvider:p=>{formProviderProps=p;return passthrough(p);}},
   '@/components/forms/FormSections':{FormSections:()=>null},'@/i18n/schemaFormContext':{sectionDisplayContext:fatal},
   '@/components/forms/UnsavedChangesDialog':{UnsavedChangesDialog:()=>null},'@/components/forms/useDynamicForm':{useDynamicForm:()=>formModel},
 });
@@ -164,9 +164,9 @@ const {DynamicList}=component('src/components/lists/DynamicList.tsx',{
   react:{...React,useState:initial=>[initial,v=>{if(initial===null)pending=v;}]},
   'react-router-dom':{useNavigate:()=>p=>navigations.push(p)},'@/components/ui/button':{Button:button},
   '@/components/common/ConfirmDialog':{ConfirmDialog:()=>null},'@/components/common/EnterpriseUpsell':{EnterpriseUpsell:()=>null},
-  '@/hooks/usePermissions':{useIsCommunity:()=>false,usePermissionCheckers:()=>({hasObjectPermission:()=>true})},
+  '@/hooks/usePermissions':{useIsCommunity:()=>false,usePermissionCheckers:()=>({hasObjectPermission:(_prefix,operation)=>operation!=='Create'||allowCreate})},
   '@/hooks/useResolvedView':{useResolvedView:()=>resolved},'@/lib/layout':layout,'@/lib/permissions':{canAccessView:()=>true},'@/lib/schemaResolver':inputs.resolver,
-  '@/stores/schemaStore':{useSchemaStore:f=>f({schema:formSchema,viewToSection:{'x:Account/Resource':'Management','x:Log':'Management','x:NetworkListener':'Settings',...Object.fromEntries(['x:MtaHook','x:MtaMilter','x:MtaInboundThrottle','x:MtaOutboundThrottle','x:MtaQueueQuota','x:MemoryLookupKeyValue','x:MtaConnectionStrategy'].map(name=>[name,'Settings']))}})},
+  '@/stores/schemaStore':{useSchemaStore:f=>f({schema:formSchema,viewToSection:{'x:Account/Resource':'Management','x:Log':'Management','x:NetworkListener':'Settings','x:MailingList':'Management','x:Role':'Management','x:Passkey':'Account','x:ExternalPublicKey/PendingExternalPublicKey':'Settings',...Object.fromEntries(['x:MtaHook','x:MtaMilter','x:MtaInboundThrottle','x:MtaOutboundThrottle','x:MtaQueueQuota','x:MemoryLookupKeyValue','x:MtaConnectionStrategy'].map(name=>[name,'Settings']))}})},
   './FilterBar':{FilterBar:()=>null},'./ListTable':{ListTable:p=>p.renderRowActions?.({},'raw-id','RAW_NAME')??null},
   './ListStates':listStates,'./MassActionBar':{MassActionBar:p=>{massProps=p;return null;}},
   './Pagination':{Pagination},'./RowActions':{RowActions:p=>{rowProps=p;return null;}},'./SelectionBanner':{SelectionBanner:()=>null},
@@ -584,7 +584,7 @@ for(const pin of [...historicalPins,...inputs.pins]){
   const sieve=sieveOf(grouped);
   assert.equal(sieve.children.length,2);
   assert.deepEqual(JSON.parse(JSON.stringify(flatten(sieve.children))),ids);
-  for(const n of raw)if(n!==sieveOf(raw)&&n.displaySlot!=='nav/container/Settings/Encryption')assert.equal(grouped[raw.indexOf(n)],n,'unrelated node changed');
+  for(const n of raw)if(n!==sieveOf(raw)&&n.displaySlot!=='nav/container/Settings/Encryption'&&n.displaySlot!=='nav/container/Settings/Spam Filter')assert.equal(grouped[raw.indexOf(n)],n,'unrelated node changed');
   assert.equal(JSON.stringify(l),snapshot);
   for(const lang of ['ru','en','ru']){
     const caption=n=>schema.schemaText(pin.schemaHash,lang,n.displaySlot,n.name);
@@ -694,7 +694,7 @@ for(const pairs of [previousPairs,currentPairs])for(const row of pairs.values())
   const {slot,original}=row,hash=binding.schemaHash;
   const prior=schema.stage50ThirdSchemaText(hash,'ru',slot,original);
   const e=fourth[slot],applied=e&&e.original===original&&e.before===prior;
-  assert.equal(schema.schemaText(hash,'ru',slot,original),applied?expectedFourth[slot]:prior,slot);
+  assert.equal(schema.stage50FourthSchemaText(hash,'ru',slot,original),applied?expectedFourth[slot]:prior,slot);
   if(applied){
     assert.equal(e.ru,expectedFourth[slot]);
     assert.equal(schema.schemaText(hash,'ru-RU',slot,original),e.ru);
@@ -742,7 +742,7 @@ for(const pin of [...historicalPins,...inputs.pins]){
   assert.deepEqual(Array.from(flatten(grouped)).sort(),Array.from(flatten(raw)).sort());
   assert.equal(encryption.children[0],encryptionOf(raw).children[0]);
   assert.equal(encryption.children[2],encryptionOf(raw).children[7]);
-  for(const n of raw)if(n!==sieveOf(raw)&&n!==encryptionOf(raw))assert.equal(grouped[raw.indexOf(n)],n);
+  for(const n of raw)if(n!==sieveOf(raw)&&n!==encryptionOf(raw)&&n.displaySlot!=='nav/container/Settings/Spam Filter')assert.equal(grouped[raw.indexOf(n)],n);
   assert.equal(JSON.stringify(raw),rawSnapshot);assert.equal(JSON.stringify(l),snapshot);
   for(const lang of ['ru','en','ru']){
     const caption=n=>schema.schemaText(pin.schemaHash,lang,n.displaySlot,n.name);
@@ -774,7 +774,7 @@ for(const pin of [...historicalPins,...inputs.pins]){
   assert.equal(encryptionOf(navPresentation.webuiRuNavPresentation(l,mismatched,pin.schemaHash)),encryptionOf(mismatched));
   encryptionNegatives++;
   const dualChanged=structuredClone(l);
-  for(const name of ['Encryption','Sieve'])dualChanged.items.find(i=>i.container?.name===name).container.icon='Changed';
+  for(const name of ['Encryption','Sieve','Spam Filter'])dualChanged.items.find(i=>i.container?.name===name).container.icon='Changed';
   const dualNodes=navTree.layoutNavNodes(dualChanged);
   assert.equal(navPresentation.webuiRuNavPresentation(dualChanged,dualNodes,pin.schemaHash),dualNodes);
   encryptionNegatives++;
@@ -826,3 +826,252 @@ for(const pin of [...historicalPins,...inputs.pins]){
 }
 assert.equal(encryptionProfiles,1024);assert.equal(encryptionNegatives,44);assert.equal(encryptionRenderCases,112);
 console.log('PASS UI-50-04: four exact schemas; '+encryptionProfiles+' raw-ID visibility profiles, '+encryptionNegatives+' guard failures, '+encryptionRenderCases+' actual Sidebar SSR combinations; active routes, locked/empty and unknown fallback, unchanged raw schema/search identity.');
+
+// RU-50-26…32: independently replay every pinned pair through the fifth layer.
+const expectedFifth = {
+  "enum/CredentialType/Passkey/label": "Ключ входа для входа без пароля",
+  "enum/Permission/sysPasskeyCreate/label": "Ключи входа: Создание",
+  "enum/Permission/sysPasskeyDestroy/label": "Ключи входа: Удаление",
+  "enum/Permission/sysPasskeyGet/label": "Ключи входа: Просмотр",
+  "enum/Permission/sysPasskeyQuery/label": "Ключи входа: Поиск",
+  "enum/Permission/sysPasskeyUpdate/label": "Ключи входа: Изменение",
+  "enum/StorageQuota/maxPasskeys/label": "Максимум ключей входа",
+  "field/x:Authentication/maxPasskeys/description": "Максимальное число ключей входа, которые пользователь может зарегистрировать, по умолчанию",
+  "field/x:MailingList/aliases/description": "Дополнительные адреса группы рассылки",
+  "field/x:MailingList/description/description": "Описание группы рассылки",
+  "field/x:MailingList/domainId/description": "Домен группы рассылки; вместе с именем образует адрес вида name@domain.",
+  "field/x:MailingList/emailAddress/description": "Адрес группы рассылки в формате name@domain.",
+  "field/x:MailingList/memberTenantId/description": "Идентификатор арендатора, которому принадлежит группа рассылки",
+  "field/x:MailingList/name/description": "Имя группы рассылки, обычно локальная часть почтового адреса.",
+  "field/x:MailingList/recipients/description": "Почтовые адреса участников группы рассылки",
+  "field/x:Passkey/createdAt/description": "Дата создания ключа входа",
+  "field/x:Passkey/description/description": "Название ключа входа",
+  "field/x:PasskeyCredential/createdAt/description": "Дата создания ключа входа",
+  "field/x:PasskeyCredential/description/description": "Имя ключа входа",
+  "field/x:Role/description/description": "Описание роли доступа",
+  "field/x:Role/disabledPermissions/description": "Права, явно запрещённые этой ролью доступа, включая унаследованные права. Запрет имеет приоритет над разрешением.",
+  "field/x:Role/enabledPermissions/description": "Права, явно разрешённые этой ролью доступа.",
+  "field/x:Role/memberTenantId/description": "Идентификатор арендатора, которому принадлежит роль доступа",
+  "field/x:Role/roleIds/description": "Другие роли доступа, права которых наследует эта роль",
+  "form/x:Authentication/field/maxPasskeys": "Макс. число ключей входа",
+  "form/x:ExternalPublicKey/PendingExternalPublicKey/field/expiresAt": "Действителен до",
+  "form/x:ExternalPublicKey/PendingExternalPublicKey/field/nextExpiresAt": "Действителен до",
+  "form/x:ExternalPublicKey/PendingExternalPublicKey/field/status": "Решение по замене",
+  "form/x:ExternalPublicKey/PendingExternalPublicKey/field/trust": "Уровень доверия",
+  "form/x:ExternalPublicKey/PendingExternalPublicKey/section/section-0": "Замена внешнего ключа",
+  "form/x:ExternalPublicKey/PendingExternalPublicKey/section/section-2": "Новый ключ",
+  "form/x:MailingList/section/section-0": "Группа рассылки",
+  "form/x:Passkey/field/registration": "Ключ входа",
+  "form/x:Passkey/section/section-1": "Ключ входа",
+  "form/x:PasskeyCredential/section/section-1": "Ключ входа",
+  "form/x:Role/field/description/placeholder": "Описание роли доступа",
+  "form/x:Role/field/roleIds": "Наследуемые роли доступа",
+  "form/x:Role/section/section-0": "Роль доступа",
+  "list/x:Account/Group/title": "Учётные записи общих почтовых ящиков",
+  "list/x:Account/User/title": "Учётные записи пользовательских почтовых ящиков",
+  "list/x:ExternalPublicKey/PendingExternalPublicKey/column/nextFingerprint": "Отпечаток нового ключа",
+  "list/x:ExternalPublicKey/PendingExternalPublicKey/column/trust": "Уровень доверия",
+  "list/x:ExternalPublicKey/PendingExternalPublicKey/plural": "замены ключей",
+  "list/x:ExternalPublicKey/PendingExternalPublicKey/singular": "замена ключа",
+  "list/x:ExternalPublicKey/PendingExternalPublicKey/subtitle": "Проверьте новые ключи получателей и подтвердите или отклоните замену.",
+  "list/x:ExternalPublicKey/PendingExternalPublicKey/title": "Проверка замены ключей",
+  "list/x:MailingList/plural": "группы рассылки",
+  "list/x:MailingList/singular": "группа рассылки",
+  "list/x:MailingList/subtitle": "Управление группами рассылки",
+  "list/x:MailingList/title": "Группы рассылки",
+  "list/x:OAuthGrant/title": "Авторизованные приложения",
+  "list/x:Passkey/plural": "ключи входа",
+  "list/x:Passkey/singular": "ключ входа",
+  "list/x:Passkey/subtitle": "Управление ключами для входа без пароля",
+  "list/x:Passkey/title": "Ключи входа",
+  "list/x:Role/plural": "роли доступа",
+  "list/x:Role/singular": "роль доступа",
+  "list/x:Role/title": "Роли доступа",
+  "nav/link/Account/x:OAuthGrant": "Доступ приложений",
+  "nav/link/Account/x:Passkey": "Ключи входа",
+  "nav/link/Management/x:Account/Group": "Общие почтовые ящики",
+  "nav/link/Management/x:MailingList": "Группы рассылки",
+  "nav/link/Management/x:Role": "Роли доступа",
+  "nav/link/Settings/x:DsnReportSettings": "DSN",
+  "nav/link/Settings/x:ExternalPublicKey/PendingExternalPublicKey": "Замена ключей",
+  "object/x:MailingList/description": "Группа рассылки, распределяющая сообщения между адресами получателей.",
+  "object/x:Passkey/description": "Ключ входа для входа в учётную запись без пароля.",
+  "variant/x:Credential/Passkey/label": "Ключ входа для входа без пароля"
+};
+const fifthCounts=new Map(),fifth=schema.webuiRuStage50Editorial5;
+assert.deepEqual(Object.keys(fifth).sort(),Object.keys(expectedFifth).sort());
+let fifthReplay=0,fifthBindings=0;
+for(const pairs of [previousPairs,currentPairs])for(const row of pairs.values())for(const {schemaHash:hash} of row.locations){
+  const {slot,original}=row,prior=schema.stage50FourthSchemaText(hash,'ru',slot,original);
+  const e=fifth[slot],apply=!!e&&e.original===original&&e.before===prior;
+  assert.equal(schema.schemaText(hash,'ru',slot,original),apply?expectedFifth[slot]:prior,slot);
+  if(apply){
+    assert.equal(schema.schemaText(hash,'ru-RU',slot,original),expectedFifth[slot]);
+    for(const lang of ['en','de'])assert.equal(schema.schemaText(hash,lang,slot,original),original);
+    for(const bad of ['unknown',null])assert.equal(schema.schemaText(bad,'ru',slot,original),original);
+    assert.equal(schema.schemaText(hash,'ru',slot,original+' changed'),original+' changed');
+    fifthCounts.set(slot,(fifthCounts.get(slot)??0)+1);
+    fifthBindings++;
+  }
+  fifthReplay++;
+}
+assert.equal(fifthCounts.size,68);assert.equal(fifthBindings,268);assert.equal(fifthReplay,47131);
+for(const [slot,count] of fifthCounts)assert.equal(count,slot.endsWith('/memberTenantId/description')?2:4,slot);
+const fifthActions=[
+  ['x:MailingList','группу рассылки','Management'],
+  ['x:Role','роль доступа','Management'],
+  ['x:Passkey','ключ входа','Account'],
+  ['x:ExternalPublicKey/PendingExternalPublicKey','запись о замене ключа','Settings'],
+];
+const pendingView=fifthActions[3][0];let fifthFormCases=0;
+for(const pin of [...historicalPins,...inputs.pins])for(const language of ['ru','en','ru']){
+  formSchema=pin.data;activeHash=pin.schemaHash;await app.changeLanguage(language);
+  for(const [name,noun,section] of fifthActions){
+    resolved=resolvedView(pin.data,name);
+    const original=resolved.list.singularName,slot='list/'+name+'/singular';
+    assert.equal(schema.schemaActionName(pin.schemaHash,'ru',slot,original),noun);
+    assert.equal(schema.schemaActionName(pin.schemaHash,'en',slot,original),original);
+    assert.equal(schema.schemaActionName(pin.schemaHash,'ru',slot,original+' changed'),null);
+    assert.equal(schema.schemaActionName('unknown','ru',slot,original),null);
+    const data={name:'RAW_NAME',description:'RAW_NAME',status:'pendingApproval',...(resolved.list.labelProperty?{[resolved.list.labelProperty]:'RAW_NAME'}:{})};
+    const snapshot=JSON.stringify(data);
+    formModel={schema:pin.data,resolved,mode:'create',isSingleton:false,state:{data,original:{},fieldErrors:{}},parentForm:null,variantForm:pin.data.forms[name],sections:[],guard:{},save:fatal,remove:fatal,canUpdate:true,canDestroy:true};
+    const create=language==='ru'?'Создать '+noun:'Create '+original;
+    clicks.length=0;allowCreate=true;
+    const listHtml=render(DynamicList,{viewName:name});
+    assert.ok(listHtml.includes(create),name+' missing creation button '+create);
+    clicks.find(p=>JSON.stringify(p.children)?.includes(create)).onClick();
+    assert.equal(navigations.at(-1),'/'+section+'/'+name+'/new');
+    allowCreate=false;
+    assert.ok(!render(DynamicList,{viewName:name}).includes(create),'create permission bypass');
+    allowCreate=true;
+    assert.ok(render(DynamicForm,{viewName:name,objectId:null}).includes('>'+create+'</h1>'));
+    assert.equal(formProviderProps.webuiRuPendingKeyReview,false);
+    formModel.mode='edit';formModel.state.original={...data};
+    const edit=language==='ru'&&name===pendingView?'Проверка замены ключа':
+      (language==='ru'?'Изменить '+noun:'Edit '+original)+(resolved.list.labelProperty?': RAW_NAME':'');
+    assert.ok(render(DynamicForm,{viewName:name,objectId:'raw-id'}).includes('>'+edit+'</h1>'),name+' '+edit);
+    assert.equal(formProviderProps.webuiRuPendingKeyReview,name===pendingView);
+    formModel.state.original.status='active';
+    render(DynamicForm,{viewName:name,objectId:'raw-id'});
+    assert.equal(formProviderProps.webuiRuPendingKeyReview,false);
+    assert.equal(JSON.stringify(data),snapshot);
+    fifthFormCases++;
+  }
+  // Independent historic permission catalogue still accepts its old original;
+  // the real enum widget receives already-localized fifth overlay labels.
+  for(const name of ['Get','Create','Update','Destroy','Query'].map(n=>'sysPasskey'+n)){
+    const e=oldPermission.entries[name];
+    const localized=schema.schemaText(pin.schemaHash,language,'enum/Permission/'+name+'/label',e.original);
+    assert.equal(language==='ru'?permission.permissionDisplayLabel(name,localized):localized,
+      language==='ru'?e.ru.replace('доступа','входа'):e.original);
+  }
+}
+assert.equal(fifthFormCases,48);
+console.log('PASS Stage50 fifth pass: 68 exact display slots / 268 bindings; '+fifthReplay+' replayed; '+fifthFormCases+' actual list/create/edit SSR combinations with permission gates and raw IDs.');
+
+// Real EnumWidget with stub Combobox: test contextual labels AND passed values.
+let reviewContext=false, capturedOptions;
+const {EnumWidget}=component('src/components/forms/widgets/EnumWidgets.tsx',{
+  '@/components/ui/button':{Button:passthrough},'@/components/ui/checkbox':{Checkbox:passthrough},'@/components/ui/input':{Input:passthrough},
+  '@/components/ui/label':{Label:passthrough},'@/components/ui/combobox':{Combobox:p=>{capturedOptions=p;return null;}},
+  '@/components/ui/popover':{Popover:passthrough,PopoverContent:passthrough,PopoverTrigger:passthrough},'@/components/common/HelpTooltip':{HelpTooltip:passthrough},
+  '@/hooks/usePermissions':{usePermissionCheckers:()=>({hasPermission:()=>true})},'@/lib/schemaResolver':inputs.resolver,
+  '@/components/forms/formContext':{useFormContext:()=>({schema:formSchema,webuiRuPendingKeyReview:reviewContext})},
+  '@/hooks/useSchemaText':{useSchemaText:()=>display,useCanTranslateSchema:()=>schema.canTranslateSchema(activeHash,app.language)},
+  '@/i18n/schemaPermissionText':permission,'@/components/ui/comboboxSearch':{filterComboboxOptions:x=>x},
+  '@/i18n/schemaOptionLabels':{headerProtectionOptionLabel:x=>x},'@/components/forms/widgets/RemovablePill':{RemovablePill:passthrough}
+});
+const decisions={active:'Подтвердить замену',rejected:'Отклонить замену',disabled:'Отключить ключ и отменить замену',pendingApproval:'Ожидает подтверждения'};
+let decisionCases=0;
+for(const pin of [...historicalPins,...inputs.pins])for(const hash of [pin.schemaHash,'unknown'])for(const language of ['ru','en']){
+  activeHash=hash;formSchema=pin.data;await app.changeLanguage(language);
+  const raw=pin.data.enums.ExternalPublicKeyStatus,initial=JSON.stringify(raw);
+  for(const context of [true,false])for(const readOnly of [true,false]){
+    reviewContext=context;let next;
+    render(EnumWidget,{type:{enumName:'ExternalPublicKeyStatus'},formField:{name:'status'},value:'pendingApproval',readOnly,control:{},onChange:v=>{next=v;}});
+    assert.equal(capturedOptions.disabled,readOnly);
+    assert.deepEqual(Array.from(capturedOptions.options,o=>o.value),raw.map(v=>v.name));
+    for(const v of raw){
+      const opt=capturedOptions.options.find(o=>o.value===v.name);
+      const fallback=display('enum/ExternalPublicKeyStatus/'+v.name+'/label',v.label);
+      assert.equal(opt.label,context&&language==='ru'&&hash!=='unknown'?decisions[v.name]:fallback);
+      capturedOptions.onValueChange(v.name);assert.equal(next,v.name);
+    }
+    assert.equal(JSON.stringify(raw),initial);decisionCases++;
+  }
+}
+assert.equal(decisionCases,64);
+const widgetRu=parse('src/i18n/ru.json').passkey;
+assert.equal(Object.values(widgetRu).filter(v=>v.includes('входа')).length,9);
+assert.equal(widgetRu.create,'Создать ключ входа');
+console.log('PASS RU-50-30: '+decisionCases+' actual enum widget variants, no changed wire value; Passkey registration captions checked.');
+
+// UI-50-06: exactly the five original leaves, group only trusted/blocked/redirector.
+const spamOf=x=>x.find(n=>n.displaySlot==='nav/container/Settings/Spam Filter');
+const spamLists=x=>spamOf(x).children.find(n=>n.displaySlot==='nav/container/Settings/Spam Filter/Lists');
+const domainIds=['x:MemoryLookupKey/SpamTrustedDomain','x:MemoryLookupKey/SpamBlockedDomain','x:MemoryLookupKey/SpamUrlRedirector'];
+let domainProfiles=0,domainNegatives=0,domainSSR=0;
+for(const pin of [...historicalPins,...inputs.pins]){
+  const l=pin.data.layouts.find(x=>x.name==='Settings'),snapshot=JSON.stringify(l);
+  const raw=navTree.layoutNavNodes(l),grouped=navPresentation.webuiRuNavPresentation(l,raw,pin.schemaHash);
+  const before=spamLists(raw),after=spamLists(grouped),domain=after.children[1];
+  assert.deepEqual(Array.from(flatten(grouped)).sort(),Array.from(flatten(raw)).sort());
+  assert.deepEqual(Array.from(flatten(domain.children)),domainIds);
+  assert.equal(after.children[0],before.children[0]);assert.equal(after.children[2],before.children[4]);
+  for(const n of spamOf(raw).children)if(n!==before)assert.equal(n,spamOf(grouped).children[spamOf(raw).children.indexOf(n)]);
+  assert.equal(JSON.stringify(l),snapshot);
+  for(const lang of ['ru','en']){
+    const caption=n=>schema.schemaText(pin.schemaHash,lang,n.displaySlot,n.name);
+    assert.deepEqual(Array.from([caption(domain),...domain.children.map(caption)]),lang==='ru'?['Домены','Доверенные','Заблокированные','Редиректоры']:['Domains','Trusted','Blocked','Redirectors']);
+  }
+  for(const [slot,e] of Object.entries(schema.webuiRuFifthPresentationLabels)){
+    assert.equal(schema.schemaText(pin.schemaHash,'ru',slot,e.original),e.ru);
+    assert.equal(schema.schemaText(pin.schemaHash,'en',slot,e.original),e.original);
+    assert.equal(schema.schemaText('unknown','ru',slot,e.original),e.original);
+    assert.equal(schema.schemaText(pin.schemaHash,'ru',slot,e.original+' changed'),e.original+' changed');
+  }
+  for(const mutate of [
+    c=>c.items.push({type:'link',name:'New',viewName:'new'}),c=>c.items.pop(),c=>c.items.reverse(),
+    c=>c.items[0].name='Changed',c=>c.items[1].viewName='Changed',c=>c.items[1].permission='NewPermission',c=>c.permission='NewPermission',
+  ]){
+    const changed=structuredClone(l);mutate(changed.items.find(i=>i.container?.name==='Spam Filter').container.items.find(i=>i.name==='Lists'));
+    const nodes=navTree.layoutNavNodes(changed),result=navPresentation.webuiRuNavPresentation(changed,nodes,pin.schemaHash);
+    assert.equal(spamOf(result),spamOf(nodes));
+    assert.equal(encryptionOf(result).children.length,3);assert.equal(sieveOf(result).children.length,2);
+    domainNegatives++;
+  }
+  const mismatched=structuredClone(raw);spamLists(mismatched).children[1].name='Changed';
+  assert.equal(spamOf(navPresentation.webuiRuNavPresentation(l,mismatched,pin.schemaHash)),spamOf(mismatched));domainNegatives++;
+  assert.equal(navPresentation.webuiRuNavPresentation(l,raw,'unknown'),raw);
+  const prefix=inputs.resolver.resolveObject(pin.data,domainIds[0]).permissionPrefix;
+  for(const id of domainIds)assert.equal(inputs.resolver.resolveObject(pin.data,id).permissionPrefix,prefix);
+  for(const allowed of [[],[prefix+'Get']]){
+    const p=perms.createPermissionCheckers(allowed),visible=id=>layout.isLinkVisible(pin.data,id,p.canGet,p.hasPermission);
+    assert.deepEqual(Array.from(flatten(after.children).filter(visible)).sort(),Array.from(flatten(before.children).filter(visible)).sort());domainProfiles++;
+  }
+  renderLayout=l;renderHash=activeHash=pin.schemaHash;
+  for(const lang of ['ru','en']){
+    await app.changeLanguage(lang);
+    for(let mask=0;mask<8;mask++){
+      const allowed=domainIds.filter((_,i)=>mask&(1<<i));
+      renderPath='/Settings/'+(allowed[0]??domainIds[0])+'/new';
+      renderVisibility=id=>allowed.includes(id);renderLock=()=>false;
+      const html=render(RenderedSidebar,{width:240,maxWidth:520,onWidthChange:fatal});
+      // Domain container in Settings/Spam Filter/Lists is not visible when all of its children are hidden.
+      assert.equal(html.includes(lang==='ru'?'>Домены<':'>Domains<'),!!mask);
+      for(const id of domainIds)assert.equal(html.includes('href="/Settings/'+id+'"'),allowed.includes(id),id);
+      if(mask)assert.ok(html.includes('aria-current="page"'));
+      domainSSR++;
+    }
+    renderVisibility=id=>domainIds.includes(id);renderLock=id=>id===domainIds[0];
+    const locked=render(RenderedSidebar,{width:240,maxWidth:520,onWidthChange:fatal});
+    assert.ok(!locked.includes('href="/Settings/'+domainIds[0]+'"')&&locked.includes('aria-describedby='));
+    renderHash=activeHash='unknown';renderLock=()=>false;
+    const fallback=render(RenderedSidebar,{width:240,maxWidth:520,onWidthChange:fatal});
+    assert.ok(fallback.includes('Trusted Domains')&&fallback.includes('URL Redirectors'));
+    renderHash=activeHash=pin.schemaHash;
+  }
+}
+assert.equal(domainProfiles,8);assert.equal(domainNegatives,32);assert.equal(domainSSR,64);
+console.log('PASS UI-50-06: '+domainProfiles+' real shared-permission profiles, '+domainNegatives+' changed-tree fallbacks, '+domainSSR+' actual Sidebar SSR language/visibility combinations, raw routes and locked/active retained.');

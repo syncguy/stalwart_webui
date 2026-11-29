@@ -952,7 +952,7 @@ export const webuiRuEncryptionNavLabels: Readonly<Record<string, { original: str
   'webuiRu.encryptionNav.pendingChanges': { original: 'Pending Key Changes', ru: 'Замена ключей' },
 };
 
-export function schemaText(hash: string | null, language: string, slot: string, original: string): string {
+export function stage50FourthSchemaText(hash: string | null, language: string, slot: string, original: string): string {
   const prior = stage50ThirdSchemaText(hash, language, slot, original);
   if (!canTranslateSchema(hash, language)) return prior;
   if (Object.hasOwn(webuiRuEncryptionNavLabels, slot)) {
@@ -964,9 +964,393 @@ export function schemaText(hash: string | null, language: string, slot: string, 
   return entry.original === original && entry.before === prior ? entry.ru : prior;
 }
 
-export function schemaActionName(hash: string | null, language: string, slot: string, original: string): string | null {
+export function stage50FourthSchemaActionName(hash: string | null, language: string, slot: string, original: string): string | null {
   if (language.split(/[-_]/)[0].toLowerCase() === 'ru' && slot === 'list/x:MtaConnectionStrategy/singular') {
-    return original === 'strategy' && schemaText(hash, language, slot, original) === 'профиль' ? 'профиль' : null;
+    return original === 'strategy' && stage50FourthSchemaText(hash, language, slot, original) === 'профиль' ? 'профиль' : null;
   }
   return stage50SecondSchemaActionName(hash, language, slot, original);
+}
+
+// RU-50-26…32. Known hashes, exact original and previous RU; historical catalogues remain immutable.
+export const webuiRuStage50Editorial5: Readonly<Record<string, { original: string; before: string; ru: string }>> = {
+  "enum/CredentialType/Passkey/label": {
+    "before": "Ключ доступа для входа без пароля",
+    "ru": "Ключ входа для входа без пароля",
+    "original": "Passkey for passwordless sign-in"
+  },
+  "enum/Permission/sysPasskeyCreate/label": {
+    "before": "Ключи доступа: Создание",
+    "ru": "Ключи входа: Создание",
+    "original": "Passkeys Management: Create passkeys"
+  },
+  "enum/Permission/sysPasskeyDestroy/label": {
+    "before": "Ключи доступа: Удаление",
+    "ru": "Ключи входа: Удаление",
+    "original": "Passkeys Management: Destroy passkeys"
+  },
+  "enum/Permission/sysPasskeyGet/label": {
+    "before": "Ключи доступа: Просмотр",
+    "ru": "Ключи входа: Просмотр",
+    "original": "Passkeys Management: Get passkeys"
+  },
+  "enum/Permission/sysPasskeyQuery/label": {
+    "before": "Ключи доступа: Поиск",
+    "ru": "Ключи входа: Поиск",
+    "original": "Passkeys Management: Query passkeys"
+  },
+  "enum/Permission/sysPasskeyUpdate/label": {
+    "before": "Ключи доступа: Изменение",
+    "ru": "Ключи входа: Изменение",
+    "original": "Passkeys Management: Update passkeys"
+  },
+  "enum/StorageQuota/maxPasskeys/label": {
+    "before": "Максимум ключей доступа",
+    "ru": "Максимум ключей входа",
+    "original": "Maximum number of passkeys"
+  },
+  "field/x:Authentication/maxPasskeys/description": {
+    "before": "Максимальное число ключей доступа, которые пользователь может зарегистрировать, по умолчанию",
+    "ru": "Максимальное число ключей входа, которые пользователь может зарегистрировать, по умолчанию",
+    "original": "The default maximum number of passkeys a user can register"
+  },
+  "field/x:MailingList/aliases/description": {
+    "before": "Дополнительные адреса списка рассылки",
+    "ru": "Дополнительные адреса группы рассылки",
+    "original": "List of email aliases for the mailing list"
+  },
+  "field/x:MailingList/description/description": {
+    "before": "Описание списка рассылки",
+    "ru": "Описание группы рассылки",
+    "original": "Description of the mailing list"
+  },
+  "field/x:MailingList/domainId/description": {
+    "before": "Домен списка рассылки; вместе с именем образует адрес вида name@domain.",
+    "ru": "Домен группы рассылки; вместе с именем образует адрес вида name@domain.",
+    "original": "Identifier for the domain this mailing list belongs to. This is used to determine the email address of the mailing list, which is formed as name@domain."
+  },
+  "field/x:MailingList/emailAddress/description": {
+    "before": "Адрес списка рассылки в формате name@domain.",
+    "ru": "Адрес группы рассылки в формате name@domain.",
+    "original": "The email address of the mailing list, formed as name@domain."
+  },
+  "field/x:MailingList/memberTenantId/description": {
+    "before": "Идентификатор арендатора, которому принадлежит список рассылки",
+    "ru": "Идентификатор арендатора, которому принадлежит группа рассылки",
+    "original": "Identifier for the tenant this mailing list belongs to"
+  },
+  "field/x:MailingList/name/description": {
+    "before": "Имя списка рассылки, обычно локальная часть почтового адреса.",
+    "ru": "Имя группы рассылки, обычно локальная часть почтового адреса.",
+    "original": "Name of the mailing list, typically an email address local part."
+  },
+  "field/x:MailingList/recipients/description": {
+    "before": "Почтовые адреса участников списка рассылки",
+    "ru": "Почтовые адреса участников группы рассылки",
+    "original": "List of email addresses that are members of the mailing list"
+  },
+  "field/x:Passkey/createdAt/description": {
+    "before": "Дата создания ключа доступа",
+    "ru": "Дата создания ключа входа",
+    "original": "Creation date of the passkey"
+  },
+  "field/x:Passkey/description/description": {
+    "before": "Название ключа доступа",
+    "ru": "Название ключа входа",
+    "original": "Name of the passkey"
+  },
+  "field/x:PasskeyCredential/createdAt/description": {
+    "before": "Дата создания ключа доступа",
+    "ru": "Дата создания ключа входа",
+    "original": "Creation date of the passkey"
+  },
+  "field/x:PasskeyCredential/description/description": {
+    "before": "Имя ключа доступа",
+    "ru": "Имя ключа входа",
+    "original": "Name of the passkey"
+  },
+  "field/x:Role/description/description": {
+    "before": "Описание роли",
+    "ru": "Описание роли доступа",
+    "original": "Description of the role"
+  },
+  "field/x:Role/disabledPermissions/description": {
+    "before": "Права, явно запрещённые этой ролью, включая унаследованные права. Запрет имеет приоритет над разрешением.",
+    "ru": "Права, явно запрещённые этой ролью доступа, включая унаследованные права. Запрет имеет приоритет над разрешением.",
+    "original": "List of permissions that are explicitly disabled, even if they would be inherited through other roles or groups. This takes precedence over enabled permissions."
+  },
+  "field/x:Role/enabledPermissions/description": {
+    "before": "Права, явно разрешённые этой ролью.",
+    "ru": "Права, явно разрешённые этой ролью доступа.",
+    "original": "List of permissions that are explicitly enabled."
+  },
+  "field/x:Role/memberTenantId/description": {
+    "before": "Идентификатор арендатора, которому принадлежит роль",
+    "ru": "Идентификатор арендатора, которому принадлежит роль доступа",
+    "original": "Identifier for the tenant this role belongs to"
+  },
+  "field/x:Role/roleIds/description": {
+    "before": "Другие роли, права которых наследует эта роль",
+    "ru": "Другие роли доступа, права которых наследует эта роль",
+    "original": "List of roles this role extends"
+  },
+  "form/x:Authentication/field/maxPasskeys": {
+    "before": "Макс. число ключей доступа",
+    "ru": "Макс. число ключей входа",
+    "original": "Max Passkeys"
+  },
+  "form/x:ExternalPublicKey/PendingExternalPublicKey/field/expiresAt": {
+    "before": "Дата окончания срока",
+    "ru": "Действителен до",
+    "original": "Expiration Date"
+  },
+  "form/x:ExternalPublicKey/PendingExternalPublicKey/field/nextExpiresAt": {
+    "before": "Дата окончания срока",
+    "ru": "Действителен до",
+    "original": "Expiration Date"
+  },
+  "form/x:ExternalPublicKey/PendingExternalPublicKey/field/status": {
+    "before": "Состояние",
+    "ru": "Решение по замене",
+    "original": "Status"
+  },
+  "form/x:ExternalPublicKey/PendingExternalPublicKey/field/trust": {
+    "before": "Доверие",
+    "ru": "Уровень доверия",
+    "original": "Trust"
+  },
+  "form/x:ExternalPublicKey/PendingExternalPublicKey/section/section-0": {
+    "before": "Внешний открытый ключ",
+    "ru": "Замена внешнего ключа",
+    "original": "External Public Key"
+  },
+  "form/x:ExternalPublicKey/PendingExternalPublicKey/section/section-2": {
+    "before": "Заменяющий ключ",
+    "ru": "Новый ключ",
+    "original": "Replacement Key"
+  },
+  "form/x:MailingList/section/section-0": {
+    "before": "Список рассылки",
+    "ru": "Группа рассылки",
+    "original": "Mailing List"
+  },
+  "form/x:Passkey/field/registration": {
+    "before": "Ключ доступа",
+    "ru": "Ключ входа",
+    "original": "Passkey"
+  },
+  "form/x:Passkey/section/section-1": {
+    "before": "Ключ доступа",
+    "ru": "Ключ входа",
+    "original": "Passkey"
+  },
+  "form/x:PasskeyCredential/section/section-1": {
+    "before": "Ключ доступа",
+    "ru": "Ключ входа",
+    "original": "Passkey"
+  },
+  "form/x:Role/field/description/placeholder": {
+    "before": "Описание роли",
+    "ru": "Описание роли доступа",
+    "original": "Role description"
+  },
+  "form/x:Role/field/roleIds": {
+    "before": "Наследуемые роли",
+    "ru": "Наследуемые роли доступа",
+    "original": "Extends Roles"
+  },
+  "form/x:Role/section/section-0": {
+    "before": "Роль",
+    "ru": "Роль доступа",
+    "original": "Role"
+  },
+  "list/x:Account/Group/title": {
+    "before": "Группы",
+    "ru": "Учётные записи общих почтовых ящиков",
+    "original": "Groups"
+  },
+  "list/x:Account/User/title": {
+    "before": "Учётные записи",
+    "ru": "Учётные записи пользовательских почтовых ящиков",
+    "original": "Accounts"
+  },
+  "list/x:ExternalPublicKey/PendingExternalPublicKey/column/nextFingerprint": {
+    "before": "Новый отпечаток",
+    "ru": "Отпечаток нового ключа",
+    "original": "New Fingerprint"
+  },
+  "list/x:ExternalPublicKey/PendingExternalPublicKey/column/trust": {
+    "before": "Доверие",
+    "ru": "Уровень доверия",
+    "original": "Trust"
+  },
+  "list/x:ExternalPublicKey/PendingExternalPublicKey/plural": {
+    "before": "ожидающие замены ключей",
+    "ru": "замены ключей",
+    "original": "pending key changes"
+  },
+  "list/x:ExternalPublicKey/PendingExternalPublicKey/singular": {
+    "before": "ожидающая замена ключа",
+    "ru": "замена ключа",
+    "original": "pending key change"
+  },
+  "list/x:ExternalPublicKey/PendingExternalPublicKey/subtitle": {
+    "before": "Проверка ключей, заменяющих существующий ключ и требующих подтверждения перед использованием",
+    "ru": "Проверьте новые ключи получателей и подтвердите или отклоните замену.",
+    "original": "Review keys that replace an existing key and need approval before they are used"
+  },
+  "list/x:ExternalPublicKey/PendingExternalPublicKey/title": {
+    "before": "Ожидающие изменения ключей",
+    "ru": "Проверка замены ключей",
+    "original": "Pending Key Changes"
+  },
+  "list/x:MailingList/plural": {
+    "before": "списки рассылки",
+    "ru": "группы рассылки",
+    "original": "mailing lists"
+  },
+  "list/x:MailingList/singular": {
+    "before": "список рассылки",
+    "ru": "группа рассылки",
+    "original": "mailing list"
+  },
+  "list/x:MailingList/subtitle": {
+    "before": "Управление списками рассылки",
+    "ru": "Управление группами рассылки",
+    "original": "Manage mailing lists"
+  },
+  "list/x:MailingList/title": {
+    "before": "Списки рассылки",
+    "ru": "Группы рассылки",
+    "original": "Mailing Lists"
+  },
+  "list/x:OAuthGrant/title": {
+    "before": "Подключённые приложения",
+    "ru": "Авторизованные приложения",
+    "original": "Connected Applications"
+  },
+  "list/x:Passkey/plural": {
+    "before": "ключи доступа",
+    "ru": "ключи входа",
+    "original": "passkeys"
+  },
+  "list/x:Passkey/singular": {
+    "before": "ключ доступа",
+    "ru": "ключ входа",
+    "original": "passkey"
+  },
+  "list/x:Passkey/subtitle": {
+    "before": "Управление ключами доступа для входа без пароля",
+    "ru": "Управление ключами для входа без пароля",
+    "original": "Manage passkeys for passwordless sign-in"
+  },
+  "list/x:Passkey/title": {
+    "before": "Ключи доступа",
+    "ru": "Ключи входа",
+    "original": "Passkeys"
+  },
+  "list/x:Role/plural": {
+    "before": "роли",
+    "ru": "роли доступа",
+    "original": "roles"
+  },
+  "list/x:Role/singular": {
+    "before": "роль",
+    "ru": "роль доступа",
+    "original": "role"
+  },
+  "list/x:Role/title": {
+    "before": "Роли",
+    "ru": "Роли доступа",
+    "original": "Roles"
+  },
+  "nav/link/Account/x:OAuthGrant": {
+    "before": "Подключённые приложения",
+    "ru": "Доступ приложений",
+    "original": "Connected Applications"
+  },
+  "nav/link/Account/x:Passkey": {
+    "before": "Ключи доступа",
+    "ru": "Ключи входа",
+    "original": "Passkeys"
+  },
+  "nav/link/Management/x:Account/Group": {
+    "before": "Группы",
+    "ru": "Общие почтовые ящики",
+    "original": "Groups"
+  },
+  "nav/link/Management/x:MailingList": {
+    "before": "Списки рассылки",
+    "ru": "Группы рассылки",
+    "original": "Mailing Lists"
+  },
+  "nav/link/Management/x:Role": {
+    "before": "Роли",
+    "ru": "Роли доступа",
+    "original": "Roles"
+  },
+  "nav/link/Settings/x:DsnReportSettings": {
+    "before": "Уведомления DSN",
+    "ru": "DSN",
+    "original": "DSN"
+  },
+  "nav/link/Settings/x:ExternalPublicKey/PendingExternalPublicKey": {
+    "before": "Ожидающие изменения ключей",
+    "ru": "Замена ключей",
+    "original": "Pending Key Changes"
+  },
+  "object/x:MailingList/description": {
+    "before": "Список рассылки, распределяющий сообщения между адресами получателей.",
+    "ru": "Группа рассылки, распределяющая сообщения между адресами получателей.",
+    "original": "Defines a mailing list that distributes messages to a group of recipients."
+  },
+  "object/x:Passkey/description": {
+    "before": "Ключ доступа для входа в учётную запись без пароля.",
+    "ru": "Ключ входа для входа в учётную запись без пароля.",
+    "original": "Passkey for passwordless sign-in to the account."
+  },
+  "variant/x:Credential/Passkey/label": {
+    "before": "Ключ доступа для входа без пароля",
+    "ru": "Ключ входа для входа без пароля",
+    "original": "Passkey for passwordless sign-in"
+  }
+};
+
+// UI-50-06 and RU-50-30: display-only local labels. No server keys or values.
+export const webuiRuFifthPresentationLabels: Readonly<Record<string, { original: string; ru: string }>> = {
+  'webuiRu.spamDomainNav.domains': { original: 'Domains', ru: 'Домены' },
+  'webuiRu.spamDomainNav.trusted': { original: 'Trusted', ru: 'Доверенные' },
+  'webuiRu.spamDomainNav.blocked': { original: 'Blocked', ru: 'Заблокированные' },
+  'webuiRu.spamDomainNav.redirectors': { original: 'Redirectors', ru: 'Редиректоры' },
+  'webuiRu.pendingKey.editTitle': { original: 'pending key change', ru: 'Проверка замены ключа' },
+  'webuiRu.pendingKey.status.active': { original: 'Active', ru: 'Подтвердить замену' },
+  'webuiRu.pendingKey.status.rejected': { original: 'Reject the replacement key', ru: 'Отклонить замену' },
+  'webuiRu.pendingKey.status.disabled': { original: 'Disabled', ru: 'Отключить ключ и отменить замену' },
+  'webuiRu.pendingKey.status.pendingApproval': { original: 'Pending approval (the current key stays in use)', ru: 'Ожидает подтверждения' },
+};
+
+export function schemaText(hash: string | null, language: string, slot: string, original: string): string {
+  const prior = stage50FourthSchemaText(hash, language, slot, original);
+  if (!canTranslateSchema(hash, language)) return prior;
+  if (Object.hasOwn(webuiRuFifthPresentationLabels, slot)) {
+    const entry = webuiRuFifthPresentationLabels[slot];
+    return entry.original === original ? entry.ru : prior;
+  }
+  if (!Object.hasOwn(webuiRuStage50Editorial5, slot)) return prior;
+  const entry = webuiRuStage50Editorial5[slot];
+  return entry.original === original && entry.before === prior ? entry.ru : prior;
+}
+
+const webuiRuFifthActionForms: Readonly<Record<string, string>> = {
+  'list/x:MailingList/singular': 'группу рассылки',
+  'list/x:Role/singular': 'роль доступа',
+  'list/x:Passkey/singular': 'ключ входа',
+  'list/x:ExternalPublicKey/PendingExternalPublicKey/singular': 'запись о замене ключа',
+};
+
+export function schemaActionName(hash: string | null, language: string, slot: string, original: string): string | null {
+  if (language.split(/[-_]/)[0].toLowerCase() === 'ru' && Object.hasOwn(webuiRuFifthActionForms, slot)) {
+    const entry = webuiRuStage50Editorial5[slot];
+    return entry.original === original && schemaText(hash, language, slot, original) === entry.ru ? webuiRuFifthActionForms[slot] : null;
+  }
+  return stage50FourthSchemaActionName(hash, language, slot, original);
 }

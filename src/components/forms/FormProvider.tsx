@@ -23,6 +23,7 @@ interface FormProviderProps {
   hideEnterprise?: boolean;
   recordLabel?: string;
   baseline?: unknown;
+  webuiRuPendingKeyReview?: boolean;
   tenantId?: string | null;
   children: ReactNode;
 }
@@ -34,6 +35,7 @@ export function FormProvider({
   hideEnterprise = false,
   recordLabel = '',
   baseline = null,
+  webuiRuPendingKeyReview = false,
   tenantId = null,
   children,
 }: FormProviderProps) {
@@ -48,6 +50,7 @@ export function FormProvider({
     idPrefix,
     recordLabel,
     baseline,
+    webuiRuPendingKeyReview,
     tenantId,
   };
   const scope: FieldScope = { path: [], readOnly };

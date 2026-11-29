@@ -186,6 +186,80 @@ const stage50FourthDelta = [
   }
 ];
 
+// Stage50 fifth pass: exact paths and digests; replay the fourth and older layers unchanged.
+const stage50FifthDelta = [
+  {
+    "path": "src/components/forms/DynamicForm.tsx",
+    "beforeBlob": "a45bc8136e063f1e1c243b010d3bd5e399fffb54",
+    "afterBlob": "9be901b0b225881f6823df74f335953bda18d04f",
+    "before": "b68c2ace9848033a54ade78071dc80327ace805a8eadc69f5f2833492135e40c",
+    "after": "4beb4ac7cba4dcce51de96481aaacbc4c77ff4795f5b469afec2a22068480084",
+    "reason": "Exact pending-key review card heading and presentation-only context for pre-existing pending status."
+  },
+  {
+    "path": "src/components/forms/FormProvider.tsx",
+    "beforeBlob": "a8a7ef5d9e1166e90089b75c91be8d966d1d1a6e",
+    "afterBlob": "cf7a43eed81b5ed3c9758f8f846ff5cb826e7190",
+    "before": "ebeef63fbf3750aa3f8f61e59520dd41d981886e9047966e55956f41c61df82b",
+    "after": "ae9d606e4b95f3731db3ae17c4aa4832e9bf2502cf17e466a45f6f4198a987ea",
+    "reason": "Propagate optional review presentation context without changing form operations."
+  },
+  {
+    "path": "src/components/forms/formContext.ts",
+    "beforeBlob": "d67080ae8ee8ed6ad9df1b0e5cdfa5cf348b0d25",
+    "afterBlob": "0171f006eb073b7a3c5f1cd2654b78759f6a4125",
+    "before": "1069cf1e3610c8096e9095816ee6c50f3be9e944ebfa189dd9d84d731bfe221e",
+    "after": "ad1754b1d56a292d488c3ebb2eb3dc3bcffde140cd47c81eb82fc9d9cbaa7719",
+    "reason": "Optional pending-key review label context."
+  },
+  {
+    "path": "src/components/forms/widgets/EnumWidgets.tsx",
+    "beforeBlob": "023748998f159ec2819458e6f359098530d7c7cc",
+    "afterBlob": "1edd8d722bdddc3a62e017ac8f91efc387a42713",
+    "before": "d30943158f77f1471098f73118aed00a7932a6f757962f83228566904c5acf48",
+    "after": "f0159779269e6f4dce83302a581d1b6da398ecc8b369bfb6585843b62571e17f",
+    "reason": "Exact contextual status labels, wire names and callbacks unchanged."
+  },
+  {
+    "path": "src/components/layout/webuiRuNavPresentation.ts",
+    "beforeBlob": "d55675b4bb12f45b90aecb504c6d4632376dac13",
+    "afterBlob": "b6ee670314b02cf863e203e445b61955b57cefe4",
+    "before": "61accc650e1722c27b74bfd63a5c1bf6f22e02fd9e1ec5180c12adf0ced81047",
+    "after": "402d38d75d1674ca63b82433f0888f1a595e5ef1e7273c9d4825196d9d728e31",
+    "reason": "Guarded anti-spam domain menu projection; all original leaf routes/ACL unchanged."
+  },
+  {
+    "path": "src/i18n/ru.json",
+    "beforeBlob": "253fb1c9ec479c6b014fde9fc487f70df1c2ec8d",
+    "afterBlob": "90bab67aa53a478360e17f033a59d571b3f9cadc",
+    "before": "6696f8c3a9b5fd3e57dcf88b14dacfcc06c0cd1a6c2bbb4a97c40b967ac38995",
+    "after": "04f5a3e62eca6c965f39e6dc7bfeb095f25589098bda8576a0e5bb3c60dd5b60",
+    "reason": "Nine existing Passkey widget message captions."
+  },
+  {
+    "path": "src/i18n/webuiRuSchemaText.ts",
+    "beforeBlob": "93d4cc09cce5cbce95874d0518e25e1a89981ce0",
+    "afterBlob": "1aaa731b33ac2af332ad2b32cd31165c5394f397",
+    "before": "bbde85982ca958ab1324e24449412ce215b87d2ad6212fef8e93d8e9e8780b6a",
+    "after": "96ff393511d32dd1a4981b89af6b9b8ade29ed88c9ed1fc5d51b8f292c149173",
+    "reason": "Fifth exact editorial overlay and scoped actions/presentation labels, previous layer retained."
+  },
+  {
+    "path": "scripts/check-webuiRu-stage49-components.mjs",
+    "beforeBlob": "dce41c3cae7133272ee50df8fb930f0c8f946c09",
+    "afterBlob": "14cec5549aa76bfcef356d01d3d2b4386aa8e1c0",
+    "before": "eaf02e8194a4c47863c5f28416f8bf3cbc6cdb247ecf64d2bfe5e4c093b6e49b",
+    "after": "82270965ae4ae804d02f6964c66799f337ab05fdde4e76e9a88a5b0c3b08b382",
+    "reason": "Fifth overlay replay and actual list/form/enum and sidebar SSR; earlier checks retained."
+  }
+];
+
+function undoStage50FifthDigest(file, current) {
+  const entry = stage50FifthDelta.find(e => e.path === file);
+  if (!entry) return current;
+  assert.equal(current, entry.after, 'Unreviewed Stage50 fifth pass file drift: ' + file);
+  return entry.before;
+}
 function undoStage50FourthDigest(file, current) {
   const entry = stage50FourthDelta.find(e => e.path === file);
   if (!entry) return current;
@@ -219,6 +293,10 @@ export function loadWebuiRuStage49Review(root) {
 export function historicalSourceFor49(root, actual) {
   const packet = loadWebuiRuStage49Review(root);
   const historical = { ...actual };
+  for (const entry of stage50FifthDelta.filter(e => e.path.startsWith('src/') && /\.tsx?$/.test(e.path))) {
+    assert.equal(historical[entry.path], entry.afterBlob, 'Unreviewed Stage50 fifth pass source drift: ' + entry.path);
+    historical[entry.path] = entry.beforeBlob;
+  }
   for (const entry of stage50FourthDelta.filter(e => e.path.startsWith('src/'))) {
     assert.equal(historical[entry.path], entry.afterBlob, 'Unreviewed Stage50 fourth pass source drift: ' + entry.path);
     historical[entry.path] = entry.beforeBlob;
@@ -245,7 +323,7 @@ export function historicalSourceFor49(root, actual) {
   return historical;
 }
 export function historicalDigestFor49(root, file, current) {
-  current = undoStage50Digest(file, undoStage50SecondDigest(file, undoStage50ThirdDigest(file, undoStage50FourthDigest(file, current))));
+  current = undoStage50Digest(file, undoStage50SecondDigest(file, undoStage50ThirdDigest(file, undoStage50FourthDigest(file, undoStage50FifthDigest(file, current)))));
   const entry = loadWebuiRuStage49Review(root).fileDelta.find(e => e.path === file);
   if (!entry) return current;
   assert.equal(current, entry.after, 'Непроверенное изменение файла: ' + file);
@@ -253,27 +331,31 @@ export function historicalDigestFor49(root, file, current) {
 }
 export function verifyWebuiRuStage49Files(root) {
   const packet = loadWebuiRuStage49Review(root);
+  for (const entry of stage50FifthDelta) {
+    assert.ok(entry.reason);
+    assert.equal(digest(fs.readFileSync(path.join(root,entry.path))),entry.after,'Unreviewed Stage50 fifth pass file drift: '+entry.path);
+  }
   for (const entry of stage50FourthDelta) {
     assert.ok(entry.reason);
-    assert.equal(digest(fs.readFileSync(path.join(root,entry.path))),entry.after,'Unreviewed Stage50 fourth pass file drift: '+entry.path);
+    assert.equal(undoStage50FifthDigest(entry.path,digest(fs.readFileSync(path.join(root,entry.path)))),entry.after,'Unreviewed Stage50 fourth pass file drift: '+entry.path);
   }
   for (const entry of stage50ThirdDelta) {
     assert.ok(entry.reason);
-    assert.equal(undoStage50FourthDigest(entry.path,digest(fs.readFileSync(path.join(root,entry.path)))),entry.after,"Unreviewed Stage50 third pass file drift: "+entry.path);
+    assert.equal(undoStage50FourthDigest(entry.path,undoStage50FifthDigest(entry.path,digest(fs.readFileSync(path.join(root,entry.path))))),entry.after,"Unreviewed Stage50 third pass file drift: "+entry.path);
   }
   for (const entry of stage50SecondDelta) {
     assert.ok(entry.reason);
-    assert.equal(undoStage50ThirdDigest(entry.path,undoStage50FourthDigest(entry.path,digest(fs.readFileSync(path.join(root,entry.path))))),entry.after,'Unreviewed Stage50 second pass file drift: '+entry.path);
+    assert.equal(undoStage50ThirdDigest(entry.path,undoStage50FourthDigest(entry.path,undoStage50FifthDigest(entry.path,digest(fs.readFileSync(path.join(root,entry.path)))))),entry.after,'Unreviewed Stage50 second pass file drift: '+entry.path);
   }
   for (const entry of stage50Delta) {
     assert.ok(entry.reason);
-    assert.equal(undoStage50SecondDigest(entry.path,undoStage50ThirdDigest(entry.path,undoStage50FourthDigest(entry.path,digest(fs.readFileSync(path.join(root,entry.path)))))),entry.after,'Unreviewed Stage50 file drift: '+entry.path);
+    assert.equal(undoStage50SecondDigest(entry.path,undoStage50ThirdDigest(entry.path,undoStage50FourthDigest(entry.path,undoStage50FifthDigest(entry.path,digest(fs.readFileSync(path.join(root,entry.path))))))),entry.after,'Unreviewed Stage50 file drift: '+entry.path);
   }
   const seen = new Set();
   for (const entry of packet.fileDelta) {
     assert.ok(!seen.has(entry.path) && entry.reason, entry.path);
     seen.add(entry.path);
-    assert.equal(undoStage50Digest(entry.path,undoStage50SecondDigest(entry.path,undoStage50ThirdDigest(entry.path,undoStage50FourthDigest(entry.path,digest(fs.readFileSync(path.join(root,entry.path))))))),entry.after,
+    assert.equal(undoStage50Digest(entry.path,undoStage50SecondDigest(entry.path,undoStage50ThirdDigest(entry.path,undoStage50FourthDigest(entry.path,undoStage50FifthDigest(entry.path,digest(fs.readFileSync(path.join(root,entry.path)))))))),entry.after,
       'Непроверенное изменение файла этапа 49: '+entry.path);
   }
   return packet;
