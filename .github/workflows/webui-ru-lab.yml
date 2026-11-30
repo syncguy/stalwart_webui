@@ -15,6 +15,7 @@ on:
   # Stage50 third pass: one laboratory ZIP after coverage 46166613103 PASS on 5b6123f01c4816f4121ad45189c7ba206ffff78d.
   # Stage50 fourth pass: one laboratory ZIP after coverage 46240149302 PASS on b16f23e210de9f982b4ee6c517aedb59f601f8d3.
   # Stage50 fifth pass: one laboratory ZIP after coverage 46274026353 PASS on b7549854f8c0fad79d4d425b2f113f95efa0fa1b.
+  # Stage51B: one laboratory ZIP after coverage 46352976227 PASS on reviewed 2.1.2 merge b739796180ce32ac56e5ea58c2141297cd8ec8d6.
   # Manual switch: only a commit editing this laboratory workflow on ru starts a run.
   push:
     branches:
