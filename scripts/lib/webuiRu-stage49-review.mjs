@@ -331,7 +331,187 @@ const stage51ADelta = [
   }
 ];
 
+// Stage51B: explicit reviewed 2.1.2 upstream delta (before/after source and file hashes).
+const stage51BDelta = [
+  {
+    "path": ".github/workflows/webui-ru-coverage.yml",
+    "beforeBlob": "034255106c2a88b9d855744ac9c4a79876c73c14",
+    "afterBlob": "ecd46afaebfeb73c7e6c8a6f240806726a4ddd90",
+    "before": "662adf6cda0c4f944848e52a0cd1580e41b94c71c8f073c2dcbfb359b8055762",
+    "after": "876314ba241b46204509a7719ef4fabfd2410dc15a4af9df6ad5e20de0cede20",
+    "reason": "Run new offline gate in existing coverage workflow only."
+  },
+  {
+    "path": "CHANGELOG.md",
+    "beforeBlob": "874e644c92945e959a1c4cc361e3e27fb4174c6e",
+    "afterBlob": "b8abfe417a4616e8b9c4bb457cfc4215548edecc",
+    "before": "bc25201a5341e8b873056554d14c136f51c9a12817013ffa23ec3ad85cb63c6f",
+    "after": "2f75dec87e075f8d1b0656cc6ebb9792ef4ac60938a404147fe0d6e6063929fd",
+    "reason": "Exact upstream 2.1.2 release notes."
+  },
+  {
+    "path": "package-lock.json",
+    "beforeBlob": "7dbd873e9c38f86fc5915f601492a975c8df672a",
+    "afterBlob": "87a503000b1a19ae04d6a34c09fcd82c78e9ea93",
+    "before": "bed9b68d91b92cf7095843105beca1d3a849e17e0005635c45957824cd780b6a",
+    "after": "3874f26c66c918c8dc26fbe1eef6ce227bbc0147958f760c52f36dfc30b0797d",
+    "reason": "Exact upstream version metadata only; dependency resolutions unchanged."
+  },
+  {
+    "path": "package.json",
+    "beforeBlob": "acfd0a470d8ad12dc6b8027490f758f4d8ce52b4",
+    "afterBlob": "5ba86f802520c04f9d03c5398df2db5ae15b499d",
+    "before": "67914bcf8ba720bf9f7e271fb8496189a61c4261e172418918f9ef9cffb6699e",
+    "after": "199d12ab74cc7ab10f42801463830725a60eea699f0a2e4ded3b092a6911ae77",
+    "reason": "Exact upstream version 2.1.2 only."
+  },
+  {
+    "path": "scripts/check-locale-candidates.mjs",
+    "beforeBlob": "73a1ab48d28793de96eca9e41ef4d5a83a2c6040",
+    "afterBlob": "da324ad4d3a39c9086c7467c6a896579c1986453",
+    "before": "cbef38ef3bb964fca0404c14a03db96f85a64195f8440995c9eea96d6b978da1",
+    "after": "6deb403aca31c821e0cb3b4b7ee735d9fcaed30df1eca7ce5d3c1b29da37d4f4",
+    "reason": "Require three exact new translated client keys and unchanged historical count; retain schema census."
+  },
+  {
+    "path": "scripts/check-locale-components.mjs",
+    "beforeBlob": "44b9314b26262e06c3bb7e156c132f1e991615ae",
+    "afterBlob": "7c781996f905c587fb3aac22d7e15bea7c4f4000",
+    "before": "e17329425cb033f12c06241d09ddd7b096fc3a787b57b7959af28f5ede7e9fb2",
+    "after": "388b621ceaafb5a15ab705bb95cee9c71db53ebe31228bb1f1eeac8501758bf7",
+    "reason": "Use new helper in existing dashboard SSR mock, preserving all data assertions."
+  },
+  {
+    "path": "scripts/check-locales.mjs",
+    "beforeBlob": "99404f3bb260fa820920c800e2287a45e151c154",
+    "afterBlob": "4a3de9d6d6551d1c708eedfeaffe068150524d14",
+    "before": "d2e7f853455a97553c1c708c15cc991c5692f521e000245e78b12fbf147d570f",
+    "after": "94c0c19eb75824c2c7674afbf157c9ad9e5ad20addb850787bd10c7ff19797e5",
+    "reason": "After exact upstream catalogue comparison, pin 2.1.2 EN blob; keep marker, namespace and plural checks."
+  },
+  {
+    "path": "scripts/check-webuiRu-stage49-components.mjs",
+    "beforeBlob": "9b79e8c6e0d1620ff6e4e575f75a132b98d4ed82",
+    "afterBlob": "f28cd6ace2b05e6bc978fa7a3187485fbfe45a92",
+    "before": "3cc25a5840f57f4680f8841455362dba28178966c145b696685aff3fe480b9d1",
+    "after": "30302da64f52aad988158d52a34c37948865e69eaa86f2aad7d31a86b6fddadf",
+    "reason": "Retain all historic SSR checks; add actual form/list confirmation and mail-rule group-order cases."
+  },
+  {
+    "path": "scripts/check-webuiRu-stage51b.mjs",
+    "beforeBlob": null,
+    "afterBlob": "1c9984e95c85b91bdd879ad3d5ba7ad75ef6eb04",
+    "before": null,
+    "after": "f80d5200785388300e9d50609ad39b9bd190648918e2bef703f9f433a5c6a1e9",
+    "reason": "Offline actual-source JMAP parameter, notice/language, metrics, and OAuth AST checks."
+  },
+  {
+    "path": "scripts/lib/locale-stage44-components.mjs",
+    "beforeBlob": "d391553e592cc1c52cb4fceadfc3cae93380df3a",
+    "afterBlob": "84638da23827d4d30c10896f9b2a84e004631675",
+    "before": "7100276c658f3ba83f8756399c66426e3a3cf1b33031bb19ae130eb1ab01f952",
+    "after": "7a3fb62f134c548a31aad36ae32d337a8cfd73104be63274d8b8acff191cfa79",
+    "reason": "Wire exact upstream notice helper into historical Stage44 synthetic form/list module loaders; existing assertions unchanged."
+  },
+  {
+    "path": "src/components/forms/DynamicForm.tsx",
+    "beforeBlob": "9be901b0b225881f6823df74f335953bda18d04f",
+    "afterBlob": "90447636301f8d7afc9f2087d037b57490854d56",
+    "before": "4beb4ac7cba4dcce51de96481aaacbc4c77ff4795f5b469afec2a22068480084",
+    "after": "5966ac78da598e2022f3d2d00fc012a81993391de50f247b9bbdc26aaa835aea",
+    "reason": "Wrap existing localized confirmation with upstream contents notice; raw object identity and all permission/save/delete gates preserved."
+  },
+  {
+    "path": "src/components/lists/DynamicList.tsx",
+    "beforeBlob": "56c7a9df7a398614ed31c59feea3d0f46e0f21dc",
+    "afterBlob": "f8e4b88b4eeb6e179ee0f75f40166d125acd3f04",
+    "before": "2449be95ede03765439d0b511ac7949843b44f3ca1889ae3cd7f4b3eb8cc1e02",
+    "after": "62ea267fcf12c39022572db4adeeb4bcd8057ccfa933c2ea59e90c2e48e74626",
+    "reason": "Resolve two conflicting deletion-confirmation hunks: preserve localized singular/plural names and add upstream contents warning on single, selected and all-matching actions."
+  },
+  {
+    "path": "src/features/dashboard/components/DashboardChart.tsx",
+    "beforeBlob": "74e670b03d26f492597a2745e07943cf0289e5fd",
+    "afterBlob": "a084064874c8e18720131a4b573238154c5eed0b",
+    "before": "bf11868500b3b91b60e6962c11115b9a49eeb03c6242597875e388b2820e4c01",
+    "after": "3254d8cfa7822aa520a42f7656cbdadda09d986982dc55f08c5ee844578de7c2",
+    "reason": "Apply upstream chartBucketValues; raw dataKey and translated display captions retained."
+  },
+  {
+    "path": "src/features/dashboard/helpers.ts",
+    "beforeBlob": "d9a7b7590c7f4db3fc4cddb07b4f2a27bc8d60fb",
+    "afterBlob": "8546d97c80d81b2a3527736ab6b37c71dfd0c844",
+    "before": "039f7fda1c96cbe8e198e897b7f576ed4b696baa99ee96b48369a57610220f1a",
+    "after": "6c21de7751ca661e4fb1d07422620dd0dcab4201c00c42aadd42b84ad60bfab7",
+    "reason": "Exact upstream counter zero-fill and gauge/histogram behavior."
+  },
+  {
+    "path": "src/features/mailRules/components/RuleBuilder.tsx",
+    "beforeBlob": "ec8fa5502cb6f4784a8f50cf00872fd8d11d02cf",
+    "afterBlob": "e0ab2472e6e2dc2c429314e354db9b05346ecfbf",
+    "before": "b7d3fbd39df86454880c72ccf1873f677c480674cc2f919d83395d1f0a6934dd",
+    "after": "1ff3dedfc835900ad78a8d1f6005b366992f3cddacf3dc81df77aa584c1c7361",
+    "reason": "Apply upstream fixed optional-group order; unchanged translation, raw body and callbacks."
+  },
+  {
+    "path": "src/i18n/en.json",
+    "beforeBlob": "1a2f8875292b5da57b2fb8f6bc5536f4824c5685",
+    "afterBlob": "576f936d22ad9b37eff16d5c6835dea86197ab13",
+    "before": "7b1e2bbf4025ba36cdaeab32a94a23dd132cc7ee623d3059ed40fc7597975feb",
+    "after": "9f0334aa7b1694d77f0c64bf19e4b4a5610b52efd239d55fc0cf3b45064ad461",
+    "reason": "Three exact upstream deletion notices; fork-owned namespace unchanged."
+  },
+  {
+    "path": "src/i18n/ru.json",
+    "beforeBlob": "90bab67aa53a478360e17f033a59d571b3f9cadc",
+    "afterBlob": "9ef06217cf2e434d08d1c007f623f7c54f7608b4",
+    "before": "04f5a3e62eca6c965f39e6dc7bfeb095f25589098bda8576a0e5bb3c60dd5b60",
+    "after": "3d0c66c8446bf9f9245b85c91e2cd4a0ee8a60f06a89113f89e70433a1b01af6",
+    "reason": "Three translated content-destruction notices; no previous entries altered."
+  },
+  {
+    "path": "src/index.css",
+    "beforeBlob": "9f3f8c3428b1607cff75a0565beb454042d50d2c",
+    "afterBlob": "325420b75436bf09443ae0f7f8955000e00ab113",
+    "before": "0cf46e961a3631a3cae92f8eb997d54e1782b152376432dd302cf57c4b04bc75",
+    "after": "9cb6216535eeabe5f3b9938886e7b0a75809813e80db9595dfdc807db0a9e0a7",
+    "reason": "Exact upstream chart colour priority, light and dark."
+  },
+  {
+    "path": "src/lib/destroyContents.ts",
+    "beforeBlob": null,
+    "afterBlob": "505d1da544d60bc9f0878c5a40235a174e25d9cc",
+    "before": null,
+    "after": "4bb3b2d890335e8fb299ef3dbaf2444d763e5908d4821172963ac18b9d06f81d",
+    "reason": "Exact upstream notice helper; only three standard object types."
+  },
+  {
+    "path": "src/services/auth/oauth.ts",
+    "beforeBlob": "b59c15ceadaa69ad00bf2b7a8f16207ea00d52fe",
+    "afterBlob": "b4e9be07ac13c0032bd9bb3eb640b00abf28dca1",
+    "before": "ec56067f89a5d2fbd0f2e3b4dd4f51320952f25750fa3d076d4c5a5a9a5e0bc6",
+    "after": "30219dc333d257dae361de3a4f754baf6aee1a8e7c684228e676e19550aef3d7",
+    "reason": "Exact upstream removal of prompt=login; other authorization parameters unchanged."
+  },
+  {
+    "path": "src/services/jmap/client.ts",
+    "beforeBlob": "7bc262ad8d81ec5b517517ff4e050c71fda25b6e",
+    "afterBlob": "11cb6ff602a4723b9e4d619a6a9846a02cdd9a4f",
+    "before": "dff6f7df90148c62cd66d75367e37209ab45ae940bafc8e52161ae2b445304e8",
+    "after": "3793264bdd39dd685e25a04830b2ac16f57fd5dfe4d314d352ac5d37a72fa878",
+    "reason": "Apply exact upstream non-empty destroy arguments for three standard object types; existing fork account/error handling kept."
+  }
+];
+
+function undoStage51BDigest(file, current) {
+  const entry = stage51BDelta.find(e => e.path === file);
+  if (!entry) return current;
+  assert.equal(current, entry.after, "Unreviewed Stage51B file drift: "+file);
+  return entry.before;
+}
+
 function undoStage51ADigest(file, current) {
+  current = undoStage51BDigest(file,current);
   const entry = stage51ADelta.find(e => e.path === file);
   if (!entry) return current;
   assert.equal(current, entry.after, 'Unreviewed Stage51A file drift: '+file);
@@ -380,6 +560,11 @@ export function loadWebuiRuStage49Review(root) {
 export function historicalSourceFor49(root, actual) {
   const packet = loadWebuiRuStage49Review(root);
   const historical = { ...actual };
+  for (const entry of stage51BDelta.filter(e => e.path.startsWith('src/') && /\.tsx?$/.test(e.path))) {
+    assert.equal(historical[entry.path], entry.afterBlob, 'Unreviewed Stage51B source drift: '+entry.path);
+    if (entry.beforeBlob === null) delete historical[entry.path];
+    else historical[entry.path] = entry.beforeBlob;
+  }
   for (const entry of stage51ADelta.filter(e => e.path.startsWith('src/') && /\.tsx?$/.test(e.path))) {
     assert.equal(historical[entry.path], entry.afterBlob, 'Unreviewed Stage51A source drift: '+entry.path);
     if (entry.beforeBlob === null) delete historical[entry.path];
@@ -424,9 +609,13 @@ export function historicalDigestFor49(root, file, current) {
 }
 export function verifyWebuiRuStage49Files(root) {
   const packet = loadWebuiRuStage49Review(root);
+  for (const entry of stage51BDelta) {
+    assert.ok(entry.reason);
+    assert.equal(digest(fs.readFileSync(path.join(root,entry.path))), entry.after, 'Unreviewed Stage51B file drift: '+entry.path);
+  }
   for (const entry of stage51ADelta) {
     assert.ok(entry.reason);
-    assert.equal(digest(fs.readFileSync(path.join(root,entry.path))), entry.after, 'Unreviewed Stage51A file drift: '+entry.path);
+    assert.equal(undoStage51BDigest(entry.path,digest(fs.readFileSync(path.join(root,entry.path)))), entry.after, 'Unreviewed Stage51A file drift: '+entry.path);
   }
   for (const entry of stage50FifthDelta) {
     assert.ok(entry.reason);

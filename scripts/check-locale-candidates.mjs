@@ -742,9 +742,14 @@ assert.deepEqual(active44.summary.classification,{'translated':11474,'missing':0
 assert.equal(active44.rows.find(r=>r.slot==='field/x:AccountPassword/otpAuth/description').classification,'unreachable/conditional');
 console.log('Stage44 evidence and active inventory verified; browser/ACL acceptance remains open.');
 
-assert.equal(active44.client.messages.filter(c => !c.messageId.startsWith('webuiRu.build.')).length,683);
+// Stage51B: exactly three new upstream notices; historical client count remains 683.
+const newNotices = active44.client.messages.filter(c => c.messageId.startsWith('destroyContents.'));
+assert.deepEqual(newNotices.map(c => c.messageId).sort(), ['destroyContents.AddressBook','destroyContents.Calendar','destroyContents.Mailbox']);
+assert.ok(newNotices.every(c => c.classification === 'translated'));
+assert.equal(active44.client.messages.filter(c => !c.messageId.startsWith('webuiRu.build.') && !c.messageId.startsWith('destroyContents.')).length,683);
+assert.equal(active44.client.messages.filter(c => !c.messageId.startsWith('webuiRu.build.')).length,686);
 assert.equal(active44.client.messages.filter(c => c.messageId.startsWith('webuiRu.build.')).length,4);
-assert.equal(active44.client.messages.filter(c=>c.classification==='translated' && !c.messageId.startsWith('webuiRu.build.')).length,673);
+assert.equal(active44.client.messages.filter(c=>c.classification==='translated' && !c.messageId.startsWith('webuiRu.build.')).length,676);
 assert.equal(active44.client.messages.filter(c=>c.classification==='technical').length,8);
 assert.equal(active44.client.messages.filter(c=>c.classification==='keep-original').length,2);
 assert.ok(active44.client.dynamicCalls.every(c=>c.classification==='reviewed-schema-lookup'));

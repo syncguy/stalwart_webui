@@ -15,6 +15,7 @@ on:
       - 'scripts/webuiRu-build-identity.ts'
       - 'scripts/data/webuiRu-stage49-*'
       - 'scripts/check-webuiRu-stage50-effective.mjs'
+      - 'scripts/check-webuiRu-stage51b.mjs'
       - 'scripts/lib/webuiRu-stage50-effective.mjs'
       - 'scripts/data/webuiRu-stage50-*'
       - 'vite.config.ts'
@@ -103,6 +104,10 @@ jobs:
         env:
           NODE_OPTIONS: '--import=./scripts/lib/offline-guard.mjs'
         run: node scripts/check-webuiRu-stage50-effective.mjs
+      - name: Verify WebUI 2.1.2 upstream functional delta offline
+        env:
+          NODE_OPTIONS: '--import=./scripts/lib/offline-guard.mjs'
+        run: node scripts/check-webuiRu-stage51b.mjs
       - name: TypeScript check for shared display-only components
         run: npm run typecheck
       - name: ESLint check for TypeScript sources

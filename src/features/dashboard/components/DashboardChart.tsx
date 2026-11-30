@@ -14,7 +14,7 @@ import { HelpTooltip } from '@/components/common/HelpTooltip';
 import { ChartTooltipContent, getChartColor } from '@/components/ui/chart';
 import type { Chart as ChartSchema, Placement } from '../types/schema';
 import type { Metric, Period } from '../types/metrics';
-import { bucketTimestamps, bucketValues, getBucketCount, formatTimeTick, formatValue } from '../helpers';
+import { bucketTimestamps, chartBucketValues, getBucketCount, formatTimeTick, formatValue } from '../helpers';
 import { ChartSizedContainer } from './ChartSizedContainer';
 import { useSchemaText } from '@/hooks/useSchemaText';
 import { toneClasses } from './tone';
@@ -44,10 +44,12 @@ export function DashboardChart({ dashboardId, itemIndex, chart, historySamples, 
   const valueFormat = chart.valueFormat ?? 'number';
 
   const data = useMemo(() => {
-    const seriesValues = chart.series.map((series) => bucketValues(series, historySamples, from, to, bucketCount));
+    const seriesValues = chart.series.map((series) =>
+      chartBucketValues(series, historySamples, from, to, bucketCount, chart.stacked ?? false),
+    );
     const timestamps = bucketTimestamps(from, to, bucketCount);
 
-    const points = timestamps.map((ts, i) => {
+    return timestamps.map((ts, i) => {
       const point: Record<string, unknown> = {
         time: ts.getTime(),
         timeLabel: formatTimeTick(ts, period),
@@ -57,22 +59,6 @@ export function DashboardChart({ dashboardId, itemIndex, chart, historySamples, 
       });
       return point;
     });
-
-    if (chart.stacked) {
-      const lastSeen: Record<string, number> = {};
-      for (const point of points) {
-        for (const series of chart.series) {
-          const v = point[series.label];
-          if (typeof v === 'number') {
-            lastSeen[series.label] = v;
-          } else {
-            point[series.label] = lastSeen[series.label] ?? 0;
-          }
-        }
-      }
-    }
-
-    return points;
   }, [historySamples, from, to, bucketCount, chart.series, chart.stacked, period]);
 
   const tickFormatter = (value: number) => formatValue(value, valueFormat);

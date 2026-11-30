@@ -257,7 +257,9 @@ passGroup('baseline raw Secret helper, known RU error summaries with preserved d
 // Actual DynamicForm -> CreatedValuesDialog: mock only data/hooks and leaf controls.
 let model, copied=[];
 const actualDialog=mod('src/components/forms/CreatedValuesDialog.tsx',{'@/components/ui/dialog':Object.fromEntries(['Dialog','DialogContent','DialogDescription','DialogFooter','DialogHeader','DialogTitle'].map(n=>[n,pass])),'@/components/common/CopyButton':{CopyButton:p=>{copied.push(p);return null;}}});
+const destroyContents=sourceModule(read('src/lib/destroyContents.ts'),'destroyContents.ts',{'@/i18n':{t}});
 const {DynamicForm}=mod('src/components/forms/DynamicForm.tsx',{
+ '@/lib/destroyContents':destroyContents,
  'react-router-dom':{useNavigate:()=>fatal},'@/components/common/ConfirmDialog':{ConfirmDialog:()=>null},
  '@/components/common/FloatingActionBar':{FloatingActionBar:pass,FloatingActionDivider:pass,FloatingActionDot:pass},
  '@/hooks/usePermissions':{useCanAccess:()=>true},'@/lib/objectOptions':{coerceLabel:String},
@@ -287,6 +289,7 @@ passGroup('actual DynamicForm -> CreatedValuesDialog: RU/EN/RU metadata, raw val
 // Exercise the actual list callbacks, with synthetic data and mutation traps.
 let resolved, pending, massProps, rowProps, selection, listData, destroyPayload, toastData;
 const listModule=mod('src/components/lists/DynamicList.tsx',{
+ '@/lib/destroyContents':destroyContents,
  react:{...React,useState:initial=>[initial,v=>{if(initial===null)pending=v;}]},
  'react-router-dom':{useNavigate:()=>fatal},'@/components/common/ConfirmDialog':{ConfirmDialog:()=>null},
  '@/components/common/EnterpriseUpsell':{EnterpriseUpsell:()=>null},

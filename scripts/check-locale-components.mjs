@@ -153,7 +153,7 @@ const {DashboardChart}=component('src/features/dashboard/components/DashboardCha
   recharts:chartComponents,'@/components/ui/card':{Card:({children})=>h('div',null,children)},
   '@/components/common/HelpTooltip':{HelpTooltip:icon},
   '@/components/ui/chart':{ChartTooltipContent:icon,getChartColor:()=> '#888'},
-  '../helpers':{bucketTimestamps:()=>[new Date(0)],bucketValues:()=>[17],getBucketCount:()=>1,formatTimeTick:()=> '00:00',formatValue:String},
+  '../helpers':{bucketTimestamps:()=>[new Date(0)],chartBucketValues:()=>[17],getBucketCount:()=>1,formatTimeTick:()=> '00:00',formatValue:String},
   './ChartSizedContainer':{ChartSizedContainer:({children})=>children(320,200)},
   './tone':{toneClasses:()=>({surface:'',muted:''})}
 });

@@ -145,10 +145,12 @@ console.log('PASS Stage49: actual custom rule editor and field row SSR, exact ow
 // RU-49-01: actual list create button and form create/edit title. Synthetic
 // stores and leaf controls only; all mutation callbacks remain traps.
 const fatal=()=>{throw new Error('Запрещена реальная мутация в SSR');};
-let formModel,resolved,pending,massProps,rowProps,formConfirm,selectedCount=1,formProviderProps,allowCreate=true;
+let formModel,resolved,pending,massProps,rowProps,formConfirm,selectedCount=1,formProviderProps,allowCreate=true,allMatching=false;
 const clicks=[],navigations=[];
 const button=p=>{clicks.push(p);return h('button',{onClick:p.onClick},p.children);};
+const destroyContents=mod('src/lib/destroyContents.ts',{'@/i18n':app});
 const {DynamicForm}=component('src/components/forms/DynamicForm.tsx',{
+  '@/lib/destroyContents':destroyContents,
   'react-router-dom':{useNavigate:()=>p=>navigations.push(p)},'@/components/ui/button':{Button:button},
   '@/components/common/ConfirmDialog':{ConfirmDialog:p=>{formConfirm=p;return null;}},
   '@/components/common/FloatingActionBar':{FloatingActionBar:passthrough,FloatingActionDivider:passthrough,FloatingActionDot:passthrough},
@@ -161,6 +163,7 @@ const {Pagination}=component('src/components/lists/Pagination.tsx',{'@/component
 let useListState=()=>({items:[],total:20,state:{filters:[],anchors:[],sort:[]}});
 const listStates=component('src/components/lists/ListStates.tsx',{'@/components/ui/button':{Button:button}});
 const {DynamicList}=component('src/components/lists/DynamicList.tsx',{
+  '@/lib/destroyContents':destroyContents,
   react:{...React,useState:initial=>[initial,v=>{if(initial===null)pending=v;}]},
   'react-router-dom':{useNavigate:()=>p=>navigations.push(p)},'@/components/ui/button':{Button:button},
   '@/components/common/ConfirmDialog':{ConfirmDialog:()=>null},'@/components/common/EnterpriseUpsell':{EnterpriseUpsell:()=>null},
@@ -174,7 +177,7 @@ const {DynamicList}=component('src/components/lists/DynamicList.tsx',{
   './listQuery':{getListFields:()=>({}),itemId:()=>null,itemLabel:()=>''},
   './useDynamicList':{useDynamicList:(...args)=>useListState(...args)},
   './useListActions':{useListActions:()=>({pending:false,runMassAction:fatal,runItemAction:fatal})},
-  './useListSelection':{useListSelection:()=>({selectedIds:Array.from({length:selectedCount},(_,i)=>'raw-'+i),allMatching:false,pageState:'partial'})},
+  './useListSelection':{useListSelection:()=>({selectedIds:Array.from({length:selectedCount},(_,i)=>'raw-'+i),allMatching,pageState:'partial'})},
 });
 const resolvedView=(s,name)=>{
   const object=inputs.resolver.resolveObject(s,name);
@@ -214,6 +217,73 @@ for(const pin of inputs.pins)for(const hash of [pin.schemaHash,'unknown'])for(co
   assert.ok(footer.includes(language==='ru'?'Показано 1–5 из 20':'Showing 1-5 of 20 resources'),footer);
 }
 console.log('PASS Stage49 grammar: actual Resource button and Resource/MailRule create/edit titles, deletion/count labels, RU/EN/RU, unknown hash, raw route/data preserved');
+
+// Stage51B: real form and list confirmation paths (never confirm mutation).
+let deletionCases=0;
+for(const pin of inputs.pins)for(const language of ['ru','en'])for(const name of ['Mailbox','Calendar','AddressBook','x:Account/Resource']){
+  formSchema=pin.data;activeHash=pin.schemaHash;await app.changeLanguage(language);
+  resolved=resolvedView(pin.data,name);
+  const notice=destroyContents.destroyContentsNotice(resolved.object.objectName);
+  assert.equal(notice!==null,!name.startsWith('x:'),name);
+  const data={name:'RAW_NAME',description:'RAW_NAME',...(resolved.list.labelProperty?{[resolved.list.labelProperty]:'RAW_NAME'}:{})};
+  formModel={schema:pin.data,resolved,mode:'edit',isSingleton:false,state:{data,original:{},fieldErrors:{}},parentForm:null,variantForm:pin.data.forms[name]??pin.data.forms['x:ResourceAccount'],sections:[],guard:{},save:fatal,remove:fatal,canUpdate:true,canDestroy:true};
+  render(DynamicForm,{viewName:name,objectId:'raw-id'});
+  assert.equal(formConfirm.description, destroyContents.withDestroyContentsNotice(t('form.deleteDescription',{name:display('list/'+name+'/singular',resolved.list.singularName).toLowerCase()}),resolved.object.objectName));
+  for(allMatching of [false,true]){
+    pending=massProps=rowProps=null;selectedCount=2;
+    render(DynamicList,{viewName:name});
+    massProps.onSelect({type:'delete',label:'Delete'},'delete');
+    if(notice)assert.ok(pending.description.endsWith(notice),name+' mass destruction');
+    else assert.ok(!pending.description.includes('destroyContents.'));
+    assert.equal(pending.destructive,true);
+    rowProps.onMutation({kind:'mutation',key:'delete',action:{type:'delete',label:'Delete'}});
+    assert.ok(pending.description.includes('RAW_NAME'));
+    if(notice)assert.ok(pending.description.endsWith(notice),name+' item destruction');
+    deletionCases++;
+  }
+}
+allMatching=false;selectedCount=1;
+assert.equal(deletionCases,32);
+console.log('PASS Stage51B actual list/form single, selected and all-matching delete confirmations; 32 scenarios, no mutations.');
+
+// Stage51B: optional mail-rule groups retain their order, even if empty.
+const ruleButtons=[], ruleLists=[];
+let ruleSchema=inputs.pins[0].data, rulePatch;
+const {RuleBuilderRow}=component('src/features/mailRules/components/RuleBuilder.tsx',{
+  '@/components/ui/button':{Button:p=>{ruleButtons.push(p);return h('button',null,p.children);}},
+  '@/components/forms/FieldRow':{FieldError:()=>null},'@/components/forms/FormProvider':{FieldScopeProvider:passthrough},
+  '@/components/values/FieldValue':{ValueRow:()=>null},
+  '@/components/forms/formContext':{fieldIds:()=>({errorId:'error'}),useFormContext:()=>({schema:ruleSchema,idPrefix:'rule'})},
+  '@/components/forms/formLogic':{missingNestedFields:()=>[]},'@/hooks/usePermissions':{usePermissionCheckers:()=>({hasPermission:()=>true})},
+  '@/lib/embeddedSchema':embedded,'@/lib/schemaResolver':inputs.resolver,
+  '../account':{useRuleAccountId:()=>null},'../builder':builder,'../model':model,
+  '../mailboxes':mod('src/features/mailRules/mailboxes.ts'),'../queries':{useMailboxOptions:()=>({status:'ready',options:[]})},
+  '../summary':summary,'./ActionForm':{ActionForm:()=>null},
+  './RuleItemList':{RuleItemList:p=>{ruleLists.push(p);return h('span',{'data-group':p.name},p.addLabel);}},
+});
+let orderedRuleCases=0;
+for(const pin of inputs.pins)for(const language of ['ru','en'])for(const any of [false,true])for(const none of [false,true])for(const readOnly of [false,true]){
+  ruleSchema=pin.data;activeHash=pin.schemaHash;await app.changeLanguage(language);
+  const item={'@type':'Subject',operator:'contains',values:{'RAW_VALUE':true}};
+  const data={conditions:{matchAll:{a:item},matchAny:any?{b:item}:{},matchNone:none?{c:item}:{}},actions:{}};
+  const old=JSON.stringify(data);ruleButtons.length=ruleLists.length=0;rulePatch=null;
+  const html=render(RuleBuilderRow,{data,errors:{},readOnly,onFieldChange:(...args)=>{rulePatch=args;}});
+  const presentAny=any||!readOnly,presentNone=none||!readOnly;
+  const a=html.indexOf(any?'data-group="matchAny"':t('mailRules.builder.addAlternative'));
+  const n=html.indexOf(none?'data-group="matchNone"':t('mailRules.builder.addException'));
+  assert.equal(a>=0,presentAny);assert.equal(n>=0,presentNone);
+  if(presentAny&&presentNone)assert.ok(a<n,'alternative must precede exception');
+  assert.ok(ruleLists.every(p=>p.readOnly===readOnly));
+  if(!readOnly&&!any){
+    const button=ruleButtons.find(p=>JSON.stringify(p.children).includes(t('mailRules.builder.addAlternative')));
+    assert.ok(button);button.onClick();assert.equal(rulePatch[0],'conditions');
+    assert.equal(Object.keys(rulePatch[1].matchAny).length,1);
+    assert.deepEqual(JSON.parse(JSON.stringify(rulePatch[1].matchNone)),data.conditions.matchNone);
+  }
+  assert.equal(JSON.stringify(data),old);orderedRuleCases++;
+}
+assert.equal(orderedRuleCases,32);
+console.log('PASS Stage51B: actual RuleBuilderRow 32 ordered-group/read-only RU/EN scenarios, raw unchanged, mock callback only.');
 
 // Stage50: editorial correction census. Derive expected listener corrections
 // independently from the historical catalogs (not from the new override table).
