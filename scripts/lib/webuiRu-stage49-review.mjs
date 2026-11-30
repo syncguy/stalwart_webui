@@ -753,7 +753,33 @@ const bulkAccountDelta = [
     "reason": "Ensure explicit account takes precedence over query options; exact raw request parameters and destroy flags retained."
   }
 ];
+// UI-52-02: separate reviewed functional patch; earlier locale evidence unchanged.
+const dashboardPeriodDelta = [
+  {
+    "path": "src/features/dashboard/components/PeriodSelector.tsx",
+    "beforeBlob": "883f320e85c68c8f93ce86084194e2c6d99de962",
+    "afterBlob": "6ae7819ec04f3f48825aef0004ef4819fde713f2",
+    "before": "a867867b88d93abef64b2de87000a67e02ddbc577dc04dc69b0afaa50b4fd1f9",
+    "after": "3ca2b623a695a417bba423a5cca1309439da866463ced9fb6565c4a6ee23f4eb",
+    "reason": "UI-52-02: transfer focus only after Select closes; custom remains reselectable, original period/store and translation contracts unchanged."
+  },
+  {
+    "path": "scripts/check-webuiRu-dashboard-period-browser.mjs",
+    "beforeBlob": null,
+    "afterBlob": "49d8230730bbcb13e69d3b478b36aa581e9c973b",
+    "before": null,
+    "after": "6f34bd785c0275480ad1d73760e70574c81cf1d61112a391a3930df166ed2bd3",
+    "reason": "Isolated DOM regression using actual Radix components, RU/EN, locked Vite and externally supplied browser tooling; no server or package."
+  }
+];
+function undoDashboardPeriodDigest(file,current) {
+  const entry=dashboardPeriodDelta.find(e=>e.path===file);
+  if(!entry) return current;
+  assert.equal(current,entry.after,'Unreviewed UI-52-02 file drift: '+file);
+  return entry.before;
+}
 function undoBulkAccountDigest(file,current) {
+  current=undoDashboardPeriodDigest(file,current);
   const entry=bulkAccountDelta.find(e=>e.path===file);
   if(!entry) return current;
   assert.equal(current,entry.after,'Unreviewed bulk-account file drift: '+file);
@@ -839,6 +865,10 @@ export function loadWebuiRuStage49Review(root) {
 export function historicalSourceFor49(root, actual) {
   const packet = loadWebuiRuStage49Review(root);
   const historical = { ...actual };
+  for(const entry of dashboardPeriodDelta.filter(e=>e.path.startsWith('src/') && /\.tsx?$/.test(e.path))){
+    assert.equal(historical[entry.path],entry.afterBlob,'Unreviewed UI-52-02 source drift: '+entry.path);
+    historical[entry.path]=entry.beforeBlob;
+  }
   for(const entry of bulkAccountDelta.filter(e=>e.path.startsWith('src/') && /\.tsx?$/.test(e.path))){
     assert.equal(historical[entry.path],entry.afterBlob,'Unreviewed bulk-account source drift: '+entry.path);
     historical[entry.path]=entry.beforeBlob;
@@ -901,9 +931,13 @@ export function historicalDigestFor49(root, file, current) {
 }
 export function verifyWebuiRuStage49Files(root) {
   const packet = loadWebuiRuStage49Review(root);
+  for(const entry of dashboardPeriodDelta){
+    assert.ok(entry.reason);
+    assert.equal(digest(fs.readFileSync(path.join(root,entry.path))),entry.after,'Unreviewed UI-52-02 file drift: '+entry.path);
+  }
   for(const entry of bulkAccountDelta){
     assert.ok(entry.reason);
-    assert.equal(digest(fs.readFileSync(path.join(root,entry.path))),entry.after,'Unreviewed bulk-account file drift: '+entry.path);
+    assert.equal(undoDashboardPeriodDigest(entry.path,digest(fs.readFileSync(path.join(root,entry.path)))),entry.after,'Unreviewed bulk-account file drift: '+entry.path);
   }
   for(const entry of stage52CommonSettingsDelta){
     assert.ok(entry.reason);
