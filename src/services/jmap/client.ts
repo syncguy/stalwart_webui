@@ -165,7 +165,7 @@ export function jmapQuery(
   query: JmapQueryOptions = {},
   options: JmapCallOptions = {},
 ): Promise<JmapQueryResponse> {
-  const args = { accountId: options.accountId ?? getAccountId(objectType), ...query };
+  const args = { ...query, accountId: options.accountId ?? getAccountId(objectType) };
   return jmapCall<JmapQueryResponse>(`${objectType}/query`, args, options.signal);
 }
 
@@ -239,7 +239,7 @@ export async function jmapQueryAndGet(
 
   const responses = await jmapRequest(
     [
-      [`${objectType}/query`, { accountId, ...query }, 'q'],
+      [`${objectType}/query`, { ...query, accountId }, 'q'],
       [`${objectType}/get`, getArgs, 'g'],
     ],
     options.signal,

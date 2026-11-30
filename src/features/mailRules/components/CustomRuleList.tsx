@@ -38,6 +38,8 @@ import { ConfirmDialog } from '@/components/common/ConfirmDialog';
 import { ListMessage } from '@/components/lists/ListStates';
 import { useJmapBulkSet, useJmapSet } from '@/data/mutations';
 import { toast } from '@/hooks/use-toast';
+import { resolveAccountId } from '@/services/jmap/client';
+import { useAuthStore } from '@/stores/authStore';
 import { errorMessage, friendlySetError } from '@/lib/jmapErrors';
 import type { PermissionCheckers } from '@/lib/permissions';
 import { cn } from '@/lib/utils';
@@ -246,7 +248,10 @@ export function CustomRuleList({ rules, accountId, editHref, allowed, checkers, 
       }),
   };
 
+  const isCurrentAccount = () => resolveAccountId(MAIL_RULE_OBJECT, useAuthStore.getState()) === accountId;
+
   const reorder = async (next: string[]) => {
+    if (!isCurrentAccount()) return;
     const changes = reorderPositions(rules, next, pinnedRuleIds(rules, checkers));
     if (changes === null) {
       toast({
@@ -293,6 +298,7 @@ export function CustomRuleList({ rules, accountId, editHref, allowed, checkers, 
   };
 
   const toggle = async (rule: MailRule, isEnabled: boolean) => {
+    if (!isCurrentAccount()) return;
     try {
       const result = await single.mutateAsync({ update: { [rule.id]: { isEnabled } }, accountId });
       const notUpdated = result.notUpdated?.[rule.id];
@@ -313,6 +319,7 @@ export function CustomRuleList({ rules, accountId, editHref, allowed, checkers, 
   };
 
   const destroy = async (rule: MailRule) => {
+    if (!isCurrentAccount()) return;
     const failed = (description: string) =>
       toast({ title: t('form.failedToDelete', 'Failed to delete.'), description, variant: 'destructive' });
     try {

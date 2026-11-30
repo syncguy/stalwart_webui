@@ -290,6 +290,8 @@ passGroup('actual DynamicForm -> CreatedValuesDialog: RU/EN/RU metadata, raw val
 let resolved, pending, massProps, rowProps, selection, listData, destroyPayload, toastData;
 const listModule=mod('src/components/lists/DynamicList.tsx',{
  '@/lib/destroyContents':destroyContents,
+  '@/stores/authStore':{useAuthStore:f=>f({activeAccountId:'A'})},
+  '@/services/jmap/client':{resolveAccountId:()=> 'A'},
  react:{...React,useState:initial=>[initial,v=>{if(initial===null)pending=v;}]},
  'react-router-dom':{useNavigate:()=>fatal},'@/components/common/ConfirmDialog':{ConfirmDialog:()=>null},
  '@/components/common/EnterpriseUpsell':{EnterpriseUpsell:()=>null},

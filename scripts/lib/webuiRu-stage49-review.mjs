@@ -622,7 +622,145 @@ const stage52CommonSettingsDelta = [
     "reason": "64 real Sidebar SSR language/schema cases for four settings captions, raw routes and fallback."
   }
 ];
+// Astra 018-01/03: exact reviewed functional and three-string editorial delta; retain prior proofs.
+const bulkAccountDelta = [
+  {
+    "path": "scripts/check-renderer-display-paths.mjs",
+    "beforeBlob": "c6e42e03c1cdeb85286da802c3b050b353544bd4",
+    "afterBlob": "8afb86d04f543a67463d49fd3d80854471356f32",
+    "before": "0bd387d943e905ba5ec513b5519bd876baa1dc195ed8f79681c34dab80c8023f",
+    "after": "b3938e8fbad97cbc58d1e27fc1cfacd45b8da85cc9278974f60de3ad97d95378",
+    "reason": "Retain raw-action identity guard after the selection snapshot was extracted; assert raw IDs/filter/sort."
+  },
+  {
+    "path": ".github/workflows/webui-ru-coverage.yml",
+    "beforeBlob": "0d815620b12648eeb9d7617da91590fbf8c174f0",
+    "afterBlob": "46eb18d439b6379f64a286679a6f8601bbfd0d66",
+    "before": "53bdf5833d571395975f50e6f31b65057f7232c1d907e0ee9a519152a787378e",
+    "after": "0588fe637825e30b97436b0999e6b9d06f4cfc957c47d1e2e73866ccfe03f073",
+    "reason": "Add targeted offline verification to existing coverage workflow, not laboratory packaging."
+  },
+  {
+    "path": "scripts/check-webuiRu-bulk-account.mjs",
+    "beforeBlob": null,
+    "afterBlob": "9e400f3a8fd9c7de8516831a10dcd2269b94c6b1",
+    "before": null,
+    "after": "626bd99a5afc9c0121bdecdeb917fac44145f43ae50088434feced049ff8a150",
+    "reason": "Regression matrix on production handlers, synthetic JMAP transport and confirmation callbacks; no live network."
+  },
+  {
+    "path": "scripts/check-webuiRu-stage49-components.mjs",
+    "beforeBlob": "3b043d19e39867cd17cb15354e611b67f01809d0",
+    "afterBlob": "89ce2cc2facc711ff64046e69b094758b7788292",
+    "before": "a757639d9add549d613d577929737e712d253045703820b3b59bd5be1abceb7c",
+    "after": "86edef3d2a2c282c9a5e383934ff283c8d760c765e06608686e11f7334217c30",
+    "reason": "Adapt existing real-component locale regressions to explicit synthetic list account; preserve previous assertions."
+  },
+  {
+    "path": "scripts/check-webuiRu-stage51b.mjs",
+    "beforeBlob": "1c9984e95c85b91bdd879ad3d5ba7ad75ef6eb04",
+    "afterBlob": "3a6272dd44d8c869f5678d14fb6e3e6319a8e293",
+    "before": "f80d5200785388300e9d50609ad39b9bd190648918e2bef703f9f433a5c6a1e9",
+    "after": "a25eb37358f165c6e8cd6e79fd2c9e06d9c0089e34c6ccce838f25290b3ae035",
+    "reason": "Review only the three expected Russian notice phrases; unchanged exact English and wire assertions."
+  },
+  {
+    "path": "scripts/lib/locale-stage44-components.mjs",
+    "beforeBlob": "84638da23827d4d30c10896f9b2a84e004631675",
+    "afterBlob": "04b2bfdb5081364eb60ebc35ec0d9f1de9e85149",
+    "before": "7a3fb62f134c548a31aad36ae32d337a8cfd73104be63274d8b8acff191cfa79",
+    "after": "a5108b67ffd9ed9904fe9f6d78f3f0d4e9ddb3cc21589027557947200ee39042",
+    "reason": "Adapt existing DynamicList SSR locale regression mock to explicit synthetic account; preserve previous assertions."
+  },
+  {
+    "path": "src/components/lists/DynamicList.tsx",
+    "beforeBlob": "f8e4b88b4eeb6e179ee0f75f40166d125acd3f04",
+    "afterBlob": "916604af4b49d7e08436bed506a3b6330dc9cb4d",
+    "before": "62ea267fcf12c39022572db4adeeb4bcd8057ccfa933c2ea59e90c2e48e74626",
+    "after": "b57e265654e66b4ac1e2ef3764ce4040b83925fdd245d54251dc4ff486edad47",
+    "reason": "Remount selection and confirmation on view/type/account change; snapshot selected IDs/filter/sort and suppress placeholder mutations."
+  },
+  {
+    "path": "src/components/lists/useDynamicList.ts",
+    "beforeBlob": "4ef012484c9a9f2b9b49846d2f1b7bc1dce9aabe",
+    "afterBlob": "79e060b72592e9ee6b2407a051cdf6d825ec0941",
+    "before": "10fbb2694f852864c75125b43d2f4384af0aae0e024c9851d1bb581b9c91c521",
+    "after": "ae0b044d31db08dd3269170961124d3ce8eb8894f83b449fe07038b6836fca25",
+    "reason": "Carry the account into list loading and report placeholder status; preserve structured log diagnostics."
+  },
+  {
+    "path": "src/components/lists/useListActions.ts",
+    "beforeBlob": "d6f507e46f71cdf565a04b388706dfe3d1d74a28",
+    "afterBlob": "38b180c1683a4f6904e7336140e9e9eb3273d857",
+    "before": "bf201f303d5e1d4925c20cd0580502981e8c01d2efd590d92025e1f729ec17d0",
+    "after": "ba6b065600292d169916abf02e7b70a9c801a66f00ce94ad5ec4e780e0124a95",
+    "reason": "Bind item and bulk mutations to the rendered account/type; reject stale active or resolved account before dispatch."
+  },
+  {
+    "path": "src/data/keys.ts",
+    "beforeBlob": "616b855094fc7db1ac21e3025c5c36cf81649351",
+    "afterBlob": "0113f067db2ce64f7c336825b0cba883dbc281ea",
+    "before": "753ea258e183176a4d22c27f2a289a7c041ec292bd7bd0a9f9215dc2abf00236",
+    "after": "31b5dc9826851847994d014f8ed215d86d10e7674e9c2ed79305329cd4e5f047",
+    "reason": "Scope list query key by exact account without changing the existing list-prefix invalidation."
+  },
+  {
+    "path": "src/data/mutations.ts",
+    "beforeBlob": "78735ea5206050e612cc7eec12563b05181338ac",
+    "afterBlob": "36666fefb7525575a8c0da868ba1109188fc0e64",
+    "before": "43aa41abcc205b4a9011e7cd47d63f28407686456aa94b327461553693db3f84",
+    "after": "ef0c50c7335b5f789e55a3fbf963583af488e9df88acf18e5648aa0db8ed336f",
+    "reason": "Pin account before the first await for non-empty bulk targets, retain no-op, error and batch semantics."
+  },
+  {
+    "path": "src/data/objects.ts",
+    "beforeBlob": "6bf3948efef4b0cb910cd67d5b69d71c82ed57ba",
+    "afterBlob": "4d3da490aa6da3e6c5271db47a8ee560c763f5ce",
+    "before": "86d8cfb0a56af08207401de756cb6f39fe18a9ecef57476db0dd367e3c1b3ae3",
+    "after": "6ca4837294a9d5caa40cf639750084ac470be532042fedd76d0c9e9df6cf0a5c",
+    "reason": "Scope query and get to the same explicit account; no cross-account/object placeholder data."
+  },
+  {
+    "path": "src/features/mailRules/components/CustomRuleList.tsx",
+    "beforeBlob": "ab9417ba704ce065d44f1790f7fbd39cb9164714",
+    "afterBlob": "6faf48c4f6449895eed5b713aef2d8de13fac8ff",
+    "before": "81903ca26be8421de61909af782bf46896436b14c455d4b69d4fcd6f51077707",
+    "after": "29aa231eb86b72dea0b43c406a11c3fbde602e562441ee1a2ce1397a6ab87b28",
+    "reason": "Reject stale account callbacks before reorder/toggle/delete; preserve explicit updateEach account and rule patches."
+  },
+  {
+    "path": "src/features/mailRules/components/MailRulesPage.tsx",
+    "beforeBlob": "5c52bf57f7281dc88d8b2e77d781a04d4bc8d05a",
+    "afterBlob": "3b502df389403dbbfcae3cecc7832c041bdd9992",
+    "before": "05d8efcde23729ab7599c7fc96e1d70fe6c55f28a20164efe2d230b904f16645",
+    "after": "fa0411b597252f1278f9184ad61f251646944d34658181e57934229a80efd7bf",
+    "reason": "Remount account-scoped rule state on account change; existing account-bound query and data preserved."
+  },
+  {
+    "path": "src/i18n/ru.json",
+    "beforeBlob": "9ef06217cf2e434d08d1c007f623f7c54f7608b4",
+    "afterBlob": "811ff6f19932fb920aa0505a819879f103c2e2aa",
+    "before": "3d0c66c8446bf9f9245b85c91e2cd4a0ee8a60f06a89113f89e70433a1b01af6",
+    "after": "3aa6904cf40fab8f609a5b259fdbdbdac7816aba5def88b6b8ba0e926c45eecb",
+    "reason": "Only three 2.1.2 deletion notices: neutral single/mass wording, explicitly all contents. English unchanged."
+  },
+  {
+    "path": "src/services/jmap/client.ts",
+    "beforeBlob": "11cb6ff602a4723b9e4d619a6a9846a02cdd9a4f",
+    "afterBlob": "0f693f38535568d70a4ed01f66d8747a3f3c2ada",
+    "before": "3793264bdd39dd685e25a04830b2ac16f57fd5dfe4d314d352ac5d37a72fa878",
+    "after": "3e57f41ba3dee3c57e8c3837b71082e057b629bda72fbfc16fc49f90b3c7b652",
+    "reason": "Ensure explicit account takes precedence over query options; exact raw request parameters and destroy flags retained."
+  }
+];
+function undoBulkAccountDigest(file,current) {
+  const entry=bulkAccountDelta.find(e=>e.path===file);
+  if(!entry) return current;
+  assert.equal(current,entry.after,'Unreviewed bulk-account file drift: '+file);
+  return entry.before;
+}
 function undoStage52CommonSettingsDigest(file,current) {
+  current=undoBulkAccountDigest(file,current);
   const entry=stage52CommonSettingsDelta.find(e=>e.path===file);
   if(!entry) return current;
   assert.equal(current,entry.after,'Unreviewed RU-52-04 file drift: '+file);
@@ -701,6 +839,10 @@ export function loadWebuiRuStage49Review(root) {
 export function historicalSourceFor49(root, actual) {
   const packet = loadWebuiRuStage49Review(root);
   const historical = { ...actual };
+  for(const entry of bulkAccountDelta.filter(e=>e.path.startsWith('src/') && /\.tsx?$/.test(e.path))){
+    assert.equal(historical[entry.path],entry.afterBlob,'Unreviewed bulk-account source drift: '+entry.path);
+    historical[entry.path]=entry.beforeBlob;
+  }
   for(const entry of stage52NavDelta.filter(e=>e.path.startsWith('src/') && /\.tsx?$/.test(e.path))){
     assert.equal(historical[entry.path],entry.afterBlob,'Unreviewed UI-52-03 source drift: '+entry.path);
     historical[entry.path]=entry.beforeBlob;
@@ -759,9 +901,13 @@ export function historicalDigestFor49(root, file, current) {
 }
 export function verifyWebuiRuStage49Files(root) {
   const packet = loadWebuiRuStage49Review(root);
+  for(const entry of bulkAccountDelta){
+    assert.ok(entry.reason);
+    assert.equal(digest(fs.readFileSync(path.join(root,entry.path))),entry.after,'Unreviewed bulk-account file drift: '+entry.path);
+  }
   for(const entry of stage52CommonSettingsDelta){
     assert.ok(entry.reason);
-    assert.equal(digest(fs.readFileSync(path.join(root,entry.path))),entry.after,'Unreviewed RU-52-04 file drift: '+entry.path);
+    assert.equal(undoBulkAccountDigest(entry.path,digest(fs.readFileSync(path.join(root,entry.path)))),entry.after,'Unreviewed RU-52-04 file drift: '+entry.path);
   }
   for(const entry of stage52NavDelta){
     assert.ok(entry.reason);

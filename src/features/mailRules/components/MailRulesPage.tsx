@@ -76,6 +76,7 @@ export function MailRulesPage({ viewName, section }: PageProps) {
 
       {rules.data && accountId && (
         <CustomRuleList
+          key={accountId}
           rules={rules.data}
           accountId={accountId}
           editHref={(id) => `${basePath}/${id}`}

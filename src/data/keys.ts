@@ -17,7 +17,8 @@ export const jmapKeys = {
   object: (objectName: string, id: string, properties?: readonly string[], accountId?: string) =>
     ['jmap', objectName, 'object', id, properties ? [...properties].sort() : null, accountId ?? null] as const,
   lists: (objectName: string) => ['jmap', objectName, 'list'] as const,
-  list: (objectName: string, params: ListPageParams) => ['jmap', objectName, 'list', params] as const,
+  list: (objectName: string, params: ListPageParams, accountId: string) =>
+    ['jmap', objectName, 'list', params, accountId] as const,
   allOptions: (objectName: string) => ['jmap', objectName, 'options'] as const,
   options: (objectName: string, viewName: string, tenantId: string | null = null) =>
     ['jmap', objectName, 'options', viewName, tenantId] as const,

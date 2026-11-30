@@ -9,6 +9,8 @@ import { useTranslation } from 'react-i18next';
 
 import { useJmapBulkSet, useJmapSet, type BulkTarget } from '@/data/mutations';
 import { toast } from '@/hooks/use-toast';
+import { resolveAccountId } from '@/services/jmap/client';
+import { useAuthStore } from '@/stores/authStore';
 import {
   bulkResultSummary,
   destroyedOutcome,
@@ -43,17 +45,24 @@ function reportOutcome(outcome: SetOutcome, kind: 'delete' | 'update') {
   if (summary) toast({ title: summary.title, description: summary.description, variant: summary.variant });
 }
 
-export function useListActions(objectName: string | undefined): ListActions {
+export function useListActions(objectName: string, accountId: string, activeAccountId: string | null): ListActions {
   const { t } = useTranslation();
   const [error, setError] = useState<string | null>(null);
   const setMutation = useJmapSet(objectName);
   const bulkMutation = useJmapBulkSet(objectName);
+  // Check the captured list context synchronously, including before React has
+  // rendered a newly selected account. The mutation itself receives that account.
+  const isCurrentContext = () => {
+    const state = useAuthStore.getState();
+    return state.activeAccountId === activeAccountId && resolveAccountId(objectName, state) === accountId;
+  };
 
   const runItemAction = async (action: MutationItemAction, id: string): Promise<boolean> => {
     setError(null);
+    if (!isCurrentContext()) return false;
     try {
       if (action.type === 'delete') {
-        const outcome = destroyedOutcome(await setMutation.mutateAsync({ destroy: [id] }));
+        const outcome = destroyedOutcome(await setMutation.mutateAsync({ destroy: [id], accountId }));
         const failure = outcome.failed[id];
         if (failure) {
           setError(friendlySetError(failure));
@@ -66,7 +75,7 @@ export function useListActions(objectName: string | undefined): ListActions {
         reportOutcome(outcome, 'delete');
         return true;
       }
-      const outcome = updatedOutcome(await setMutation.mutateAsync({ update: { [id]: action.properties } }));
+      const outcome = updatedOutcome(await setMutation.mutateAsync({ update: { [id]: action.properties }, accountId }));
       const failure = outcome.failed[id];
       if (failure) {
         setError(friendlySetError(failure));
@@ -82,14 +91,15 @@ export function useListActions(objectName: string | undefined): ListActions {
 
   const runMassAction = async (action: RunnableMassAction, target: MassActionTarget): Promise<boolean> => {
     setError(null);
+    if (!isCurrentContext()) return false;
     const bulkTarget: BulkTarget = target.allMatching
       ? { query: { filter: target.filter, sort: target.sort } }
       : { ids: target.ids };
     try {
       const outcome =
         action.type === 'delete'
-          ? await bulkMutation.mutateAsync({ ...bulkTarget, action: 'destroy' })
-          : await bulkMutation.mutateAsync({ ...bulkTarget, action: 'update', patch: action.properties });
+          ? await bulkMutation.mutateAsync({ ...bulkTarget, action: 'destroy', accountId })
+          : await bulkMutation.mutateAsync({ ...bulkTarget, action: 'update', patch: action.properties, accountId });
       reportOutcome(outcome, action.type === 'delete' ? 'delete' : 'update');
       return Object.keys(outcome.failed).length === 0;
     } catch (err) {

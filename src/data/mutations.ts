@@ -7,6 +7,7 @@
 import { useMutation, useQueryClient, type QueryClient, type QueryKey } from '@tanstack/react-query';
 import { jmapKeys } from '@/data/keys';
 import {
+  getAccountId,
   jmapQueryAll,
   jmapSet,
   type BlobUpload,
@@ -66,10 +67,16 @@ export function useJmapSet(objectName: string | null | undefined) {
 }
 
 export async function runBulkSet(objectName: string, vars: BulkVariables, signal?: AbortSignal): Promise<SetOutcome> {
-  const ids = await bulkIds(objectName, vars, signal);
-  const { accountId } = vars;
-  const batchSize = Math.max(1, useAuthStore.getState().maxObjectsInSet);
   const outcome: SetOutcome = { succeeded: [], failed: {} };
+  // Empty explicit targets remain no-ops, even without a session/account.
+  if (vars.action === 'updateEach' ? Object.keys(vars.patches).length === 0 : 'ids' in vars && vars.ids.length === 0) {
+    return outcome;
+  }
+  // Pin the target before any await: query and every set batch must agree.
+  const accountId = vars.accountId ?? getAccountId(objectName);
+  if (!accountId) throw new Error(`No account ID available for ${objectName}`);
+  const ids = await bulkIds(objectName, { ...vars, accountId }, signal);
+  const batchSize = Math.max(1, useAuthStore.getState().maxObjectsInSet);
   for (let offset = 0; offset < ids.length; offset += batchSize) {
     signal?.throwIfAborted();
     const batch = ids.slice(offset, offset + batchSize);

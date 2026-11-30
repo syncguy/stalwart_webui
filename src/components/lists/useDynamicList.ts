@@ -38,6 +38,7 @@ export interface DynamicListState {
   jmapSort: Record<string, unknown>[] | undefined;
   isLoading: boolean;
   isFetching: boolean;
+  isPlaceholderData: boolean;
   error: string | null;
   webuiRuNoLogTracers: boolean;
   applyFilters: (filters: Record<string, string>) => void;
@@ -51,6 +52,7 @@ export interface DynamicListState {
 export function useDynamicList(
   objectName: string | undefined,
   list: List | null | undefined,
+  accountId: string,
   labelProperty?: string,
 ): DynamicListState {
   const [searchParams, setSearchParams] = useSearchParams();
@@ -62,7 +64,7 @@ export function useDynamicList(
   const query = useJmapList(
     enabledObject,
     buildListPageParams(state, effectiveList, objectName ?? '', LIST_PAGE_SIZE, labelProperty),
-    { keepPrevious: true },
+    { keepPrevious: true, accountId },
   );
 
   const anchorLost =
@@ -105,6 +107,7 @@ export function useDynamicList(
     jmapSort: buildListSort(effectiveSort(state.sort, effectiveList)),
     isLoading: query.isPending && query.fetchStatus !== 'idle',
     isFetching: query.isFetching,
+    isPlaceholderData: query.isPlaceholderData,
     error: query.isError && !anchorLost ? errorMessage(query.error) : null,
     // Match the original structured diagnostic before the general formatter adds a localized summary.
     webuiRuNoLogTracers:

@@ -13,9 +13,9 @@ const app=i18next.createInstance();
 await app.init({lng:'ru',fallbackLng:'en',resources:{ru:{translation:ru},en:{translation:en}}});
 const notices=mod('src/lib/destroyContents.ts',{'@/i18n':app});
 const names={
-  Mailbox:['onDestroyRemoveEmails','Every message in it is deleted too.','Все письма из этой папки также будут удалены.'],
-  Calendar:['onDestroyRemoveEvents','Every event in it is deleted too.','Все события этого календаря также будут удалены.'],
-  AddressBook:['onDestroyRemoveContents','Every contact in it is deleted too.','Все контакты этой адресной книги также будут удалены.'],
+  Mailbox:['onDestroyRemoveEmails','Every message in it is deleted too.','Все письма из удаляемых папок также будут удалены.'],
+  Calendar:['onDestroyRemoveEvents','Every event in it is deleted too.','Все события из удаляемых календарей также будут удалены.'],
+  AddressBook:['onDestroyRemoveContents','Every contact in it is deleted too.','Все контакты из удаляемых адресных книг также будут удалены.'],
 };
 const disconnected=()=>{throw new Error('Network/mutation prohibited')};
 // Only import.meta.env.DEV is replaced for the VM; production jmapSetArgs is unchanged.

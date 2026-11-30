@@ -54,7 +54,10 @@ must(massBar, 'display(`list/${listKey}/massAction/${key}/label`, action.label)'
 must(massBar, 'onSelect={() => onSelect(action, key)}', 'MassActionBar');
 must(list, 'display(`list/${listKey}/massAction/${actionKey}/label`, action.label)', 'DynamicList mass confirm');
 must(list, 'display(`list/${listKey}/itemAction/${entry.key}/label`, action.label)', 'DynamicList item confirm');
-must(list, 'runMassAction(action, {', 'DynamicList JMAP');
+must(list, 'runMassAction(action, target)', 'DynamicList JMAP');
+for (const fragment of ['ids: [...selection.selectedIds]', 'filter: listState.jmapFilter', 'sort: listState.jmapSort']) {
+  must(list, fragment, 'DynamicList confirmed raw target');
+}
 must(list, 'runItemAction(action, id)', 'DynamicList JMAP');
 must(list, 'onSelect={confirmMassAction}', 'DynamicList');
 must(identity, 'const base = actionIdentity(action)', 'Action identity');

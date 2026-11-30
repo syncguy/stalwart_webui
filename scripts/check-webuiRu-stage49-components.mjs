@@ -166,6 +166,8 @@ let useListState=()=>({items:[],total:20,state:{filters:[],anchors:[],sort:[]}})
 const listStates=component('src/components/lists/ListStates.tsx',{'@/components/ui/button':{Button:button}});
 const {DynamicList}=component('src/components/lists/DynamicList.tsx',{
   '@/lib/destroyContents':destroyContents,
+  '@/stores/authStore':{useAuthStore:f=>f({activeAccountId:'A'})},
+  '@/services/jmap/client':{resolveAccountId:()=> 'A'},
   react:{...React,useState:initial=>[initial,v=>{if(initial===null)pending=v;}]},
   'react-router-dom':{useNavigate:()=>p=>navigations.push(p)},'@/components/ui/button':{Button:button},
   '@/components/common/ConfirmDialog':{ConfirmDialog:()=>null},'@/components/common/EnterpriseUpsell':{EnterpriseUpsell:()=>null},
@@ -480,7 +482,7 @@ for(const lang of ['ru','en','ru']){
   for(const [name,error,special] of cases){
     resolved=resolvedView(formSchema,name);
     query={isError:true,error,isFetching:false,isPending:false,isSuccess:false,data:{list:[],total:0,position:0},refetch:()=>{}};
-    const state=hook.useDynamicList(resolved.object.objectName,resolved.list);
+    const state=hook.useDynamicList(resolved.object.objectName,resolved.list,'A');
     assert.equal(state.webuiRuNoLogTracers,special);
     const expected=special?t('webuiRu.logs.noTracersConfigured',rawLog):errorFormatter.errorMessage(error);
     const html=render(DynamicList,{viewName:name});

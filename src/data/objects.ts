@@ -44,13 +44,13 @@ export function useJmapObject(
   });
 }
 
-export function jmapListQuery(objectName: string, params: ListPageParams) {
+export function jmapListQuery(objectName: string, params: ListPageParams, accountId: string) {
   const { properties, ...query } = params;
   return queryOptions({
-    queryKey: jmapKeys.list(objectName, params),
+    queryKey: jmapKeys.list(objectName, params, accountId),
     staleTime: 0,
     queryFn: async ({ signal }): Promise<ListPage> => {
-      const result = await jmapQueryAndGet(objectName, query, properties, { signal });
+      const result = await jmapQueryAndGet(objectName, query, properties, { signal, accountId });
       const byId = new Map(result.list.map((item) => [item.id as string, item]));
       const ordered = result.query.ids.map((id) => byId.get(id)).filter((item): item is JmapObject => !!item);
       return {
@@ -66,13 +66,18 @@ export function jmapListQuery(objectName: string, params: ListPageParams) {
 export function useJmapList(
   objectName: string | null | undefined,
   params: ListPageParams,
-  tuning: QueryTuning & { keepPrevious?: boolean } = {},
+  tuning: QueryTuning & { accountId: string; keepPrevious?: boolean },
 ) {
   return useQuery({
-    ...jmapListQuery(objectName ?? '', params),
-    enabled: !!objectName && (tuning.enabled ?? true),
+    ...jmapListQuery(objectName ?? '', params, tuning.accountId),
+    enabled: !!objectName && !!tuning.accountId && (tuning.enabled ?? true),
     staleTime: tuning.staleTime ?? 0,
-    placeholderData: tuning.keepPrevious ? (previous) => previous : undefined,
+    // Never expose rows from a different object/account as the current selection.
+    placeholderData: tuning.keepPrevious
+      ? (previous, query) => query?.queryKey[1] === objectName && query?.queryKey[4] === tuning.accountId
+          ? previous
+          : undefined
+      : undefined,
   });
 }
 
