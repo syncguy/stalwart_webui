@@ -1225,6 +1225,28 @@ for(const pin of [...historicalPins,...inputs.pins]){
 assert.equal(ipProfiles,16);assert.equal(ipNegatives,36);assert.equal(ipSSR,32);
 console.log('PASS UI-52-03: domain sibling order and '+ipProfiles+' IP permission profiles, '+ipNegatives+' IP guard fallbacks, '+ipSSR+' IP Sidebar SSR combinations, raw routes and locked/active retained.');
 
+// RU-52-04: four exact menu-only titles, not global General/Settings translations.
+const commonSettingsIds=['x:SystemSettings/NetworkSettings','x:Authentication','x:SpamSettings','x:Security'];
+let commonSettingsSSR=0;
+for(const pin of [...historicalPins,...inputs.pins]){
+  renderLayout=pin.data.layouts.find(l=>l.name==='Settings');
+  for(const hash of [pin.schemaHash,'unknown'])for(const lang of ['ru','en']){
+    renderHash=activeHash=hash;await app.changeLanguage(lang);
+    for(const id of commonSettingsIds){
+      renderPath='/Settings/'+id;renderVisibility=key=>key===id;renderLock=()=>false;
+      const original=id==='x:Security'?'Settings':'General';
+      const expected=hash===pin.schemaHash&&lang==='ru'?'Общие настройки':original;
+      const html=render(RenderedSidebar,{width:240,maxWidth:520,onWidthChange:fatal});
+      assert.ok(html.includes('href="/Settings/'+id+'"'),id);
+      assert.ok(html.includes('>'+expected+'<'),id+' '+expected);
+      assert.ok(html.includes('aria-current="page"'));
+      commonSettingsSSR++;
+    }
+  }
+}
+assert.equal(commonSettingsSSR,64);
+console.log('PASS RU-52-04: '+commonSettingsSSR+' actual Sidebar SSR language/schema cases, original menu routes and unknown fallback.');
+
 // Stage52 recipient terminology: actual list and form consumers, exact raw routes,
 // known/unknown schemas and EN fallback. No mutations, permission changes or server.
 const recipientCases=[

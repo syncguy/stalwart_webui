@@ -588,7 +588,48 @@ const stage52NavDelta = [
     "reason": "Assert updated domain order and independent IP guards, visibility, lock, active route and language fallback."
   }
 ];
+const stage52CommonSettingsDelta = [
+  {
+    "path": "scripts/data/webuiRu-stage52-recipients.json",
+    "beforeBlob": "a72f5e963d265823bccb1e76584dbcfac7be9425",
+    "afterBlob": "49981748c18e6febc0083195509d15adc0d349d7",
+    "before": "9767740c80e5785543a37110a25ff95a03fd9fa79495231aa25c91f19a8de618",
+    "after": "866e858b7bca97b57e04363202471cece229f47cdc1b6ad00566644cfd5f77fa",
+    "reason": "RU-52-04: four explicitly scoped menu captions, previous 43 entries unchanged."
+  },
+  {
+    "path": "src/i18n/schema/webuiRu-stage50-effective.json",
+    "beforeBlob": "599bec3482ff08fd826023f7e46b33eea2e31b8d",
+    "afterBlob": "cbee3830d5f9258b3ebef61b04fc31ee8240ca1e",
+    "before": "e082dc236a37aa8c034e7064ec8aae29bdf034c1be17fce955cf1966c03b3333",
+    "after": "22899ec94bdbd03e818199e22e3f9e60b19f3e6c6acc5243781075f412b332cb",
+    "reason": "Regenerated existing effective catalogue; four new entries in existing scope, no new runtime layer."
+  },
+  {
+    "path": "scripts/check-webuiRu-stage50-effective.mjs",
+    "beforeBlob": "5ae7ec96a22c5895e1577da5b12ed2998cf36078",
+    "afterBlob": "cea1b5405890020b7d4bc82a82940f576ae7e1d2",
+    "before": "4e8b316faabda1362e898ddaa5aaffbaa92d685c9ddfd6aa4ddbd4492e66225a",
+    "after": "c48971efc13a71f6e334fc3c6471b15857735f3a14e0e18021e3f692e45f999a",
+    "reason": "Exact editorial ledger now 47 slots / 176 bindings."
+  },
+  {
+    "path": "scripts/check-webuiRu-stage49-components.mjs",
+    "beforeBlob": "9a2541f45e4c838856f9d6c14d43ee457721b962",
+    "afterBlob": "3b043d19e39867cd17cb15354e611b67f01809d0",
+    "before": "f4604f62a9f8ee4218a1a338de940859cd0ca16196aba47ee5d00b41f90c3a9b",
+    "after": "a757639d9add549d613d577929737e712d253045703820b3b59bd5be1abceb7c",
+    "reason": "64 real Sidebar SSR language/schema cases for four settings captions, raw routes and fallback."
+  }
+];
+function undoStage52CommonSettingsDigest(file,current) {
+  const entry=stage52CommonSettingsDelta.find(e=>e.path===file);
+  if(!entry) return current;
+  assert.equal(current,entry.after,'Unreviewed RU-52-04 file drift: '+file);
+  return entry.before;
+}
 function undoStage52NavDigest(file,current) {
+  current=undoStage52CommonSettingsDigest(file,current);
   const entry = stage52NavDelta.find(e=>e.path===file);
   if(!entry) return current;
   assert.equal(current,entry.after,'Unreviewed UI-52-03 file drift: '+file);
@@ -718,9 +759,13 @@ export function historicalDigestFor49(root, file, current) {
 }
 export function verifyWebuiRuStage49Files(root) {
   const packet = loadWebuiRuStage49Review(root);
+  for(const entry of stage52CommonSettingsDelta){
+    assert.ok(entry.reason);
+    assert.equal(digest(fs.readFileSync(path.join(root,entry.path))),entry.after,'Unreviewed RU-52-04 file drift: '+entry.path);
+  }
   for(const entry of stage52NavDelta){
     assert.ok(entry.reason);
-    assert.equal(digest(fs.readFileSync(path.join(root,entry.path))),entry.after,'Unreviewed UI-52-03 file drift: '+entry.path);
+    assert.equal(undoStage52CommonSettingsDigest(entry.path,digest(fs.readFileSync(path.join(root,entry.path)))),entry.after,'Unreviewed UI-52-03 file drift: '+entry.path);
   }
   for(const entry of stage52Delta){
     assert.ok(entry.reason);

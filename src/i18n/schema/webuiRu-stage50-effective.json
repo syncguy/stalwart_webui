@@ -8,12 +8,12 @@
       "kwT7MmoeiBb3I_igtxtQv6B4rBeqrYXNI0Eb40_edhM"
     ],
     "orderedRecords": 249,
-    "uniqueSlots": 283,
+    "uniqueSlots": 287,
     "reviewedEditorial": {
       "stage": 52,
-      "ledgerSha256": "9767740c80e5785543a37110a25ff95a03fd9fa79495231aa25c91f19a8de618",
-      "slots": 43,
-      "bindings": 160
+      "ledgerSha256": "866e858b7bca97b57e04363202471cece229f47cdc1b6ad00566644cfd5f77fa",
+      "slots": 47,
+      "bindings": 176
     }
   },
   "scopes": [
@@ -1509,6 +1509,12 @@
       "ru": "Разрешённые IP",
       "scope": 0
     },
+    "nav/link/Settings/x:Authentication": {
+      "original": "General",
+      "before": "Общие",
+      "ru": "Общие настройки",
+      "scope": 0
+    },
     "nav/link/Settings/x:BlockedIp": {
       "original": "Blocked IPs",
       "before": "Заблокированные IP-адреса",
@@ -1623,16 +1629,34 @@
       "ru": "Прослушиватели",
       "scope": 0
     },
+    "nav/link/Settings/x:Security": {
+      "original": "Settings",
+      "before": "Настройки",
+      "ru": "Общие настройки",
+      "scope": 0
+    },
     "nav/link/Settings/x:SenderAuth": {
       "original": "Sender Authentication",
       "before": "Проверка отправителя",
       "ru": "Проверки",
       "scope": 0
     },
+    "nav/link/Settings/x:SpamSettings": {
+      "original": "General",
+      "before": "Общие",
+      "ru": "Общие настройки",
+      "scope": 0
+    },
     "nav/link/Settings/x:SymmetricKey": {
       "original": "Symmetric Keys",
       "before": "Симметричные ключи",
       "ru": "Ключи хранилища",
+      "scope": 0
+    },
+    "nav/link/Settings/x:SystemSettings/NetworkSettings": {
+      "original": "General",
+      "before": "Общие",
+      "ru": "Общие настройки",
       "scope": 0
     },
     "object/x:ClusterRole/description": {
