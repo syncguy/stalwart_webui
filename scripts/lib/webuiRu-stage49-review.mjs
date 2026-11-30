@@ -562,7 +562,40 @@ const stage52Delta = [
     "reason": "Scoped action grammar for user/shared mailbox nouns; existing forms retained."
   }
 ];
+const stage52NavDelta = [
+  {
+    "path": "src/components/layout/webuiRuNavPresentation.ts",
+    "beforeBlob": "b6ee670314b02cf863e203e445b61955b57cefe4",
+    "afterBlob": "215089317a483abe39c8a8cf7974b7e0d8c42faa",
+    "before": "402d38d75d1674ca63b82433f0888f1a595e5ef1e7273c9d4825196d9d728e31",
+    "after": "77e123247e168ab2d3634fe817826c1211b383cae0119c4441644d21a602f478",
+    "reason": "UI-52-03: guarded domain sibling order and IP grouping, unchanged raw leaf IDs."
+  },
+  {
+    "path": "src/i18n/webuiRuPresentationText.ts",
+    "beforeBlob": "591c364e41b815d09a8e5ba524790ceb139b37f2",
+    "afterBlob": "494f35c428251ef6839cd05d24f0b53c1e7a9359",
+    "before": "33307cf0bdbc7cba95e8ace122271e132b3b41adfc6871422d78c7ee179db721",
+    "after": "13f41975bdf7b7930713a0a260a250bb6d6549300931f4ea4ed3e66eba41967e",
+    "reason": "Three exact IP presentation captions; existing translation layers unchanged."
+  },
+  {
+    "path": "scripts/check-webuiRu-stage49-components.mjs",
+    "beforeBlob": "4d7b11b1b8a5568f77ab378f7d58f87064cf49eb",
+    "afterBlob": "9a2541f45e4c838856f9d6c14d43ee457721b962",
+    "before": "8aefb9f5398839e450e48690aa06021a75e37c3e7c33264520703f6983706792",
+    "after": "f4604f62a9f8ee4218a1a338de940859cd0ca16196aba47ee5d00b41f90c3a9b",
+    "reason": "Assert updated domain order and independent IP guards, visibility, lock, active route and language fallback."
+  }
+];
+function undoStage52NavDigest(file,current) {
+  const entry = stage52NavDelta.find(e=>e.path===file);
+  if(!entry) return current;
+  assert.equal(current,entry.after,'Unreviewed UI-52-03 file drift: '+file);
+  return entry.before;
+}
 function undoStage52Digest(file, current) {
+  current = undoStage52NavDigest(file,current);
   const entry = stage52Delta.find(e=>e.path===file);
   if(!entry) return current;
   assert.equal(current,entry.after,'Unreviewed Stage52 file drift: '+file);
@@ -627,6 +660,10 @@ export function loadWebuiRuStage49Review(root) {
 export function historicalSourceFor49(root, actual) {
   const packet = loadWebuiRuStage49Review(root);
   const historical = { ...actual };
+  for(const entry of stage52NavDelta.filter(e=>e.path.startsWith('src/') && /\.tsx?$/.test(e.path))){
+    assert.equal(historical[entry.path],entry.afterBlob,'Unreviewed UI-52-03 source drift: '+entry.path);
+    historical[entry.path]=entry.beforeBlob;
+  }
   for(const entry of stage52Delta.filter(e=>e.path.startsWith('src/') && /\.tsx?$/.test(e.path))){
     assert.equal(historical[entry.path],entry.afterBlob,'Unreviewed Stage52 source drift: '+entry.path);
     if(entry.beforeBlob===null)delete historical[entry.path];
@@ -681,9 +718,13 @@ export function historicalDigestFor49(root, file, current) {
 }
 export function verifyWebuiRuStage49Files(root) {
   const packet = loadWebuiRuStage49Review(root);
+  for(const entry of stage52NavDelta){
+    assert.ok(entry.reason);
+    assert.equal(digest(fs.readFileSync(path.join(root,entry.path))),entry.after,'Unreviewed UI-52-03 file drift: '+entry.path);
+  }
   for(const entry of stage52Delta){
     assert.ok(entry.reason);
-    assert.equal(digest(fs.readFileSync(path.join(root,entry.path))),entry.after,'Unreviewed Stage52 file drift: '+entry.path);
+    assert.equal(undoStage52NavDigest(entry.path,digest(fs.readFileSync(path.join(root,entry.path)))),entry.after,'Unreviewed Stage52 file drift: '+entry.path);
   }
   for (const entry of stage51BDelta) {
     assert.ok(entry.reason);

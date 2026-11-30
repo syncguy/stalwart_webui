@@ -89,7 +89,7 @@ function encryptionPresentation(layout: Layout, nodes: NavNode[]): NavNode[] {
   return nodes.map((node, i) => i === index ? { ...original, children: [storage, gatewayGroup, keys] } : node);
 }
 
-// UI-50-06: group the three domain list links, not the list records.
+// UI-50-06 / UI-52-03: move the three domain links into a sibling group before Lists.
 const expectedSpamLists = [
   ['Spam Traps', 'x:MemoryLookupKey/SpamTrap'],
   ['Trusted Domains', 'x:MemoryLookupKey/SpamTrustedDomain'],
@@ -134,13 +134,50 @@ function spamDomainPresentation(layout: Layout, nodes: NavNode[]): NavNode[] {
       { ...redirects, name: 'Redirectors', displaySlot: 'webuiRu.spamDomainNav.redirectors' },
     ],
   };
-  const nextSpam = { ...spam, children: spam.children.map((n, i) =>
-    i === listIndex ? { ...original, children: [traps, group, extensions] } : n) };
+  const nextSpam = { ...spam, children: spam.children.flatMap((n, i) =>
+    i === listIndex ? [group, { ...original, children: [traps, extensions] }] : [n]) };
   return nodes.map((node, i) => i === index ? nextSpam : node);
+}
+
+// UI-52-03: group the existing IP links. "Allowed" is still the raw server
+// concept; presentation labels do not change the ACL or matching semantics.
+const expectedSecurity = [
+  ['Settings', 'x:Security'],
+  ['Blocked IPs', 'x:BlockedIp'],
+  ['Allowed IPs', 'x:AllowedIp'],
+] as const;
+
+function securityIpPresentation(layout: Layout, nodes: NavNode[]): NavNode[] {
+  const matches = layout.items.filter(item => 'container' in item && item.container.name === 'Security');
+  if (matches.length !== 1 || !('container' in matches[0])) return nodes;
+  const raw = matches[0];
+  const { container } = raw;
+  if (Object.keys(raw).length !== 1 || Object.keys(container).length !== 3 ||
+      container.icon !== 'lock' || container.items.length !== expectedSecurity.length ||
+      !container.items.every((item, i) => item.type === 'link' && Object.keys(item).length === 3 &&
+        item.name === expectedSecurity[i][0] && item.viewName === expectedSecurity[i][1])) return nodes;
+
+  const slot = 'nav/container/Settings/Security';
+  const index = nodes.findIndex(n => n.kind === 'container' && n.displaySlot === slot);
+  if (index < 0 || nodes.filter(n => n.displaySlot === slot).length !== 1) return nodes;
+  const original = nodes[index];
+  if (original.kind !== 'container' || original.children.length !== expectedSecurity.length ||
+      !original.children.every((n, i) => n.kind === 'link' && n.name === expectedSecurity[i][0] &&
+        n.viewName === expectedSecurity[i][1] && n.displaySlot === 'nav/link/Settings/' + expectedSecurity[i][1])) return nodes;
+
+  const [settings, blocked, allowed] = original.children;
+  const group: NavNode = {
+    kind: 'container', name: 'IP Addresses', displaySlot: 'webuiRu.ipNav.addresses',
+    children: [
+      { ...allowed, name: 'Allowed', displaySlot: 'webuiRu.ipNav.allowed' },
+      { ...blocked, name: 'Blocked', displaySlot: 'webuiRu.ipNav.blocked' },
+    ],
+  };
+  return nodes.map((node, i) => i === index ? { ...original, children: [settings, group] } : node);
 }
 
 /** Re-review independent exact-tree guards on new upstream menu/schema versions. */
 export function webuiRuNavPresentation(layout: Layout, nodes: NavNode[], hash: string | null): NavNode[] {
   if (layout.name !== 'Settings' || !canTranslateSchema(hash, 'ru')) return nodes;
-  return spamDomainPresentation(layout, encryptionPresentation(layout, sievePresentation(layout, nodes, hash)));
+  return securityIpPresentation(layout, spamDomainPresentation(layout, encryptionPresentation(layout, sievePresentation(layout, nodes, hash))));
 }

@@ -656,7 +656,7 @@ for(const pin of [...historicalPins,...inputs.pins]){
   const sieve=sieveOf(grouped);
   assert.equal(sieve.children.length,2);
   assert.deepEqual(JSON.parse(JSON.stringify(flatten(sieve.children))),ids);
-  for(const n of raw)if(n!==sieveOf(raw)&&n.displaySlot!=='nav/container/Settings/Encryption'&&n.displaySlot!=='nav/container/Settings/Spam Filter')assert.equal(grouped[raw.indexOf(n)],n,'unrelated node changed');
+  for(const n of raw)if(n!==sieveOf(raw)&&n.displaySlot!=='nav/container/Settings/Encryption'&&n.displaySlot!=='nav/container/Settings/Spam Filter'&&n.displaySlot!=='nav/container/Settings/Security')assert.equal(grouped[raw.indexOf(n)],n,'unrelated node changed');
   assert.equal(JSON.stringify(l),snapshot);
   for(const lang of ['ru','en','ru']){
     const caption=n=>schema.schemaText(pin.schemaHash,lang,n.displaySlot,n.name);
@@ -814,7 +814,7 @@ for(const pin of [...historicalPins,...inputs.pins]){
   assert.deepEqual(Array.from(flatten(grouped)).sort(),Array.from(flatten(raw)).sort());
   assert.equal(encryption.children[0],encryptionOf(raw).children[0]);
   assert.equal(encryption.children[2],encryptionOf(raw).children[7]);
-  for(const n of raw)if(n!==sieveOf(raw)&&n!==encryptionOf(raw)&&n.displaySlot!=='nav/container/Settings/Spam Filter')assert.equal(grouped[raw.indexOf(n)],n);
+  for(const n of raw)if(n!==sieveOf(raw)&&n!==encryptionOf(raw)&&n.displaySlot!=='nav/container/Settings/Spam Filter'&&n.displaySlot!=='nav/container/Settings/Security')assert.equal(grouped[raw.indexOf(n)],n);
   assert.equal(JSON.stringify(raw),rawSnapshot);assert.equal(JSON.stringify(l),snapshot);
   for(const lang of ['ru','en','ru']){
     const caption=n=>schema.schemaText(pin.schemaHash,lang,n.displaySlot,n.name);
@@ -846,7 +846,7 @@ for(const pin of [...historicalPins,...inputs.pins]){
   assert.equal(encryptionOf(navPresentation.webuiRuNavPresentation(l,mismatched,pin.schemaHash)),encryptionOf(mismatched));
   encryptionNegatives++;
   const dualChanged=structuredClone(l);
-  for(const name of ['Encryption','Sieve','Spam Filter'])dualChanged.items.find(i=>i.container?.name===name).container.icon='Changed';
+  for(const name of ['Encryption','Sieve','Spam Filter','Security'])dualChanged.items.find(i=>i.container?.name===name).container.icon='Changed';
   const dualNodes=navTree.layoutNavNodes(dualChanged);
   assert.equal(navPresentation.webuiRuNavPresentation(dualChanged,dualNodes,pin.schemaHash),dualNodes);
   encryptionNegatives++;
@@ -1089,11 +1089,15 @@ let domainProfiles=0,domainNegatives=0,domainSSR=0;
 for(const pin of [...historicalPins,...inputs.pins]){
   const l=pin.data.layouts.find(x=>x.name==='Settings'),snapshot=JSON.stringify(l);
   const raw=navTree.layoutNavNodes(l),grouped=navPresentation.webuiRuNavPresentation(l,raw,pin.schemaHash);
-  const before=spamLists(raw),after=spamLists(grouped),domain=after.children[1];
+  const before=spamLists(raw),after=spamLists(grouped);
+  const siblings=spamOf(grouped).children,domain=siblings[siblings.indexOf(after)-1];
+  assert.equal(domain.displaySlot,'webuiRu.spamDomainNav.domains');
+  assert.equal(siblings.indexOf(domain),spamOf(raw).children.indexOf(before));
+  assert.deepEqual(Array.from(siblings.filter(n=>n!==domain&&n!==after)),Array.from(spamOf(raw).children.filter(n=>n!==before)));
   assert.deepEqual(Array.from(flatten(grouped)).sort(),Array.from(flatten(raw)).sort());
   assert.deepEqual(Array.from(flatten(domain.children)),domainIds);
-  assert.equal(after.children[0],before.children[0]);assert.equal(after.children[2],before.children[4]);
-  for(const n of spamOf(raw).children)if(n!==before)assert.equal(n,spamOf(grouped).children[spamOf(raw).children.indexOf(n)]);
+  assert.equal(after.children.length,2);
+  assert.equal(after.children[0],before.children[0]);assert.equal(after.children[1],before.children[4]);
   assert.equal(JSON.stringify(l),snapshot);
   for(const lang of ['ru','en']){
     const caption=n=>schema.schemaText(pin.schemaHash,lang,n.displaySlot,n.name);
@@ -1122,7 +1126,7 @@ for(const pin of [...historicalPins,...inputs.pins]){
   for(const id of domainIds)assert.equal(inputs.resolver.resolveObject(pin.data,id).permissionPrefix,prefix);
   for(const allowed of [[],[prefix+'Get']]){
     const p=perms.createPermissionCheckers(allowed),visible=id=>layout.isLinkVisible(pin.data,id,p.canGet,p.hasPermission);
-    assert.deepEqual(Array.from(flatten(after.children).filter(visible)).sort(),Array.from(flatten(before.children).filter(visible)).sort());domainProfiles++;
+    assert.deepEqual(Array.from(flatten([domain,after]).filter(visible)).sort(),Array.from(flatten(before.children).filter(visible)).sort());domainProfiles++;
   }
   renderLayout=l;renderHash=activeHash=pin.schemaHash;
   for(const lang of ['ru','en']){
@@ -1132,7 +1136,7 @@ for(const pin of [...historicalPins,...inputs.pins]){
       renderPath='/Settings/'+(allowed[0]??domainIds[0])+'/new';
       renderVisibility=id=>allowed.includes(id);renderLock=()=>false;
       const html=render(RenderedSidebar,{width:240,maxWidth:520,onWidthChange:fatal});
-      // Domain container in Settings/Spam Filter/Lists is not visible when all of its children are hidden.
+      // Domain container in Settings/Spam Filter is not visible when all of its children are hidden.
       assert.equal(html.includes(lang==='ru'?'>Домены<':'>Domains<'),!!mask);
       for(const id of domainIds)assert.equal(html.includes('href="/Settings/'+id+'"'),allowed.includes(id),id);
       if(mask)assert.ok(html.includes('aria-current="page"'));
@@ -1149,6 +1153,77 @@ for(const pin of [...historicalPins,...inputs.pins]){
 }
 assert.equal(domainProfiles,8);assert.equal(domainNegatives,32);assert.equal(domainSSR,64);
 console.log('PASS UI-50-06: '+domainProfiles+' real shared-permission profiles, '+domainNegatives+' changed-tree fallbacks, '+domainSSR+' actual Sidebar SSR language/visibility combinations, raw routes and locked/active retained.');
+
+// UI-52-03: IP grouping has an independent exact-tree guard and retains
+// original Settings/AllowedIp/BlockedIp paths and permission/lock behavior.
+const securityOf=x=>x.find(n=>n.displaySlot==='nav/container/Settings/Security');
+const ipIds=['x:AllowedIp','x:BlockedIp'];
+let ipProfiles=0,ipNegatives=0,ipSSR=0;
+for(const pin of [...historicalPins,...inputs.pins]){
+  const l=pin.data.layouts.find(x=>x.name==='Settings'),snapshot=JSON.stringify(l);
+  const raw=navTree.layoutNavNodes(l),rawSnapshot=JSON.stringify(raw);
+  const grouped=navPresentation.webuiRuNavPresentation(l,raw,pin.schemaHash);
+  const before=securityOf(raw),after=securityOf(grouped),ip=after.children[1];
+  assert.equal(after.children.length,2);
+  assert.equal(after.children[0],before.children[0]);
+  assert.equal(ip.displaySlot,'webuiRu.ipNav.addresses');
+  assert.equal(ip.icon,undefined);
+  assert.deepEqual(Array.from(flatten(ip.children)),ipIds);
+  assert.deepEqual(Array.from(flatten(grouped)).sort(),Array.from(flatten(raw)).sort());
+  assert.equal(JSON.stringify(l),snapshot);assert.equal(JSON.stringify(raw),rawSnapshot);
+  for(const lang of ['ru','en','ru']){
+    const caption=n=>schema.schemaText(pin.schemaHash,lang,n.displaySlot,n.name);
+    assert.deepEqual(Array.from([ip,...ip.children],caption),lang==='ru'?['IP-адреса','Доверенные','Заблокированные']:['IP Addresses','Allowed','Blocked']);
+    for(const n of [ip,...ip.children]){
+      assert.equal(schema.schemaText('unknown','ru',n.displaySlot,n.name),n.name);
+      assert.equal(schema.schemaText(pin.schemaHash,'ru',n.displaySlot,n.name+' changed'),n.name+' changed');
+    }
+    for(const id of ipIds)assert.equal(navTree.activeViewName(grouped,'/Settings/'+id+'/new','Settings'),id);
+  }
+  for(const mutate of [
+    c=>c.items.push({type:'link',name:'New',viewName:'new'}),c=>c.items.pop(),c=>c.items.reverse(),
+    c=>c.items[0].name='Changed',c=>c.items[1].viewName='Changed',c=>c.items[1].permission='NewPermission',c=>c.icon='Changed',c=>c.permission='NewPermission',
+  ]){
+    const changed=structuredClone(l);mutate(changed.items.find(i=>i.container?.name==='Security').container);
+    const nodes=navTree.layoutNavNodes(changed),result=navPresentation.webuiRuNavPresentation(changed,nodes,pin.schemaHash);
+    assert.equal(securityOf(result),securityOf(nodes));
+    assert.equal(spamOf(result).children.find(n=>n.displaySlot==='webuiRu.spamDomainNav.domains')?.kind,'container');
+    ipNegatives++;
+  }
+  const mismatched=structuredClone(raw);securityOf(mismatched).children[1].name='Changed';
+  assert.equal(securityOf(navPresentation.webuiRuNavPresentation(l,mismatched,pin.schemaHash)),securityOf(mismatched));ipNegatives++;
+  for(const hash of ['unknown',null])assert.equal(navPresentation.webuiRuNavPresentation(l,raw,hash),raw);
+  const prefixes=ipIds.map(id=>inputs.resolver.resolveObject(pin.data,id).permissionPrefix);
+  for(let mask=0;mask<4;mask++){
+    const p=perms.createPermissionCheckers(prefixes.filter((_,i)=>mask&(1<<i)).map(p=>p+'Get'));
+    const visible=id=>layout.isLinkVisible(pin.data,id,p.canGet,p.hasPermission);
+    assert.deepEqual(Array.from(flatten(after.children).filter(visible)).sort(),Array.from(flatten(before.children).filter(visible)).sort());ipProfiles++;
+  }
+  renderLayout=l;renderHash=activeHash=pin.schemaHash;
+  for(const lang of ['ru','en']){
+    await app.changeLanguage(lang);
+    for(let mask=0;mask<4;mask++){
+      const allowed=ipIds.filter((_,i)=>mask&(1<<i));
+      renderPath='/Settings/'+(allowed[0]??ipIds[0])+'/new';
+      renderVisibility=id=>allowed.includes(id)||id==='x:Security';renderLock=()=>false;
+      const html=render(RenderedSidebar,{width:240,maxWidth:520,onWidthChange:fatal});
+      assert.equal(html.includes(lang==='ru'?'>IP-адреса<':'>IP Addresses<'),!!mask);
+      assert.ok(html.includes('href="/Settings/x:Security"'));
+      for(const id of ipIds)assert.equal(html.includes('href="/Settings/'+id+'"'),allowed.includes(id),id);
+      if(mask)assert.ok(html.includes('aria-current="page"'));
+      ipSSR++;
+    }
+    renderVisibility=id=>ipIds.includes(id);renderLock=id=>id===ipIds[0];
+    const locked=render(RenderedSidebar,{width:240,maxWidth:520,onWidthChange:fatal});
+    assert.ok(!locked.includes('href="/Settings/'+ipIds[0]+'"')&&locked.includes('aria-describedby='));
+    renderHash=activeHash='unknown';renderLock=()=>false;
+    const fallback=render(RenderedSidebar,{width:240,maxWidth:520,onWidthChange:fatal});
+    assert.ok(fallback.includes('Allowed IPs')&&fallback.includes('Blocked IPs')&&!fallback.includes('>IP Addresses<'));
+    renderHash=activeHash=pin.schemaHash;
+  }
+}
+assert.equal(ipProfiles,16);assert.equal(ipNegatives,36);assert.equal(ipSSR,32);
+console.log('PASS UI-52-03: domain sibling order and '+ipProfiles+' IP permission profiles, '+ipNegatives+' IP guard fallbacks, '+ipSSR+' IP Sidebar SSR combinations, raw routes and locked/active retained.');
 
 // Stage52 recipient terminology: actual list and form consumers, exact raw routes,
 // known/unknown schemas and EN fallback. No mutations, permission changes or server.
