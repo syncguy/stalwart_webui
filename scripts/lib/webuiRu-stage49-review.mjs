@@ -503,7 +503,74 @@ const stage51BDelta = [
   }
 ];
 
+// Stage52: reviewed recipient editorial delta; original history retained.
+const stage52Delta = [
+  {
+    "path": ".github/workflows/webui-ru-coverage.yml",
+    "beforeBlob": "ecd46afaebfeb73c7e6c8a6f240806726a4ddd90",
+    "afterBlob": "0d815620b12648eeb9d7617da91590fbf8c174f0",
+    "before": "876314ba241b46204509a7719ef4fabfd2410dc15a4af9df6ad5e20de0cede20",
+    "after": "53bdf5833d571395975f50e6f31b65057f7232c1d907e0ee9a519152a787378e",
+    "reason": "Trigger existing offline coverage on reviewed recipient ledger changes."
+  },
+  {
+    "path": "scripts/check-webuiRu-stage49-components.mjs",
+    "beforeBlob": "f28cd6ace2b05e6bc978fa7a3187485fbfe45a92",
+    "afterBlob": "4d7b11b1b8a5568f77ab378f7d58f87064cf49eb",
+    "before": "30302da64f52aad988158d52a34c37948865e69eaa86f2aad7d31a86b6fddadf",
+    "after": "8aefb9f5398839e450e48690aa06021a75e37c3e7c33264520703f6983706792",
+    "reason": "Replay historical expectations with exact approved supersession; new recipient list/form/variant SSR and permission gates."
+  },
+  {
+    "path": "scripts/check-webuiRu-stage50-effective.mjs",
+    "beforeBlob": "abaa3a7d29208827544508de8431315e4de3c6f3",
+    "afterBlob": "5ae7ec96a22c5895e1577da5b12ed2998cf36078",
+    "before": "5a2058edb145b45d2e41661f84be8ea76c12bbcb14c03be0773e0f524295b78d",
+    "after": "4e8b316faabda1362e898ddaa5aaffbaa92d685c9ddfd6aa4ddbd4492e66225a",
+    "reason": "Verify deterministic single catalogue and exact delta on all pinned pairs, action and fallback cases."
+  },
+  {
+    "path": "scripts/lib/webuiRu-stage50-effective.mjs",
+    "beforeBlob": "cf7c1e69061f6bbb2abafd4c81007daf27134b58",
+    "afterBlob": "d98fe61171542e95050bc1447a7d50a0824f7985",
+    "before": "71fdfd34ac63a363e17109ef0304b407ca3159bade80a677f30d84486bcf81b3",
+    "after": "f3c4c2398438e58cfefa9cefcd6695c79f23f9c4c9c27e76453077f317823253",
+    "reason": "Fold exact Stage52 ledger into single generated catalogue; preserve original Stage50 generator and pin."
+  },
+  {
+    "path": "scripts/data/webuiRu-stage52-recipients.json",
+    "beforeBlob": null,
+    "afterBlob": "a72f5e963d265823bccb1e76584dbcfac7be9425",
+    "before": null,
+    "after": "9767740c80e5785543a37110a25ff95a03fd9fa79495231aa25c91f19a8de618",
+    "reason": "Operator-approved display-only editorial ledger and prior output guards."
+  },
+  {
+    "path": "src/i18n/schema/webuiRu-stage50-effective.json",
+    "beforeBlob": "6199c1522692cc1c7cb03cbc4497c4e2c30ba37f",
+    "afterBlob": "599bec3482ff08fd826023f7e46b33eea2e31b8d",
+    "before": "ab04d3781ff48a97f6aba91b26de71f072c8cc25852f207fdbefbf9d9d91c91e",
+    "after": "e082dc236a37aa8c034e7064ec8aae29bdf034c1be17fce955cf1966c03b3333",
+    "reason": "Generated effective catalogue including reviewed Stage52 entries, no added runtime layer."
+  },
+  {
+    "path": "src/i18n/webuiRuPresentationText.ts",
+    "beforeBlob": "e1cb5a37a08e2a225d9e2f83dc38e302d2bdecb8",
+    "afterBlob": "591c364e41b815d09a8e5ba524790ceb139b37f2",
+    "before": "80ece01e4264f7aa178f54fba10f2b0302261bdd14eccddef68cb3b2875df735",
+    "after": "33307cf0bdbc7cba95e8ace122271e132b3b41adfc6871422d78c7ee179db721",
+    "reason": "Scoped action grammar for user/shared mailbox nouns; existing forms retained."
+  }
+];
+function undoStage52Digest(file, current) {
+  const entry = stage52Delta.find(e=>e.path===file);
+  if(!entry) return current;
+  assert.equal(current,entry.after,'Unreviewed Stage52 file drift: '+file);
+  return entry.before;
+}
+
 function undoStage51BDigest(file, current) {
+  current = undoStage52Digest(file,current);
   const entry = stage51BDelta.find(e => e.path === file);
   if (!entry) return current;
   assert.equal(current, entry.after, "Unreviewed Stage51B file drift: "+file);
@@ -560,6 +627,11 @@ export function loadWebuiRuStage49Review(root) {
 export function historicalSourceFor49(root, actual) {
   const packet = loadWebuiRuStage49Review(root);
   const historical = { ...actual };
+  for(const entry of stage52Delta.filter(e=>e.path.startsWith('src/') && /\.tsx?$/.test(e.path))){
+    assert.equal(historical[entry.path],entry.afterBlob,'Unreviewed Stage52 source drift: '+entry.path);
+    if(entry.beforeBlob===null)delete historical[entry.path];
+    else historical[entry.path]=entry.beforeBlob;
+  }
   for (const entry of stage51BDelta.filter(e => e.path.startsWith('src/') && /\.tsx?$/.test(e.path))) {
     assert.equal(historical[entry.path], entry.afterBlob, 'Unreviewed Stage51B source drift: '+entry.path);
     if (entry.beforeBlob === null) delete historical[entry.path];
@@ -609,9 +681,13 @@ export function historicalDigestFor49(root, file, current) {
 }
 export function verifyWebuiRuStage49Files(root) {
   const packet = loadWebuiRuStage49Review(root);
+  for(const entry of stage52Delta){
+    assert.ok(entry.reason);
+    assert.equal(digest(fs.readFileSync(path.join(root,entry.path))),entry.after,'Unreviewed Stage52 file drift: '+entry.path);
+  }
   for (const entry of stage51BDelta) {
     assert.ok(entry.reason);
-    assert.equal(digest(fs.readFileSync(path.join(root,entry.path))), entry.after, 'Unreviewed Stage51B file drift: '+entry.path);
+    assert.equal(undoStage52Digest(entry.path,digest(fs.readFileSync(path.join(root,entry.path)))), entry.after, 'Unreviewed Stage51B file drift: '+entry.path);
   }
   for (const entry of stage51ADelta) {
     assert.ok(entry.reason);

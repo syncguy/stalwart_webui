@@ -4,33 +4,40 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { collectPairs, webuiRuPins, historicalPins } from './check-webuiRu-stage49-pins.mjs';
 import { json, digest, readJson } from './lib/locale-source.mjs';
-import { loadStage50Reference, loadStage50Runtime, generateStage50Effective, stage50Domains, effectivePath, oraclePath } from './lib/webuiRu-stage50-effective.mjs';
+import { loadStage50Reference, loadStage50Runtime, generateReviewedEffective, stage50Domains, effectivePath, oraclePath } from './lib/webuiRu-stage50-effective.mjs';
 const root=process.cwd();
 const reference=loadStage50Reference(root);
 const pins=[...historicalPins,...webuiRuPins];
 const pairs=[collectPairs(historicalPins),collectPairs(webuiRuPins)];
-const expected=generateStage50Effective(reference,pins,pairs);
+const {effective:expected,ledger}=generateReviewedEffective(root,reference,pins,pairs);
 const generated=json(expected);
 if(process.argv.includes('--write')){
   fs.writeFileSync(effectivePath,generated);
-  console.log('Explicitly generated Stage50 effective catalogue; review and run verification before use.');
+  console.log('Explicitly generated reviewed effective catalogue; review and run verification before use.');
   process.exit(0);
 }
 const actual=fs.readFileSync(effectivePath,'utf8');
 assert.equal(actual,generated,'Effective Stage50 catalogue differs from reviewed oracle; regenerate only after review');
-assert.equal(json(generateStage50Effective(reference,pins,pairs)),actual,'Nondeterministic effective catalogue');
+assert.equal(json(generateReviewedEffective(root,reference,pins,pairs).effective),actual,'Nondeterministic effective catalogue');
 const effective=readJson(actual,effectivePath);
 const {oracle}=reference, runtime=loadStage50Runtime(root,reference,effective);
 const {domains,presentations,actionSlots,stageSlots}=stage50Domains(reference,pairs);
-assert.equal(Object.keys(effective.entries).length,246);
-assert.deepEqual(effective.scopes.map(h=>h.length).sort(),[2,4]);
+assert.equal(Object.keys(effective.entries).length,246+Object.keys(ledger.entries).filter(s=>!domains.has(s)).length);
+assert.equal(Object.keys(ledger.entries).length,43);
+assert.equal(effective.meta.reviewedEditorial.bindings,160);
+assert.deepEqual(effective.scopes.map(h=>h.length).sort(),[2,2,4]);
 const hashes=[...pins.map(p=>p.schemaHash),'unknown-schema',null,''];
 const languages=['ru','ru-RU','RU_ru','en','de'];
 let bindingCount=0,bindingComparisons=0,domainComparisons=0,actionComparisons=0,presentationComparisons=0,guardChecks=0;
 function eq(hash,language,slot,original) {
   const args=[hash,language,slot,original];
-  assert.equal(runtime.schemaText(...args),oracle.schemaText(...args),JSON.stringify(args));
-  assert.equal(runtime.schemaActionName(...args),oracle.schemaActionName(...args),'action '+JSON.stringify(args));
+  const e=ledger.entries[slot];
+  const prior=oracle.schemaText(...args);
+  const applied=e?.original===original && e.before===prior && language.split(/[-_]/)[0].toLowerCase()==='ru' && effective.scopes[effective.entries[slot].scope].includes(hash);
+  assert.equal(runtime.schemaText(...args),applied?e.ru:prior,JSON.stringify(args));
+  const expectedAction=e?.action && language.split(/[-_]/)[0].toLowerCase()==='ru'
+    ? (applied?e.action:null) : oracle.schemaActionName(...args);
+  assert.equal(runtime.schemaActionName(...args),expectedAction,'action '+JSON.stringify(args));
 }
 for(const h of hashes)for(const lang of languages)
   assert.equal(runtime.canTranslateSchema(h,lang),oracle.canTranslateSchema(h,lang));
@@ -54,6 +61,12 @@ for(const [slot,originals] of domains){
     eq(hash,lang,slot,original);domainComparisons++;
     if(actionSlots.has(slot))actionComparisons++;
   }
+}
+// Explicit negative and cross-edition domains for every new exact pair.
+let stage52Checks=0;
+for(const [slot,e] of Object.entries(ledger.entries)){
+  for(const original of [e.original,e.before,e.ru,e.original+' changed','',...adversarial])
+    for(const hash of hashes)for(const lang of languages){eq(hash,lang,slot,original);stage52Checks++;}
 }
 for(const [slot,e] of presentations)for(const original of [e.original,e.ru,e.original+' changed','',...adversarial])for(const hash of hashes)for(const lang of languages){
   eq(hash,lang,slot,original);presentationComparisons++;
@@ -91,7 +104,7 @@ for(const field of ['before','original','scope']){
 // by the production resolver; all runtime imports are explicitly mapped above.
 const source=fs.readFileSync('src/i18n/webuiRuSchemaText.ts','utf8');
 assert.ok(!source.includes('stage50Oracle')&&!source.includes('scripts/')&&!source.includes('stage50SecondSchemaText')&&!source.includes('stage50FourthSchemaText'));
-const summary={baseline:'2beb8727d1279e5da325fe86dd2269cf2813faa9',oracleSha256:digest(fs.readFileSync(oraclePath)),effectiveSha256:digest(actual),slots:246,records:249,scopes:effective.scopes,overlap,bindingCount,bindingComparisons,domainComparisons,actionComparisons,presentationComparisons,guardChecks,limits:'Display/source/synthetic equivalence on pinned schemas; no browser, server, ACL, JMAP, traffic or deployment proof.'};
+const summary={baseline:'2beb8727d1279e5da325fe86dd2269cf2813faa9',oracleSha256:digest(fs.readFileSync(oraclePath)),effectiveSha256:digest(actual),slots:Object.keys(effective.entries).length,records:249,stage52:effective.meta.reviewedEditorial,stage52Checks,scopes:effective.scopes,overlap,bindingCount,bindingComparisons,domainComparisons,actionComparisons,presentationComparisons,guardChecks,limits:'Display/source/synthetic equivalence on pinned schemas; no browser, server, ACL, JMAP, traffic or deployment proof.'};
 fs.mkdirSync('.artifacts/webuiRu-stage50-equivalence',{recursive:true});
 fs.writeFileSync('.artifacts/webuiRu-stage50-equivalence/summary.json',json(summary));
-console.log('PASS Stage50 effective catalogue / exact prior and history: '+JSON.stringify(summary));
+console.log('PASS effective catalogue / exact Stage50 history and Stage52 editorial delta: '+JSON.stringify(summary));

@@ -3,7 +3,7 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
-import { sourceModule, digest, compare, readJson, registry } from './locale-source.mjs';
+import { sourceModule, digest, compare, readJson, registry, json } from './locale-source.mjs';
 
 export const oraclePath = 'scripts/data/webuiRu-stage50-oracle.ts.txt';
 export const effectivePath = 'src/i18n/schema/webuiRu-stage50-effective.json';
@@ -122,4 +122,42 @@ export function generateStage50Effective(reference, pins, pairMaps) {
     entries[slot]={...entry,scope};
   }
   return {meta:{sourceOracleSha256:oracleDigest,schemaHashes:hashes,orderedRecords:249,uniqueSlots:246},scopes,entries};
+}
+
+// Stage52 is an offline, exact editorial ledger, not another runtime layer.
+// Fold its approved changes into the existing guarded catalogue. Retain the
+// Stage50 generator/oracle unchanged so its historical output is reproducible.
+export function generateReviewedEffective(root, reference, pins, pairMaps) {
+  const effective = generateStage50Effective(reference, pins, pairMaps);
+  assert.equal(digest(json(effective)), 'ab04d3781ff48a97f6aba91b26de71f072c8cc25852f207fdbefbf9d9d91c91e',
+    'Historical Stage50 generated output drift');
+  const ledgerPath = 'scripts/data/webuiRu-stage52-recipients.json';
+  const bytes = fs.readFileSync(path.join(root,ledgerPath),'utf8');
+  const ledger = readJson(bytes,ledgerPath);
+  assert.equal(ledger.stage,52);
+  assert.equal(ledger.base,'5881d45a56fc5df18650c8293d8c751eae976cb9');
+  let bindings = 0;
+  for (const [slot,e] of Object.entries(ledger.entries)) {
+    const locations = pairMaps.flatMap(p=>p.get(slot+'\0'+e.original)?.locations??[]);
+    assert.equal(locations.length,e.bindings,slot);
+    assert.ok(locations.length && e.ru !== e.before && e.ru !== e.original,slot);
+    const hashes = [...new Set(locations.map(b=>b.schemaHash))].sort(compare);
+    const base = new Set(hashes.map(h=>reference.oracle.stage49SchemaText(h,'ru',slot,e.original)));
+    assert.equal(base.size,1,slot);
+    for(const h of hashes) assert.equal(reference.oracle.schemaText(h,'ru',slot,e.original),e.before,slot);
+    const prior = effective.entries[slot];
+    if (prior) {
+      assert.equal(prior.original,e.original,slot);
+      assert.equal(prior.ru,e.before,slot);
+      assert.deepEqual(effective.scopes[prior.scope],hashes,slot);
+    } else assert.equal([...base][0],e.before,slot);
+    let scope=effective.scopes.findIndex(s=>JSON.stringify(s)===JSON.stringify(hashes));
+    if(scope<0){scope=effective.scopes.length;effective.scopes.push(hashes);}
+    effective.entries[slot]={original:e.original,before:[...base][0],ru:e.ru,scope};
+    bindings+=locations.length;
+  }
+  effective.entries=Object.fromEntries(Object.entries(effective.entries).sort(([a],[b])=>compare(a,b)));
+  effective.meta.reviewedEditorial={stage:52,ledgerSha256:digest(bytes),slots:Object.keys(ledger.entries).length,bindings};
+  effective.meta.uniqueSlots=Object.keys(effective.entries).length;
+  return {effective,ledger};
 }

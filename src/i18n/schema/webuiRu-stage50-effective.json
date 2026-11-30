@@ -8,7 +8,13 @@
       "kwT7MmoeiBb3I_igtxtQv6B4rBeqrYXNI0Eb40_edhM"
     ],
     "orderedRecords": 249,
-    "uniqueSlots": 246
+    "uniqueSlots": 283,
+    "reviewedEditorial": {
+      "stage": 52,
+      "ledgerSha256": "9767740c80e5785543a37110a25ff95a03fd9fa79495231aa25c91f19a8de618",
+      "slots": 43,
+      "bindings": 160
+    }
   },
   "scopes": [
     [
@@ -19,6 +25,10 @@
     ],
     [
       "kiBiqUjzs0G3zSbKMveWLbKSQUowtKIsSnk0JuGI0dI",
+      "kwT7MmoeiBb3I_igtxtQv6B4rBeqrYXNI0Eb40_edhM"
+    ],
+    [
+      "fyG-0rY0Q0Zq2PwUyaVPqnGT0nyS7AYK5SCmreTDZXs",
       "kwT7MmoeiBb3I_igtxtQv6B4rBeqrYXNI0Eb40_edhM"
     ]
   ],
@@ -377,6 +387,72 @@
       "ru": "Какие сетевые прослушиватели включены для этой роли кластера",
       "scope": 0
     },
+    "field/x:GroupAccount/aliases/description": {
+      "original": "List of email aliases for the group",
+      "before": "Дополнительные почтовые адреса группы",
+      "ru": "Дополнительные почтовые адреса общего ящика",
+      "scope": 0
+    },
+    "field/x:GroupAccount/description/description": {
+      "original": "Description of the group",
+      "before": "Описание группы",
+      "ru": "Описание общего ящика",
+      "scope": 0
+    },
+    "field/x:GroupAccount/domainId/description": {
+      "original": "Identifier for the domain this group belongs to. This is used to determine the email address of the group, which is formed as name@domain.",
+      "before": "Домен группы, из которого формируется её почтовый адрес вида name@domain.",
+      "ru": "Домен общего ящика; вместе с именем образует почтовый адрес вида name@domain.",
+      "scope": 0
+    },
+    "field/x:GroupAccount/emailAddress/description": {
+      "original": "Email address of the group, formed as name@domain.",
+      "before": "Адрес электронной почты группы в формате name@domain.",
+      "ru": "Адрес электронной почты общего ящика в формате name@domain.",
+      "scope": 0
+    },
+    "field/x:GroupAccount/locale/description": {
+      "original": "Preferred locale for the group",
+      "before": "Предпочитаемый язык группы",
+      "ru": "Предпочитаемый язык общего ящика",
+      "scope": 0
+    },
+    "field/x:GroupAccount/memberTenantId/description": {
+      "original": "Identifier for the tenant this group belongs to",
+      "before": "Идентификатор арендатора, которому принадлежит группа",
+      "ru": "Идентификатор арендатора, которому принадлежит общий ящик",
+      "scope": 2
+    },
+    "field/x:GroupAccount/name/description": {
+      "original": "Name of the group, typically an email address local part.",
+      "before": "Имя группы, обычно локальная часть почтового адреса.",
+      "ru": "Имя общего ящика, обычно локальная часть почтового адреса.",
+      "scope": 0
+    },
+    "field/x:GroupAccount/permissions/description": {
+      "original": "Permissions assigned to this group",
+      "before": "Права доступа, назначенные группе",
+      "ru": "Права доступа, назначенные общей учётной записи",
+      "scope": 0
+    },
+    "field/x:GroupAccount/quotas/description": {
+      "original": "Quotas for different object types within this group",
+      "before": "Квоты для различных типов объектов группы",
+      "ru": "Квоты для различных типов объектов общего ящика",
+      "scope": 0
+    },
+    "field/x:GroupAccount/roles/description": {
+      "original": "Roles assigned to this group",
+      "before": "Роли, назначенные группе",
+      "ru": "Роли, назначенные общей учётной записи",
+      "scope": 0
+    },
+    "field/x:GroupAccount/usedDiskQuota/description": {
+      "original": "Amount of disk space currently used by this account (bytes)",
+      "before": "Занятое группой место на диске (байты)",
+      "ru": "Занятое общим ящиком место на диске (байты)",
+      "scope": 0
+    },
     "field/x:Http/clientIpSource/description": {
       "original": "Specifies where the client's IP address is obtained from. When a forwarding header is selected, the listener must only be reachable through the trusted proxies, since any client that connects directly can claim an arbitrary address.",
       "before": "Определяет источник IP-адреса клиента. При выборе заголовка переадресации слушатель должен быть доступен только через доверенные прокси-серверы, поскольку любой клиент при прямом подключении может указать произвольный адрес.",
@@ -677,6 +753,12 @@
       "ru": "Имя ключа входа",
       "scope": 0
     },
+    "field/x:ResourceAccount/aliases/description": {
+      "original": "List of email aliases for the resource",
+      "before": "Список почтовых псевдонимов ресурса",
+      "ru": "Дополнительные почтовые адреса ресурса",
+      "scope": 1
+    },
     "field/x:Role/description/description": {
       "original": "Description of the role",
       "before": "Описание роли",
@@ -717,6 +799,24 @@
       "original": "The default maximum number of concurrent connections per listener, used by listeners that do not set their own limit",
       "before": "Максимальное количество одновременных соединений на слушатель по умолчанию; применяется к слушателям, для которых не задан собственный лимит",
       "ru": "Максимальное количество одновременных соединений на прослушиватель по умолчанию; применяется к прослушивателям, для которых не задан собственный лимит",
+      "scope": 0
+    },
+    "field/x:UserAccount/aliases/description": {
+      "original": "List of email aliases for the account",
+      "before": "Дополнительные почтовые адреса учётной записи",
+      "ru": "Дополнительные почтовые адреса пользователя",
+      "scope": 0
+    },
+    "field/x:UserAccount/domainId/description": {
+      "original": "Identifier for the domain this account belongs to. This is used to determine the email address of the account, which is formed as name@domain.",
+      "before": "Домен учётной записи, из которого формируется адрес вида name@domain.",
+      "ru": "Домен учётной записи; вместе с именем пользователя образует почтовый адрес вида name@domain.",
+      "scope": 0
+    },
+    "field/x:UserAccount/memberGroupIds/description": {
+      "original": "List of groups that this account is a member of",
+      "before": "Группы, в которых состоит пользователь",
+      "ru": "Общие ящики, участником которых является пользователь",
       "scope": 0
     },
     "form/x:Authentication/field/maxPasskeys": {
@@ -777,6 +877,24 @@
       "original": "Replacement Key",
       "before": "Заменяющий ключ",
       "ru": "Новый ключ",
+      "scope": 0
+    },
+    "form/x:GroupAccount/field/aliases": {
+      "original": "Email Aliases",
+      "before": "Почтовые псевдонимы",
+      "ru": "Дополнительные адреса",
+      "scope": 0
+    },
+    "form/x:GroupAccount/section/section-0": {
+      "original": "Group",
+      "before": "Группа",
+      "ru": "Общий почтовый ящик",
+      "scope": 0
+    },
+    "form/x:MailingList/field/aliases": {
+      "original": "Aliases",
+      "before": "Псевдонимы",
+      "ru": "Дополнительные адреса",
       "scope": 0
     },
     "form/x:MailingList/section/section-0": {
@@ -899,6 +1017,18 @@
       "ru": "Ключ входа",
       "scope": 0
     },
+    "form/x:ResourceAccount/field/aliases": {
+      "original": "Email Aliases",
+      "before": "Почтовые псевдонимы",
+      "ru": "Дополнительные адреса",
+      "scope": 1
+    },
+    "form/x:ResourceAccount/field/kind": {
+      "original": "Kind",
+      "before": "Тип",
+      "ru": "Тип ресурса",
+      "scope": 1
+    },
     "form/x:Role/field/description/placeholder": {
       "original": "Role description",
       "before": "Описание роли",
@@ -917,16 +1047,118 @@
       "ru": "Роль доступа",
       "scope": 0
     },
+    "form/x:UserAccount/field/aliases": {
+      "original": "Email Aliases",
+      "before": "Почтовые псевдонимы",
+      "ru": "Дополнительные адреса",
+      "scope": 0
+    },
+    "form/x:UserAccount/field/memberGroupIds": {
+      "original": "Groups",
+      "before": "Группы",
+      "ru": "Общие ящики",
+      "scope": 0
+    },
+    "form/x:UserAccount/section/section-0": {
+      "original": "User Account",
+      "before": "Учётная запись пользователя",
+      "ru": "Пользовательский почтовый ящик",
+      "scope": 0
+    },
+    "form/x:UserAccount/section/section-2": {
+      "original": "Groups & Roles",
+      "before": "Группы и роли",
+      "ru": "Общие ящики и роли",
+      "scope": 0
+    },
+    "list/x:Account/Group/action/x:Account": {
+      "original": "View Group",
+      "before": "Просмотреть группу",
+      "ru": "Просмотреть общий ящик",
+      "scope": 0
+    },
+    "list/x:Account/Group/itemAction/delete:Delete Group/label": {
+      "original": "Delete Group",
+      "before": "Удалить группу",
+      "ru": "Удалить общий ящик",
+      "scope": 0
+    },
+    "list/x:Account/Group/plural": {
+      "original": "groups",
+      "before": "группы",
+      "ru": "общие ящики",
+      "scope": 0
+    },
+    "list/x:Account/Group/singular": {
+      "original": "group",
+      "before": "группа",
+      "ru": "общий ящик",
+      "scope": 0
+    },
+    "list/x:Account/Group/subtitle": {
+      "original": "Manage group accounts",
+      "before": "Управление групповыми учётными записями",
+      "ru": "Управление общими почтовыми ящиками",
+      "scope": 0
+    },
     "list/x:Account/Group/title": {
       "original": "Groups",
       "before": "Группы",
-      "ru": "Учётные записи общих почтовых ящиков",
+      "ru": "Общие почтовые ящики",
+      "scope": 0
+    },
+    "list/x:Account/Resource/column/kind": {
+      "original": "Kind",
+      "before": "Тип",
+      "ru": "Тип ресурса",
+      "scope": 1
+    },
+    "list/x:Account/Resource/title": {
+      "original": "Resources",
+      "before": "Ресурсы",
+      "ru": "Почтовые ящики ресурсов",
+      "scope": 1
+    },
+    "list/x:Account/User/action/x:Account": {
+      "original": "View Account",
+      "before": "Просмотреть учётную запись",
+      "ru": "Просмотреть почтовый ящик",
+      "scope": 0
+    },
+    "list/x:Account/User/filter/memberGroupIds": {
+      "original": "Group",
+      "before": "Группа",
+      "ru": "Общий ящик",
+      "scope": 0
+    },
+    "list/x:Account/User/itemAction/delete:Delete Account/label": {
+      "original": "Delete Account",
+      "before": "Удалить учётную запись",
+      "ru": "Удалить почтовый ящик",
+      "scope": 0
+    },
+    "list/x:Account/User/plural": {
+      "original": "users",
+      "before": "пользователи",
+      "ru": "почтовые ящики",
+      "scope": 0
+    },
+    "list/x:Account/User/singular": {
+      "original": "user",
+      "before": "пользователь",
+      "ru": "почтовый ящик",
+      "scope": 0
+    },
+    "list/x:Account/User/subtitle": {
+      "original": "Manage user accounts",
+      "before": "Управление учётными записями пользователей",
+      "ru": "Управление пользовательскими почтовыми ящиками",
       "scope": 0
     },
     "list/x:Account/User/title": {
       "original": "Accounts",
       "before": "Учётные записи",
-      "ru": "Учётные записи пользовательских почтовых ящиков",
+      "ru": "Пользовательские почтовые ящики",
       "scope": 0
     },
     "list/x:ExternalPublicKey/PendingExternalPublicKey/column/nextFingerprint": {
@@ -1250,13 +1482,13 @@
     "nav/link/Management/x:Account/Group": {
       "original": "Groups",
       "before": "Группы",
-      "ru": "Общие почтовые ящики",
+      "ru": "Общие ящики",
       "scope": 0
     },
     "nav/link/Management/x:Account/User": {
       "original": "Accounts",
       "before": "Учётные записи",
-      "ru": "Пользователи",
+      "ru": "Почтовые ящики",
       "scope": 0
     },
     "nav/link/Management/x:MailingList": {
@@ -1454,7 +1686,7 @@
     "variant/x:Account/Group/label": {
       "original": "Group account",
       "before": "Групповая учётная запись",
-      "ru": "Группа",
+      "ru": "Общий ящик",
       "scope": 0
     },
     "variant/x:Account/Resource/label": {
@@ -1466,7 +1698,7 @@
     "variant/x:Account/User/label": {
       "original": "User account",
       "before": "Учётная запись пользователя",
-      "ru": "Пользователь",
+      "ru": "Почтовый ящик",
       "scope": 0
     },
     "variant/x:ClusterListenerGroup/DisableAll/label": {

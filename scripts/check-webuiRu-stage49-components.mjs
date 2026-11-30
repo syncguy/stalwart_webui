@@ -16,6 +16,8 @@ import './lib/offline-guard.mjs';
 const read=p=>fs.readFileSync(p,'utf8');
 const parse=p=>JSON.parse(read(p));
 const mod=(p,deps={})=>sourceModule(read(p),p,deps);
+const stage52=parse('scripts/data/webuiRu-stage52-recipients.json').entries;
+const revised=(slot,original,prior)=>stage52[slot]?.original===original&&stage52[slot]?.before===prior?stage52[slot].ru:prior;
 const app=i18next.createInstance();
 await app.init({lng:'ru',fallbackLng:'en',resources:{en:{translation:parse('src/i18n/en.json')},ru:{translation:parse('src/i18n/ru.json')}},interpolation:{escapeValue:false}});
 const t=app.t.bind(app), h=React.createElement;
@@ -169,7 +171,7 @@ const {DynamicList}=component('src/components/lists/DynamicList.tsx',{
   '@/components/common/ConfirmDialog':{ConfirmDialog:()=>null},'@/components/common/EnterpriseUpsell':{EnterpriseUpsell:()=>null},
   '@/hooks/usePermissions':{useIsCommunity:()=>false,usePermissionCheckers:()=>({hasObjectPermission:(_prefix,operation)=>operation!=='Create'||allowCreate})},
   '@/hooks/useResolvedView':{useResolvedView:()=>resolved},'@/lib/layout':layout,'@/lib/permissions':{canAccessView:()=>true},'@/lib/schemaResolver':inputs.resolver,
-  '@/stores/schemaStore':{useSchemaStore:f=>f({schema:formSchema,viewToSection:{'x:Account/Resource':'Management','x:Log':'Management','x:NetworkListener':'Settings','x:MailingList':'Management','x:Role':'Management','x:Passkey':'Account','x:ExternalPublicKey/PendingExternalPublicKey':'Settings',...Object.fromEntries(['x:MtaHook','x:MtaMilter','x:MtaInboundThrottle','x:MtaOutboundThrottle','x:MtaQueueQuota','x:MemoryLookupKeyValue','x:MtaConnectionStrategy'].map(name=>[name,'Settings']))}})},
+  '@/stores/schemaStore':{useSchemaStore:f=>f({schema:formSchema,viewToSection:{'x:Account/User':'Management','x:Account/Group':'Management','x:Account/Resource':'Management','x:Log':'Management','x:NetworkListener':'Settings','x:MailingList':'Management','x:Role':'Management','x:Passkey':'Account','x:ExternalPublicKey/PendingExternalPublicKey':'Settings',...Object.fromEntries(['x:MtaHook','x:MtaMilter','x:MtaInboundThrottle','x:MtaOutboundThrottle','x:MtaQueueQuota','x:MemoryLookupKeyValue','x:MtaConnectionStrategy'].map(name=>[name,'Settings']))}})},
   './FilterBar':{FilterBar:()=>null},'./ListTable':{ListTable:p=>p.renderRowActions?.({},'raw-id','RAW_NAME')??null},
   './ListStates':listStates,'./MassActionBar':{MassActionBar:p=>{massProps=p;return null;}},
   './Pagination':{Pagination},'./RowActions':{RowActions:p=>{rowProps=p;return null;}},'./SelectionBanner':{SelectionBanner:()=>null},
@@ -312,7 +314,7 @@ for(const pairs of [previousPairs,currentPairs])for(const row of pairs.values())
   assert.equal(actual,expected,slot+' '+hash);
   if(expected!==before){
     assert.equal(correction.before,before,slot);seenEditorial.add(slot);correctedBindings++;
-    assert.equal(schema.schemaText(hash,'ru-RU',slot,original),expected);
+    assert.equal(schema.schemaText(hash,'ru-RU',slot,original),revised(slot,original,expected));
     for(const lang of ['en','de'])assert.equal(schema.schemaText(hash,lang,slot,original),original);
     assert.equal(schema.schemaText('unknown','ru',slot,original),original);
     assert.equal(schema.schemaText(hash,'ru',slot,original+' changed'),original+' changed');
@@ -434,7 +436,7 @@ for(const pin of inputs.pins){
     await app.changeLanguage(language);
     const html=render(VariantSelect,{label:'Account type',variantScope:'x:Account',variants,value:'Resource',onChange:fatal,readOnly:false});
     assert.ok(html.includes('role="radiogroup"')&&html.includes('aria-checked="true"'),html);
-    for(const v of variants)assert.ok(html.includes('>'+ (language==='ru'?expectedEditorial['variant/x:Account/'+v.name+'/label']:v.label)+'</button>'),v.name);
+    for(const v of variants)assert.ok(html.includes('>'+ (language==='ru'?revised('variant/x:Account/'+v.name+'/label',v.label,expectedEditorial['variant/x:Account/'+v.name+'/label']):v.label)+'</button>'),v.name);
     assert.equal(JSON.stringify(variants),before);
     useSchemaStore.getState().setSchema(pin.data,pin.schemaHash);
     useSchemaStore.getState().setDisplayLanguage(language);
@@ -767,7 +769,7 @@ for(const pairs of [previousPairs,currentPairs])for(const row of pairs.values())
   assert.equal(historicalStage50.stage50FourthSchemaText(hash,'ru',slot,original),applied?expectedFourth[slot]:prior,slot);
   if(applied){
     assert.equal(e.ru,expectedFourth[slot]);
-    assert.equal(schema.schemaText(hash,'ru-RU',slot,original),e.ru);
+    assert.equal(schema.schemaText(hash,'ru-RU',slot,original),revised(slot,original,e.ru));
     for(const lang of ['en','de'])assert.equal(schema.schemaText(hash,lang,slot,original),original);
     assert.equal(schema.schemaText('unknown','ru',slot,original),original);
     assert.equal(schema.schemaText(null,'ru',slot,original),original);
@@ -974,9 +976,11 @@ let fifthReplay=0,fifthBindings=0;
 for(const pairs of [previousPairs,currentPairs])for(const row of pairs.values())for(const {schemaHash:hash} of row.locations){
   const {slot,original}=row,prior=historicalStage50.stage50FourthSchemaText(hash,'ru',slot,original);
   const e=fifth[slot],apply=!!e&&e.original===original&&e.before===prior;
-  assert.equal(schema.schemaText(hash,'ru',slot,original),apply?expectedFifth[slot]:prior,slot);
+  const expected=apply?expectedFifth[slot]:prior;
+  assert.equal(historicalStage50.schemaText(hash,'ru',slot,original),expected,slot);
+  assert.equal(schema.schemaText(hash,'ru',slot,original),revised(slot,original,expected),slot);
   if(apply){
-    assert.equal(schema.schemaText(hash,'ru-RU',slot,original),expectedFifth[slot]);
+    assert.equal(schema.schemaText(hash,'ru-RU',slot,original),revised(slot,original,expectedFifth[slot]));
     for(const lang of ['en','de'])assert.equal(schema.schemaText(hash,lang,slot,original),original);
     for(const bad of ['unknown',null])assert.equal(schema.schemaText(bad,'ru',slot,original),original);
     assert.equal(schema.schemaText(hash,'ru',slot,original+' changed'),original+' changed');
@@ -1145,3 +1149,70 @@ for(const pin of [...historicalPins,...inputs.pins]){
 }
 assert.equal(domainProfiles,8);assert.equal(domainNegatives,32);assert.equal(domainSSR,64);
 console.log('PASS UI-50-06: '+domainProfiles+' real shared-permission profiles, '+domainNegatives+' changed-tree fallbacks, '+domainSSR+' actual Sidebar SSR language/visibility combinations, raw routes and locked/active retained.');
+
+// Stage52 recipient terminology: actual list and form consumers, exact raw routes,
+// known/unknown schemas and EN fallback. No mutations, permission changes or server.
+const recipientCases=[
+  ['x:Account/User','почтовый ящик','Пользовательские почтовые ящики','Почтовые ящики','x:UserAccount','User'],
+  ['x:Account/Group','общий ящик','Общие почтовые ящики','Общие ящики','x:GroupAccount','Group'],
+  ['x:Account/Resource','ресурс','Почтовые ящики ресурсов','Ресурсы','x:ResourceAccount','Resource'],
+  ['x:MailingList','группу рассылки','Группы рассылки','Группы рассылки','x:MailingList',null],
+];
+const {FormSections:RecipientSections}=component('src/components/forms/FormSections.tsx',{
+  '@/components/forms/VariantSelect':{VariantSelect},'@/i18n/schemaFormContext':mod('src/i18n/schemaFormContext.ts'),
+  '@/components/forms/FieldRow':{FieldRow:({formKey,formField})=>h('span',null,display('form/'+formKey+'/field/'+formField.name,formField.label))},
+});
+let recipientForms=0,variantCases=0;
+for(const pin of [...historicalPins,...inputs.pins]){
+  const baseline=JSON.stringify(pin.data);
+  formSchema=pin.data;
+  for(const hash of [pin.schemaHash,'unknown'])for(const language of ['ru','en','ru']){
+    activeHash=hash;await app.changeLanguage(language);
+    const local=hash===pin.schemaHash&&language==='ru';
+    useSchemaStore.getState().setSchema(pin.data,hash);
+    useSchemaStore.getState().setDisplayLanguage(language);
+    const variantList=pin.data.schemas['x:Account'].variants;
+    const parent=pin.data.forms['x:Account'];
+    for(const [name,noun,title,nav,formKey,variant] of recipientCases){
+      if(!pin.data.lists[name])continue;
+      resolved=resolvedView(pin.data,name);
+      const original=resolved.list.singularName;
+      const create=language==='en'?'Create '+original:local?'Создать '+noun:'Создать';
+      const data={name:'raw-name',description:'RAW_NAME',...(variant?{'@type':variant}:{}),...(resolved.list.labelProperty?{[resolved.list.labelProperty]:'RAW_NAME'}:{})};
+      const before=JSON.stringify(data);
+      formModel={schema:pin.data,resolved,mode:'create',isSingleton:false,state:{data,original:{},fieldErrors:{},variant},parentForm:variant?parent:null,variantForm:pin.data.forms[formKey],sections:[],guard:{},save:fatal,remove:fatal,canUpdate:true,canDestroy:true};
+      allowCreate=true;clicks.length=0;
+      const html=render(DynamicList,{viewName:name});
+      assert.ok(html.includes(create),name+' '+create);
+      assert.ok(html.includes(local?title:resolved.list.title),name+' title '+title);
+      clicks.find(p=>JSON.stringify(p.children)?.includes(create)).onClick();
+      assert.equal(navigations.at(-1),'/Management/'+name+'/new');
+      allowCreate=false;
+      assert.ok(!render(DynamicList,{viewName:name}).includes(create),'create permission bypass');
+      allowCreate=true;
+      assert.ok(render(DynamicForm,{viewName:name,objectId:null}).includes('>'+create+'</h1>'),name+' create title');
+      formModel.mode='edit';
+      const edit=(language==='en'?'Edit '+original:local?'Изменить '+noun:'Изменить')+(resolved.list.labelProperty?': RAW_NAME':'');
+      assert.ok(render(DynamicForm,{viewName:name,objectId:'raw-id'}).includes('>'+edit+'</h1>'),name+' edit title');
+      assert.equal(JSON.stringify(data),before);
+      assert.ok(useSchemaStore.getState().searchIndex.some(r=>r.text===(local?nav:display('nav/link/Management/'+name,({User:'Accounts',Group:'Groups',Resource:'Resources'})[variant]??'Mailing Lists'))));
+      if(variant){
+        const variantLabel=({User:'Почтовый ящик',Group:'Общий ящик',Resource:'Ресурс'})[variant];
+        const form=pin.data.forms[formKey];
+        const sectionTitle=({User:'Пользовательский почтовый ящик',Group:'Общий почтовый ящик',Resource:'Ресурс'})[variant];
+        const variantHtml=render(RecipientSections,{sections:[{key:'section-0',title:parent.sections[0].title,fields:[{formField:{name:'@type',label:'Account type'}}]},{key:'section-1',title:form.sections[0].title,fields:[{formField:{name:'aliases',label:'Email Aliases'},field:{}}]}],formKey:'x:Account',variantFormKey:formKey,parentSectionCount:1,data,errors:{},readOnly:false,onFieldChange:fatal,variant:{variants:variantList,value:variant,onChange:fatal}});
+        assert.ok(variantHtml.includes(local?'Тип учётной записи':'Account type'),variantHtml);
+        assert.ok(variantHtml.includes(local?variantLabel:variantList.find(v=>v.name===variant).label),variantHtml);
+        assert.ok(variantHtml.includes(local?sectionTitle:form.sections[0].title),variantHtml);
+        assert.ok(variantHtml.includes(local?'Дополнительные адреса':'Email Aliases'),variantHtml);
+        assert.ok(variantHtml.includes('aria-checked="true"'),variantHtml);
+        variantCases++;
+      }
+      recipientForms++;
+    }
+  }
+  assert.equal(JSON.stringify(pin.data),baseline);
+}
+assert.equal(recipientForms,84);
+assert.equal(variantCases,60);
+console.log('PASS Stage52: '+recipientForms+' list/create/edit cases; '+variantCases+' variant/section/field cases, original routes and fixture raw values, EN and unknown fallback; permission gate preserved.');

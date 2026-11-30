@@ -18,6 +18,7 @@ on:
       - 'scripts/check-webuiRu-stage51b.mjs'
       - 'scripts/lib/webuiRu-stage50-effective.mjs'
       - 'scripts/data/webuiRu-stage50-*'
+      - 'scripts/data/webuiRu-stage52-*'
       - 'vite.config.ts'
       - 'scripts/generate-locale-candidates.mjs'
       - 'scripts/check-locale-candidates.mjs'

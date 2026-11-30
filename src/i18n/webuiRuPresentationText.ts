@@ -102,6 +102,16 @@ export function webuiRuPresentationLabel(slot: string, original: string): string
 
 type ActionForm = { original: string; display: string; action: string };
 const actionForms: Readonly<Record<string, ActionForm>> = {
+  "list/x:Account/User/singular": {
+    "original": "user",
+    "display": "почтовый ящик",
+    "action": "почтовый ящик"
+  },
+  "list/x:Account/Group/singular": {
+    "original": "group",
+    "display": "общий ящик",
+    "action": "общий ящик"
+  },
   "list/x:NetworkListener/singular": {
     "original": "listener",
     "display": "прослушиватель",
