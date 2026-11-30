@@ -772,7 +772,113 @@ const dashboardPeriodDelta = [
     "reason": "Isolated DOM regression using actual Radix components, RU/EN, locked Vite and externally supplied browser tooling; no server or package."
   }
 ];
+// Stage53, including the last Stage52 menu change: exact source delta.
+const stage53Delta = [
+  {
+    "path": "src/components/layout/webuiRuNavPresentation.ts",
+    "beforeBlob": "215089317a483abe39c8a8cf7974b7e0d8c42faa",
+    "afterBlob": "de11a0937d9c056fb062ff7bc34bc7439aeb9a28",
+    "before": "77e123247e168ab2d3634fe817826c1211b383cae0119c4441644d21a602f478",
+    "after": "50b70ae5963bf57b01a5229a24e45eae31682b38de8c79da91015591a9cbea13",
+    "reason": "Exact Account sender grouping and Sieve root presentation; preserve raw layout/ACL/routes/search."
+  },
+  {
+    "path": "src/i18n/webuiRuPresentationText.ts",
+    "beforeBlob": "494f35c428251ef6839cd05d24f0b53c1e7a9359",
+    "afterBlob": "afa1e952eb7202199d93459f75c9fe3f1471d1d3",
+    "before": "13f41975bdf7b7930713a0a260a250bb6d6549300931f4ea4ed3e66eba41967e",
+    "after": "2bb8056e3c2af06621e8fbf0212d15eabdd50053958859eb6cbe1c75050babab",
+    "reason": "Four display-only menu labels, known schema and exact original guards."
+  },
+  {
+    "path": "src/i18n/webuiRuSchemaText.ts",
+    "beforeBlob": "ce20cd61988fbe2e718b2e517613073d60ceb802",
+    "afterBlob": "e89c3ec804f5c922068567ef180d88c3a88f2a45",
+    "before": "7a072bf5df678faf6d61eac37b1f7a78ea23c322b9df85f35cf66f3bbba0f3ed",
+    "after": "05f2e603cb957060ed0a69f0efa13f4c1d61a484ad40180973b89ec245071e7d",
+    "reason": "Exact 1.2.2 edition delta and removed-pair guards; retain all historical runtime semantics."
+  },
+  {
+    "path": "src/i18n/schema/webuiRu-1.2.2.json",
+    "beforeBlob": null,
+    "afterBlob": "d3a45d0e4e58f64c1d20826dc04b0f3ab891e256",
+    "before": null,
+    "after": "e138116bf018407a6dc88fed64912b33dd3eb1f78ca5b6be71447cc1fdcf3c34",
+    "reason": "Reviewed exact 175 source pair translations including three technical placeholders; two new schema hashes."
+  },
+  {
+    "path": "scripts/lib/webuiRu-stage50-effective.mjs",
+    "beforeBlob": "d98fe61171542e95050bc1447a7d50a0824f7985",
+    "afterBlob": "e44ac07bfa05ba39080fc8186eea1369db17c01d",
+    "before": "f3c4c2398438e58cfefa9cefcd6695c79f23f9c4c9c27e76453077f317823253",
+    "after": "52294f2e92d186b0cf7dcd499d19ac8e308fdfa88ef3503c5b152de358a5f951",
+    "reason": "Offline resolver loader supplies new version catalogue while historical oracle stays immutable."
+  },
+  {
+    "path": "scripts/check-webuiRu-stage49-components.mjs",
+    "beforeBlob": "89ce2cc2facc711ff64046e69b094758b7788292",
+    "afterBlob": "3ac76b3fc1cd5160d617785d560e7672eb2134ea",
+    "before": "86edef3d2a2c282c9a5e383934ff283c8d760c765e06608686e11f7334217c30",
+    "after": "f38acfb3246b5fcae798bbb4a93d2511c4b0eb6290da7a596de1a045e7cda99e",
+    "reason": "Preserve prior assertions; actual Sidebar sender/Sieve root regressions on six pinned schemas."
+  },
+  {
+    "path": "scripts/lib/webuiRu-stage53-pins.mjs",
+    "beforeBlob": null,
+    "afterBlob": "d9029a5cbda46f26d3ffa8a0758cbdf0a95587e8",
+    "before": null,
+    "after": "e1c0e6bebba061e666cfbac73713d7929e14af4ead174f6d6fcce06d0440f95c",
+    "reason": "Exact gzip/blob/hash/duplicate-key validation for new source schemas."
+  },
+  {
+    "path": "scripts/data/webuiRu-stage53-schema-manifest.json",
+    "beforeBlob": null,
+    "afterBlob": "56e650d570566e2bb877a93c67673ec0ddd823e4",
+    "before": null,
+    "after": "186c05a31d13925ee7c4b62e8bdf8146ca4961fab2e13dfad7a5102d25866bb3",
+    "reason": "Source provenance for both 1.2.2 schema fixtures."
+  },
+  {
+    "path": "scripts/data/webuiRu-stage53-schema-ee.b64",
+    "beforeBlob": null,
+    "afterBlob": "3d379bf39ec518cf9ce73efb09d0fa09aee69e16",
+    "before": null,
+    "after": "6afc8afc822686d02469150b0c13ed60662f8c105a6227cd1cff7f5d4e387c85",
+    "reason": "Offline byte-exact EE schema pin."
+  },
+  {
+    "path": "scripts/data/webuiRu-stage53-schema-oss.b64",
+    "beforeBlob": null,
+    "afterBlob": "2bcb2cf250f48392dc69c61eee5b20b4ab903fca",
+    "before": null,
+    "after": "2e779582fdf68304d1b4a74e7a88a59b071a41f7cd5724535e3e315efe707562",
+    "reason": "Offline byte-exact OSS schema pin."
+  },
+  {
+    "path": "scripts/check-webuiRu-stage53.mjs",
+    "beforeBlob": null,
+    "afterBlob": "124fb7ded6f254fe431fcc7d61727007d4977698",
+    "before": null,
+    "after": "68b4424d541109f530f8ae75459d94c9f95dbe701a157488247f4e8428638c93",
+    "reason": "New schema delta, exact old-pair replay, grammar, safety and renderer graph checks."
+  },
+  {
+    "path": ".github/workflows/webui-ru-coverage.yml",
+    "beforeBlob": "46eb18d439b6379f64a286679a6f8601bbfd0d66",
+    "afterBlob": "4f0b3e6a6d691067d03e69c8e7db184dd46b0b41",
+    "before": "0588fe637825e30b97436b0999e6b9d06f4cfc957c47d1e2e73866ccfe03f073",
+    "after": "35cfb66aa6716c62b53691e5dfe3ef3e1b03ec94dde4d8ef44bb1917b7fba9a1",
+    "reason": "Offline 1.2.2 test and deterministic report only; no package workflow change."
+  }
+];
+function undoStage53Digest(file,current) {
+  const entry=stage53Delta.find(e=>e.path===file);
+  if(!entry) return current;
+  assert.equal(current,entry.after,'Unreviewed Stage53 file drift: '+file);
+  return entry.before;
+}
 function undoDashboardPeriodDigest(file,current) {
+  current=undoStage53Digest(file,current);
   const entry=dashboardPeriodDelta.find(e=>e.path===file);
   if(!entry) return current;
   assert.equal(current,entry.after,'Unreviewed UI-52-02 file drift: '+file);
@@ -865,6 +971,11 @@ export function loadWebuiRuStage49Review(root) {
 export function historicalSourceFor49(root, actual) {
   const packet = loadWebuiRuStage49Review(root);
   const historical = { ...actual };
+  for(const entry of stage53Delta.filter(e=>e.path.startsWith('src/') && /\.tsx?$/.test(e.path))){
+    assert.equal(historical[entry.path],entry.afterBlob,'Unreviewed Stage53 source drift: '+entry.path);
+    if(entry.beforeBlob===null)delete historical[entry.path];
+    else historical[entry.path]=entry.beforeBlob;
+  }
   for(const entry of dashboardPeriodDelta.filter(e=>e.path.startsWith('src/') && /\.tsx?$/.test(e.path))){
     assert.equal(historical[entry.path],entry.afterBlob,'Unreviewed UI-52-02 source drift: '+entry.path);
     historical[entry.path]=entry.beforeBlob;
@@ -931,9 +1042,13 @@ export function historicalDigestFor49(root, file, current) {
 }
 export function verifyWebuiRuStage49Files(root) {
   const packet = loadWebuiRuStage49Review(root);
+  for(const entry of stage53Delta){
+    assert.ok(entry.reason);
+    assert.equal(digest(fs.readFileSync(path.join(root,entry.path))),entry.after,'Unreviewed Stage53 file drift: '+entry.path);
+  }
   for(const entry of dashboardPeriodDelta){
     assert.ok(entry.reason);
-    assert.equal(digest(fs.readFileSync(path.join(root,entry.path))),entry.after,'Unreviewed UI-52-02 file drift: '+entry.path);
+    assert.equal(undoStage53Digest(entry.path,digest(fs.readFileSync(path.join(root,entry.path)))),entry.after,'Unreviewed UI-52-02 file drift: '+entry.path);
   }
   for(const entry of bulkAccountDelta){
     assert.ok(entry.reason);

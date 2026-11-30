@@ -4,6 +4,7 @@
 type Label = { original: string; ru: string };
 
 const sieveNav: Readonly<Record<string, Label>> = {
+  "webuiRu.sieveNav.root": { "original": "Sieve", "ru": "Скрипты Sieve" },
   "webuiRu.sieveNav.interpreters": {
     "original": "Interpreters",
     "ru": "Интерпретаторы"
@@ -74,6 +75,12 @@ const ipNav: Readonly<Record<string, Label>> = {
   "webuiRu.ipNav.blocked": { "original": "Blocked", "ru": "Заблокированные" }
 };
 
+const senderNav: Readonly<Record<string, Label>> = {
+  "webuiRu.senderNav.senders": { "original": "Senders", "ru": "Отправители" },
+  "webuiRu.senderNav.safe": { "original": "Safe", "ru": "Доверенные" },
+  "webuiRu.senderNav.blocked": { "original": "Blocked", "ru": "Заблокированные" }
+};
+
 const pendingKey: Readonly<Record<string, Label>> = {
   "webuiRu.pendingKey.editTitle": {
     "original": "pending key change",
@@ -97,7 +104,7 @@ const pendingKey: Readonly<Record<string, Label>> = {
   }
 };
 
-const labels: Readonly<Record<string, Label>> = { ...sieveNav, ...encryptionNav, ...domainNav, ...ipNav, ...pendingKey };
+const labels: Readonly<Record<string, Label>> = { ...sieveNav, ...encryptionNav, ...domainNav, ...ipNav, ...senderNav, ...pendingKey };
 
 // Only the caller can authorize translation for a known schema and RU.
 export function webuiRuPresentationLabel(slot: string, original: string): string | undefined {

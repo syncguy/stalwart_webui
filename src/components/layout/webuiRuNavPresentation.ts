@@ -38,7 +38,7 @@ function sievePresentation(layout: Layout, nodes: NavNode[], hash: string | null
     { kind: 'container', name: 'Interpreters', displaySlot: 'webuiRu.sieveNav.interpreters', children: children.slice(0, 2) },
     { kind: 'container', name: 'Scripts', displaySlot: 'webuiRu.sieveNav.scripts', children: children.slice(2) },
   ];
-  return nodes.map((node, i) => i === index ? { ...original, children: groups } : node);
+  return nodes.map((node, i) => i === index ? { ...original, displaySlot: 'webuiRu.sieveNav.root', children: groups } : node);
 }
 
 
@@ -176,8 +176,47 @@ function securityIpPresentation(layout: Layout, nodes: NavNode[]): NavNode[] {
   return nodes.map((node, i) => i === index ? { ...original, children: [settings, group] } : node);
 }
 
+// UI-52-05: only group the two existing account sender lists, not their permissions,
+// routes, search index, or list/card captions. The surrounding layout is guarded.
+const expectedAccountFilters = [
+  ['Mail Rules', 'x:MailRule'],
+  ['Blocked Senders', 'x:BlockedSender'],
+  ['Safe Senders', 'x:SafeSender'],
+  ['Vacation Response', 'VacationResponse'],
+  ['Sieve Scripts', 'SieveScript'],
+] as const;
+
+function accountSenderPresentation(layout: Layout, nodes: NavNode[]): NavNode[] {
+  const matches = layout.items.filter(item => 'container' in item && item.container.name === 'Filters & Auto-Replies');
+  if (matches.length !== 1 || !('container' in matches[0])) return nodes;
+  const raw = matches[0];
+  const { container } = raw;
+  if (Object.keys(raw).length !== 1 || Object.keys(container).length !== 3 ||
+      container.icon !== 'list-checks' || container.items.length !== expectedAccountFilters.length ||
+      !container.items.every((item, i) => item.type === 'link' && Object.keys(item).length === 3 &&
+        item.name === expectedAccountFilters[i][0] && item.viewName === expectedAccountFilters[i][1])) return nodes;
+  const slot = 'nav/container/Account/Filters & Auto-Replies';
+  const index = nodes.findIndex(n => n.kind === 'container' && n.displaySlot === slot);
+  if (index < 0 || nodes.filter(n => n.displaySlot === slot).length !== 1) return nodes;
+  const original = nodes[index];
+  if (original.kind !== 'container' || original.children.length !== expectedAccountFilters.length ||
+      !original.children.every((n, i) => n.kind === 'link' && n.name === expectedAccountFilters[i][0] &&
+        n.viewName === expectedAccountFilters[i][1] && n.displaySlot === 'nav/link/Account/' + expectedAccountFilters[i][1])) return nodes;
+  const [rules, blocked, trusted, vacation, scripts] = original.children;
+  const senders: NavNode = {
+    kind: 'container', name: 'Senders', displaySlot: 'webuiRu.senderNav.senders',
+    children: [
+      { ...trusted, name: 'Safe', displaySlot: 'webuiRu.senderNav.safe' },
+      { ...blocked, name: 'Blocked', displaySlot: 'webuiRu.senderNav.blocked' },
+    ],
+  };
+  return nodes.map((n, i) => i === index ? { ...original, children: [rules, senders, vacation, scripts] } : n);
+}
+
 /** Re-review independent exact-tree guards on new upstream menu/schema versions. */
 export function webuiRuNavPresentation(layout: Layout, nodes: NavNode[], hash: string | null): NavNode[] {
-  if (layout.name !== 'Settings' || !canTranslateSchema(hash, 'ru')) return nodes;
+  if (!canTranslateSchema(hash, 'ru')) return nodes;
+  if (layout.name === 'Account') return accountSenderPresentation(layout, nodes);
+  if (layout.name !== 'Settings') return nodes;
   return securityIpPresentation(layout, spamDomainPresentation(layout, encryptionPresentation(layout, sievePresentation(layout, nodes, hash))));
 }

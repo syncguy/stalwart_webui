@@ -1,0 +1,1449 @@
+{
+  "meta": {
+    "serverVersion": "1.2.2",
+    "baseHashes": {
+      "oLqEFcJg7RaPAj9d1ZE1xTSXbBw2j9hxPXMmvoLUPyw": "kwT7MmoeiBb3I_igtxtQv6B4rBeqrYXNI0Eb40_edhM",
+      "EcVM8mQ6kU75IP847jlrU1pKJ9pjMOocOTjbemNR9J4": "kiBiqUjzs0G3zSbKMveWLbKSQUowtKIsSnk0JuGI0dI"
+    }
+  },
+  "entries": {
+    "enum/BackupTargetType/Disabled/label": {
+      "original": "Disabled",
+      "ru": "Отключено",
+      "hashes": [
+        "EcVM8mQ6kU75IP847jlrU1pKJ9pjMOocOTjbemNR9J4",
+        "oLqEFcJg7RaPAj9d1ZE1xTSXbBw2j9hxPXMmvoLUPyw"
+      ]
+    },
+    "enum/BackupTargetType/FileSystem/label": {
+      "original": "Directory",
+      "ru": "Каталог",
+      "hashes": [
+        "EcVM8mQ6kU75IP847jlrU1pKJ9pjMOocOTjbemNR9J4",
+        "oLqEFcJg7RaPAj9d1ZE1xTSXbBw2j9hxPXMmvoLUPyw"
+      ]
+    },
+    "enum/BackupTargetType/S3/label": {
+      "original": "S3-compatible storage",
+      "ru": "S3-совместимое хранилище",
+      "hashes": [
+        "EcVM8mQ6kU75IP847jlrU1pKJ9pjMOocOTjbemNR9J4",
+        "oLqEFcJg7RaPAj9d1ZE1xTSXbBw2j9hxPXMmvoLUPyw"
+      ]
+    },
+    "enum/BackupVerifyMode/full/label": {
+      "original": "Read every file back and check its contents",
+      "ru": "Прочитать каждый файл и проверить его содержимое",
+      "hashes": [
+        "EcVM8mQ6kU75IP847jlrU1pKJ9pjMOocOTjbemNR9J4",
+        "oLqEFcJg7RaPAj9d1ZE1xTSXbBw2j9hxPXMmvoLUPyw"
+      ]
+    },
+    "enum/BackupVerifyMode/none/label": {
+      "original": "Do not verify",
+      "ru": "Не проверять",
+      "hashes": [
+        "EcVM8mQ6kU75IP847jlrU1pKJ9pjMOocOTjbemNR9J4",
+        "oLqEFcJg7RaPAj9d1ZE1xTSXbBw2j9hxPXMmvoLUPyw"
+      ]
+    },
+    "enum/BackupVerifyMode/size/label": {
+      "original": "Check that every file was written with the expected size",
+      "ru": "Проверить соответствие размера каждого записанного файла ожидаемому",
+      "hashes": [
+        "EcVM8mQ6kU75IP847jlrU1pKJ9pjMOocOTjbemNR9J4",
+        "oLqEFcJg7RaPAj9d1ZE1xTSXbBw2j9hxPXMmvoLUPyw"
+      ]
+    },
+    "enum/BlobStoreType/Mirrored/label": {
+      "original": "Mirrored Blob Store",
+      "ru": "Зеркальное хранилище BLOB-объектов",
+      "hashes": [
+        "oLqEFcJg7RaPAj9d1ZE1xTSXbBw2j9hxPXMmvoLUPyw"
+      ]
+    },
+    "enum/EventType/auth.unavailable/explanation": {
+      "original": "The directory or identity provider needed to verify the credentials could not be reached or answered with an error; the client is told to retry later and the attempt is not counted as a failed login.",
+      "ru": "Не удалось связаться с каталогом или поставщиком удостоверений, необходимым для проверки учётных данных, либо он вернул ошибку; клиенту предлагается повторить попытку позднее, и она не учитывается как неудачный вход.",
+      "hashes": [
+        "EcVM8mQ6kU75IP847jlrU1pKJ9pjMOocOTjbemNR9J4",
+        "oLqEFcJg7RaPAj9d1ZE1xTSXbBw2j9hxPXMmvoLUPyw"
+      ]
+    },
+    "enum/EventType/auth.unavailable/label": {
+      "original": "Authentication backend unavailable",
+      "ru": "Система аутентификации недоступна",
+      "hashes": [
+        "EcVM8mQ6kU75IP847jlrU1pKJ9pjMOocOTjbemNR9J4",
+        "oLqEFcJg7RaPAj9d1ZE1xTSXbBw2j9hxPXMmvoLUPyw"
+      ]
+    },
+    "enum/EventType/imap.compress/explanation": {
+      "original": "Client enabled DEFLATE compression",
+      "ru": "Клиент включил сжатие DEFLATE",
+      "hashes": [
+        "EcVM8mQ6kU75IP847jlrU1pKJ9pjMOocOTjbemNR9J4",
+        "oLqEFcJg7RaPAj9d1ZE1xTSXbBw2j9hxPXMmvoLUPyw"
+      ]
+    },
+    "enum/EventType/imap.compress/label": {
+      "original": "IMAP COMPRESS command",
+      "ru": "Команда IMAP COMPRESS",
+      "hashes": [
+        "EcVM8mQ6kU75IP847jlrU1pKJ9pjMOocOTjbemNR9J4",
+        "oLqEFcJg7RaPAj9d1ZE1xTSXbBw2j9hxPXMmvoLUPyw"
+      ]
+    },
+    "enum/EventType/store.blob-mirror-down/explanation": {
+      "original": "One side of the mirrored blob store reached the failure threshold and is skipped for the configured down duration; writes go to the other side and are recorded for repair. Check the health of the store named in the event.",
+      "ru": "Одно из хранилищ зеркальной пары достигло порога ошибок и исключено на заданное время; запись выполняется в другое хранилище, а операции регистрируются для восстановления зеркала. Проверьте состояние указанного в событии хранилища.",
+      "hashes": [
+        "oLqEFcJg7RaPAj9d1ZE1xTSXbBw2j9hxPXMmvoLUPyw"
+      ]
+    },
+    "enum/EventType/store.blob-mirror-down/label": {
+      "original": "Mirrored blob store side down",
+      "ru": "Одно из хранилищ зеркальной пары недоступно",
+      "hashes": [
+        "oLqEFcJg7RaPAj9d1ZE1xTSXbBw2j9hxPXMmvoLUPyw"
+      ]
+    },
+    "enum/EventType/store.blob-mirror-lost/explanation": {
+      "original": "A blob still referenced by the data store was found on neither side of the mirrored blob store during repair; restore it from a backup.",
+      "ru": "При восстановлении зеркала BLOB, на который всё ещё ссылается хранилище данных, не найден ни в одном хранилище зеркальной пары; восстановите его из резервной копии.",
+      "hashes": [
+        "oLqEFcJg7RaPAj9d1ZE1xTSXbBw2j9hxPXMmvoLUPyw"
+      ]
+    },
+    "enum/EventType/store.blob-mirror-lost/label": {
+      "original": "Blob missing from both mirror sides",
+      "ru": "BLOB отсутствует в обоих зеркальных хранилищах",
+      "hashes": [
+        "oLqEFcJg7RaPAj9d1ZE1xTSXbBw2j9hxPXMmvoLUPyw"
+      ]
+    },
+    "enum/EventType/store.blob-mirror-repair/explanation": {
+      "original": "A repair batch copied blobs to, or removed blobs from, the side of the mirrored blob store that missed them.",
+      "ru": "Пакет операций восстановления скопировал или удалил BLOB в хранилище зеркальной пары, пропустившем соответствующие операции.",
+      "hashes": [
+        "oLqEFcJg7RaPAj9d1ZE1xTSXbBw2j9hxPXMmvoLUPyw"
+      ]
+    },
+    "enum/EventType/store.blob-mirror-repair/label": {
+      "original": "Mirrored blob store repaired",
+      "ru": "Зеркальное хранилище восстановлено",
+      "hashes": [
+        "oLqEFcJg7RaPAj9d1ZE1xTSXbBw2j9hxPXMmvoLUPyw"
+      ]
+    },
+    "enum/EventType/store.blob-mirror-timeout/explanation": {
+      "original": "A read, write or delete on one side of the mirrored blob store did not complete within the configured timeout; the operation was served by or recorded for the other side.",
+      "ru": "Чтение, запись или удаление в одном из хранилищ зеркальной пары не завершено за заданное время ожидания; операция выполнена другим хранилищем или зарегистрирована для последующего восстановления.",
+      "hashes": [
+        "oLqEFcJg7RaPAj9d1ZE1xTSXbBw2j9hxPXMmvoLUPyw"
+      ]
+    },
+    "enum/EventType/store.blob-mirror-timeout/label": {
+      "original": "Mirrored blob store side timed out",
+      "ru": "Превышено время ожидания хранилища зеркальной пары",
+      "hashes": [
+        "oLqEFcJg7RaPAj9d1ZE1xTSXbBw2j9hxPXMmvoLUPyw"
+      ]
+    },
+    "enum/EventType/store.blob-mirror-up/explanation": {
+      "original": "A side of the mirrored blob store that was down answered successfully again; blobs it missed are copied to it by the next repair run.",
+      "ru": "Ранее недоступное хранилище зеркальной пары снова успешно ответило; пропущенные BLOB будут скопированы при следующем восстановлении зеркала.",
+      "hashes": [
+        "oLqEFcJg7RaPAj9d1ZE1xTSXbBw2j9hxPXMmvoLUPyw"
+      ]
+    },
+    "enum/EventType/store.blob-mirror-up/label": {
+      "original": "Mirrored blob store side recovered",
+      "ru": "Доступность хранилища зеркальной пары восстановлена",
+      "hashes": [
+        "oLqEFcJg7RaPAj9d1ZE1xTSXbBw2j9hxPXMmvoLUPyw"
+      ]
+    },
+    "enum/EventType/store.data-store-backed-up/explanation": {
+      "original": "A data store backup finished and, when verification is enabled, passed its integrity check. The server never deletes old backups, so check the destination has enough free space for the next one.",
+      "ru": "Резервное копирование хранилища данных завершено; если проверка включена, проверка целостности пройдена. Сервер никогда не удаляет старые резервные копии, поэтому убедитесь, что места для следующей копии достаточно.",
+      "hashes": [
+        "EcVM8mQ6kU75IP847jlrU1pKJ9pjMOocOTjbemNR9J4",
+        "oLqEFcJg7RaPAj9d1ZE1xTSXbBw2j9hxPXMmvoLUPyw"
+      ]
+    },
+    "enum/EventType/store.data-store-backed-up/label": {
+      "original": "Data store backup completed",
+      "ru": "Резервное копирование хранилища данных завершено",
+      "hashes": [
+        "EcVM8mQ6kU75IP847jlrU1pKJ9pjMOocOTjbemNR9J4",
+        "oLqEFcJg7RaPAj9d1ZE1xTSXbBw2j9hxPXMmvoLUPyw"
+      ]
+    },
+    "enum/Key/subject/label": {
+      "original": "Subject",
+      "ru": "Тема",
+      "hashes": [
+        "EcVM8mQ6kU75IP847jlrU1pKJ9pjMOocOTjbemNR9J4",
+        "oLqEFcJg7RaPAj9d1ZE1xTSXbBw2j9hxPXMmvoLUPyw"
+      ]
+    },
+    "enum/MetricType/store.blob-mirror-down/label": {
+      "original": "Mirrored blob store side down",
+      "ru": "Одно из хранилищ зеркальной пары недоступно",
+      "hashes": [
+        "oLqEFcJg7RaPAj9d1ZE1xTSXbBw2j9hxPXMmvoLUPyw"
+      ]
+    },
+    "enum/MetricType/store.blob-mirror-lost/label": {
+      "original": "Blob missing from both mirror sides",
+      "ru": "BLOB отсутствует в обоих зеркальных хранилищах",
+      "hashes": [
+        "oLqEFcJg7RaPAj9d1ZE1xTSXbBw2j9hxPXMmvoLUPyw"
+      ]
+    },
+    "enum/MetricType/store.blob-mirror-timeout/label": {
+      "original": "Mirrored blob store side timed out",
+      "ru": "Превышено время ожидания хранилища зеркальной пары",
+      "hashes": [
+        "oLqEFcJg7RaPAj9d1ZE1xTSXbBw2j9hxPXMmvoLUPyw"
+      ]
+    },
+    "enum/MtaRelayAuthType/Basic/label": {
+      "original": "Username and password",
+      "ru": "Имя пользователя и пароль",
+      "hashes": [
+        "EcVM8mQ6kU75IP847jlrU1pKJ9pjMOocOTjbemNR9J4",
+        "oLqEFcJg7RaPAj9d1ZE1xTSXbBw2j9hxPXMmvoLUPyw"
+      ]
+    },
+    "enum/MtaRelayAuthType/None/label": {
+      "original": "No authentication",
+      "ru": "Без аутентификации",
+      "hashes": [
+        "EcVM8mQ6kU75IP847jlrU1pKJ9pjMOocOTjbemNR9J4",
+        "oLqEFcJg7RaPAj9d1ZE1xTSXbBw2j9hxPXMmvoLUPyw"
+      ]
+    },
+    "enum/MtaRelayAuthType/OAuthClient/label": {
+      "original": "OAuth 2.0 token endpoint",
+      "ru": "Конечная точка выдачи токенов OAuth 2.0",
+      "hashes": [
+        "EcVM8mQ6kU75IP847jlrU1pKJ9pjMOocOTjbemNR9J4",
+        "oLqEFcJg7RaPAj9d1ZE1xTSXbBw2j9hxPXMmvoLUPyw"
+      ]
+    },
+    "enum/MtaRelayAuthType/OAuthToken/label": {
+      "original": "OAuth 2.0 access token",
+      "ru": "Токен доступа OAuth 2.0",
+      "hashes": [
+        "EcVM8mQ6kU75IP847jlrU1pKJ9pjMOocOTjbemNR9J4",
+        "oLqEFcJg7RaPAj9d1ZE1xTSXbBw2j9hxPXMmvoLUPyw"
+      ]
+    },
+    "enum/TaskStoreMaintenanceType/backup/label": {
+      "original": "Back up the data store",
+      "ru": "Создать резервную копию хранилища данных",
+      "hashes": [
+        "EcVM8mQ6kU75IP847jlrU1pKJ9pjMOocOTjbemNR9J4",
+        "oLqEFcJg7RaPAj9d1ZE1xTSXbBw2j9hxPXMmvoLUPyw"
+      ]
+    },
+    "enum/TaskStoreMaintenanceType/repairBlobMirror/label": {
+      "original": "Repair the mirrored blob store",
+      "ru": "Восстановить зеркало хранилища BLOB-объектов",
+      "hashes": [
+        "oLqEFcJg7RaPAj9d1ZE1xTSXbBw2j9hxPXMmvoLUPyw"
+      ]
+    },
+    "enum/TlsClientAuthType/Disabled/label": {
+      "original": "Not requested",
+      "ru": "Не запрашивать",
+      "hashes": [
+        "EcVM8mQ6kU75IP847jlrU1pKJ9pjMOocOTjbemNR9J4",
+        "oLqEFcJg7RaPAj9d1ZE1xTSXbBw2j9hxPXMmvoLUPyw"
+      ]
+    },
+    "enum/TlsClientAuthType/Required/label": {
+      "original": "Required",
+      "ru": "Обязательно",
+      "hashes": [
+        "EcVM8mQ6kU75IP847jlrU1pKJ9pjMOocOTjbemNR9J4",
+        "oLqEFcJg7RaPAj9d1ZE1xTSXbBw2j9hxPXMmvoLUPyw"
+      ]
+    },
+    "enum/TlsClientSettingsType/Custom/label": {
+      "original": "Custom",
+      "ru": "Пользовательские",
+      "hashes": [
+        "EcVM8mQ6kU75IP847jlrU1pKJ9pjMOocOTjbemNR9J4",
+        "oLqEFcJg7RaPAj9d1ZE1xTSXbBw2j9hxPXMmvoLUPyw"
+      ]
+    },
+    "enum/TlsClientSettingsType/Default/label": {
+      "original": "Default trust store, no client certificate",
+      "ru": "Системное хранилище доверенных сертификатов, без клиентского сертификата",
+      "hashes": [
+        "EcVM8mQ6kU75IP847jlrU1pKJ9pjMOocOTjbemNR9J4",
+        "oLqEFcJg7RaPAj9d1ZE1xTSXbBw2j9hxPXMmvoLUPyw"
+      ]
+    },
+    "field/x:AddressBook/defaultDisplayName/description": {
+      "original": "Specifies the display name of the default address book created for a new account; {account} is replaced with the account name",
+      "ru": "Отображаемое имя адресной книги по умолчанию, создаваемой для новой учётной записи; {account} заменяется именем учётной записи",
+      "hashes": [
+        "EcVM8mQ6kU75IP847jlrU1pKJ9pjMOocOTjbemNR9J4",
+        "oLqEFcJg7RaPAj9d1ZE1xTSXbBw2j9hxPXMmvoLUPyw"
+      ]
+    },
+    "field/x:BackupTargetFileSystem/path/description": {
+      "original": "Directory where backups are written; it should be on a different disk from the data store",
+      "ru": "Каталог для записи резервных копий; рекомендуется размещать его на другом диске, чем хранилище данных",
+      "hashes": [
+        "EcVM8mQ6kU75IP847jlrU1pKJ9pjMOocOTjbemNR9J4",
+        "oLqEFcJg7RaPAj9d1ZE1xTSXbBw2j9hxPXMmvoLUPyw"
+      ]
+    },
+    "field/x:Calendar/defaultDisplayName/description": {
+      "original": "Specifies the display name of the default calendar created for a new account; {account} is replaced with the account name",
+      "ru": "Отображаемое имя календаря по умолчанию, создаваемого для новой учётной записи; {account} заменяется именем учётной записи",
+      "hashes": [
+        "EcVM8mQ6kU75IP847jlrU1pKJ9pjMOocOTjbemNR9J4",
+        "oLqEFcJg7RaPAj9d1ZE1xTSXbBw2j9hxPXMmvoLUPyw"
+      ]
+    },
+    "field/x:DataRetention/backupCompression/description": {
+      "original": "Compression applied to backup files",
+      "ru": "Сжатие файлов резервных копий",
+      "hashes": [
+        "EcVM8mQ6kU75IP847jlrU1pKJ9pjMOocOTjbemNR9J4",
+        "oLqEFcJg7RaPAj9d1ZE1xTSXbBw2j9hxPXMmvoLUPyw"
+      ]
+    },
+    "field/x:DataRetention/backupEncryptionKey/description": {
+      "original": "Key used to encrypt backup files. If empty, backups are not encrypted.",
+      "ru": "Ключ для шифрования файлов резервных копий. Если не указан, резервные копии не шифруются.",
+      "hashes": [
+        "EcVM8mQ6kU75IP847jlrU1pKJ9pjMOocOTjbemNR9J4",
+        "oLqEFcJg7RaPAj9d1ZE1xTSXbBw2j9hxPXMmvoLUPyw"
+      ]
+    },
+    "field/x:DataRetention/backupSchedule/description": {
+      "original": "When to back up the data store. Ignored when backups are disabled.",
+      "ru": "Расписание резервного копирования хранилища данных. Не используется, если резервное копирование отключено.",
+      "hashes": [
+        "EcVM8mQ6kU75IP847jlrU1pKJ9pjMOocOTjbemNR9J4",
+        "oLqEFcJg7RaPAj9d1ZE1xTSXbBw2j9hxPXMmvoLUPyw"
+      ]
+    },
+    "field/x:DataRetention/backupTarget/description": {
+      "original": "Where data store backups are written. Backups are supported for RocksDB and SQLite data stores only.",
+      "ru": "Место записи резервных копий хранилища данных. Резервное копирование поддерживается только для хранилищ RocksDB и SQLite.",
+      "hashes": [
+        "EcVM8mQ6kU75IP847jlrU1pKJ9pjMOocOTjbemNR9J4",
+        "oLqEFcJg7RaPAj9d1ZE1xTSXbBw2j9hxPXMmvoLUPyw"
+      ]
+    },
+    "field/x:DataRetention/backupVerify/description": {
+      "original": "How to verify each backup after it is written. For S3 destinations, the backup is first written and verified in a temporary directory next to the data store.",
+      "ru": "Способ проверки каждой резервной копии после записи. При использовании S3 резервная копия сначала записывается и проверяется во временном каталоге рядом с хранилищем данных.",
+      "hashes": [
+        "EcVM8mQ6kU75IP847jlrU1pKJ9pjMOocOTjbemNR9J4",
+        "oLqEFcJg7RaPAj9d1ZE1xTSXbBw2j9hxPXMmvoLUPyw"
+      ]
+    },
+    "field/x:Imap/compressionLevel/description": {
+      "original": "DEFLATE compression level used for server responses on compressed sessions, from 1 (fastest) to 9 (smallest)",
+      "ru": "Уровень сжатия DEFLATE для ответов сервера в сеансах со сжатием: от 1 (максимальная скорость) до 9 (минимальный размер)",
+      "hashes": [
+        "EcVM8mQ6kU75IP847jlrU1pKJ9pjMOocOTjbemNR9J4",
+        "oLqEFcJg7RaPAj9d1ZE1xTSXbBw2j9hxPXMmvoLUPyw"
+      ]
+    },
+    "field/x:Imap/enableCompression/description": {
+      "original": "Whether to offer the COMPRESS=DEFLATE extension (RFC 4978) to authenticated clients. Each compressed session holds about 450 KB of compression state",
+      "ru": "Предлагать ли расширение COMPRESS=DEFLATE (RFC 4978) аутентифицированным клиентам. На состояние сжатия каждого сеанса расходуется около 450 КБ памяти",
+      "hashes": [
+        "EcVM8mQ6kU75IP847jlrU1pKJ9pjMOocOTjbemNR9J4",
+        "oLqEFcJg7RaPAj9d1ZE1xTSXbBw2j9hxPXMmvoLUPyw"
+      ]
+    },
+    "field/x:Jmap/maxSignatureSize/description": {
+      "original": "Maximum size in bytes of the text and HTML signatures of a JMAP Identity",
+      "ru": "Максимальный размер в байтах текстовой и HTML-подписей идентификатора JMAP",
+      "hashes": [
+        "EcVM8mQ6kU75IP847jlrU1pKJ9pjMOocOTjbemNR9J4",
+        "oLqEFcJg7RaPAj9d1ZE1xTSXbBw2j9hxPXMmvoLUPyw"
+      ]
+    },
+    "field/x:LdapDirectory/tlsSettings/description": {
+      "original": "Trusted certificate authorities, revocation lists and client certificate used when TLS is enabled",
+      "ru": "Доверенные центры сертификации, списки отзыва сертификатов и клиентский сертификат, используемые при включённом TLS",
+      "hashes": [
+        "EcVM8mQ6kU75IP847jlrU1pKJ9pjMOocOTjbemNR9J4",
+        "oLqEFcJg7RaPAj9d1ZE1xTSXbBw2j9hxPXMmvoLUPyw"
+      ]
+    },
+    "field/x:MirroredBlobStore/downDuration/description": {
+      "original": "Time a side is skipped after reaching the failure threshold before it is tried again",
+      "ru": "Время, в течение которого хранилище зеркальной пары не используется после достижения порога ошибок, до следующей попытки обращения",
+      "hashes": [
+        "oLqEFcJg7RaPAj9d1ZE1xTSXbBw2j9hxPXMmvoLUPyw"
+      ]
+    },
+    "field/x:MirroredBlobStore/failureThreshold/description": {
+      "original": "Number of consecutive failures after which a side is considered down and skipped",
+      "ru": "Количество последовательных ошибок, после которого хранилище зеркальной пары считается недоступным и временно не используется",
+      "hashes": [
+        "oLqEFcJg7RaPAj9d1ZE1xTSXbBw2j9hxPXMmvoLUPyw"
+      ]
+    },
+    "field/x:MirroredBlobStore/primary/description": {
+      "original": "Store that receives every blob and serves reads while it is healthy",
+      "ru": "Хранилище, в которое записываются все BLOB и из которого выполняется чтение, пока оно доступно",
+      "hashes": [
+        "oLqEFcJg7RaPAj9d1ZE1xTSXbBw2j9hxPXMmvoLUPyw"
+      ]
+    },
+    "field/x:MirroredBlobStore/readTimeout/description": {
+      "original": "Maximum time to wait for one side to return a whole blob before reading from the other side. It covers the full transfer, so set it above the time needed to read the largest blob from the slower store",
+      "ru": "Максимальное время ожидания получения полного BLOB из одного хранилища, прежде чем начнётся чтение из другого. Оно включает всю передачу, поэтому задайте значение больше времени чтения самого крупного BLOB из более медленного хранилища",
+      "hashes": [
+        "oLqEFcJg7RaPAj9d1ZE1xTSXbBw2j9hxPXMmvoLUPyw"
+      ]
+    },
+    "field/x:MirroredBlobStore/repairInterval/description": {
+      "original": "How often blobs missed by one side are copied to it or removed from it",
+      "ru": "Периодичность копирования или удаления BLOB в хранилище, пропустившем соответствующие операции",
+      "hashes": [
+        "oLqEFcJg7RaPAj9d1ZE1xTSXbBw2j9hxPXMmvoLUPyw"
+      ]
+    },
+    "field/x:MirroredBlobStore/secondary/description": {
+      "original": "Store that holds a copy of every blob and serves reads when the primary is down or misses a blob",
+      "ru": "Хранилище копий каждого BLOB; используется для чтения, если основное хранилище недоступно или в нём нет нужного BLOB",
+      "hashes": [
+        "oLqEFcJg7RaPAj9d1ZE1xTSXbBw2j9hxPXMmvoLUPyw"
+      ]
+    },
+    "field/x:MirroredBlobStore/writeTimeout/description": {
+      "original": "Base time to wait for one side to store or delete a blob before recording it for repair. One second is added for every megabyte written, so large blobs are not cut off on slow links",
+      "ru": "Базовое время ожидания записи или удаления BLOB в одном хранилище до регистрации операции для восстановления зеркала. На каждый записанный мегабайт добавляется одна секунда, чтобы не прерывать запись больших BLOB на медленных соединениях",
+      "hashes": [
+        "oLqEFcJg7RaPAj9d1ZE1xTSXbBw2j9hxPXMmvoLUPyw"
+      ]
+    },
+    "field/x:MtaRelayAuthBasic/secret/description": {
+      "original": "The password to use when authenticating with the remote server",
+      "ru": "Пароль для аутентификации на удалённом сервере",
+      "hashes": [
+        "EcVM8mQ6kU75IP847jlrU1pKJ9pjMOocOTjbemNR9J4",
+        "oLqEFcJg7RaPAj9d1ZE1xTSXbBw2j9hxPXMmvoLUPyw"
+      ]
+    },
+    "field/x:MtaRelayAuthBasic/username/description": {
+      "original": "The username to use when authenticating with the remote server",
+      "ru": "Имя пользователя для аутентификации на удалённом сервере",
+      "hashes": [
+        "EcVM8mQ6kU75IP847jlrU1pKJ9pjMOocOTjbemNR9J4",
+        "oLqEFcJg7RaPAj9d1ZE1xTSXbBw2j9hxPXMmvoLUPyw"
+      ]
+    },
+    "field/x:MtaRelayAuthClient/clientId/description": {
+      "original": "The OAuth 2.0 client identifier",
+      "ru": "Идентификатор клиента OAuth 2.0",
+      "hashes": [
+        "EcVM8mQ6kU75IP847jlrU1pKJ9pjMOocOTjbemNR9J4",
+        "oLqEFcJg7RaPAj9d1ZE1xTSXbBw2j9hxPXMmvoLUPyw"
+      ]
+    },
+    "field/x:MtaRelayAuthClient/clientSecret/description": {
+      "original": "The OAuth 2.0 client secret",
+      "ru": "Секрет клиента OAuth 2.0",
+      "hashes": [
+        "EcVM8mQ6kU75IP847jlrU1pKJ9pjMOocOTjbemNR9J4",
+        "oLqEFcJg7RaPAj9d1ZE1xTSXbBw2j9hxPXMmvoLUPyw"
+      ]
+    },
+    "field/x:MtaRelayAuthClient/refreshToken/description": {
+      "original": "Refresh token used with the refresh_token grant; when none is set, the client_credentials grant is used",
+      "ru": "Токен обновления для типа grant refresh_token; если он не указан, используется client_credentials",
+      "hashes": [
+        "EcVM8mQ6kU75IP847jlrU1pKJ9pjMOocOTjbemNR9J4",
+        "oLqEFcJg7RaPAj9d1ZE1xTSXbBw2j9hxPXMmvoLUPyw"
+      ]
+    },
+    "field/x:MtaRelayAuthClient/scope/description": {
+      "original": "Space separated scopes to request, for example https://outlook.office365.com/.default",
+      "ru": "Запрашиваемые области доступа, разделённые пробелами, например https://outlook.office365.com/.default",
+      "hashes": [
+        "EcVM8mQ6kU75IP847jlrU1pKJ9pjMOocOTjbemNR9J4",
+        "oLqEFcJg7RaPAj9d1ZE1xTSXbBw2j9hxPXMmvoLUPyw"
+      ]
+    },
+    "field/x:MtaRelayAuthClient/tokenUrl/description": {
+      "original": "The token endpoint of the authorization server",
+      "ru": "Конечная точка выдачи токенов сервера авторизации",
+      "hashes": [
+        "EcVM8mQ6kU75IP847jlrU1pKJ9pjMOocOTjbemNR9J4",
+        "oLqEFcJg7RaPAj9d1ZE1xTSXbBw2j9hxPXMmvoLUPyw"
+      ]
+    },
+    "field/x:MtaRelayAuthClient/username/description": {
+      "original": "The username sent with XOAUTH2 or OAUTHBEARER, usually the mailbox address",
+      "ru": "Имя пользователя, передаваемое с XOAUTH2 или OAUTHBEARER, обычно адрес почтового ящика",
+      "hashes": [
+        "EcVM8mQ6kU75IP847jlrU1pKJ9pjMOocOTjbemNR9J4",
+        "oLqEFcJg7RaPAj9d1ZE1xTSXbBw2j9hxPXMmvoLUPyw"
+      ]
+    },
+    "field/x:MtaRelayAuthToken/token/description": {
+      "original": "The OAuth 2.0 access token",
+      "ru": "Токен доступа OAuth 2.0",
+      "hashes": [
+        "EcVM8mQ6kU75IP847jlrU1pKJ9pjMOocOTjbemNR9J4",
+        "oLqEFcJg7RaPAj9d1ZE1xTSXbBw2j9hxPXMmvoLUPyw"
+      ]
+    },
+    "field/x:MtaRelayAuthToken/username/description": {
+      "original": "The username sent with XOAUTH2 or OAUTHBEARER, usually the mailbox address",
+      "ru": "Имя пользователя, передаваемое с XOAUTH2 или OAUTHBEARER, обычно адрес почтового ящика",
+      "hashes": [
+        "EcVM8mQ6kU75IP847jlrU1pKJ9pjMOocOTjbemNR9J4",
+        "oLqEFcJg7RaPAj9d1ZE1xTSXbBw2j9hxPXMmvoLUPyw"
+      ]
+    },
+    "field/x:MtaRouteRelay/auth/description": {
+      "original": "How to authenticate with the remote server",
+      "ru": "Способ аутентификации на удалённом сервере",
+      "hashes": [
+        "EcVM8mQ6kU75IP847jlrU1pKJ9pjMOocOTjbemNR9J4",
+        "oLqEFcJg7RaPAj9d1ZE1xTSXbBw2j9hxPXMmvoLUPyw"
+      ]
+    },
+    "field/x:MtaRouteRelay/tlsSettings/description": {
+      "original": "Trusted certificate authorities, revocation lists and client certificate used for TLS connections",
+      "ru": "Доверенные центры сертификации, списки отзыва сертификатов и клиентский сертификат для TLS-соединений",
+      "hashes": [
+        "EcVM8mQ6kU75IP847jlrU1pKJ9pjMOocOTjbemNR9J4",
+        "oLqEFcJg7RaPAj9d1ZE1xTSXbBw2j9hxPXMmvoLUPyw"
+      ]
+    },
+    "field/x:MySqlStore/tlsSettings/description": {
+      "original": "Trusted certificate authorities, revocation lists and client certificate used when TLS is enabled",
+      "ru": "Доверенные центры сертификации, списки отзыва сертификатов и клиентский сертификат, используемые при включённом TLS",
+      "hashes": [
+        "EcVM8mQ6kU75IP847jlrU1pKJ9pjMOocOTjbemNR9J4",
+        "oLqEFcJg7RaPAj9d1ZE1xTSXbBw2j9hxPXMmvoLUPyw"
+      ]
+    },
+    "field/x:NetworkListener/tlsClientAuth/description": {
+      "original": "Whether clients must present a TLS certificate issued by a trusted certificate authority before the connection is accepted",
+      "ru": "Должны ли клиенты предъявлять TLS-сертификат, выданный доверенным центром сертификации, прежде чем будет принято соединение",
+      "hashes": [
+        "EcVM8mQ6kU75IP847jlrU1pKJ9pjMOocOTjbemNR9J4",
+        "oLqEFcJg7RaPAj9d1ZE1xTSXbBw2j9hxPXMmvoLUPyw"
+      ]
+    },
+    "field/x:PostgreSqlStore/tlsSettings/description": {
+      "original": "Trusted certificate authorities, revocation lists and client certificate used when TLS is enabled",
+      "ru": "Доверенные центры сертификации, списки отзыва сертификатов и клиентский сертификат, используемые при включённом TLS",
+      "hashes": [
+        "EcVM8mQ6kU75IP847jlrU1pKJ9pjMOocOTjbemNR9J4",
+        "oLqEFcJg7RaPAj9d1ZE1xTSXbBw2j9hxPXMmvoLUPyw"
+      ]
+    },
+    "field/x:Sharing/listMailingLists/description": {
+      "original": "Whether JMAP principal queries also return mailing lists, so users can find them in directory searches. Requires directory queries to be allowed",
+      "ru": "Возвращать ли группы рассылки в запросах субъектов доступа JMAP, чтобы пользователи могли найти их при поиске в каталоге. Требуется разрешение запросов к каталогу",
+      "hashes": [
+        "EcVM8mQ6kU75IP847jlrU1pKJ9pjMOocOTjbemNR9J4",
+        "oLqEFcJg7RaPAj9d1ZE1xTSXbBw2j9hxPXMmvoLUPyw"
+      ]
+    },
+    "field/x:SpamSettings/qrCodeFetchRemote/description": {
+      "original": "Whether to download remote images referenced by HTML messages when looking for QR codes. Downloading an image can confirm to the sender that the address is valid",
+      "ru": "Загружать ли внешние изображения, на которые ссылаются HTML-письма, при поиске QR-кодов. Загрузка изображения может подтвердить отправителю, что адрес действителен",
+      "hashes": [
+        "EcVM8mQ6kU75IP847jlrU1pKJ9pjMOocOTjbemNR9J4",
+        "oLqEFcJg7RaPAj9d1ZE1xTSXbBw2j9hxPXMmvoLUPyw"
+      ]
+    },
+    "field/x:SpamSettings/qrCodeMaxImageSize/description": {
+      "original": "Images larger than this size are not decoded when looking for QR codes",
+      "ru": "Изображения крупнее этого размера не декодируются при поиске QR-кодов",
+      "hashes": [
+        "EcVM8mQ6kU75IP847jlrU1pKJ9pjMOocOTjbemNR9J4",
+        "oLqEFcJg7RaPAj9d1ZE1xTSXbBw2j9hxPXMmvoLUPyw"
+      ]
+    },
+    "field/x:SpamSettings/qrCodeMaxImages/description": {
+      "original": "Maximum number of images decoded per message when looking for QR codes",
+      "ru": "Максимальное количество изображений, декодируемых в одном письме при поиске QR-кодов",
+      "hashes": [
+        "EcVM8mQ6kU75IP847jlrU1pKJ9pjMOocOTjbemNR9J4",
+        "oLqEFcJg7RaPAj9d1ZE1xTSXbBw2j9hxPXMmvoLUPyw"
+      ]
+    },
+    "field/x:SpamSettings/qrCodeScan/description": {
+      "original": "Whether to decode QR codes found in message images and in codes drawn with HTML tables or block characters, and check the URLs they contain",
+      "ru": "Декодировать ли QR-коды в изображениях письма, а также нарисованные с помощью HTML-таблиц или блочных символов, и проверять содержащиеся в них URL",
+      "hashes": [
+        "EcVM8mQ6kU75IP847jlrU1pKJ9pjMOocOTjbemNR9J4",
+        "oLqEFcJg7RaPAj9d1ZE1xTSXbBw2j9hxPXMmvoLUPyw"
+      ]
+    },
+    "field/x:TaskCalendarItipContents/fromName/description": {
+      "original": "Display name of the sender, taken from the iTIP message",
+      "ru": "Отображаемое имя отправителя из сообщения iTIP",
+      "hashes": [
+        "EcVM8mQ6kU75IP847jlrU1pKJ9pjMOocOTjbemNR9J4",
+        "oLqEFcJg7RaPAj9d1ZE1xTSXbBw2j9hxPXMmvoLUPyw"
+      ]
+    },
+    "field/x:Tenant/name/description": {
+      "original": "Name of the tenant, unique across the server",
+      "ru": "Название арендатора, уникальное в пределах сервера",
+      "hashes": [
+        "oLqEFcJg7RaPAj9d1ZE1xTSXbBw2j9hxPXMmvoLUPyw"
+      ]
+    },
+    "field/x:TlsClientAuthRequired/caCertificates/description": {
+      "original": "Certificate authorities in PEM format that issue the client certificates accepted by the listener",
+      "ru": "Сертификаты центров сертификации в формате PEM, выдающих клиентские сертификаты, принимаемые прослушивателем",
+      "hashes": [
+        "EcVM8mQ6kU75IP847jlrU1pKJ9pjMOocOTjbemNR9J4",
+        "oLqEFcJg7RaPAj9d1ZE1xTSXbBw2j9hxPXMmvoLUPyw"
+      ]
+    },
+    "field/x:TlsClientAuthRequired/revocationLists/description": {
+      "original": "Certificate revocation lists in PEM format; client certificates revoked by any of them are rejected. Certificates issued by an authority without a matching list are accepted",
+      "ru": "Списки отзыва сертификатов в формате PEM; клиентские сертификаты, отозванные согласно любому из этих списков, отклоняются. Сертификаты, выданные центром сертификации без соответствующего списка отзыва, принимаются",
+      "hashes": [
+        "EcVM8mQ6kU75IP847jlrU1pKJ9pjMOocOTjbemNR9J4",
+        "oLqEFcJg7RaPAj9d1ZE1xTSXbBw2j9hxPXMmvoLUPyw"
+      ]
+    },
+    "field/x:TlsClientSettingsCustom/caCertificates/description": {
+      "original": "Trusted certificate authorities in PEM format. When set, they replace the system trust store",
+      "ru": "Доверенные центры сертификации в формате PEM. Если указаны, они заменяют системное хранилище доверенных сертификатов",
+      "hashes": [
+        "EcVM8mQ6kU75IP847jlrU1pKJ9pjMOocOTjbemNR9J4",
+        "oLqEFcJg7RaPAj9d1ZE1xTSXbBw2j9hxPXMmvoLUPyw"
+      ]
+    },
+    "field/x:TlsClientSettingsCustom/certificate/description": {
+      "original": "Client certificate chain in PEM format, leaf certificate first, presented to the remote server",
+      "ru": "Цепочка сертификатов клиента в формате PEM, начиная с конечного сертификата; предъявляется удалённому серверу",
+      "hashes": [
+        "EcVM8mQ6kU75IP847jlrU1pKJ9pjMOocOTjbemNR9J4",
+        "oLqEFcJg7RaPAj9d1ZE1xTSXbBw2j9hxPXMmvoLUPyw"
+      ]
+    },
+    "field/x:TlsClientSettingsCustom/privateKey/description": {
+      "original": "Private key of the client certificate in PEM format",
+      "ru": "Закрытый ключ клиентского сертификата в формате PEM",
+      "hashes": [
+        "EcVM8mQ6kU75IP847jlrU1pKJ9pjMOocOTjbemNR9J4",
+        "oLqEFcJg7RaPAj9d1ZE1xTSXbBw2j9hxPXMmvoLUPyw"
+      ]
+    },
+    "field/x:TlsClientSettingsCustom/revocationLists/description": {
+      "original": "Certificate revocation lists in PEM format, checked against the trusted certificate authorities. Certificates issued by an authority without a matching list are accepted",
+      "ru": "Списки отзыва сертификатов в формате PEM, проверяемые по доверенным центрам сертификации. Сертификаты, выданные центром сертификации без соответствующего списка отзыва, принимаются",
+      "hashes": [
+        "EcVM8mQ6kU75IP847jlrU1pKJ9pjMOocOTjbemNR9J4",
+        "oLqEFcJg7RaPAj9d1ZE1xTSXbBw2j9hxPXMmvoLUPyw"
+      ]
+    },
+    "field/x:TlsClientSettingsCustom/verifyHostname/description": {
+      "original": "Whether the server certificate must be valid for the hostname. When disabled, the certificate only needs to chain to a trusted certificate authority",
+      "ru": "Должен ли сертификат сервера быть действителен для имени узла. При отключении достаточно, чтобы цепочка сертификата вела к доверенному центру сертификации",
+      "hashes": [
+        "EcVM8mQ6kU75IP847jlrU1pKJ9pjMOocOTjbemNR9J4",
+        "oLqEFcJg7RaPAj9d1ZE1xTSXbBw2j9hxPXMmvoLUPyw"
+      ]
+    },
+    "form/x:BackupTarget/field/@type": {
+      "original": "Destination",
+      "ru": "Место назначения",
+      "hashes": [
+        "EcVM8mQ6kU75IP847jlrU1pKJ9pjMOocOTjbemNR9J4",
+        "oLqEFcJg7RaPAj9d1ZE1xTSXbBw2j9hxPXMmvoLUPyw"
+      ]
+    },
+    "form/x:BackupTargetFileSystem/field/path": {
+      "original": "Path",
+      "ru": "Путь",
+      "hashes": [
+        "EcVM8mQ6kU75IP847jlrU1pKJ9pjMOocOTjbemNR9J4",
+        "oLqEFcJg7RaPAj9d1ZE1xTSXbBw2j9hxPXMmvoLUPyw"
+      ]
+    },
+    "form/x:BackupTargetFileSystem/section/section-0": {
+      "original": "Directory",
+      "ru": "Каталог",
+      "hashes": [
+        "EcVM8mQ6kU75IP847jlrU1pKJ9pjMOocOTjbemNR9J4",
+        "oLqEFcJg7RaPAj9d1ZE1xTSXbBw2j9hxPXMmvoLUPyw"
+      ]
+    },
+    "form/x:DataRetention/DataBackup/field/backupCompression": {
+      "original": "Compression",
+      "ru": "Сжатие",
+      "hashes": [
+        "EcVM8mQ6kU75IP847jlrU1pKJ9pjMOocOTjbemNR9J4",
+        "oLqEFcJg7RaPAj9d1ZE1xTSXbBw2j9hxPXMmvoLUPyw"
+      ]
+    },
+    "form/x:DataRetention/DataBackup/field/backupEncryptionKey": {
+      "original": "Encryption Key",
+      "ru": "Ключ шифрования",
+      "hashes": [
+        "EcVM8mQ6kU75IP847jlrU1pKJ9pjMOocOTjbemNR9J4",
+        "oLqEFcJg7RaPAj9d1ZE1xTSXbBw2j9hxPXMmvoLUPyw"
+      ]
+    },
+    "form/x:DataRetention/DataBackup/field/backupSchedule": {
+      "original": "Backup",
+      "ru": "Резервное копирование",
+      "hashes": [
+        "EcVM8mQ6kU75IP847jlrU1pKJ9pjMOocOTjbemNR9J4",
+        "oLqEFcJg7RaPAj9d1ZE1xTSXbBw2j9hxPXMmvoLUPyw"
+      ]
+    },
+    "form/x:DataRetention/DataBackup/field/backupTarget": {
+      "original": "Destination",
+      "ru": "Место назначения",
+      "hashes": [
+        "EcVM8mQ6kU75IP847jlrU1pKJ9pjMOocOTjbemNR9J4",
+        "oLqEFcJg7RaPAj9d1ZE1xTSXbBw2j9hxPXMmvoLUPyw"
+      ]
+    },
+    "form/x:DataRetention/DataBackup/field/backupVerify": {
+      "original": "Verify Backups",
+      "ru": "Проверка резервных копий",
+      "hashes": [
+        "EcVM8mQ6kU75IP847jlrU1pKJ9pjMOocOTjbemNR9J4",
+        "oLqEFcJg7RaPAj9d1ZE1xTSXbBw2j9hxPXMmvoLUPyw"
+      ]
+    },
+    "form/x:DataRetention/DataBackup/section/section-0": {
+      "original": "Destination",
+      "ru": "Место назначения",
+      "hashes": [
+        "EcVM8mQ6kU75IP847jlrU1pKJ9pjMOocOTjbemNR9J4",
+        "oLqEFcJg7RaPAj9d1ZE1xTSXbBw2j9hxPXMmvoLUPyw"
+      ]
+    },
+    "form/x:DataRetention/DataBackup/section/section-1": {
+      "original": "Schedule",
+      "ru": "Расписание",
+      "hashes": [
+        "EcVM8mQ6kU75IP847jlrU1pKJ9pjMOocOTjbemNR9J4",
+        "oLqEFcJg7RaPAj9d1ZE1xTSXbBw2j9hxPXMmvoLUPyw"
+      ]
+    },
+    "form/x:DataRetention/DataBackup/section/section-2": {
+      "original": "Storage",
+      "ru": "Хранение",
+      "hashes": [
+        "EcVM8mQ6kU75IP847jlrU1pKJ9pjMOocOTjbemNR9J4",
+        "oLqEFcJg7RaPAj9d1ZE1xTSXbBw2j9hxPXMmvoLUPyw"
+      ]
+    },
+    "form/x:DataRetention/DataBackup/section/section-3": {
+      "original": "Verification",
+      "ru": "Проверка",
+      "hashes": [
+        "EcVM8mQ6kU75IP847jlrU1pKJ9pjMOocOTjbemNR9J4",
+        "oLqEFcJg7RaPAj9d1ZE1xTSXbBw2j9hxPXMmvoLUPyw"
+      ]
+    },
+    "form/x:DataRetention/DataBackup/subtitle": {
+      "original": "Configure where and when the data store is backed up. Backups are supported for RocksDB and SQLite data stores; use the native backup tools of PostgreSQL, MySQL and FoundationDB instead.",
+      "ru": "Настройка места и времени резервного копирования хранилища данных. Резервное копирование поддерживается для RocksDB и SQLite; для PostgreSQL, MySQL и FoundationDB используйте их собственные средства резервного копирования.",
+      "hashes": [
+        "EcVM8mQ6kU75IP847jlrU1pKJ9pjMOocOTjbemNR9J4",
+        "oLqEFcJg7RaPAj9d1ZE1xTSXbBw2j9hxPXMmvoLUPyw"
+      ]
+    },
+    "form/x:DataRetention/DataBackup/title": {
+      "original": "Backup",
+      "ru": "Резервное копирование",
+      "hashes": [
+        "EcVM8mQ6kU75IP847jlrU1pKJ9pjMOocOTjbemNR9J4",
+        "oLqEFcJg7RaPAj9d1ZE1xTSXbBw2j9hxPXMmvoLUPyw"
+      ]
+    },
+    "form/x:Imap/field/compressionLevel": {
+      "original": "Compression Level",
+      "ru": "Уровень сжатия",
+      "hashes": [
+        "EcVM8mQ6kU75IP847jlrU1pKJ9pjMOocOTjbemNR9J4",
+        "oLqEFcJg7RaPAj9d1ZE1xTSXbBw2j9hxPXMmvoLUPyw"
+      ]
+    },
+    "form/x:Imap/field/enableCompression": {
+      "original": "Enable COMPRESS=DEFLATE",
+      "ru": "Включить COMPRESS=DEFLATE",
+      "hashes": [
+        "EcVM8mQ6kU75IP847jlrU1pKJ9pjMOocOTjbemNR9J4",
+        "oLqEFcJg7RaPAj9d1ZE1xTSXbBw2j9hxPXMmvoLUPyw"
+      ]
+    },
+    "form/x:Imap/section/section-2": {
+      "original": "Compression",
+      "ru": "Сжатие",
+      "hashes": [
+        "EcVM8mQ6kU75IP847jlrU1pKJ9pjMOocOTjbemNR9J4",
+        "oLqEFcJg7RaPAj9d1ZE1xTSXbBw2j9hxPXMmvoLUPyw"
+      ]
+    },
+    "form/x:Imap/section/section-3": {
+      "original": "UID Batches",
+      "ru": "Пакеты UID",
+      "hashes": [
+        "EcVM8mQ6kU75IP847jlrU1pKJ9pjMOocOTjbemNR9J4",
+        "oLqEFcJg7RaPAj9d1ZE1xTSXbBw2j9hxPXMmvoLUPyw"
+      ]
+    },
+    "form/x:Imap/section/section-4": {
+      "original": "Timeouts",
+      "ru": "Время ожидания",
+      "hashes": [
+        "EcVM8mQ6kU75IP847jlrU1pKJ9pjMOocOTjbemNR9J4",
+        "oLqEFcJg7RaPAj9d1ZE1xTSXbBw2j9hxPXMmvoLUPyw"
+      ]
+    },
+    "form/x:Imap/section/section-5": {
+      "original": "Rate Limiting",
+      "ru": "Ограничение частоты запросов",
+      "hashes": [
+        "EcVM8mQ6kU75IP847jlrU1pKJ9pjMOocOTjbemNR9J4",
+        "oLqEFcJg7RaPAj9d1ZE1xTSXbBw2j9hxPXMmvoLUPyw"
+      ]
+    },
+    "form/x:Jmap/JmapLimits/field/maxSignatureSize": {
+      "original": "Signature Size",
+      "ru": "Размер подписи",
+      "hashes": [
+        "EcVM8mQ6kU75IP847jlrU1pKJ9pjMOocOTjbemNR9J4",
+        "oLqEFcJg7RaPAj9d1ZE1xTSXbBw2j9hxPXMmvoLUPyw"
+      ]
+    },
+    "form/x:Jmap/JmapLimits/section/section-5": {
+      "original": "Identity Limits",
+      "ru": "Ограничения идентификаторов",
+      "hashes": [
+        "EcVM8mQ6kU75IP847jlrU1pKJ9pjMOocOTjbemNR9J4",
+        "oLqEFcJg7RaPAj9d1ZE1xTSXbBw2j9hxPXMmvoLUPyw"
+      ]
+    },
+    "form/x:LdapDirectory/field/tlsSettings": {
+      "original": "Custom TLS",
+      "ru": "Пользовательские настройки TLS",
+      "hashes": [
+        "EcVM8mQ6kU75IP847jlrU1pKJ9pjMOocOTjbemNR9J4",
+        "oLqEFcJg7RaPAj9d1ZE1xTSXbBw2j9hxPXMmvoLUPyw"
+      ]
+    },
+    "form/x:MirroredBlobStore/field/downDuration": {
+      "original": "Down duration",
+      "ru": "Время исключения при сбое",
+      "hashes": [
+        "oLqEFcJg7RaPAj9d1ZE1xTSXbBw2j9hxPXMmvoLUPyw"
+      ]
+    },
+    "form/x:MirroredBlobStore/field/failureThreshold": {
+      "original": "Failure threshold",
+      "ru": "Порог ошибок",
+      "hashes": [
+        "oLqEFcJg7RaPAj9d1ZE1xTSXbBw2j9hxPXMmvoLUPyw"
+      ]
+    },
+    "form/x:MirroredBlobStore/field/primary": {
+      "original": "Primary store",
+      "ru": "Основное хранилище",
+      "hashes": [
+        "oLqEFcJg7RaPAj9d1ZE1xTSXbBw2j9hxPXMmvoLUPyw"
+      ]
+    },
+    "form/x:MirroredBlobStore/field/readTimeout": {
+      "original": "Read timeout",
+      "ru": "Время ожидания чтения",
+      "hashes": [
+        "oLqEFcJg7RaPAj9d1ZE1xTSXbBw2j9hxPXMmvoLUPyw"
+      ]
+    },
+    "form/x:MirroredBlobStore/field/repairInterval": {
+      "original": "Repair interval",
+      "ru": "Интервал восстановления зеркала",
+      "hashes": [
+        "oLqEFcJg7RaPAj9d1ZE1xTSXbBw2j9hxPXMmvoLUPyw"
+      ]
+    },
+    "form/x:MirroredBlobStore/field/secondary": {
+      "original": "Secondary store",
+      "ru": "Вторичное хранилище",
+      "hashes": [
+        "oLqEFcJg7RaPAj9d1ZE1xTSXbBw2j9hxPXMmvoLUPyw"
+      ]
+    },
+    "form/x:MirroredBlobStore/field/writeTimeout": {
+      "original": "Write timeout",
+      "ru": "Время ожидания записи",
+      "hashes": [
+        "oLqEFcJg7RaPAj9d1ZE1xTSXbBw2j9hxPXMmvoLUPyw"
+      ]
+    },
+    "form/x:MirroredBlobStore/section/section-0": {
+      "original": "Stores",
+      "ru": "Хранилища",
+      "hashes": [
+        "oLqEFcJg7RaPAj9d1ZE1xTSXbBw2j9hxPXMmvoLUPyw"
+      ]
+    },
+    "form/x:MirroredBlobStore/section/section-1": {
+      "original": "Failure handling",
+      "ru": "Обработка сбоев",
+      "hashes": [
+        "oLqEFcJg7RaPAj9d1ZE1xTSXbBw2j9hxPXMmvoLUPyw"
+      ]
+    },
+    "form/x:MtaRelayAuth/field/@type": {
+      "original": "Authentication method",
+      "ru": "Способ аутентификации",
+      "hashes": [
+        "EcVM8mQ6kU75IP847jlrU1pKJ9pjMOocOTjbemNR9J4",
+        "oLqEFcJg7RaPAj9d1ZE1xTSXbBw2j9hxPXMmvoLUPyw"
+      ]
+    },
+    "form/x:MtaRelayAuthBasic/field/secret": {
+      "original": "Password",
+      "ru": "Пароль",
+      "hashes": [
+        "EcVM8mQ6kU75IP847jlrU1pKJ9pjMOocOTjbemNR9J4",
+        "oLqEFcJg7RaPAj9d1ZE1xTSXbBw2j9hxPXMmvoLUPyw"
+      ]
+    },
+    "form/x:MtaRelayAuthBasic/field/username": {
+      "original": "Username",
+      "ru": "Имя пользователя",
+      "hashes": [
+        "EcVM8mQ6kU75IP847jlrU1pKJ9pjMOocOTjbemNR9J4",
+        "oLqEFcJg7RaPAj9d1ZE1xTSXbBw2j9hxPXMmvoLUPyw"
+      ]
+    },
+    "form/x:MtaRelayAuthBasic/section/section-0": {
+      "original": "Username and Password",
+      "ru": "Имя пользователя и пароль",
+      "hashes": [
+        "EcVM8mQ6kU75IP847jlrU1pKJ9pjMOocOTjbemNR9J4",
+        "oLqEFcJg7RaPAj9d1ZE1xTSXbBw2j9hxPXMmvoLUPyw"
+      ]
+    },
+    "form/x:MtaRelayAuthClient/field/clientId": {
+      "original": "Client ID",
+      "ru": "Идентификатор клиента",
+      "hashes": [
+        "EcVM8mQ6kU75IP847jlrU1pKJ9pjMOocOTjbemNR9J4",
+        "oLqEFcJg7RaPAj9d1ZE1xTSXbBw2j9hxPXMmvoLUPyw"
+      ]
+    },
+    "form/x:MtaRelayAuthClient/field/clientSecret": {
+      "original": "Client Secret",
+      "ru": "Секрет клиента",
+      "hashes": [
+        "EcVM8mQ6kU75IP847jlrU1pKJ9pjMOocOTjbemNR9J4",
+        "oLqEFcJg7RaPAj9d1ZE1xTSXbBw2j9hxPXMmvoLUPyw"
+      ]
+    },
+    "form/x:MtaRelayAuthClient/field/refreshToken": {
+      "original": "Refresh Token",
+      "ru": "Токен обновления",
+      "hashes": [
+        "EcVM8mQ6kU75IP847jlrU1pKJ9pjMOocOTjbemNR9J4",
+        "oLqEFcJg7RaPAj9d1ZE1xTSXbBw2j9hxPXMmvoLUPyw"
+      ]
+    },
+    "form/x:MtaRelayAuthClient/field/scope": {
+      "original": "Scope",
+      "ru": "Области доступа",
+      "hashes": [
+        "EcVM8mQ6kU75IP847jlrU1pKJ9pjMOocOTjbemNR9J4",
+        "oLqEFcJg7RaPAj9d1ZE1xTSXbBw2j9hxPXMmvoLUPyw"
+      ]
+    },
+    "form/x:MtaRelayAuthClient/field/scope/placeholder": {
+      "original": "https://outlook.office365.com/.default",
+      "ru": "https://outlook.office365.com/.default",
+      "hashes": [
+        "EcVM8mQ6kU75IP847jlrU1pKJ9pjMOocOTjbemNR9J4",
+        "oLqEFcJg7RaPAj9d1ZE1xTSXbBw2j9hxPXMmvoLUPyw"
+      ]
+    },
+    "form/x:MtaRelayAuthClient/field/tokenUrl": {
+      "original": "Token URL",
+      "ru": "URL выдачи токенов",
+      "hashes": [
+        "EcVM8mQ6kU75IP847jlrU1pKJ9pjMOocOTjbemNR9J4",
+        "oLqEFcJg7RaPAj9d1ZE1xTSXbBw2j9hxPXMmvoLUPyw"
+      ]
+    },
+    "form/x:MtaRelayAuthClient/field/tokenUrl/placeholder": {
+      "original": "https://login.microsoftonline.com/<tenant>/oauth2/v2.0/token",
+      "ru": "https://login.microsoftonline.com/<tenant>/oauth2/v2.0/token",
+      "hashes": [
+        "EcVM8mQ6kU75IP847jlrU1pKJ9pjMOocOTjbemNR9J4",
+        "oLqEFcJg7RaPAj9d1ZE1xTSXbBw2j9hxPXMmvoLUPyw"
+      ]
+    },
+    "form/x:MtaRelayAuthClient/field/username": {
+      "original": "Username",
+      "ru": "Имя пользователя",
+      "hashes": [
+        "EcVM8mQ6kU75IP847jlrU1pKJ9pjMOocOTjbemNR9J4",
+        "oLqEFcJg7RaPAj9d1ZE1xTSXbBw2j9hxPXMmvoLUPyw"
+      ]
+    },
+    "form/x:MtaRelayAuthClient/field/username/placeholder": {
+      "original": "relay@example.org",
+      "ru": "relay@example.org",
+      "hashes": [
+        "EcVM8mQ6kU75IP847jlrU1pKJ9pjMOocOTjbemNR9J4",
+        "oLqEFcJg7RaPAj9d1ZE1xTSXbBw2j9hxPXMmvoLUPyw"
+      ]
+    },
+    "form/x:MtaRelayAuthClient/section/section-0": {
+      "original": "Token Endpoint",
+      "ru": "Конечная точка выдачи токенов",
+      "hashes": [
+        "EcVM8mQ6kU75IP847jlrU1pKJ9pjMOocOTjbemNR9J4",
+        "oLqEFcJg7RaPAj9d1ZE1xTSXbBw2j9hxPXMmvoLUPyw"
+      ]
+    },
+    "form/x:MtaRelayAuthClient/section/section-1": {
+      "original": "Account",
+      "ru": "Учётная запись",
+      "hashes": [
+        "EcVM8mQ6kU75IP847jlrU1pKJ9pjMOocOTjbemNR9J4",
+        "oLqEFcJg7RaPAj9d1ZE1xTSXbBw2j9hxPXMmvoLUPyw"
+      ]
+    },
+    "form/x:MtaRelayAuthToken/field/token": {
+      "original": "Access Token",
+      "ru": "Токен доступа",
+      "hashes": [
+        "EcVM8mQ6kU75IP847jlrU1pKJ9pjMOocOTjbemNR9J4",
+        "oLqEFcJg7RaPAj9d1ZE1xTSXbBw2j9hxPXMmvoLUPyw"
+      ]
+    },
+    "form/x:MtaRelayAuthToken/field/username": {
+      "original": "Username",
+      "ru": "Имя пользователя",
+      "hashes": [
+        "EcVM8mQ6kU75IP847jlrU1pKJ9pjMOocOTjbemNR9J4",
+        "oLqEFcJg7RaPAj9d1ZE1xTSXbBw2j9hxPXMmvoLUPyw"
+      ]
+    },
+    "form/x:MtaRelayAuthToken/section/section-0": {
+      "original": "Access Token",
+      "ru": "Токен доступа",
+      "hashes": [
+        "EcVM8mQ6kU75IP847jlrU1pKJ9pjMOocOTjbemNR9J4",
+        "oLqEFcJg7RaPAj9d1ZE1xTSXbBw2j9hxPXMmvoLUPyw"
+      ]
+    },
+    "form/x:MtaRouteRelay/field/auth": {
+      "original": "Authentication",
+      "ru": "Аутентификация",
+      "hashes": [
+        "EcVM8mQ6kU75IP847jlrU1pKJ9pjMOocOTjbemNR9J4",
+        "oLqEFcJg7RaPAj9d1ZE1xTSXbBw2j9hxPXMmvoLUPyw"
+      ]
+    },
+    "form/x:MtaRouteRelay/field/tlsSettings": {
+      "original": "Custom TLS",
+      "ru": "Пользовательские настройки TLS",
+      "hashes": [
+        "EcVM8mQ6kU75IP847jlrU1pKJ9pjMOocOTjbemNR9J4",
+        "oLqEFcJg7RaPAj9d1ZE1xTSXbBw2j9hxPXMmvoLUPyw"
+      ]
+    },
+    "form/x:MySqlStore/field/tlsSettings": {
+      "original": "Custom TLS",
+      "ru": "Пользовательские настройки TLS",
+      "hashes": [
+        "EcVM8mQ6kU75IP847jlrU1pKJ9pjMOocOTjbemNR9J4",
+        "oLqEFcJg7RaPAj9d1ZE1xTSXbBw2j9hxPXMmvoLUPyw"
+      ]
+    },
+    "form/x:NetworkListener/field/tlsClientAuth": {
+      "original": "Client Certificates",
+      "ru": "Клиентские сертификаты",
+      "hashes": [
+        "EcVM8mQ6kU75IP847jlrU1pKJ9pjMOocOTjbemNR9J4",
+        "oLqEFcJg7RaPAj9d1ZE1xTSXbBw2j9hxPXMmvoLUPyw"
+      ]
+    },
+    "form/x:PostgreSqlStore/field/tlsSettings": {
+      "original": "Custom TLS",
+      "ru": "Пользовательские настройки TLS",
+      "hashes": [
+        "EcVM8mQ6kU75IP847jlrU1pKJ9pjMOocOTjbemNR9J4",
+        "oLqEFcJg7RaPAj9d1ZE1xTSXbBw2j9hxPXMmvoLUPyw"
+      ]
+    },
+    "form/x:Sharing/field/listMailingLists": {
+      "original": "List Mailing Lists",
+      "ru": "Показывать группы рассылки",
+      "hashes": [
+        "EcVM8mQ6kU75IP847jlrU1pKJ9pjMOocOTjbemNR9J4",
+        "oLqEFcJg7RaPAj9d1ZE1xTSXbBw2j9hxPXMmvoLUPyw"
+      ]
+    },
+    "form/x:SpamSettings/field/qrCodeFetchRemote": {
+      "original": "Download remote images",
+      "ru": "Загружать внешние изображения",
+      "hashes": [
+        "EcVM8mQ6kU75IP847jlrU1pKJ9pjMOocOTjbemNR9J4",
+        "oLqEFcJg7RaPAj9d1ZE1xTSXbBw2j9hxPXMmvoLUPyw"
+      ]
+    },
+    "form/x:SpamSettings/field/qrCodeMaxImageSize": {
+      "original": "Maximum image size",
+      "ru": "Максимальный размер изображения",
+      "hashes": [
+        "EcVM8mQ6kU75IP847jlrU1pKJ9pjMOocOTjbemNR9J4",
+        "oLqEFcJg7RaPAj9d1ZE1xTSXbBw2j9hxPXMmvoLUPyw"
+      ]
+    },
+    "form/x:SpamSettings/field/qrCodeMaxImages": {
+      "original": "Maximum images per message",
+      "ru": "Максимум изображений в письме",
+      "hashes": [
+        "EcVM8mQ6kU75IP847jlrU1pKJ9pjMOocOTjbemNR9J4",
+        "oLqEFcJg7RaPAj9d1ZE1xTSXbBw2j9hxPXMmvoLUPyw"
+      ]
+    },
+    "form/x:SpamSettings/field/qrCodeScan": {
+      "original": "Scan QR codes",
+      "ru": "Проверять QR-коды",
+      "hashes": [
+        "EcVM8mQ6kU75IP847jlrU1pKJ9pjMOocOTjbemNR9J4",
+        "oLqEFcJg7RaPAj9d1ZE1xTSXbBw2j9hxPXMmvoLUPyw"
+      ]
+    },
+    "form/x:SpamSettings/section/section-6": {
+      "original": "QR Codes",
+      "ru": "QR-коды",
+      "hashes": [
+        "EcVM8mQ6kU75IP847jlrU1pKJ9pjMOocOTjbemNR9J4",
+        "oLqEFcJg7RaPAj9d1ZE1xTSXbBw2j9hxPXMmvoLUPyw"
+      ]
+    },
+    "form/x:TaskCalendarItipContents/field/fromName": {
+      "original": "Sender Name",
+      "ru": "Имя отправителя",
+      "hashes": [
+        "EcVM8mQ6kU75IP847jlrU1pKJ9pjMOocOTjbemNR9J4",
+        "oLqEFcJg7RaPAj9d1ZE1xTSXbBw2j9hxPXMmvoLUPyw"
+      ]
+    },
+    "form/x:TlsClientAuth/field/@type": {
+      "original": "Client Certificates",
+      "ru": "Клиентские сертификаты",
+      "hashes": [
+        "EcVM8mQ6kU75IP847jlrU1pKJ9pjMOocOTjbemNR9J4",
+        "oLqEFcJg7RaPAj9d1ZE1xTSXbBw2j9hxPXMmvoLUPyw"
+      ]
+    },
+    "form/x:TlsClientAuthRequired/field/caCertificates": {
+      "original": "CA Certificates",
+      "ru": "Сертификаты центров сертификации",
+      "hashes": [
+        "EcVM8mQ6kU75IP847jlrU1pKJ9pjMOocOTjbemNR9J4",
+        "oLqEFcJg7RaPAj9d1ZE1xTSXbBw2j9hxPXMmvoLUPyw"
+      ]
+    },
+    "form/x:TlsClientAuthRequired/field/revocationLists": {
+      "original": "Revocation Lists",
+      "ru": "Списки отзыва сертификатов",
+      "hashes": [
+        "EcVM8mQ6kU75IP847jlrU1pKJ9pjMOocOTjbemNR9J4",
+        "oLqEFcJg7RaPAj9d1ZE1xTSXbBw2j9hxPXMmvoLUPyw"
+      ]
+    },
+    "form/x:TlsClientAuthRequired/section/section-0": {
+      "original": "Trusted Authorities",
+      "ru": "Доверенные центры сертификации",
+      "hashes": [
+        "EcVM8mQ6kU75IP847jlrU1pKJ9pjMOocOTjbemNR9J4",
+        "oLqEFcJg7RaPAj9d1ZE1xTSXbBw2j9hxPXMmvoLUPyw"
+      ]
+    },
+    "form/x:TlsClientSettings/field/@type": {
+      "original": "TLS Settings",
+      "ru": "Настройки TLS",
+      "hashes": [
+        "EcVM8mQ6kU75IP847jlrU1pKJ9pjMOocOTjbemNR9J4",
+        "oLqEFcJg7RaPAj9d1ZE1xTSXbBw2j9hxPXMmvoLUPyw"
+      ]
+    },
+    "form/x:TlsClientSettingsCustom/field/caCertificates": {
+      "original": "CA Certificates",
+      "ru": "Сертификаты центров сертификации",
+      "hashes": [
+        "EcVM8mQ6kU75IP847jlrU1pKJ9pjMOocOTjbemNR9J4",
+        "oLqEFcJg7RaPAj9d1ZE1xTSXbBw2j9hxPXMmvoLUPyw"
+      ]
+    },
+    "form/x:TlsClientSettingsCustom/field/certificate": {
+      "original": "Certificate",
+      "ru": "Сертификат",
+      "hashes": [
+        "EcVM8mQ6kU75IP847jlrU1pKJ9pjMOocOTjbemNR9J4",
+        "oLqEFcJg7RaPAj9d1ZE1xTSXbBw2j9hxPXMmvoLUPyw"
+      ]
+    },
+    "form/x:TlsClientSettingsCustom/field/privateKey": {
+      "original": "Private Key",
+      "ru": "Закрытый ключ",
+      "hashes": [
+        "EcVM8mQ6kU75IP847jlrU1pKJ9pjMOocOTjbemNR9J4",
+        "oLqEFcJg7RaPAj9d1ZE1xTSXbBw2j9hxPXMmvoLUPyw"
+      ]
+    },
+    "form/x:TlsClientSettingsCustom/field/revocationLists": {
+      "original": "Revocation Lists",
+      "ru": "Списки отзыва сертификатов",
+      "hashes": [
+        "EcVM8mQ6kU75IP847jlrU1pKJ9pjMOocOTjbemNR9J4",
+        "oLqEFcJg7RaPAj9d1ZE1xTSXbBw2j9hxPXMmvoLUPyw"
+      ]
+    },
+    "form/x:TlsClientSettingsCustom/field/verifyHostname": {
+      "original": "Verify Hostname",
+      "ru": "Проверять имя узла",
+      "hashes": [
+        "EcVM8mQ6kU75IP847jlrU1pKJ9pjMOocOTjbemNR9J4",
+        "oLqEFcJg7RaPAj9d1ZE1xTSXbBw2j9hxPXMmvoLUPyw"
+      ]
+    },
+    "form/x:TlsClientSettingsCustom/section/section-0": {
+      "original": "Server Verification",
+      "ru": "Проверка сервера",
+      "hashes": [
+        "EcVM8mQ6kU75IP847jlrU1pKJ9pjMOocOTjbemNR9J4",
+        "oLqEFcJg7RaPAj9d1ZE1xTSXbBw2j9hxPXMmvoLUPyw"
+      ]
+    },
+    "form/x:TlsClientSettingsCustom/section/section-1": {
+      "original": "Client Certificate",
+      "ru": "Клиентский сертификат",
+      "hashes": [
+        "EcVM8mQ6kU75IP847jlrU1pKJ9pjMOocOTjbemNR9J4",
+        "oLqEFcJg7RaPAj9d1ZE1xTSXbBw2j9hxPXMmvoLUPyw"
+      ]
+    },
+    "list/x:Log/filter/event": {
+      "original": "Event",
+      "ru": "Событие",
+      "hashes": [
+        "EcVM8mQ6kU75IP847jlrU1pKJ9pjMOocOTjbemNR9J4",
+        "oLqEFcJg7RaPAj9d1ZE1xTSXbBw2j9hxPXMmvoLUPyw"
+      ]
+    },
+    "list/x:Log/filter/level": {
+      "original": "Level",
+      "ru": "Уровень",
+      "hashes": [
+        "EcVM8mQ6kU75IP847jlrU1pKJ9pjMOocOTjbemNR9J4",
+        "oLqEFcJg7RaPAj9d1ZE1xTSXbBw2j9hxPXMmvoLUPyw"
+      ]
+    },
+    "list/x:Log/filter/timestamp": {
+      "original": "Timestamp",
+      "ru": "Время",
+      "hashes": [
+        "EcVM8mQ6kU75IP847jlrU1pKJ9pjMOocOTjbemNR9J4",
+        "oLqEFcJg7RaPAj9d1ZE1xTSXbBw2j9hxPXMmvoLUPyw"
+      ]
+    },
+    "nav/link/Settings/x:DataRetention/DataBackup": {
+      "original": "Backup",
+      "ru": "Резервное копирование",
+      "hashes": [
+        "EcVM8mQ6kU75IP847jlrU1pKJ9pjMOocOTjbemNR9J4",
+        "oLqEFcJg7RaPAj9d1ZE1xTSXbBw2j9hxPXMmvoLUPyw"
+      ]
+    },
+    "variant/x:BackupTarget/Disabled/label": {
+      "original": "Disabled",
+      "ru": "Отключено",
+      "hashes": [
+        "EcVM8mQ6kU75IP847jlrU1pKJ9pjMOocOTjbemNR9J4",
+        "oLqEFcJg7RaPAj9d1ZE1xTSXbBw2j9hxPXMmvoLUPyw"
+      ]
+    },
+    "variant/x:BackupTarget/FileSystem/label": {
+      "original": "Directory",
+      "ru": "Каталог",
+      "hashes": [
+        "EcVM8mQ6kU75IP847jlrU1pKJ9pjMOocOTjbemNR9J4",
+        "oLqEFcJg7RaPAj9d1ZE1xTSXbBw2j9hxPXMmvoLUPyw"
+      ]
+    },
+    "variant/x:BackupTarget/S3/label": {
+      "original": "S3-compatible storage",
+      "ru": "S3-совместимое хранилище",
+      "hashes": [
+        "EcVM8mQ6kU75IP847jlrU1pKJ9pjMOocOTjbemNR9J4",
+        "oLqEFcJg7RaPAj9d1ZE1xTSXbBw2j9hxPXMmvoLUPyw"
+      ]
+    },
+    "variant/x:BlobStore/Mirrored/label": {
+      "original": "Mirrored Blob Store",
+      "ru": "Зеркальное хранилище BLOB-объектов",
+      "hashes": [
+        "oLqEFcJg7RaPAj9d1ZE1xTSXbBw2j9hxPXMmvoLUPyw"
+      ]
+    },
+    "variant/x:MtaRelayAuth/Basic/label": {
+      "original": "Username and password",
+      "ru": "Имя пользователя и пароль",
+      "hashes": [
+        "EcVM8mQ6kU75IP847jlrU1pKJ9pjMOocOTjbemNR9J4",
+        "oLqEFcJg7RaPAj9d1ZE1xTSXbBw2j9hxPXMmvoLUPyw"
+      ]
+    },
+    "variant/x:MtaRelayAuth/None/label": {
+      "original": "No authentication",
+      "ru": "Без аутентификации",
+      "hashes": [
+        "EcVM8mQ6kU75IP847jlrU1pKJ9pjMOocOTjbemNR9J4",
+        "oLqEFcJg7RaPAj9d1ZE1xTSXbBw2j9hxPXMmvoLUPyw"
+      ]
+    },
+    "variant/x:MtaRelayAuth/OAuthClient/label": {
+      "original": "OAuth 2.0 token endpoint",
+      "ru": "Конечная точка выдачи токенов OAuth 2.0",
+      "hashes": [
+        "EcVM8mQ6kU75IP847jlrU1pKJ9pjMOocOTjbemNR9J4",
+        "oLqEFcJg7RaPAj9d1ZE1xTSXbBw2j9hxPXMmvoLUPyw"
+      ]
+    },
+    "variant/x:MtaRelayAuth/OAuthToken/label": {
+      "original": "OAuth 2.0 access token",
+      "ru": "Токен доступа OAuth 2.0",
+      "hashes": [
+        "EcVM8mQ6kU75IP847jlrU1pKJ9pjMOocOTjbemNR9J4",
+        "oLqEFcJg7RaPAj9d1ZE1xTSXbBw2j9hxPXMmvoLUPyw"
+      ]
+    },
+    "variant/x:TlsClientAuth/Disabled/label": {
+      "original": "Not requested",
+      "ru": "Не запрашивать",
+      "hashes": [
+        "EcVM8mQ6kU75IP847jlrU1pKJ9pjMOocOTjbemNR9J4",
+        "oLqEFcJg7RaPAj9d1ZE1xTSXbBw2j9hxPXMmvoLUPyw"
+      ]
+    },
+    "variant/x:TlsClientAuth/Required/label": {
+      "original": "Required",
+      "ru": "Обязательно",
+      "hashes": [
+        "EcVM8mQ6kU75IP847jlrU1pKJ9pjMOocOTjbemNR9J4",
+        "oLqEFcJg7RaPAj9d1ZE1xTSXbBw2j9hxPXMmvoLUPyw"
+      ]
+    },
+    "variant/x:TlsClientSettings/Custom/label": {
+      "original": "Custom",
+      "ru": "Пользовательские",
+      "hashes": [
+        "EcVM8mQ6kU75IP847jlrU1pKJ9pjMOocOTjbemNR9J4",
+        "oLqEFcJg7RaPAj9d1ZE1xTSXbBw2j9hxPXMmvoLUPyw"
+      ]
+    },
+    "variant/x:TlsClientSettings/Default/label": {
+      "original": "Default trust store, no client certificate",
+      "ru": "Системное хранилище доверенных сертификатов, без клиентского сертификата",
+      "hashes": [
+        "EcVM8mQ6kU75IP847jlrU1pKJ9pjMOocOTjbemNR9J4",
+        "oLqEFcJg7RaPAj9d1ZE1xTSXbBw2j9hxPXMmvoLUPyw"
+      ]
+    }
+  },
+  "removed": {
+    "field/x:AddressBook/defaultDisplayName/description": {
+      "original": "Specifies the default display name for a contact when it is created",
+      "hashes": [
+        "EcVM8mQ6kU75IP847jlrU1pKJ9pjMOocOTjbemNR9J4",
+        "oLqEFcJg7RaPAj9d1ZE1xTSXbBw2j9hxPXMmvoLUPyw"
+      ]
+    },
+    "field/x:Calendar/defaultDisplayName/description": {
+      "original": "Specifies the default display name for a calendar when it is created",
+      "hashes": [
+        "EcVM8mQ6kU75IP847jlrU1pKJ9pjMOocOTjbemNR9J4",
+        "oLqEFcJg7RaPAj9d1ZE1xTSXbBw2j9hxPXMmvoLUPyw"
+      ]
+    },
+    "field/x:MtaRouteRelay/authSecret/description": {
+      "original": "The secret to use when authenticating with the remote server",
+      "hashes": [
+        "EcVM8mQ6kU75IP847jlrU1pKJ9pjMOocOTjbemNR9J4",
+        "oLqEFcJg7RaPAj9d1ZE1xTSXbBw2j9hxPXMmvoLUPyw"
+      ]
+    },
+    "field/x:MtaRouteRelay/authUsername/description": {
+      "original": "The username to use when authenticating with the remote server",
+      "hashes": [
+        "EcVM8mQ6kU75IP847jlrU1pKJ9pjMOocOTjbemNR9J4",
+        "oLqEFcJg7RaPAj9d1ZE1xTSXbBw2j9hxPXMmvoLUPyw"
+      ]
+    },
+    "field/x:Tenant/name/description": {
+      "original": "Name of the tenant",
+      "hashes": [
+        "oLqEFcJg7RaPAj9d1ZE1xTSXbBw2j9hxPXMmvoLUPyw"
+      ]
+    },
+    "form/x:Imap/section/section-2": {
+      "original": "UID Batches",
+      "hashes": [
+        "EcVM8mQ6kU75IP847jlrU1pKJ9pjMOocOTjbemNR9J4",
+        "oLqEFcJg7RaPAj9d1ZE1xTSXbBw2j9hxPXMmvoLUPyw"
+      ]
+    },
+    "form/x:Imap/section/section-3": {
+      "original": "Timeouts",
+      "hashes": [
+        "EcVM8mQ6kU75IP847jlrU1pKJ9pjMOocOTjbemNR9J4",
+        "oLqEFcJg7RaPAj9d1ZE1xTSXbBw2j9hxPXMmvoLUPyw"
+      ]
+    },
+    "form/x:Imap/section/section-4": {
+      "original": "Rate Limiting",
+      "hashes": [
+        "EcVM8mQ6kU75IP847jlrU1pKJ9pjMOocOTjbemNR9J4",
+        "oLqEFcJg7RaPAj9d1ZE1xTSXbBw2j9hxPXMmvoLUPyw"
+      ]
+    },
+    "form/x:MtaRouteRelay/field/authSecret": {
+      "original": "Secret",
+      "hashes": [
+        "EcVM8mQ6kU75IP847jlrU1pKJ9pjMOocOTjbemNR9J4",
+        "oLqEFcJg7RaPAj9d1ZE1xTSXbBw2j9hxPXMmvoLUPyw"
+      ]
+    },
+    "form/x:MtaRouteRelay/field/authUsername": {
+      "original": "Username",
+      "hashes": [
+        "EcVM8mQ6kU75IP847jlrU1pKJ9pjMOocOTjbemNR9J4",
+        "oLqEFcJg7RaPAj9d1ZE1xTSXbBw2j9hxPXMmvoLUPyw"
+      ]
+    }
+  }
+}

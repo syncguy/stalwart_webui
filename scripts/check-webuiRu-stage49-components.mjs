@@ -11,6 +11,7 @@ import i18next from 'i18next';
 import { inputs, runtimeSchema as schema, stage50Oracle as historicalStage50, currentPairs, previousPairs } from './check-webuiRu-stage49.mjs';
 import { sourceModule } from './lib/locale-source.mjs';
 import { historicalPins } from './check-webuiRu-stage49-pins.mjs';
+import { loadWebuiRuStage53Pins } from './lib/webuiRu-stage53-pins.mjs';
 import './lib/offline-guard.mjs';
 
 const read=p=>fs.readFileSync(p,'utf8');
@@ -649,7 +650,7 @@ console.log('PASS Stage50 third pass: profile list/create/edit 12 actual SSR cas
 const ids=['x:SieveSystemInterpreter','x:SieveUserInterpreter','x:SieveSystemScript','x:SieveUserScript'];
 const labelsByLanguage={en:['Interpreters','Scripts','System','User','System','User'],ru:['Интерпретаторы','Сценарии','Системный','Пользовательский','Системные','Пользовательские']};
 const flatten=nodes=>nodes.flatMap(n=>n.kind==='link'?[n.viewName]:flatten(n.children));
-const sieveOf=nodes=>nodes.find(n=>n.displaySlot==='nav/container/Settings/Sieve');
+const sieveOf=nodes=>nodes.find(n=>n.displaySlot==='nav/container/Settings/Sieve'||n.displaySlot==='webuiRu.sieveNav.root');
 let sieveCases=0,negatives=0;
 for(const pin of [...historicalPins,...inputs.pins]){
   const l=pin.data.layouts.find(x=>x.name==='Settings'),snapshot=JSON.stringify(l);
@@ -709,12 +710,13 @@ console.log('PASS UI-50-03: 4 pinned schemas, 64 visibility profiles, 32 changed
 // Actual Sidebar renderer with real React context and synthetic ACL/route.
 // Collapsible boundary is mocked open/closed metadata only (not browser).
 const realSidebarContext=mod('src/components/layout/sidebarContext.ts',{'react':React});
-let renderLayout,renderHash,renderPath,renderVisibility,renderLock;
+let renderLayout,renderHash,renderPath,renderVisibility,renderLock,renderSection='Settings';
 const {Sidebar:RenderedSidebar}=component('src/components/layout/Sidebar.tsx',{
   ...sidebarDeps,react:React,
   'react-router-dom':{Link:({to,children,...props})=>h('a',{href:to,'aria-current':props['aria-current']},children),useLocation:()=>({pathname:renderPath}),useNavigate:()=>fatal},
   '@/components/ui/collapsible':{Collapsible:({open,children})=>h('div',{'data-open':String(open)},children),CollapsibleContent:passthrough,CollapsibleTrigger:passthrough},
   './sidebarContext':realSidebarContext,
+  '@/stores/uiStore':{useUIStore:f=>f({activeSection:renderSection,sidebarOpen:true,setSidebarOpen:fatal,setActiveSection:fatal})},
   './useLayoutNavigation':{useLayoutNavigation:()=>({layouts:[renderLayout],schemaHash:renderHash,isVisible:renderVisibility,isLocked:renderLock,landingPath:fatal})}
 },{window:{},document:{}});
 let renderCases=0;
@@ -1315,3 +1317,153 @@ for(const pin of [...historicalPins,...inputs.pins]){
 assert.equal(recipientForms,84);
 assert.equal(variantCases,60);
 console.log('PASS Stage52: '+recipientForms+' list/create/edit cases; '+variantCases+' variant/section/field cases, original routes and fixture raw values, EN and unknown fallback; permission gate preserved.');
+
+// UI-52-05 / RU-52-05: actual Sidebar, exact sender topology and Sieve root
+// caption for all reviewed server versions, including both 1.2.2 editions.
+const updatedPins=loadWebuiRuStage53Pins();
+const senderIDs=['x:SafeSender','x:BlockedSender'];
+const accountFilterSlot='nav/container/Account/Filters & Auto-Replies';
+const accountFilters=nodes=>nodes.find(n=>n.displaySlot===accountFilterSlot);
+let senderSSR=0,senderGuards=0,sieveRootSSR=0;
+for(const pin of [...historicalPins,...inputs.pins,...updatedPins]){
+  const account=pin.data.layouts.find(l=>l.name==='Account');
+  const raw=navTree.layoutNavNodes(account),snap=JSON.stringify(account),rawSnap=JSON.stringify(raw);
+  const projected=navPresentation.webuiRuNavPresentation(account,raw,pin.schemaHash);
+  const original=accountFilters(raw);
+  if(!original){assert.equal(projected,raw);}
+  else {
+    const filters=accountFilters(projected),group=filters.children[1];
+    assert.equal(group.displaySlot,'webuiRu.senderNav.senders');
+    assert.deepEqual(Array.from(flatten(group.children)),senderIDs);
+    assert.deepEqual(Array.from(flatten(filters.children)),['x:MailRule',...senderIDs,'VacationResponse','SieveScript']);
+    assert.deepEqual(Array.from(flatten(projected)).sort(),Array.from(flatten(raw)).sort());
+    for(const lang of ['ru','en','ru']){
+      assert.deepEqual(Array.from([group,...group.children],n=>schema.schemaText(pin.schemaHash,lang,n.displaySlot,n.name)),
+        lang==='ru'?['Отправители','Доверенные','Заблокированные']:['Senders','Safe','Blocked']);
+      for(const id of senderIDs){
+        assert.equal(navTree.activeViewName(projected,'/Account/'+id+'/new','Account'),id);
+        const before=schema.schemaText(pin.schemaHash,lang,'nav/link/Account/'+id,id===senderIDs[0]?'Safe Senders':'Blocked Senders');
+        assert.equal(before,lang==='ru'?(id===senderIDs[0]?'Доверенные отправители':'Заблокированные отправители'):(id===senderIDs[0]?'Safe Senders':'Blocked Senders'));
+      }
+    }
+    for(const hash of ['unknown',null])assert.equal(navPresentation.webuiRuNavPresentation(account,raw,hash),raw);
+    for(const mutate of [
+      c=>c.items.push({type:'link',name:'New',viewName:'new'}),c=>c.items.pop(),c=>c.items.reverse(),
+      c=>c.items[1].name='Changed',c=>c.items[2].viewName='Changed',c=>c.items[1].permission='NewPermission',
+      c=>c.icon='Changed',c=>c.permission='NewPermission',
+    ]){
+      const altered=structuredClone(account);
+      mutate(altered.items.find(i=>i.container?.name==='Filters & Auto-Replies').container);
+      const r=navTree.layoutNavNodes(altered);
+      assert.equal(navPresentation.webuiRuNavPresentation(altered,r,pin.schemaHash),r);senderGuards++;
+    }
+    const mismatched=structuredClone(raw);accountFilters(mismatched).children[1].name='Changed';
+    assert.equal(navPresentation.webuiRuNavPresentation(account,mismatched,pin.schemaHash),mismatched);senderGuards++;
+    assert.equal(JSON.stringify(account),snap);assert.equal(JSON.stringify(raw),rawSnap);
+    useSchemaStore.getState().setSchema(pin.data,pin.schemaHash);
+    useSchemaStore.getState().setDisplayLanguage('ru');
+    for(const id of senderIDs){
+      assert.equal(useSchemaStore.getState().viewToSection[id],'Account');
+      assert.ok(useSchemaStore.getState().searchIndex.some(e=>e.type==='link'&&e.viewName===id&&e.keywords.includes(id)));
+    }
+    renderSection='Account';renderLayout=account;renderHash=activeHash=pin.schemaHash;
+    for(const lang of ['ru','en']){
+      await app.changeLanguage(lang);
+      for(let mask=0;mask<4;mask++){
+        const allowed=senderIDs.filter((_,i)=>mask&(1<<i));
+        const p=perms.createPermissionCheckers(allowed.map(id=>inputs.resolver.resolveObject(pin.data,id).permissionPrefix+'Get'));
+        const visible=id=>layout.isLinkVisible(pin.data,id,p.canGet,p.hasPermission);
+        assert.deepEqual(Array.from(flatten(group.children).filter(visible)),allowed);
+        renderPath='/Account/'+(allowed[0]??senderIDs[0])+'/new';
+        renderVisibility=id=>visible(id)||id==='x:MailRule';renderLock=()=>false;
+        const html=render(RenderedSidebar,{width:240,maxWidth:520,onWidthChange:fatal});
+        assert.equal(html.includes(lang==='ru'?'>Отправители<':'>Senders<'),!!mask);
+        for(const id of senderIDs)assert.equal(html.includes('href="/Account/'+id+'"'),allowed.includes(id));
+        if(mask)assert.ok(html.includes('aria-current="page"'));
+        senderSSR++;
+      }
+      renderVisibility=id=>senderIDs.includes(id);renderLock=id=>id===senderIDs[0];
+      const locked=render(RenderedSidebar,{width:240,maxWidth:520,onWidthChange:fatal});
+      assert.ok(!locked.includes('href="/Account/'+senderIDs[0]+'"')&&locked.includes('aria-describedby='));
+      renderLock=()=>false;renderHash=activeHash='unknown';
+      const fallback=render(RenderedSidebar,{width:240,maxWidth:520,onWidthChange:fatal});
+      assert.ok(fallback.includes('Safe Senders')&&fallback.includes('Blocked Senders')&&!fallback.includes('>Senders<'));
+      renderHash=activeHash=pin.schemaHash;
+    }
+  }
+  const settings=pin.data.layouts.find(l=>l.name==='Settings');
+  renderSection='Settings';renderLayout=settings;
+  const rawSettings=navTree.layoutNavNodes(settings);
+  const nodes=navPresentation.webuiRuNavPresentation(settings,rawSettings,pin.schemaHash);
+  assert.equal(sieveOf(nodes).displaySlot,'webuiRu.sieveNav.root');
+  const rawOrder=Array.from(flatten(rawSettings)).sort();
+  assert.deepEqual(Array.from(flatten(nodes)).sort(),rawOrder);
+  renderVisibility=id=>ids.includes(id);renderLock=()=>false;renderPath='/Settings/'+ids[0]+'/new';
+  for(const lang of ['ru','en']) {
+    await app.changeLanguage(lang);
+    for(const hash of [pin.schemaHash,'unknown']){
+      renderHash=activeHash=hash;
+      const html=render(RenderedSidebar,{width:240,maxWidth:520,onWidthChange:fatal});
+      assert.ok(html.includes(hash===pin.schemaHash&&lang==='ru'?'>Скрипты Sieve<':'>Sieve<'));
+      for(const id of ids)assert.ok(html.includes('href="/Settings/'+id+'"'));
+      sieveRootSSR++;
+    }
+  }
+}
+assert.deepEqual([senderSSR,senderGuards,sieveRootSSR],[32,36,24]);
+console.log('PASS UI-52-05: '+senderSSR+' sender Sidebar SSR cases, '+senderGuards+' guard fallbacks, '+sieveRootSSR+' Sieve root SSR cases; old/new schemas, ACL, routes, search, unknown fallback.');
+
+// Stage53 actual singleton header, dropdown choice and new log filter controls.
+const {VariantSelect:Stage53VariantSelect}=component('src/components/forms/VariantSelect.tsx',{
+  '@/components/ui/select':{Select:({value,children})=>h('div',{'data-value':value},children),SelectContent:passthrough,
+    SelectItem:({value,children})=>h('div',{'data-option':value},children),SelectTrigger:passthrough,SelectValue:()=>null},
+  '@/components/forms/FieldRow':{FieldLabel:({label})=>h('label',null,label)},
+  '@/components/forms/formContext':{...formContext,useInPanel:()=>false},
+  '@/components/forms/formLogic':{VARIANT_FIELD:'@type'},
+});
+const {FilterField:Stage53FilterField}=component('src/components/lists/FilterFields.tsx',{
+  '@/components/ui/input':{Input:({type,value,id})=>h('input',{type,value,id,readOnly:true})},
+  '@/components/ui/select':{Select:({value,children})=>h('div',{'data-value':value},children),SelectContent:passthrough,
+    SelectItem:({value,children})=>h('div',{'data-option':value},children),SelectTrigger:passthrough,SelectValue:()=>null},
+  '@/components/ui/combobox':{Combobox:({options})=>h('div',null,options.map(o=>h('span',{key:o.value,'data-option':o.value},o.label)))},
+  '@/components/common/ObjectPicker':{ObjectPicker:()=>null},
+  '@/components/common/SearchInput':{SearchInput:({value,id})=>h('input',{value,id,readOnly:true})},
+  '@/lib/schemaResolver':inputs.resolver,
+});
+let stage53FormCases=0;
+for(const pin of updatedPins){
+  const raw=JSON.stringify(pin.data);
+  const name='x:DataRetention/DataBackup';
+  resolved=resolvedView(pin.data,name);
+  assert.equal(resolved.object.objectType.type,'singleton');
+  const data={backupTarget:{'@type':'Disabled'}};
+  const snap=JSON.stringify(data);
+  formModel={schema:pin.data,resolved,mode:'edit',isSingleton:true,state:{data,original:{},fieldErrors:{}},
+    parentForm:pin.data.forms[name],variantForm:null,sections:[],guard:{},save:fatal,remove:fatal,canUpdate:true,canDestroy:false};
+  for(const hash of [pin.schemaHash,'unknown'])for(const lang of ['ru','en']){
+    activeHash=hash;await app.changeLanguage(lang);
+    const local=lang==='ru'&&hash===pin.schemaHash;
+    const html=render(DynamicForm,{viewName:name,objectId:null});
+    assert.ok(html.includes('>'+(local?'Резервное копирование':'Backup')+'</h1>'),html);
+    assert.ok(html.includes(local?'Резервное копирование поддерживается для RocksDB и SQLite':'Backups are supported for RocksDB and SQLite data stores'));
+    assert.equal(JSON.stringify(data),snap);
+    const variants=pin.data.schemas['x:MtaRelayAuth'].variants;
+    const rendered=render(Stage53VariantSelect,{label:'Authentication method',variantScope:'x:MtaRelayAuth',variants,value:'OAuthClient',onChange:fatal,readOnly:false});
+    assert.ok(rendered.includes(local?'Конечная точка выдачи токенов OAuth 2.0':'OAuth 2.0 token endpoint'));
+    assert.ok(rendered.includes('data-value="OAuthClient"'));
+    for(const v of variants)assert.ok(rendered.includes('data-option="'+v.name+'"'));
+    const filters=pin.data.lists['x:Log'].filters;
+    for(const [id,ru] of [['level','Уровень'],['event','Событие'],['timestamp','Время']]){
+      const filter=filters.find(f=>f.field===id);
+      const values={event:'smtp',timestamp:'2026-11-30'};
+      const fieldHtml=render(Stage53FilterField,{schema:pin.data,listKey:'x:Log',filter,values,isXPrefixed:true,onChange:fatal,onCommit:fatal});
+      assert.ok(fieldHtml.includes('>'+(local?ru:filter.label)+'<'),fieldHtml);
+      if(id==='event')assert.ok(fieldHtml.includes('value="smtp"'));
+      if(id==='timestamp')assert.ok(fieldHtml.includes('type="date"')&&fieldHtml.includes('value="2026-11-30"'));
+    }
+    stage53FormCases++;
+  }
+  assert.equal(JSON.stringify(pin.data),raw);
+}
+assert.equal(stage53FormCases,8);
+console.log('PASS Stage53 singleton Backup header/subtitle, SMTP auth dropdown and three new log filters: '+stage53FormCases+' actual SSR cases; original schema and values retained.');
