@@ -1,0 +1,1503 @@
+{
+  "meta": {
+    "sourceOracleSha256": "96ff393511d32dd1a4981b89af6b9b8ade29ed88c9ed1fc5d51b8f292c149173",
+    "schemaHashes": [
+      "Pryc909aTNRr_k6uwZLvZNs74YaPQv-PXQ38t2K7VlY",
+      "fyG-0rY0Q0Zq2PwUyaVPqnGT0nyS7AYK5SCmreTDZXs",
+      "kiBiqUjzs0G3zSbKMveWLbKSQUowtKIsSnk0JuGI0dI",
+      "kwT7MmoeiBb3I_igtxtQv6B4rBeqrYXNI0Eb40_edhM"
+    ],
+    "orderedRecords": 249,
+    "uniqueSlots": 246
+  },
+  "scopes": [
+    [
+      "Pryc909aTNRr_k6uwZLvZNs74YaPQv-PXQ38t2K7VlY",
+      "fyG-0rY0Q0Zq2PwUyaVPqnGT0nyS7AYK5SCmreTDZXs",
+      "kiBiqUjzs0G3zSbKMveWLbKSQUowtKIsSnk0JuGI0dI",
+      "kwT7MmoeiBb3I_igtxtQv6B4rBeqrYXNI0Eb40_edhM"
+    ],
+    [
+      "kiBiqUjzs0G3zSbKMveWLbKSQUowtKIsSnk0JuGI0dI",
+      "kwT7MmoeiBb3I_igtxtQv6B4rBeqrYXNI0Eb40_edhM"
+    ]
+  ],
+  "entries": {
+    "enum/CredentialType/Passkey/label": {
+      "original": "Passkey for passwordless sign-in",
+      "before": "Ключ доступа для входа без пароля",
+      "ru": "Ключ входа для входа без пароля",
+      "scope": 0
+    },
+    "enum/EventType/limit.concurrent-connection/explanation": {
+      "original": "The number of simultaneous connections to this listener has reached its configured limit; new connections are refused.",
+      "before": "Количество одновременных подключений к этому слушателю достигло настроенного ограничения; новые подключения отклоняются.",
+      "ru": "Количество одновременных подключений к этому прослушивателю достигло настроенного ограничения; новые подключения отклоняются.",
+      "scope": 0
+    },
+    "enum/EventType/mta-hook.action-accept/explanation": {
+      "original": "The MTA hook requested to accept the message",
+      "before": "Обработчик MTA запросил приём письма.",
+      "ru": "Веб-хук MTA запросил приём письма.",
+      "scope": 0
+    },
+    "enum/EventType/mta-hook.action-accept/label": {
+      "original": "MTA hook action: Accept",
+      "before": "Действие обработчика MTA: принять",
+      "ru": "Действие веб-хука MTA: принять",
+      "scope": 0
+    },
+    "enum/EventType/mta-hook.action-discard/explanation": {
+      "original": "The MTA hook requested to discard the message",
+      "before": "Обработчик MTA запросил отбрасывание письма.",
+      "ru": "Веб-хук MTA запросил отбрасывание письма.",
+      "scope": 0
+    },
+    "enum/EventType/mta-hook.action-discard/label": {
+      "original": "MTA hook action: Discard",
+      "before": "Действие обработчика MTA: отбросить",
+      "ru": "Действие веб-хука MTA: отбросить",
+      "scope": 0
+    },
+    "enum/EventType/mta-hook.action-quarantine/explanation": {
+      "original": "The MTA hook requested to quarantine the message",
+      "before": "Обработчик MTA запросил помещение письма в карантин.",
+      "ru": "Веб-хук MTA запросил помещение письма в карантин.",
+      "scope": 0
+    },
+    "enum/EventType/mta-hook.action-quarantine/label": {
+      "original": "MTA hook action: Quarantine",
+      "before": "Действие обработчика MTA: карантин",
+      "ru": "Действие веб-хука MTA: карантин",
+      "scope": 0
+    },
+    "enum/EventType/mta-hook.action-reject/explanation": {
+      "original": "The MTA hook requested to reject the message",
+      "before": "Обработчик MTA запросил отклонение письма.",
+      "ru": "Веб-хук MTA запросил отклонение письма.",
+      "scope": 0
+    },
+    "enum/EventType/mta-hook.action-reject/label": {
+      "original": "MTA hook action: Reject",
+      "before": "Действие обработчика MTA: отклонить",
+      "ru": "Действие веб-хука MTA: отклонить",
+      "scope": 0
+    },
+    "enum/EventType/mta-hook.error/explanation": {
+      "original": "An error occurred with the MTA hook",
+      "before": "При взаимодействии с обработчиком MTA возникла ошибка.",
+      "ru": "При взаимодействии с веб-хуком MTA возникла ошибка.",
+      "scope": 0
+    },
+    "enum/EventType/mta-hook.error/label": {
+      "original": "MTA hook error",
+      "before": "Ошибка обработчика MTA",
+      "ru": "Ошибка веб-хука MTA",
+      "scope": 0
+    },
+    "enum/EventType/network.accept-error/explanation": {
+      "original": "An error occurred while accepting a new incoming connection; this is often transient and the listener continues running.",
+      "before": "При приёме нового входящего подключения возникла ошибка; часто она временная, и слушатель продолжает работу.",
+      "ru": "При приёме нового входящего подключения возникла ошибка; часто она временная, и прослушиватель продолжает работу.",
+      "scope": 0
+    },
+    "enum/EventType/network.bind-error/explanation": {
+      "original": "Failed to bind the listener to the configured address and port; the port may already be in use or permissions may be insufficient.",
+      "before": "Не удалось привязать слушатель к настроенному адресу и порту; возможно, порт уже занят или недостаточно разрешений.",
+      "ru": "Не удалось привязать прослушиватель к настроенному адресу и порту; возможно, порт уже занят или недостаточно разрешений.",
+      "scope": 0
+    },
+    "enum/EventType/network.listen-error/explanation": {
+      "original": "The network listener encountered a fatal error and may have stopped accepting connections.",
+      "before": "В сетевом слушателе возникла критическая ошибка; возможно, приём подключений прекращён.",
+      "ru": "В сетевом прослушивателе возникла критическая ошибка; возможно, приём подключений прекращён.",
+      "scope": 0
+    },
+    "enum/EventType/network.listen-error/label": {
+      "original": "Network listener error",
+      "before": "Ошибка сетевого слушателя",
+      "ru": "Ошибка сетевого прослушивателя",
+      "scope": 0
+    },
+    "enum/EventType/network.listen-start/explanation": {
+      "original": "A network listener is now accepting connections on the configured address and port.",
+      "before": "Сетевой слушатель принимает подключения на настроенном адресе и порту.",
+      "ru": "Сетевой прослушиватель принимает подключения на настроенном адресе и порту.",
+      "scope": 0
+    },
+    "enum/EventType/network.listen-start/label": {
+      "original": "Network listener started",
+      "before": "Сетевой слушатель запущен",
+      "ru": "Сетевой прослушиватель запущен",
+      "scope": 0
+    },
+    "enum/EventType/network.listen-stop/explanation": {
+      "original": "A network listener has been shut down and is no longer accepting new connections.",
+      "before": "Сетевой слушатель остановлен и больше не принимает новые подключения.",
+      "ru": "Сетевой прослушиватель остановлен и больше не принимает новые подключения.",
+      "scope": 0
+    },
+    "enum/EventType/network.listen-stop/label": {
+      "original": "Network listener stopped",
+      "before": "Сетевой слушатель остановлен",
+      "ru": "Сетевой прослушиватель остановлен",
+      "scope": 0
+    },
+    "enum/EventType/smtp.auth-not-allowed/explanation": {
+      "original": "Authentication is not allowed on this listener",
+      "before": "Аутентификация не разрешена для этого слушателя.",
+      "ru": "Аутентификация не разрешена для этого прослушивателя.",
+      "scope": 0
+    },
+    "enum/EventType/tls.no-certificates-available/explanation": {
+      "original": "No valid TLS certificates are available for this listener; TLS connections will fail until a certificate is provisioned.",
+      "before": "Для данного слушателя нет действительных сертификатов TLS; соединения TLS будут завершаться ошибкой до предоставления сертификата.",
+      "ru": "Для данного прослушивателя нет действительных сертификатов TLS; соединения TLS будут завершаться ошибкой до предоставления сертификата.",
+      "scope": 0
+    },
+    "enum/EventType/tls.not-configured/explanation": {
+      "original": "A TLS connection was requested but no certificate is configured for this listener; the connection cannot be established.",
+      "before": "Запрошено соединение TLS, но для данного слушателя не настроен сертификат; установить соединение невозможно.",
+      "ru": "Запрошено соединение TLS, но для данного прослушивателя не настроен сертификат; установить соединение невозможно.",
+      "scope": 0
+    },
+    "enum/Key/listenerId/label": {
+      "original": "Listener ID",
+      "before": "Идентификатор слушателя (ID)",
+      "ru": "Идентификатор прослушивателя (ID)",
+      "scope": 0
+    },
+    "enum/MetricType/mta-hook.action-accept/label": {
+      "original": "MTA hook action: Accept",
+      "before": "Действие обработчика MTA: принять",
+      "ru": "Действие веб-хука MTA: принять",
+      "scope": 0
+    },
+    "enum/MetricType/mta-hook.action-discard/label": {
+      "original": "MTA hook action: Discard",
+      "before": "Действие обработчика MTA: отбросить",
+      "ru": "Действие веб-хука MTA: отбросить",
+      "scope": 0
+    },
+    "enum/MetricType/mta-hook.action-quarantine/label": {
+      "original": "MTA hook action: Quarantine",
+      "before": "Действие обработчика MTA: поместить в карантин",
+      "ru": "Действие веб-хука MTA: поместить в карантин",
+      "scope": 0
+    },
+    "enum/MetricType/mta-hook.action-reject/label": {
+      "original": "MTA hook action: Reject",
+      "before": "Действие обработчика MTA: отклонить",
+      "ru": "Действие веб-хука MTA: отклонить",
+      "scope": 0
+    },
+    "enum/MetricType/mta-hook.error/label": {
+      "original": "MTA hook error",
+      "before": "Ошибка обработчика MTA",
+      "ru": "Ошибка веб-хука MTA",
+      "scope": 0
+    },
+    "enum/MtaInboundThrottleKey/listener/label": {
+      "original": "Listener",
+      "before": "Слушатель",
+      "ru": "Прослушиватель",
+      "scope": 0
+    },
+    "enum/Permission/sysMtaHookCreate/label": {
+      "original": "Hooks Management: Create hooks",
+      "before": "Веб-хуки: Создание",
+      "ru": "Веб-хуки MTA: Создание",
+      "scope": 0
+    },
+    "enum/Permission/sysMtaHookDestroy/label": {
+      "original": "Hooks Management: Destroy hooks",
+      "before": "Веб-хуки: Удаление",
+      "ru": "Веб-хуки MTA: Удаление",
+      "scope": 0
+    },
+    "enum/Permission/sysMtaHookGet/label": {
+      "original": "Hooks Management: Get hooks",
+      "before": "Веб-хуки: Просмотр",
+      "ru": "Веб-хуки MTA: Просмотр",
+      "scope": 0
+    },
+    "enum/Permission/sysMtaHookQuery/label": {
+      "original": "Hooks Management: Query hooks",
+      "before": "Веб-хуки: Поиск",
+      "ru": "Веб-хуки MTA: Поиск",
+      "scope": 0
+    },
+    "enum/Permission/sysMtaHookUpdate/label": {
+      "original": "Hooks Management: Update hooks",
+      "before": "Веб-хуки: Изменение",
+      "ru": "Веб-хуки MTA: Изменение",
+      "scope": 0
+    },
+    "enum/Permission/sysMtaInboundThrottleCreate/label": {
+      "original": "Throttles Management: Create throttles",
+      "before": "Ограничения скорости: Создание",
+      "ru": "Лимиты скорости приёма: Создание",
+      "scope": 0
+    },
+    "enum/Permission/sysMtaInboundThrottleDestroy/label": {
+      "original": "Throttles Management: Destroy throttles",
+      "before": "Ограничения скорости: Удаление",
+      "ru": "Лимиты скорости приёма: Удаление",
+      "scope": 0
+    },
+    "enum/Permission/sysMtaInboundThrottleGet/label": {
+      "original": "Throttles Management: Get throttles",
+      "before": "Ограничения скорости: Просмотр",
+      "ru": "Лимиты скорости приёма: Просмотр",
+      "scope": 0
+    },
+    "enum/Permission/sysMtaInboundThrottleQuery/label": {
+      "original": "Throttles Management: Query throttles",
+      "before": "Ограничения скорости: Поиск",
+      "ru": "Лимиты скорости приёма: Поиск",
+      "scope": 0
+    },
+    "enum/Permission/sysMtaInboundThrottleUpdate/label": {
+      "original": "Throttles Management: Update throttles",
+      "before": "Ограничения скорости: Изменение",
+      "ru": "Лимиты скорости приёма: Изменение",
+      "scope": 0
+    },
+    "enum/Permission/sysMtaOutboundThrottleCreate/label": {
+      "original": "Throttles Management: Create throttles",
+      "before": "Ограничения скорости: Создание",
+      "ru": "Лимиты скорости отправки: Создание",
+      "scope": 0
+    },
+    "enum/Permission/sysMtaOutboundThrottleDestroy/label": {
+      "original": "Throttles Management: Destroy throttles",
+      "before": "Ограничения скорости: Удаление",
+      "ru": "Лимиты скорости отправки: Удаление",
+      "scope": 0
+    },
+    "enum/Permission/sysMtaOutboundThrottleGet/label": {
+      "original": "Throttles Management: Get throttles",
+      "before": "Ограничения скорости: Просмотр",
+      "ru": "Лимиты скорости отправки: Просмотр",
+      "scope": 0
+    },
+    "enum/Permission/sysMtaOutboundThrottleQuery/label": {
+      "original": "Throttles Management: Query throttles",
+      "before": "Ограничения скорости: Поиск",
+      "ru": "Лимиты скорости отправки: Поиск",
+      "scope": 0
+    },
+    "enum/Permission/sysMtaOutboundThrottleUpdate/label": {
+      "original": "Throttles Management: Update throttles",
+      "before": "Ограничения скорости: Изменение",
+      "ru": "Лимиты скорости отправки: Изменение",
+      "scope": 0
+    },
+    "enum/Permission/sysNetworkListenerCreate/label": {
+      "original": "Listeners Management: Create listeners",
+      "before": "Слушатели: Создание",
+      "ru": "Прослушиватели: Создание",
+      "scope": 0
+    },
+    "enum/Permission/sysNetworkListenerDestroy/label": {
+      "original": "Listeners Management: Destroy listeners",
+      "before": "Слушатели: Удаление",
+      "ru": "Прослушиватели: Удаление",
+      "scope": 0
+    },
+    "enum/Permission/sysNetworkListenerGet/label": {
+      "original": "Listeners Management: Get listeners",
+      "before": "Слушатели: Просмотр",
+      "ru": "Прослушиватели: Просмотр",
+      "scope": 0
+    },
+    "enum/Permission/sysNetworkListenerQuery/label": {
+      "original": "Listeners Management: Query listeners",
+      "before": "Слушатели: Поиск",
+      "ru": "Прослушиватели: Поиск",
+      "scope": 0
+    },
+    "enum/Permission/sysNetworkListenerUpdate/label": {
+      "original": "Listeners Management: Update listeners",
+      "before": "Слушатели: Изменение",
+      "ru": "Прослушиватели: Изменение",
+      "scope": 0
+    },
+    "enum/Permission/sysPasskeyCreate/label": {
+      "original": "Passkeys Management: Create passkeys",
+      "before": "Ключи доступа: Создание",
+      "ru": "Ключи входа: Создание",
+      "scope": 0
+    },
+    "enum/Permission/sysPasskeyDestroy/label": {
+      "original": "Passkeys Management: Destroy passkeys",
+      "before": "Ключи доступа: Удаление",
+      "ru": "Ключи входа: Удаление",
+      "scope": 0
+    },
+    "enum/Permission/sysPasskeyGet/label": {
+      "original": "Passkeys Management: Get passkeys",
+      "before": "Ключи доступа: Просмотр",
+      "ru": "Ключи входа: Просмотр",
+      "scope": 0
+    },
+    "enum/Permission/sysPasskeyQuery/label": {
+      "original": "Passkeys Management: Query passkeys",
+      "before": "Ключи доступа: Поиск",
+      "ru": "Ключи входа: Поиск",
+      "scope": 0
+    },
+    "enum/Permission/sysPasskeyUpdate/label": {
+      "original": "Passkeys Management: Update passkeys",
+      "before": "Ключи доступа: Изменение",
+      "ru": "Ключи входа: Изменение",
+      "scope": 0
+    },
+    "enum/StorageQuota/maxPasskeys/label": {
+      "original": "Maximum number of passkeys",
+      "before": "Максимум ключей доступа",
+      "ru": "Максимум ключей входа",
+      "scope": 0
+    },
+    "field/x:Authentication/maxPasskeys/description": {
+      "original": "The default maximum number of passkeys a user can register",
+      "before": "Максимальное число ключей доступа, которые пользователь может зарегистрировать, по умолчанию",
+      "ru": "Максимальное число ключей входа, которые пользователь может зарегистрировать, по умолчанию",
+      "scope": 0
+    },
+    "field/x:ClusterListenerGroupProperties/listenerIds/description": {
+      "original": "List of network listeners to enable or disable for this group",
+      "before": "Список сетевых слушателей, включаемых или отключаемых для этой группы",
+      "ru": "Список сетевых прослушивателей, включаемых или отключаемых для этой группы",
+      "scope": 0
+    },
+    "field/x:ClusterRole/listeners/description": {
+      "original": "Which network listeners are enabled for this cluster role",
+      "before": "Какие сетевые слушатели включены для этой роли кластера",
+      "ru": "Какие сетевые прослушиватели включены для этой роли кластера",
+      "scope": 0
+    },
+    "field/x:Http/clientIpSource/description": {
+      "original": "Specifies where the client's IP address is obtained from. When a forwarding header is selected, the listener must only be reachable through the trusted proxies, since any client that connects directly can claim an arbitrary address.",
+      "before": "Определяет источник IP-адреса клиента. При выборе заголовка переадресации слушатель должен быть доступен только через доверенные прокси-серверы, поскольку любой клиент при прямом подключении может указать произвольный адрес.",
+      "ru": "Определяет источник IP-адреса клиента. При выборе заголовка переадресации прослушиватель должен быть доступен только через доверенные прокси-серверы, поскольку любой клиент при прямом подключении может указать произвольный адрес.",
+      "scope": 0
+    },
+    "field/x:MailingList/aliases/description": {
+      "original": "List of email aliases for the mailing list",
+      "before": "Дополнительные адреса списка рассылки",
+      "ru": "Дополнительные адреса группы рассылки",
+      "scope": 0
+    },
+    "field/x:MailingList/description/description": {
+      "original": "Description of the mailing list",
+      "before": "Описание списка рассылки",
+      "ru": "Описание группы рассылки",
+      "scope": 0
+    },
+    "field/x:MailingList/domainId/description": {
+      "original": "Identifier for the domain this mailing list belongs to. This is used to determine the email address of the mailing list, which is formed as name@domain.",
+      "before": "Домен списка рассылки; вместе с именем образует адрес вида name@domain.",
+      "ru": "Домен группы рассылки; вместе с именем образует адрес вида name@domain.",
+      "scope": 0
+    },
+    "field/x:MailingList/emailAddress/description": {
+      "original": "The email address of the mailing list, formed as name@domain.",
+      "before": "Адрес списка рассылки в формате name@domain.",
+      "ru": "Адрес группы рассылки в формате name@domain.",
+      "scope": 0
+    },
+    "field/x:MailingList/memberTenantId/description": {
+      "original": "Identifier for the tenant this mailing list belongs to",
+      "before": "Идентификатор арендатора, которому принадлежит список рассылки",
+      "ru": "Идентификатор арендатора, которому принадлежит группа рассылки",
+      "scope": 0
+    },
+    "field/x:MailingList/name/description": {
+      "original": "Name of the mailing list, typically an email address local part.",
+      "before": "Имя списка рассылки, обычно локальная часть почтового адреса.",
+      "ru": "Имя группы рассылки, обычно локальная часть почтового адреса.",
+      "scope": 0
+    },
+    "field/x:MailingList/recipients/description": {
+      "original": "List of email addresses that are members of the mailing list",
+      "before": "Почтовые адреса участников списка рассылки",
+      "ru": "Почтовые адреса участников группы рассылки",
+      "scope": 0
+    },
+    "field/x:MemoryLookupKey/isGlobPattern/description": {
+      "original": "Whether the key is a glob pattern",
+      "before": "Является ли ключ шаблоном glob",
+      "ru": "Использовать ключ как маску с подстановочными символами * и ?",
+      "scope": 0
+    },
+    "field/x:MemoryLookupKeyValue/isGlobPattern/description": {
+      "original": "Whether the key is a glob pattern",
+      "before": "Является ли ключ шаблоном glob",
+      "ru": "Использовать ключ как маску с подстановочными символами * и ?",
+      "scope": 0
+    },
+    "field/x:Metrics/resourceAttributes/description": {
+      "original": "Additional resource attributes reported to OpenTelemetry collectors by the metrics exporter and the OpenTelemetry tracers",
+      "before": "Дополнительные атрибуты ресурса, передаваемые экспортёром метрик и средствами трассировки OpenTelemetry сборщикам OpenTelemetry",
+      "ru": "Дополнительные атрибуты ресурса, передаваемые экспортёром метрик и средствами трассировки OpenTelemetry в OpenTelemetry",
+      "scope": 0
+    },
+    "field/x:Metrics/serviceName/description": {
+      "original": "Service name reported to OpenTelemetry collectors by the metrics exporter and the OpenTelemetry tracers",
+      "before": "Имя службы, передаваемое экспортёром метрик и средствами трассировки OpenTelemetry сборщикам OpenTelemetry",
+      "ru": "Имя службы, передаваемое экспортёром метрик и средствами трассировки OpenTelemetry в OpenTelemetry",
+      "scope": 0
+    },
+    "field/x:Metrics/serviceNamespace/description": {
+      "original": "Optional service namespace reported to OpenTelemetry collectors by the metrics exporter and the OpenTelemetry tracers",
+      "before": "Необязательное пространство имён службы, передаваемое экспортёром метрик и средствами трассировки OpenTelemetry сборщикам OpenTelemetry",
+      "ru": "Необязательное пространство имён службы, передаваемое экспортёром метрик и средствами трассировки OpenTelemetry в OpenTelemetry",
+      "scope": 0
+    },
+    "field/x:MetricsOtelGrpc/interval/description": {
+      "original": "How often metrics are exported to the OpenTelemetry collector",
+      "before": "Периодичность экспорта метрик в сборщик OpenTelemetry",
+      "ru": "Периодичность экспорта метрик в OpenTelemetry",
+      "scope": 0
+    },
+    "field/x:MetricsOtelGrpc/timeout/description": {
+      "original": "Maximum amount of time that Stalwart will wait for a response from the OpenTelemetry collector",
+      "before": "Максимальное время ожидания ответа от сборщика OpenTelemetry сервером Stalwart",
+      "ru": "Максимальное время ожидания сервером Stalwart ответа от конечной точки OpenTelemetry",
+      "scope": 0
+    },
+    "field/x:MetricsOtelGrpc/url/description": {
+      "original": "URL of the OpenTelemetry collector; when unset, the collector on localhost port 4317 is used",
+      "before": "URL сборщика OpenTelemetry; если не задан, используется сборщик на localhost, порт 4317",
+      "ru": "URL конечной точки OpenTelemetry; если не задан, используется localhost, порт 4317",
+      "scope": 0
+    },
+    "field/x:MetricsOtelHttp/interval/description": {
+      "original": "How often metrics are exported to the OpenTelemetry collector",
+      "before": "Периодичность экспорта метрик в сборщик OpenTelemetry",
+      "ru": "Периодичность экспорта метрик в OpenTelemetry",
+      "scope": 0
+    },
+    "field/x:MetricsOtelHttp/timeout/description": {
+      "original": "Maximum amount of time that Stalwart will wait for a response from the OpenTelemetry collector",
+      "before": "Максимальное время ожидания ответа от сборщика OpenTelemetry сервером Stalwart",
+      "ru": "Максимальное время ожидания сервером Stalwart ответа от конечной точки OpenTelemetry",
+      "scope": 0
+    },
+    "field/x:MetricsOtelHttp/url/description": {
+      "original": "Base URL of the OpenTelemetry collector; /v1/metrics is appended",
+      "before": "Базовый URL сборщика OpenTelemetry; добавляется путь /v1/metrics",
+      "ru": "Базовый URL конечной точки OpenTelemetry; добавляется путь /v1/metrics",
+      "scope": 0
+    },
+    "field/x:MtaConnectionStrategy/description/description": {
+      "original": "Short description of the connection strategy",
+      "before": "Краткое описание стратегии подключения",
+      "ru": "Краткое описание профиля подключения",
+      "scope": 0
+    },
+    "field/x:MtaConnectionStrategy/ehloHostname/description": {
+      "original": "Overrides the EHLO hostname that will be used when connecting using this strategy",
+      "before": "Переопределяет имя узла EHLO при подключении с использованием этой стратегии",
+      "ru": "Переопределяет имя узла EHLO при подключении с использованием этого профиля",
+      "scope": 0
+    },
+    "field/x:MtaConnectionStrategy/name/description": {
+      "original": "Short identifier for the strategy",
+      "before": "Краткий идентификатор стратегии",
+      "ru": "Краткий идентификатор профиля",
+      "scope": 0
+    },
+    "field/x:MtaHook/enable/description": {
+      "original": "Expression that determines whether to enable this hook",
+      "before": "Выражение, определяющее, следует ли включить этот обработчик",
+      "ru": "Выражение, определяющее, следует ли включить этот веб-хук",
+      "scope": 0
+    },
+    "field/x:MtaHook/maxResponseSize/description": {
+      "original": "Maximum size, in bytes, of a response that Stalwart will accept from this MTA Hook server",
+      "before": "Максимальный размер ответа в байтах, который Stalwart примет от этого сервера MTA Hook",
+      "ru": "Максимальный размер ответа в байтах, который Stalwart примет от этого сервера веб-хуков MTA",
+      "scope": 0
+    },
+    "field/x:MtaHook/stages/description": {
+      "original": "Which SMTP stages to run this hook on",
+      "before": "Этапы SMTP, на которых выполняется этот обработчик",
+      "ru": "Этапы SMTP, на которых выполняется этот веб-хук",
+      "scope": 0
+    },
+    "field/x:MtaHook/tempFailOnError/description": {
+      "original": "Whether to respond with a temporary failure (typically a 4xx SMTP status code) when Stalwart encounters an error while communicating with this MTA Hook server",
+      "before": "Возвращать ли временный отказ (обычно код состояния SMTP 4xx), если при обмене Stalwart с этим сервером MTA Hook возникает ошибка",
+      "ru": "Возвращать ли временный отказ (обычно код состояния SMTP 4xx), если при обмене Stalwart с этим сервером веб-хуков MTA возникает ошибка",
+      "scope": 0
+    },
+    "field/x:MtaHook/url/description": {
+      "original": "URL of the hook endpoint",
+      "before": "URL конечной точки обработчика",
+      "ru": "URL конечной точки веб-хука",
+      "scope": 0
+    },
+    "field/x:MtaInboundThrottle/description/description": {
+      "original": "Short description for the throttle",
+      "before": "Краткое описание ограничения частоты",
+      "ru": "Краткое описание лимита",
+      "scope": 0
+    },
+    "field/x:MtaInboundThrottle/enable/description": {
+      "original": "Whether to enable this throttle",
+      "before": "Включать ли это ограничение частоты",
+      "ru": "Включать ли этот лимит",
+      "scope": 0
+    },
+    "field/x:MtaInboundThrottle/key/description": {
+      "original": "Optional list of context variables that determine where this throttle should be applied",
+      "before": "Необязательный список переменных контекста, определяющих область применения этого ограничения частоты",
+      "ru": "Необязательный список переменных контекста, определяющих область применения этого лимита",
+      "scope": 0
+    },
+    "field/x:MtaInboundThrottle/match/description": {
+      "original": "Enable the imposition of concurrency and rate limits only when a specific condition is met",
+      "before": "Применять ограничения числа одновременных операций и частоты только при выполнении заданного условия",
+      "ru": "Применять лимиты числа одновременных операций и числа операций за заданный период только при выполнении условия",
+      "scope": 0
+    },
+    "field/x:MtaInboundThrottle/rate/description": {
+      "original": "Number of incoming requests over a period of time that the rate limiter will allow",
+      "before": "Число входящих запросов за заданный период, разрешённое ограничителем частоты",
+      "ru": "Допустимое число операций за заданный период",
+      "scope": 0
+    },
+    "field/x:MtaMilter/enable/description": {
+      "original": "Expression that determines whether to enable this milter",
+      "before": "Выражение, определяющее, следует ли включить этот фильтр milter",
+      "ru": "Выражение, определяющее, следует ли включить этот фильтр Milter",
+      "scope": 0
+    },
+    "field/x:MtaMilter/stages/description": {
+      "original": "Which SMTP stages to run the milter on",
+      "before": "Этапы SMTP, на которых выполняется фильтр milter",
+      "ru": "Этапы SMTP, на которых выполняется фильтр Milter",
+      "scope": 0
+    },
+    "field/x:MtaOutboundStrategy/connection/description": {
+      "original": "An expression that returns the connection strategy to use when delivering messages to remote SMTP servers",
+      "before": "Выражение, возвращающее стратегию подключения для доставки сообщений на удалённые серверы SMTP",
+      "ru": "Выражение, возвращающее профиль подключения для доставки сообщений на удалённые серверы SMTP",
+      "scope": 0
+    },
+    "field/x:MtaOutboundThrottle/description/description": {
+      "original": "Short description for the throttle",
+      "before": "Краткое описание ограничения частоты",
+      "ru": "Краткое описание лимита",
+      "scope": 0
+    },
+    "field/x:MtaOutboundThrottle/enable/description": {
+      "original": "Whether to enable this throttle",
+      "before": "Включать ли это ограничение частоты",
+      "ru": "Включать ли этот лимит",
+      "scope": 0
+    },
+    "field/x:MtaOutboundThrottle/key/description": {
+      "original": "Optional list of context variables that determine where this throttle should be applied",
+      "before": "Необязательный список переменных контекста, определяющих область применения этого ограничения частоты",
+      "ru": "Необязательный список переменных контекста, определяющих область применения этого лимита",
+      "scope": 0
+    },
+    "field/x:MtaOutboundThrottle/match/description": {
+      "original": "Enable the imposition of concurrency and rate limits only when a specific condition is met",
+      "before": "Применять ограничения числа одновременных операций и частоты только при выполнении заданного условия",
+      "ru": "Применять лимиты числа одновременных операций и числа операций за заданный период только при выполнении условия",
+      "scope": 0
+    },
+    "field/x:MtaOutboundThrottle/rate/description": {
+      "original": "Number of incoming requests over a period of time that the rate limiter will allow",
+      "before": "Число входящих запросов за заданный период, разрешённое ограничителем частоты",
+      "ru": "Допустимое число операций за заданный период",
+      "scope": 0
+    },
+    "field/x:MtaQueueQuota/match/description": {
+      "original": "Enable the imposition of concurrency and rate limits only when a specific condition is met",
+      "before": "Применять ограничения числа одновременных операций и частоты только при выполнении заданного условия",
+      "ru": "Применять лимиты числа одновременных операций и числа операций за заданный период только при выполнении условия",
+      "scope": 0
+    },
+    "field/x:NetworkListener/bind/description": {
+      "original": "The addresses the listener will bind to",
+      "before": "Адреса, к которым привязывается слушатель",
+      "ru": "Адреса, к которым привязывается прослушиватель",
+      "scope": 0
+    },
+    "field/x:NetworkListener/maxConnections/description": {
+      "original": "The maximum number of concurrent connections this listener accepts, shared by all its bind addresses. If not set, the default from System Settings applies",
+      "before": "Максимальное число одновременных соединений для этого слушателя, общее для всех его адресов привязки. Если не задано, применяется значение по умолчанию из системных настроек",
+      "ru": "Максимальное число одновременных соединений для этого прослушивателя, общее для всех его адресов привязки. Если не задано, применяется значение по умолчанию из системных настроек",
+      "scope": 0
+    },
+    "field/x:NetworkListener/name/description": {
+      "original": "Unique identifier for the listener",
+      "before": "Уникальный идентификатор слушателя",
+      "ru": "Уникальный идентификатор прослушивателя",
+      "scope": 0
+    },
+    "field/x:NetworkListener/protocol/description": {
+      "original": "The protocol used by the listener",
+      "before": "Протокол, используемый слушателем",
+      "ru": "Протокол, используемый прослушивателем",
+      "scope": 0
+    },
+    "field/x:NetworkListener/useTls/description": {
+      "original": "Whether to enable TLS for this listener",
+      "before": "Включать ли TLS для этого слушателя",
+      "ru": "Включать ли TLS для этого прослушивателя",
+      "scope": 0
+    },
+    "field/x:Passkey/createdAt/description": {
+      "original": "Creation date of the passkey",
+      "before": "Дата создания ключа доступа",
+      "ru": "Дата создания ключа входа",
+      "scope": 0
+    },
+    "field/x:Passkey/description/description": {
+      "original": "Name of the passkey",
+      "before": "Название ключа доступа",
+      "ru": "Название ключа входа",
+      "scope": 0
+    },
+    "field/x:PasskeyCredential/createdAt/description": {
+      "original": "Creation date of the passkey",
+      "before": "Дата создания ключа доступа",
+      "ru": "Дата создания ключа входа",
+      "scope": 0
+    },
+    "field/x:PasskeyCredential/description/description": {
+      "original": "Name of the passkey",
+      "before": "Имя ключа доступа",
+      "ru": "Имя ключа входа",
+      "scope": 0
+    },
+    "field/x:Role/description/description": {
+      "original": "Description of the role",
+      "before": "Описание роли",
+      "ru": "Описание роли доступа",
+      "scope": 0
+    },
+    "field/x:Role/disabledPermissions/description": {
+      "original": "List of permissions that are explicitly disabled, even if they would be inherited through other roles or groups. This takes precedence over enabled permissions.",
+      "before": "Права, явно запрещённые этой ролью, включая унаследованные права. Запрет имеет приоритет над разрешением.",
+      "ru": "Права, явно запрещённые этой ролью доступа, включая унаследованные права. Запрет имеет приоритет над разрешением.",
+      "scope": 0
+    },
+    "field/x:Role/enabledPermissions/description": {
+      "original": "List of permissions that are explicitly enabled.",
+      "before": "Права, явно разрешённые этой ролью.",
+      "ru": "Права, явно разрешённые этой ролью доступа.",
+      "scope": 0
+    },
+    "field/x:Role/memberTenantId/description": {
+      "original": "Identifier for the tenant this role belongs to",
+      "before": "Идентификатор арендатора, которому принадлежит роль",
+      "ru": "Идентификатор арендатора, которому принадлежит роль доступа",
+      "scope": 0
+    },
+    "field/x:Role/roleIds/description": {
+      "original": "List of roles this role extends",
+      "before": "Другие роли, права которых наследует эта роль",
+      "ru": "Другие роли доступа, права которых наследует эта роль",
+      "scope": 0
+    },
+    "field/x:Service/cleartext/description": {
+      "original": "Whether to advertise the service as available without TLS encryption. This does not affect whether the service actually accepts cleartext connections, which is configured separately for each network listener.",
+      "before": "Объявлять ли службу доступной без шифрования TLS. Это не влияет на фактический приём незашифрованных соединений, который настраивается отдельно для каждого сетевого слушателя.",
+      "ru": "Объявлять ли службу доступной без шифрования TLS. Это не влияет на фактический приём незашифрованных соединений, который настраивается отдельно для каждого сетевого прослушивателя.",
+      "scope": 0
+    },
+    "field/x:SystemSettings/maxConnections/description": {
+      "original": "The default maximum number of concurrent connections per listener, used by listeners that do not set their own limit",
+      "before": "Максимальное количество одновременных соединений на слушатель по умолчанию; применяется к слушателям, для которых не задан собственный лимит",
+      "ru": "Максимальное количество одновременных соединений на прослушиватель по умолчанию; применяется к прослушивателям, для которых не задан собственный лимит",
+      "scope": 0
+    },
+    "form/x:Authentication/field/maxPasskeys": {
+      "original": "Max Passkeys",
+      "before": "Макс. число ключей доступа",
+      "ru": "Макс. число ключей входа",
+      "scope": 0
+    },
+    "form/x:ClusterListenerGroupProperties/field/listenerIds": {
+      "original": "Listeners",
+      "before": "Слушатели",
+      "ru": "Прослушиватели",
+      "scope": 0
+    },
+    "form/x:ClusterRole/field/listeners": {
+      "original": "Enabled Listeners",
+      "before": "Включённые слушатели",
+      "ru": "Включённые прослушиватели",
+      "scope": 0
+    },
+    "form/x:ClusterRole/section/section-2": {
+      "original": "Listeners",
+      "before": "Слушатели",
+      "ru": "Прослушиватели",
+      "scope": 0
+    },
+    "form/x:ExternalPublicKey/PendingExternalPublicKey/field/expiresAt": {
+      "original": "Expiration Date",
+      "before": "Дата окончания срока",
+      "ru": "Действителен до",
+      "scope": 0
+    },
+    "form/x:ExternalPublicKey/PendingExternalPublicKey/field/nextExpiresAt": {
+      "original": "Expiration Date",
+      "before": "Дата окончания срока",
+      "ru": "Действителен до",
+      "scope": 0
+    },
+    "form/x:ExternalPublicKey/PendingExternalPublicKey/field/status": {
+      "original": "Status",
+      "before": "Состояние",
+      "ru": "Решение по замене",
+      "scope": 0
+    },
+    "form/x:ExternalPublicKey/PendingExternalPublicKey/field/trust": {
+      "original": "Trust",
+      "before": "Доверие",
+      "ru": "Уровень доверия",
+      "scope": 0
+    },
+    "form/x:ExternalPublicKey/PendingExternalPublicKey/section/section-0": {
+      "original": "External Public Key",
+      "before": "Внешний открытый ключ",
+      "ru": "Замена внешнего ключа",
+      "scope": 0
+    },
+    "form/x:ExternalPublicKey/PendingExternalPublicKey/section/section-2": {
+      "original": "Replacement Key",
+      "before": "Заменяющий ключ",
+      "ru": "Новый ключ",
+      "scope": 0
+    },
+    "form/x:MailingList/section/section-0": {
+      "original": "Mailing List",
+      "before": "Список рассылки",
+      "ru": "Группа рассылки",
+      "scope": 0
+    },
+    "form/x:MemoryLookupKey/field/isGlobPattern": {
+      "original": "Glob Pattern",
+      "before": "Шаблон glob",
+      "ru": "Маска ключа",
+      "scope": 0
+    },
+    "form/x:MemoryLookupKeyValue/field/isGlobPattern": {
+      "original": "Glob Pattern",
+      "before": "Шаблон glob",
+      "ru": "Маска ключа",
+      "scope": 0
+    },
+    "form/x:Metrics/CollectorOtel/field/openTelemetry": {
+      "original": "Collector",
+      "before": "Сборщик",
+      "ru": "Сбор метрик",
+      "scope": 0
+    },
+    "form/x:Metrics/CollectorOtel/title": {
+      "original": "OpenTelemetry Collector",
+      "before": "Сборщик OpenTelemetry",
+      "ru": "Сбор метрик OpenTelemetry",
+      "scope": 0
+    },
+    "form/x:Metrics/CollectorPrometheus/field/prometheus": {
+      "original": "Collector",
+      "before": "Сборщик",
+      "ru": "Сбор метрик",
+      "scope": 0
+    },
+    "form/x:Metrics/CollectorPrometheus/title": {
+      "original": "Prometheus Collector",
+      "before": "Сборщик Prometheus",
+      "ru": "Сбор метрик Prometheus",
+      "scope": 0
+    },
+    "form/x:MetricsOtelGrpc/field/url": {
+      "original": "URL",
+      "before": "URL сборщика",
+      "ru": "URL конечной точки",
+      "scope": 0
+    },
+    "form/x:MetricsOtelHttp/field/url": {
+      "original": "URL",
+      "before": "URL сборщика",
+      "ru": "URL конечной точки",
+      "scope": 0
+    },
+    "form/x:MtaConnectionStrategy/section/section-0": {
+      "original": "Connection Strategy",
+      "before": "Стратегия подключения",
+      "ru": "Профиль подключения",
+      "scope": 0
+    },
+    "form/x:MtaHook/section/section-0": {
+      "original": "MTA Hook settings",
+      "before": "Настройки обработчика MTA Hook",
+      "ru": "Настройки веб-хука MTA",
+      "scope": 0
+    },
+    "form/x:MtaInboundThrottle/field/rate": {
+      "original": "Rate limit",
+      "before": "Ограничение частоты",
+      "ru": "Лимит",
+      "scope": 0
+    },
+    "form/x:MtaInboundThrottle/section/section-0": {
+      "original": "Inbound Rate Limiter",
+      "before": "Ограничение частоты входящих запросов",
+      "ru": "Лимит скорости приёма",
+      "scope": 0
+    },
+    "form/x:MtaOutboundThrottle/field/rate": {
+      "original": "Rate limit",
+      "before": "Ограничение частоты",
+      "ru": "Лимит",
+      "scope": 0
+    },
+    "form/x:MtaOutboundThrottle/section/section-0": {
+      "original": "Outbound Rate Limiter",
+      "before": "Ограничение частоты исходящих запросов",
+      "ru": "Лимит скорости отправки",
+      "scope": 0
+    },
+    "form/x:NetworkListener/field/name": {
+      "original": "Listener Id",
+      "before": "Идентификатор слушателя",
+      "ru": "Идентификатор прослушивателя",
+      "scope": 0
+    },
+    "form/x:NetworkListener/section/section-0": {
+      "original": "Listener settings",
+      "before": "Настройки слушателя",
+      "ru": "Настройки прослушивателя",
+      "scope": 0
+    },
+    "form/x:Passkey/field/registration": {
+      "original": "Passkey",
+      "before": "Ключ доступа",
+      "ru": "Ключ входа",
+      "scope": 0
+    },
+    "form/x:Passkey/section/section-1": {
+      "original": "Passkey",
+      "before": "Ключ доступа",
+      "ru": "Ключ входа",
+      "scope": 0
+    },
+    "form/x:PasskeyCredential/section/section-1": {
+      "original": "Passkey",
+      "before": "Ключ доступа",
+      "ru": "Ключ входа",
+      "scope": 0
+    },
+    "form/x:Role/field/description/placeholder": {
+      "original": "Role description",
+      "before": "Описание роли",
+      "ru": "Описание роли доступа",
+      "scope": 0
+    },
+    "form/x:Role/field/roleIds": {
+      "original": "Extends Roles",
+      "before": "Наследуемые роли",
+      "ru": "Наследуемые роли доступа",
+      "scope": 0
+    },
+    "form/x:Role/section/section-0": {
+      "original": "Role",
+      "before": "Роль",
+      "ru": "Роль доступа",
+      "scope": 0
+    },
+    "list/x:Account/Group/title": {
+      "original": "Groups",
+      "before": "Группы",
+      "ru": "Учётные записи общих почтовых ящиков",
+      "scope": 0
+    },
+    "list/x:Account/User/title": {
+      "original": "Accounts",
+      "before": "Учётные записи",
+      "ru": "Учётные записи пользовательских почтовых ящиков",
+      "scope": 0
+    },
+    "list/x:ExternalPublicKey/PendingExternalPublicKey/column/nextFingerprint": {
+      "original": "New Fingerprint",
+      "before": "Новый отпечаток",
+      "ru": "Отпечаток нового ключа",
+      "scope": 0
+    },
+    "list/x:ExternalPublicKey/PendingExternalPublicKey/column/trust": {
+      "original": "Trust",
+      "before": "Доверие",
+      "ru": "Уровень доверия",
+      "scope": 0
+    },
+    "list/x:ExternalPublicKey/PendingExternalPublicKey/plural": {
+      "original": "pending key changes",
+      "before": "ожидающие замены ключей",
+      "ru": "замены ключей",
+      "scope": 0
+    },
+    "list/x:ExternalPublicKey/PendingExternalPublicKey/singular": {
+      "original": "pending key change",
+      "before": "ожидающая замена ключа",
+      "ru": "замена ключа",
+      "scope": 0
+    },
+    "list/x:ExternalPublicKey/PendingExternalPublicKey/subtitle": {
+      "original": "Review keys that replace an existing key and need approval before they are used",
+      "before": "Проверка ключей, заменяющих существующий ключ и требующих подтверждения перед использованием",
+      "ru": "Проверьте новые ключи получателей и подтвердите или отклоните замену.",
+      "scope": 0
+    },
+    "list/x:ExternalPublicKey/PendingExternalPublicKey/title": {
+      "original": "Pending Key Changes",
+      "before": "Ожидающие изменения ключей",
+      "ru": "Проверка замены ключей",
+      "scope": 0
+    },
+    "list/x:MailingList/plural": {
+      "original": "mailing lists",
+      "before": "списки рассылки",
+      "ru": "группы рассылки",
+      "scope": 0
+    },
+    "list/x:MailingList/singular": {
+      "original": "mailing list",
+      "before": "список рассылки",
+      "ru": "группа рассылки",
+      "scope": 0
+    },
+    "list/x:MailingList/subtitle": {
+      "original": "Manage mailing lists",
+      "before": "Управление списками рассылки",
+      "ru": "Управление группами рассылки",
+      "scope": 0
+    },
+    "list/x:MailingList/title": {
+      "original": "Mailing Lists",
+      "before": "Списки рассылки",
+      "ru": "Группы рассылки",
+      "scope": 0
+    },
+    "list/x:MemoryLookupKey/title": {
+      "original": "Lookup Keys",
+      "before": "Ключи поиска",
+      "ru": "Ключи в памяти",
+      "scope": 0
+    },
+    "list/x:MemoryLookupKeyValue/plural": {
+      "original": "keys",
+      "before": "ключи",
+      "ru": "пары",
+      "scope": 0
+    },
+    "list/x:MemoryLookupKeyValue/singular": {
+      "original": "key",
+      "before": "ключ",
+      "ru": "пара",
+      "scope": 0
+    },
+    "list/x:MemoryLookupKeyValue/title": {
+      "original": "Lookup Key-Values",
+      "before": "Пары «ключ — значение»",
+      "ru": "Пары «ключ — значение» в памяти",
+      "scope": 0
+    },
+    "list/x:MtaConnectionStrategy/plural": {
+      "original": "strategies",
+      "before": "стратегии",
+      "ru": "профили",
+      "scope": 0
+    },
+    "list/x:MtaConnectionStrategy/singular": {
+      "original": "strategy",
+      "before": "стратегия",
+      "ru": "профиль",
+      "scope": 0
+    },
+    "list/x:MtaConnectionStrategy/subtitle": {
+      "original": "Manage connection strategies for message delivery",
+      "before": "Управление стратегиями подключения для доставки сообщений",
+      "ru": "Управление профилями исходящих подключений",
+      "scope": 0
+    },
+    "list/x:MtaConnectionStrategy/title": {
+      "original": "Connection Strategies",
+      "before": "Стратегии подключений",
+      "ru": "Профили исходящих подключений",
+      "scope": 0
+    },
+    "list/x:MtaHook/plural": {
+      "original": "hooks",
+      "before": "обработчики",
+      "ru": "веб-хуки MTA",
+      "scope": 0
+    },
+    "list/x:MtaHook/singular": {
+      "original": "hook",
+      "before": "обработчик",
+      "ru": "веб-хук MTA",
+      "scope": 0
+    },
+    "list/x:MtaHook/subtitle": {
+      "original": "Manage MTA Hooks",
+      "before": "Управление обработчиками MTA Hooks",
+      "ru": "Управление веб-хуками MTA",
+      "scope": 0
+    },
+    "list/x:MtaHook/title": {
+      "original": "MTA Hooks",
+      "before": "Обработчики MTA",
+      "ru": "Веб-хуки MTA",
+      "scope": 0
+    },
+    "list/x:MtaInboundThrottle/plural": {
+      "original": "throttles",
+      "before": "ограничения частоты",
+      "ru": "лимиты скорости приёма",
+      "scope": 0
+    },
+    "list/x:MtaInboundThrottle/singular": {
+      "original": "throttle",
+      "before": "ограничение частоты",
+      "ru": "лимит скорости приёма",
+      "scope": 0
+    },
+    "list/x:MtaInboundThrottle/subtitle": {
+      "original": "Manage inbound rate limits",
+      "before": "Управление ограничениями частоты входящих запросов",
+      "ru": "Управление лимитами скорости приёма",
+      "scope": 0
+    },
+    "list/x:MtaInboundThrottle/title": {
+      "original": "Inbound Rate Limits",
+      "before": "Ограничения скорости приёма",
+      "ru": "Лимиты скорости приёма",
+      "scope": 0
+    },
+    "list/x:MtaMilter/plural": {
+      "original": "milters",
+      "before": "фильтры milter",
+      "ru": "фильтры Milter",
+      "scope": 0
+    },
+    "list/x:MtaMilter/singular": {
+      "original": "milter",
+      "before": "фильтр milter",
+      "ru": "фильтр Milter",
+      "scope": 0
+    },
+    "list/x:MtaOutboundThrottle/plural": {
+      "original": "throttles",
+      "before": "ограничения частоты",
+      "ru": "лимиты скорости отправки",
+      "scope": 0
+    },
+    "list/x:MtaOutboundThrottle/singular": {
+      "original": "throttle",
+      "before": "ограничение частоты",
+      "ru": "лимит скорости отправки",
+      "scope": 0
+    },
+    "list/x:MtaOutboundThrottle/subtitle": {
+      "original": "Manage outbound rate limits",
+      "before": "Управление ограничениями частоты исходящих запросов",
+      "ru": "Управление лимитами скорости отправки",
+      "scope": 0
+    },
+    "list/x:MtaOutboundThrottle/title": {
+      "original": "Outbound Rate Limits",
+      "before": "Ограничения скорости отправки",
+      "ru": "Лимиты скорости отправки",
+      "scope": 0
+    },
+    "list/x:MtaQueueQuota/singular": {
+      "original": "quota",
+      "before": "квота",
+      "ru": "квота очереди",
+      "scope": 0
+    },
+    "list/x:NetworkListener/plural": {
+      "original": "listeners",
+      "before": "слушатели",
+      "ru": "прослушиватели",
+      "scope": 0
+    },
+    "list/x:NetworkListener/singular": {
+      "original": "listener",
+      "before": "слушатель",
+      "ru": "прослушиватель",
+      "scope": 0
+    },
+    "list/x:NetworkListener/subtitle": {
+      "original": "Manage SMTP, IMAP, HTTP, and other listeners",
+      "before": "Управление слушателями SMTP, IMAP, HTTP и других протоколов",
+      "ru": "Управление прослушивателями SMTP, IMAP, HTTP и других протоколов",
+      "scope": 0
+    },
+    "list/x:NetworkListener/title": {
+      "original": "Listeners",
+      "before": "Слушатели",
+      "ru": "Прослушиватели",
+      "scope": 0
+    },
+    "list/x:OAuthGrant/title": {
+      "original": "Connected Applications",
+      "before": "Подключённые приложения",
+      "ru": "Авторизованные приложения",
+      "scope": 0
+    },
+    "list/x:Passkey/plural": {
+      "original": "passkeys",
+      "before": "ключи доступа",
+      "ru": "ключи входа",
+      "scope": 0
+    },
+    "list/x:Passkey/singular": {
+      "original": "passkey",
+      "before": "ключ доступа",
+      "ru": "ключ входа",
+      "scope": 0
+    },
+    "list/x:Passkey/subtitle": {
+      "original": "Manage passkeys for passwordless sign-in",
+      "before": "Управление ключами доступа для входа без пароля",
+      "ru": "Управление ключами для входа без пароля",
+      "scope": 0
+    },
+    "list/x:Passkey/title": {
+      "original": "Passkeys",
+      "before": "Ключи доступа",
+      "ru": "Ключи входа",
+      "scope": 0
+    },
+    "list/x:Role/plural": {
+      "original": "roles",
+      "before": "роли",
+      "ru": "роли доступа",
+      "scope": 0
+    },
+    "list/x:Role/singular": {
+      "original": "role",
+      "before": "роль",
+      "ru": "роль доступа",
+      "scope": 0
+    },
+    "list/x:Role/title": {
+      "original": "Roles",
+      "before": "Роли",
+      "ru": "Роли доступа",
+      "scope": 0
+    },
+    "nav/container/Settings/Files & Sharing": {
+      "original": "Files & Sharing",
+      "before": "Файлы и общий доступ",
+      "ru": "Файлы и доступ",
+      "scope": 0
+    },
+    "nav/container/Settings/MTA": {
+      "original": "MTA",
+      "before": "Почтовый транспорт MTA",
+      "ru": "Почтовый транспорт",
+      "scope": 0
+    },
+    "nav/container/Settings/MTA/Rates & Quotas": {
+      "original": "Rates & Quotas",
+      "before": "Ограничения частоты и квоты",
+      "ru": "Лимиты и квоты",
+      "scope": 0
+    },
+    "nav/container/Settings/Spam Filter/DNSBL": {
+      "original": "DNSBL",
+      "before": "Списки блокировки DNSBL",
+      "ru": "DNSBL",
+      "scope": 0
+    },
+    "nav/container/Settings/Storage": {
+      "original": "Storage",
+      "before": "Хранение",
+      "ru": "Хранилища",
+      "scope": 0
+    },
+    "nav/container/Settings/Storage/Data Retention": {
+      "original": "Data Retention",
+      "before": "Сроки хранения данных",
+      "ru": "Сроки хранения",
+      "scope": 0
+    },
+    "nav/link/Account/x:OAuthGrant": {
+      "original": "Connected Applications",
+      "before": "Подключённые приложения",
+      "ru": "Доступ приложений",
+      "scope": 0
+    },
+    "nav/link/Account/x:Passkey": {
+      "original": "Passkeys",
+      "before": "Ключи доступа",
+      "ru": "Ключи входа",
+      "scope": 0
+    },
+    "nav/link/Management/x:Account/Group": {
+      "original": "Groups",
+      "before": "Группы",
+      "ru": "Общие почтовые ящики",
+      "scope": 0
+    },
+    "nav/link/Management/x:Account/User": {
+      "original": "Accounts",
+      "before": "Учётные записи",
+      "ru": "Пользователи",
+      "scope": 0
+    },
+    "nav/link/Management/x:MailingList": {
+      "original": "Mailing Lists",
+      "before": "Списки рассылки",
+      "ru": "Группы рассылки",
+      "scope": 0
+    },
+    "nav/link/Management/x:Role": {
+      "original": "Roles",
+      "before": "Роли",
+      "ru": "Роли доступа",
+      "scope": 0
+    },
+    "nav/link/Settings/x:AllowedIp": {
+      "original": "Allowed IPs",
+      "before": "Разрешённые IP-адреса",
+      "ru": "Разрешённые IP",
+      "scope": 0
+    },
+    "nav/link/Settings/x:BlockedIp": {
+      "original": "Blocked IPs",
+      "before": "Заблокированные IP-адреса",
+      "ru": "Заблокированные IP",
+      "scope": 0
+    },
+    "nav/link/Settings/x:DataRetention/DataExpunge": {
+      "original": "Auto-Expunge",
+      "before": "Автоматическое удаление",
+      "ru": "Автоудаление",
+      "scope": 0
+    },
+    "nav/link/Settings/x:DsnReportSettings": {
+      "original": "DSN",
+      "before": "Уведомления DSN",
+      "ru": "DSN",
+      "scope": 0
+    },
+    "nav/link/Settings/x:Encryption/EncryptionStorage": {
+      "original": "Encryption at Rest",
+      "before": "Шифрование при хранении",
+      "ru": "Хранение писем",
+      "scope": 0
+    },
+    "nav/link/Settings/x:Enterprise": {
+      "original": "Enterprise",
+      "before": "Корпоративная лицензия",
+      "ru": "Лицензия",
+      "scope": 0
+    },
+    "nav/link/Settings/x:ExternalPublicKey/PendingExternalPublicKey": {
+      "original": "Pending Key Changes",
+      "before": "Ожидающие изменения ключей",
+      "ru": "Замена ключей",
+      "scope": 0
+    },
+    "nav/link/Settings/x:Jmap/JmapWebsocket": {
+      "original": "WebSocket",
+      "before": "Соединения WebSocket",
+      "ru": "WebSocket",
+      "scope": 0
+    },
+    "nav/link/Settings/x:MemoryLookupKey": {
+      "original": "In-Memory Keys",
+      "before": "Ключи в памяти",
+      "ru": "Ключи",
+      "scope": 0
+    },
+    "nav/link/Settings/x:MemoryLookupKeyValue": {
+      "original": "In-Memory Key-Values",
+      "before": "Пары ключ–значение в памяти",
+      "ru": "Пары ключ–значение",
+      "scope": 0
+    },
+    "nav/link/Settings/x:Metrics/CollectorOtel": {
+      "original": "OpenTelemetry",
+      "before": "Сбор метрик OpenTelemetry",
+      "ru": "OpenTelemetry",
+      "scope": 0
+    },
+    "nav/link/Settings/x:Metrics/CollectorPrometheus": {
+      "original": "Prometheus",
+      "before": "Сбор метрик Prometheus",
+      "ru": "Prometheus",
+      "scope": 0
+    },
+    "nav/link/Settings/x:MtaConnectionStrategy": {
+      "original": "Connection Strategies",
+      "before": "Стратегии подключений",
+      "ru": "Подключения",
+      "scope": 0
+    },
+    "nav/link/Settings/x:MtaHook": {
+      "original": "MTA Hooks",
+      "before": "Обработчики MTA",
+      "ru": "Веб-хуки MTA",
+      "scope": 0
+    },
+    "nav/link/Settings/x:MtaInboundThrottle": {
+      "original": "Inbound Rate Limits",
+      "before": "Ограничения скорости приёма",
+      "ru": "Приём",
+      "scope": 0
+    },
+    "nav/link/Settings/x:MtaOutboundThrottle": {
+      "original": "Outbound Rate Limits",
+      "before": "Ограничения скорости отправки",
+      "ru": "Отправка",
+      "scope": 0
+    },
+    "nav/link/Settings/x:MtaQueueQuota": {
+      "original": "Queue Quotas",
+      "before": "Квоты очередей",
+      "ru": "Очереди",
+      "scope": 0
+    },
+    "nav/link/Settings/x:MtaStageConnect": {
+      "original": "Connect Stage",
+      "before": "Этап подключения",
+      "ru": "Подключение",
+      "scope": 0
+    },
+    "nav/link/Settings/x:MtaSts": {
+      "original": "MTA-STS",
+      "before": "Политика MTA-STS",
+      "ru": "MTA-STS",
+      "scope": 0
+    },
+    "nav/link/Settings/x:NetworkListener": {
+      "original": "Listeners",
+      "before": "Слушатели",
+      "ru": "Прослушиватели",
+      "scope": 0
+    },
+    "nav/link/Settings/x:SenderAuth": {
+      "original": "Sender Authentication",
+      "before": "Проверка отправителя",
+      "ru": "Проверки",
+      "scope": 0
+    },
+    "nav/link/Settings/x:SymmetricKey": {
+      "original": "Symmetric Keys",
+      "before": "Симметричные ключи",
+      "ru": "Ключи хранилища",
+      "scope": 0
+    },
+    "object/x:ClusterRole/description": {
+      "original": "Defines a cluster node role with enabled tasks and listeners.",
+      "before": "Определяет роль узла кластера с включёнными заданиями и слушателями.",
+      "ru": "Определяет роль узла кластера с включёнными заданиями и прослушивателями.",
+      "scope": 0
+    },
+    "object/x:MailingList/description": {
+      "original": "Defines a mailing list that distributes messages to a group of recipients.",
+      "before": "Список рассылки, распределяющий сообщения между адресами получателей.",
+      "ru": "Группа рассылки, распределяющая сообщения между адресами получателей.",
+      "scope": 0
+    },
+    "object/x:MtaConnectionStrategy/description": {
+      "original": "Defines a connection strategy for outbound message delivery.",
+      "before": "Определяет стратегию подключения для исходящей доставки сообщений.",
+      "ru": "Определяет профиль подключения для исходящей доставки сообщений.",
+      "scope": 0
+    },
+    "object/x:MtaHook/description": {
+      "original": "Defines an MTA hook endpoint for message processing.",
+      "before": "Определяет конечную точку обработчика MTA Hook для обработки сообщений.",
+      "ru": "Определяет конечную точку веб-хука MTA для обработки сообщений.",
+      "scope": 0
+    },
+    "object/x:MtaInboundThrottle/description": {
+      "original": "Defines an inbound rate limit rule for SMTP connections.",
+      "before": "Определяет правило ограничения частоты входящих подключений SMTP.",
+      "ru": "Определяет правило ограничения скорости входящих подключений SMTP.",
+      "scope": 0
+    },
+    "object/x:MtaOutboundThrottle/description": {
+      "original": "Defines an outbound rate limit rule for message delivery.",
+      "before": "Определяет правило ограничения частоты исходящей доставки сообщений.",
+      "ru": "Определяет правило ограничения скорости исходящей доставки сообщений.",
+      "scope": 0
+    },
+    "object/x:NetworkListener/description": {
+      "original": "Defines a network listener for accepting incoming connections.",
+      "before": "Определяет сетевой слушатель для приёма входящих соединений.",
+      "ru": "Определяет сетевой прослушиватель для приёма входящих соединений.",
+      "scope": 0
+    },
+    "object/x:Passkey/description": {
+      "original": "Passkey for passwordless sign-in to the account.",
+      "before": "Ключ доступа для входа в учётную запись без пароля.",
+      "ru": "Ключ входа для входа в учётную запись без пароля.",
+      "scope": 0
+    },
+    "variant/x:Account/Group/label": {
+      "original": "Group account",
+      "before": "Групповая учётная запись",
+      "ru": "Группа",
+      "scope": 0
+    },
+    "variant/x:Account/Resource/label": {
+      "original": "Resource account",
+      "before": "Учётная запись ресурса",
+      "ru": "Ресурс",
+      "scope": 1
+    },
+    "variant/x:Account/User/label": {
+      "original": "User account",
+      "before": "Учётная запись пользователя",
+      "ru": "Пользователь",
+      "scope": 0
+    },
+    "variant/x:ClusterListenerGroup/DisableAll/label": {
+      "original": "Disable all network listeners",
+      "before": "Отключить все сетевые слушатели",
+      "ru": "Отключить все сетевые прослушиватели",
+      "scope": 0
+    },
+    "variant/x:ClusterListenerGroup/DisableSome/label": {
+      "original": "Disable some network listeners",
+      "before": "Отключить выбранные сетевые слушатели",
+      "ru": "Отключить выбранные сетевые прослушиватели",
+      "scope": 0
+    },
+    "variant/x:ClusterListenerGroup/EnableAll/label": {
+      "original": "Enable all network listeners",
+      "before": "Включить все сетевые слушатели",
+      "ru": "Включить все сетевые прослушиватели",
+      "scope": 0
+    },
+    "variant/x:ClusterListenerGroup/EnableSome/label": {
+      "original": "Enable some network listeners",
+      "before": "Включить выбранные сетевые слушатели",
+      "ru": "Включить выбранные сетевые прослушиватели",
+      "scope": 0
+    },
+    "variant/x:Credential/Passkey/label": {
+      "original": "Passkey for passwordless sign-in",
+      "before": "Ключ доступа для входа без пароля",
+      "ru": "Ключ входа для входа без пароля",
+      "scope": 0
+    }
+  }
+}

@@ -9,6 +9,7 @@ import { stage44Graph, loadStage44Packet } from './lib/locale-stage44.mjs';
 import { verifyWebuiRuStage49Files } from './lib/webuiRu-stage49-review.mjs';
 import { reviewWebuiRuStage49Exclusions } from './lib/webuiRu-stage49-exclusions.mjs';
 import { grammarReviewCandidates } from './lib/webuiRu-grammar-review.mjs';
+import { loadStage50Reference, loadStage50Runtime } from './lib/webuiRu-stage50-effective.mjs';
 
 const read = p => fs.readFileSync(p, 'utf8');
 const parse = p => JSON.parse(read(p));
@@ -18,9 +19,9 @@ verifyWebuiRuStage49Files(process.cwd());
 const delta = parse('src/i18n/schema/webuiRu-1.2.json');
 const permissions = parse('src/i18n/schema/webuiRu-permission-1.2.json');
 const extra = { ...delta.entries, ...permissions.entries };
-const runtimeSchema = sourceModule(read('src/i18n/webuiRuSchemaText.ts'), 'webuiRuSchemaText.ts', {
-  './schemaText': original.schema, './schema/webuiRu-1.2.json': delta, './schema/webuiRu-permission-1.2.json': permissions,
-});
+const stage50Reference = loadStage50Reference(process.cwd());
+const stage50Oracle = stage50Reference.oracle;
+const runtimeSchema = loadStage50Runtime(process.cwd(),stage50Reference);
 // Reproduce the accepted historical Stage49 report exactly. Stage50 tests below
 // compare the live dispatcher against this baseline for every pinned pair.
 const schema = { ...runtimeSchema, schemaText: runtimeSchema.stage49SchemaText, schemaActionName: runtimeSchema.stage49SchemaActionName };
@@ -139,4 +140,4 @@ for (const r of [...previousPairs.values()].filter(r=>!currentPairs.has(key(r)))
 }
 assert.equal(digest(read('src/i18n/schema/ru.json')),original.provenance.catalogSha256);
 console.log('Stage49 exact runtime bindings and historical inheritance PASS:',JSON.stringify(count));
-export { inputs, graph, report, schema, runtimeSchema, currentPairs, previousPairs };
+export { inputs, graph, report, schema, runtimeSchema, stage50Oracle, currentPairs, previousPairs };

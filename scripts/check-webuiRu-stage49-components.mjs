@@ -8,7 +8,7 @@ import * as jsx from 'react/jsx-runtime';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { create } from 'zustand';
 import i18next from 'i18next';
-import { inputs, runtimeSchema as schema, currentPairs, previousPairs } from './check-webuiRu-stage49.mjs';
+import { inputs, runtimeSchema as schema, stage50Oracle as historicalStage50, currentPairs, previousPairs } from './check-webuiRu-stage49.mjs';
 import { sourceModule } from './lib/locale-source.mjs';
 import { historicalPins } from './check-webuiRu-stage49-pins.mjs';
 import './lib/offline-guard.mjs';
@@ -229,16 +229,16 @@ Object.assign(expectedEditorial,{
   'variant/x:Account/User/label':'Пользователь','variant/x:Account/Group/label':'Группа',
   'variant/x:Account/Resource/label':'Ресурс','nav/container/Settings/MTA':'Почтовый транспорт',
 });
-assert.deepEqual(Object.keys(schema.webuiRuStage50Editorial).sort(),Object.keys(expectedEditorial).sort());
+assert.deepEqual(Object.keys(historicalStage50.webuiRuStage50Editorial).sort(),Object.keys(expectedEditorial).sort());
 assert.equal(Object.keys(expectedEditorial).length,49);
 const seenEditorial=new Set();
 let pairBindings=0, correctedBindings=0;
 for(const pairs of [previousPairs,currentPairs])for(const row of pairs.values())for(const binding of row.locations) {
   const {slot,original}=row, hash=binding.schemaHash;
   const before=schema.stage49SchemaText(hash,'ru',slot,original);
-  const correction=schema.webuiRuStage50Editorial[slot];
+  const correction=historicalStage50.webuiRuStage50Editorial[slot];
   const expected=Object.hasOwn(expectedEditorial,slot)&&before!==original?expectedEditorial[slot]:before;
-  const actual=schema.stage50SchemaText(hash,'ru',slot,original);
+  const actual=historicalStage50.stage50SchemaText(hash,'ru',slot,original);
   assert.equal(actual,expected,slot+' '+hash);
   if(expected!==before){
     assert.equal(correction.before,before,slot);seenEditorial.add(slot);correctedBindings++;
@@ -268,22 +268,22 @@ for(const pin of [...inputs.pins,...parse('scripts/data/pinned-schema-manifest.j
 assert.equal(schema.schemaActionName('unknown','ru','list/x:NetworkListener/singular','listener'),null);
 console.log('PASS Stage50: 49 editorial slots; '+correctedBindings+' corrected / '+pairBindings+' total pinned edition bindings; unchanged fallback, five permissions and listener action case.');
 // Second pass: previous overlay stays unchanged; test all pinned pairs and exact new bindings.
-const second=schema.webuiRuStage50Editorial2;
+const second=historicalStage50.webuiRuStage50Editorial2;
 assert.equal(Object.keys(second).length,96);
 const seenSecond=new Set();let secondBindings=0;
 for(const pairs of [previousPairs,currentPairs])for(const row of pairs.values())for(const binding of row.locations) {
   const {slot,original}=row, hash=binding.schemaHash;
-  const prior=schema.stage50SchemaText(hash,'ru',slot,original);
+  const prior=historicalStage50.stage50SchemaText(hash,'ru',slot,original);
   const e=Object.hasOwn(second,slot)?second[slot]:null;
   const applied=e && e.original===original && e.before===prior;
-  assert.equal(schema.stage50SecondSchemaText(hash,'ru',slot,original),applied?e.ru:prior,slot+' '+hash);
+  assert.equal(historicalStage50.stage50SecondSchemaText(hash,'ru',slot,original),applied?e.ru:prior,slot+' '+hash);
   if(applied){
     assert.equal(oldCatalogue.entries[slot].original,original);
     assert.equal(oldCatalogue.entries[slot].ru,prior);
-    assert.equal(schema.stage50SecondSchemaText(hash,'ru-RU',slot,original),e.ru);
-    for(const lang of ['en','de'])assert.equal(schema.stage50SecondSchemaText(hash,lang,slot,original),original);
-    assert.equal(schema.stage50SecondSchemaText('unknown','ru',slot,original),original);
-    assert.equal(schema.stage50SecondSchemaText(hash,'ru',slot,original+' changed'),original+' changed');
+    assert.equal(historicalStage50.stage50SecondSchemaText(hash,'ru-RU',slot,original),e.ru);
+    for(const lang of ['en','de'])assert.equal(historicalStage50.stage50SecondSchemaText(hash,lang,slot,original),original);
+    assert.equal(historicalStage50.stage50SecondSchemaText('unknown','ru',slot,original),original);
+    assert.equal(historicalStage50.stage50SecondSchemaText(hash,'ru',slot,original+' changed'),original+' changed');
     seenSecond.add(slot);secondBindings++;
   }
 }
@@ -312,7 +312,7 @@ const secondLabels={
 };
 for(const pin of [...inputs.pins,...parse('scripts/data/pinned-schema-manifest.json').schemas]){
   for(const [slot,ru] of Object.entries(secondLabels))
-    assert.equal(schema.stage50SecondSchemaText(pin.schemaHash,'ru',slot,oldCatalogue.entries[slot].original),ru);
+    assert.equal(historicalStage50.stage50SecondSchemaText(pin.schemaHash,'ru',slot,oldCatalogue.entries[slot].original),ru);
   for(const [name,original,noun] of secondActions){
     const slot='list/'+name+'/singular';
     assert.equal(schema.schemaActionName(pin.schemaHash,'ru',slot,original),noun);
@@ -506,25 +506,25 @@ const expectedThird={
   "field/x:MemoryLookupKeyValue/isGlobPattern/description": "Использовать ключ как маску с подстановочными символами * и ?"
 };
 
-const third=schema.webuiRuStage50Editorial3;
+const third=historicalStage50.webuiRuStage50Editorial3;
 assert.equal(Object.keys(third).length,27);
 assert.deepEqual(Object.keys(third).sort(),Object.keys(expectedThird).sort());
 const seenThird=new Set(),bindingsBySlot=new Map();let thirdBindings=0, allBindings=0;
 for(const pairs of [previousPairs,currentPairs])for(const row of pairs.values())for(const binding of row.locations) {
   const {slot,original}=row,hash=binding.schemaHash;
-  const prior=schema.stage50SecondSchemaText(hash,'ru',slot,original);
+  const prior=historicalStage50.stage50SecondSchemaText(hash,'ru',slot,original);
   const e=third[slot];
   const applied=e && e.original===original && e.before===prior;
-  assert.equal(schema.stage50ThirdSchemaText(hash,'ru',slot,original),applied?expectedThird[slot]:prior,slot);
+  assert.equal(historicalStage50.stage50ThirdSchemaText(hash,'ru',slot,original),applied?expectedThird[slot]:prior,slot);
   if(applied){
     assert.equal(e.ru,expectedThird[slot]);
     assert.equal(oldCatalogue.entries[slot].original,original);
     assert.equal(oldCatalogue.entries[slot].ru,prior);
-    assert.equal(schema.stage50ThirdSchemaText(hash,'ru-RU',slot,original),expectedThird[slot]);
-    assert.equal(schema.stage50ThirdSchemaText(hash,'en',slot,original),original);
-    assert.equal(schema.stage50ThirdSchemaText(hash,'de',slot,original),original);
-    assert.equal(schema.stage50ThirdSchemaText('unknown','ru',slot,original),original);
-    assert.equal(schema.stage50ThirdSchemaText(hash,'ru',slot,original+' changed'),original+' changed');
+    assert.equal(historicalStage50.stage50ThirdSchemaText(hash,'ru-RU',slot,original),expectedThird[slot]);
+    assert.equal(historicalStage50.stage50ThirdSchemaText(hash,'en',slot,original),original);
+    assert.equal(historicalStage50.stage50ThirdSchemaText(hash,'de',slot,original),original);
+    assert.equal(historicalStage50.stage50ThirdSchemaText('unknown','ru',slot,original),original);
+    assert.equal(historicalStage50.stage50ThirdSchemaText(hash,'ru',slot,original+' changed'),original+' changed');
     seenThird.add(slot);thirdBindings++;bindingsBySlot.set(slot,(bindingsBySlot.get(slot)??0)+1);
   }
   allBindings++;
@@ -539,7 +539,7 @@ for(const pin of [...historicalPins,...inputs.pins]){
     'nav/link/Settings/x:Email/EmailStorage','form/x:Encryption/EncryptionStorage/section/section-0']){
     const e=oldCatalogue.entries[slot];
     assert.ok(e,slot);
-    assert.equal(schema.stage50ThirdSchemaText(hash,'ru',slot,e.original),e.ru,slot);
+    assert.equal(historicalStage50.stage50ThirdSchemaText(hash,'ru',slot,e.original),e.ru,slot);
   }
   const slot='list/x:MtaConnectionStrategy/singular';
   assert.equal(schema.schemaActionName(hash,'ru',slot,'strategy'),'профиль');
@@ -687,14 +687,14 @@ const expectedFourth={
   'nav/link/Settings/x:Encryption/EncryptionStorage':'Хранение писем',
   'nav/link/Settings/x:SymmetricKey':'Ключи хранилища',
 };
-const fourth=schema.webuiRuStage50Editorial4;
+const fourth=historicalStage50.webuiRuStage50Editorial4;
 assert.deepEqual(Object.keys(fourth).sort(),Object.keys(expectedFourth).sort());
 const fourthCounts=new Map();let fourthReplay=0;
 for(const pairs of [previousPairs,currentPairs])for(const row of pairs.values())for(const binding of row.locations){
   const {slot,original}=row,hash=binding.schemaHash;
-  const prior=schema.stage50ThirdSchemaText(hash,'ru',slot,original);
+  const prior=historicalStage50.stage50ThirdSchemaText(hash,'ru',slot,original);
   const e=fourth[slot],applied=e&&e.original===original&&e.before===prior;
-  assert.equal(schema.stage50FourthSchemaText(hash,'ru',slot,original),applied?expectedFourth[slot]:prior,slot);
+  assert.equal(historicalStage50.stage50FourthSchemaText(hash,'ru',slot,original),applied?expectedFourth[slot]:prior,slot);
   if(applied){
     assert.equal(e.ru,expectedFourth[slot]);
     assert.equal(schema.schemaText(hash,'ru-RU',slot,original),e.ru);
@@ -749,7 +749,7 @@ for(const pin of [...historicalPins,...inputs.pins]){
     assert.deepEqual(Array.from([...encryption.children.map(caption),...gateway.children.map(caption)]),encryptionLabels[lang]);
     for(const id of encryptionIds)assert.equal(navTree.activeViewName(grouped,'/Settings/'+id+'/new','Settings'),id);
   }
-  for(const [slot,e] of Object.entries(schema.webuiRuEncryptionNavLabels)){
+  for(const [slot,e] of Object.entries(historicalStage50.webuiRuEncryptionNavLabels)){
     assert.equal(schema.schemaText(pin.schemaHash,'ru',slot,e.original),e.ru);
     assert.equal(schema.schemaText(pin.schemaHash,'en',slot,e.original),e.original);
     assert.equal(schema.schemaText('unknown','ru',slot,e.original),e.original);
@@ -898,11 +898,11 @@ const expectedFifth = {
   "object/x:Passkey/description": "Ключ входа для входа в учётную запись без пароля.",
   "variant/x:Credential/Passkey/label": "Ключ входа для входа без пароля"
 };
-const fifthCounts=new Map(),fifth=schema.webuiRuStage50Editorial5;
+const fifthCounts=new Map(),fifth=historicalStage50.webuiRuStage50Editorial5;
 assert.deepEqual(Object.keys(fifth).sort(),Object.keys(expectedFifth).sort());
 let fifthReplay=0,fifthBindings=0;
 for(const pairs of [previousPairs,currentPairs])for(const row of pairs.values())for(const {schemaHash:hash} of row.locations){
-  const {slot,original}=row,prior=schema.stage50FourthSchemaText(hash,'ru',slot,original);
+  const {slot,original}=row,prior=historicalStage50.stage50FourthSchemaText(hash,'ru',slot,original);
   const e=fifth[slot],apply=!!e&&e.original===original&&e.before===prior;
   assert.equal(schema.schemaText(hash,'ru',slot,original),apply?expectedFifth[slot]:prior,slot);
   if(apply){
@@ -1025,7 +1025,7 @@ for(const pin of [...historicalPins,...inputs.pins]){
     const caption=n=>schema.schemaText(pin.schemaHash,lang,n.displaySlot,n.name);
     assert.deepEqual(Array.from([caption(domain),...domain.children.map(caption)]),lang==='ru'?['Домены','Доверенные','Заблокированные','Редиректоры']:['Domains','Trusted','Blocked','Redirectors']);
   }
-  for(const [slot,e] of Object.entries(schema.webuiRuFifthPresentationLabels)){
+  for(const [slot,e] of Object.entries(historicalStage50.webuiRuFifthPresentationLabels)){
     assert.equal(schema.schemaText(pin.schemaHash,'ru',slot,e.original),e.ru);
     assert.equal(schema.schemaText(pin.schemaHash,'en',slot,e.original),e.original);
     assert.equal(schema.schemaText('unknown','ru',slot,e.original),e.original);

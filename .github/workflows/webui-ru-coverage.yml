@@ -14,6 +14,9 @@ on:
       - 'scripts/check-webuiRu-build-identity.mjs'
       - 'scripts/webuiRu-build-identity.ts'
       - 'scripts/data/webuiRu-stage49-*'
+      - 'scripts/check-webuiRu-stage50-effective.mjs'
+      - 'scripts/lib/webuiRu-stage50-effective.mjs'
+      - 'scripts/data/webuiRu-stage50-*'
       - 'vite.config.ts'
       - 'scripts/generate-locale-candidates.mjs'
       - 'scripts/check-locale-candidates.mjs'
@@ -96,6 +99,10 @@ jobs:
         run: |
           node scripts/check-webuiRu-grammar-review.mjs
           node scripts/check-webuiRu-stage49-components.mjs
+      - name: Verify deterministic effective catalogue against immutable Stage50 oracle
+        env:
+          NODE_OPTIONS: '--import=./scripts/lib/offline-guard.mjs'
+        run: node scripts/check-webuiRu-stage50-effective.mjs
       - name: TypeScript check for shared display-only components
         run: npm run typecheck
       - name: ESLint check for TypeScript sources
@@ -109,11 +116,14 @@ jobs:
           sha256sum .artifacts/locale-coverage/{inventory.json,summary.md,translation-memory.json} > /tmp/locale-coverage.sha256
           sha256sum .artifacts/locale-candidates/{classification.json,candidates.json,diff.json,summary.md,review.md,stage43-classification.json,stage44-evidence.json,stage48-evidence.json} > /tmp/locale-candidates.sha256
           sha256sum .artifacts/webuiRu-stage49/{classification.json,diagnostic.json,exclusions.json,grammar-candidates.json,grammar-review.json} > /tmp/webuiRu-stage49.sha256
+          sha256sum .artifacts/webuiRu-stage50-equivalence/summary.json > /tmp/webuiRu-stage50-equivalence.sha256
           node scripts/generate-locale-candidates.mjs > /tmp/second-inventory.log
           node scripts/check-webuiRu-stage49.mjs > /tmp/second-stage49.log
           sha256sum -c /tmp/locale-coverage.sha256
           sha256sum -c /tmp/locale-candidates.sha256
           sha256sum -c /tmp/webuiRu-stage49.sha256
+          node scripts/check-webuiRu-stage50-effective.mjs > /tmp/second-stage50-effective.log
+          sha256sum -c /tmp/webuiRu-stage50-equivalence.sha256
       - name: Publish summary and exact source SHA
         shell: bash
         run: |
@@ -127,5 +137,6 @@ jobs:
             .artifacts/locale-coverage/
             .artifacts/locale-candidates/
             .artifacts/webuiRu-stage49/
+            .artifacts/webuiRu-stage50-equivalence/
           if-no-files-found: error
           retention-days: 7

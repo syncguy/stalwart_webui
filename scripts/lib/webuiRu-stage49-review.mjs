@@ -254,6 +254,93 @@ const stage50FifthDelta = [
   }
 ];
 
+// Stage51A Phase A: exact reviewed consolidation delta. The five historical
+// Stage50 deltas are untouched; project this change back before replaying them.
+const stage51ADelta = [
+  {
+    "path": ".github/workflows/webui-ru-coverage.yml",
+    "beforeBlob": "5d1c5941ec547c501e3ad8f725b20e44b4f8217e",
+    "afterBlob": "034255106c2a88b9d855744ac9c4a79876c73c14",
+    "before": "69ade25a0fa318f0bdbf0c472c596a84282e87efe8e09dd1a4e2bf840d661b02",
+    "after": "662adf6cda0c4f944848e52a0cd1580e41b94c71c8f073c2dcbfb359b8055762",
+    "reason": "Existing coverage gate also verifies deterministic effective catalogue, equivalence report and oracle-path changes; no lab or release trigger."
+  },
+  {
+    "path": "scripts/check-webuiRu-stage49-components.mjs",
+    "beforeBlob": "14cec5549aa76bfcef356d01d3d2b4386aa8e1c0",
+    "afterBlob": "9b79e8c6e0d1620ff6e4e575f75a132b98d4ed82",
+    "before": "82270965ae4ae804d02f6964c66799f337ab05fdde4e76e9a88a5b0c3b08b382",
+    "after": "3cc25a5840f57f4680f8841455362dba28178966c145b696685aff3fe480b9d1",
+    "reason": "Historical intermediate layers replay through byte-pinned oracle; actual component checks continue through production dispatcher."
+  },
+  {
+    "path": "scripts/check-webuiRu-stage49.mjs",
+    "beforeBlob": "606f36d50c8c9a4bceee512be91517aaac169d50",
+    "afterBlob": "9ff7325b8c4c4dad9b7a64abb2c8b339b086ac50",
+    "before": "b0814ac43dd93661fcef08e2fdb1b5324abd246ea07492d151f3ba80c3751cd0",
+    "after": "6975a408766564f61ed7b93c55d325e9b53982d7d87daa621a1a52092990d04e",
+    "reason": "Load actual compact resolver and separate immutable accepted Stage50 oracle; Stage49 report semantics unchanged."
+  },
+  {
+    "path": "scripts/check-webuiRu-stage50-effective.mjs",
+    "beforeBlob": null,
+    "afterBlob": "abaa3a7d29208827544508de8431315e4de3c6f3",
+    "before": null,
+    "after": "5a2058edb145b45d2e41661f84be8ea76c12bbcb14c03be0773e0f524295b78d",
+    "reason": "Read-only generation, full oracle equivalence, scope/original/prior negative guards and deterministic report."
+  },
+  {
+    "path": "scripts/data/webuiRu-stage50-oracle.ts.txt",
+    "beforeBlob": null,
+    "afterBlob": "1aaa731b33ac2af332ad2b32cd31165c5394f397",
+    "before": null,
+    "after": "96ff393511d32dd1a4981b89af6b9b8ade29ed88c9ed1fc5d51b8f292c149173",
+    "reason": "Byte-exact copy of audited fifth-pass 2.1.1 resolver; offline history only."
+  },
+  {
+    "path": "scripts/lib/webuiRu-stage50-effective.mjs",
+    "beforeBlob": null,
+    "afterBlob": "cf7c1e69061f6bbb2abafd4c81007daf27134b58",
+    "before": null,
+    "after": "71fdfd34ac63a363e17109ef0304b407ca3159bade80a677f30d84486bcf81b3",
+    "reason": "Deterministically generate exact effective Stage50 catalogue from immutable accepted histories and pinned input domains."
+  },
+  {
+    "path": "src/i18n/schema/webuiRu-stage50-effective.json",
+    "beforeBlob": null,
+    "afterBlob": "6199c1522692cc1c7cb03cbc4497c4e2c30ba37f",
+    "before": null,
+    "after": "ab04d3781ff48a97f6aba91b26de71f072c8cc25852f207fdbefbf9d9d91c91e",
+    "reason": "Generated effective 246-slot catalogue, exact hash scopes, original and base-result guards."
+  },
+  {
+    "path": "src/i18n/webuiRuPresentationText.ts",
+    "beforeBlob": null,
+    "afterBlob": "e1cb5a37a08e2a225d9e2f83dc38e302d2bdecb8",
+    "before": null,
+    "after": "80ece01e4264f7aa178f54fba10f2b0302261bdd14eccddef68cb3b2875df735",
+    "reason": "Small independent named presentation and action-grammar adapters; preserve display-only data and neutral action fallback."
+  },
+  {
+    "path": "src/i18n/webuiRuSchemaText.ts",
+    "beforeBlob": "1aaa731b33ac2af332ad2b32cd31165c5394f397",
+    "afterBlob": "ce20cd61988fbe2e718b2e517613073d60ceb802",
+    "before": "96ff393511d32dd1a4981b89af6b9b8ade29ed88c9ed1fc5d51b8f292c149173",
+    "after": "7a072bf5df678faf6d61eac37b1f7a78ea23c322b9df85f35cf66f3bbba0f3ed",
+    "reason": "Single effective lookup over unchanged Stage49 baseline, with separate scoped presentation/action adapters; historical chain remains only in offline oracle."
+  }
+];
+
+function undoStage51ADigest(file, current) {
+  const entry = stage51ADelta.find(e => e.path === file);
+  if (!entry) return current;
+  assert.equal(current, entry.after, 'Unreviewed Stage51A file drift: '+file);
+  return entry.before;
+}
+function stage50BaselineDigest(root, file) {
+  return undoStage51ADigest(file,digest(fs.readFileSync(path.join(root,file))));
+}
+
 function undoStage50FifthDigest(file, current) {
   const entry = stage50FifthDelta.find(e => e.path === file);
   if (!entry) return current;
@@ -293,6 +380,11 @@ export function loadWebuiRuStage49Review(root) {
 export function historicalSourceFor49(root, actual) {
   const packet = loadWebuiRuStage49Review(root);
   const historical = { ...actual };
+  for (const entry of stage51ADelta.filter(e => e.path.startsWith('src/') && /\.tsx?$/.test(e.path))) {
+    assert.equal(historical[entry.path], entry.afterBlob, 'Unreviewed Stage51A source drift: '+entry.path);
+    if (entry.beforeBlob === null) delete historical[entry.path];
+    else historical[entry.path] = entry.beforeBlob;
+  }
   for (const entry of stage50FifthDelta.filter(e => e.path.startsWith('src/') && /\.tsx?$/.test(e.path))) {
     assert.equal(historical[entry.path], entry.afterBlob, 'Unreviewed Stage50 fifth pass source drift: ' + entry.path);
     historical[entry.path] = entry.beforeBlob;
@@ -323,6 +415,7 @@ export function historicalSourceFor49(root, actual) {
   return historical;
 }
 export function historicalDigestFor49(root, file, current) {
+  current = undoStage51ADigest(file,current);
   current = undoStage50Digest(file, undoStage50SecondDigest(file, undoStage50ThirdDigest(file, undoStage50FourthDigest(file, undoStage50FifthDigest(file, current)))));
   const entry = loadWebuiRuStage49Review(root).fileDelta.find(e => e.path === file);
   if (!entry) return current;
@@ -331,31 +424,35 @@ export function historicalDigestFor49(root, file, current) {
 }
 export function verifyWebuiRuStage49Files(root) {
   const packet = loadWebuiRuStage49Review(root);
+  for (const entry of stage51ADelta) {
+    assert.ok(entry.reason);
+    assert.equal(digest(fs.readFileSync(path.join(root,entry.path))), entry.after, 'Unreviewed Stage51A file drift: '+entry.path);
+  }
   for (const entry of stage50FifthDelta) {
     assert.ok(entry.reason);
-    assert.equal(digest(fs.readFileSync(path.join(root,entry.path))),entry.after,'Unreviewed Stage50 fifth pass file drift: '+entry.path);
+    assert.equal(stage50BaselineDigest(root,entry.path),entry.after,'Unreviewed Stage50 fifth pass file drift: '+entry.path);
   }
   for (const entry of stage50FourthDelta) {
     assert.ok(entry.reason);
-    assert.equal(undoStage50FifthDigest(entry.path,digest(fs.readFileSync(path.join(root,entry.path)))),entry.after,'Unreviewed Stage50 fourth pass file drift: '+entry.path);
+    assert.equal(undoStage50FifthDigest(entry.path,stage50BaselineDigest(root,entry.path)),entry.after,'Unreviewed Stage50 fourth pass file drift: '+entry.path);
   }
   for (const entry of stage50ThirdDelta) {
     assert.ok(entry.reason);
-    assert.equal(undoStage50FourthDigest(entry.path,undoStage50FifthDigest(entry.path,digest(fs.readFileSync(path.join(root,entry.path))))),entry.after,"Unreviewed Stage50 third pass file drift: "+entry.path);
+    assert.equal(undoStage50FourthDigest(entry.path,undoStage50FifthDigest(entry.path,stage50BaselineDigest(root,entry.path))),entry.after,"Unreviewed Stage50 third pass file drift: "+entry.path);
   }
   for (const entry of stage50SecondDelta) {
     assert.ok(entry.reason);
-    assert.equal(undoStage50ThirdDigest(entry.path,undoStage50FourthDigest(entry.path,undoStage50FifthDigest(entry.path,digest(fs.readFileSync(path.join(root,entry.path)))))),entry.after,'Unreviewed Stage50 second pass file drift: '+entry.path);
+    assert.equal(undoStage50ThirdDigest(entry.path,undoStage50FourthDigest(entry.path,undoStage50FifthDigest(entry.path,stage50BaselineDigest(root,entry.path)))),entry.after,'Unreviewed Stage50 second pass file drift: '+entry.path);
   }
   for (const entry of stage50Delta) {
     assert.ok(entry.reason);
-    assert.equal(undoStage50SecondDigest(entry.path,undoStage50ThirdDigest(entry.path,undoStage50FourthDigest(entry.path,undoStage50FifthDigest(entry.path,digest(fs.readFileSync(path.join(root,entry.path))))))),entry.after,'Unreviewed Stage50 file drift: '+entry.path);
+    assert.equal(undoStage50SecondDigest(entry.path,undoStage50ThirdDigest(entry.path,undoStage50FourthDigest(entry.path,undoStage50FifthDigest(entry.path,stage50BaselineDigest(root,entry.path))))),entry.after,'Unreviewed Stage50 file drift: '+entry.path);
   }
   const seen = new Set();
   for (const entry of packet.fileDelta) {
     assert.ok(!seen.has(entry.path) && entry.reason, entry.path);
     seen.add(entry.path);
-    assert.equal(undoStage50Digest(entry.path,undoStage50SecondDigest(entry.path,undoStage50ThirdDigest(entry.path,undoStage50FourthDigest(entry.path,undoStage50FifthDigest(entry.path,digest(fs.readFileSync(path.join(root,entry.path)))))))),entry.after,
+    assert.equal(undoStage50Digest(entry.path,undoStage50SecondDigest(entry.path,undoStage50ThirdDigest(entry.path,undoStage50FourthDigest(entry.path,undoStage50FifthDigest(entry.path,stage50BaselineDigest(root,entry.path)))))),entry.after,
       'Непроверенное изменение файла этапа 49: '+entry.path);
   }
   return packet;
