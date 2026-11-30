@@ -4,7 +4,7 @@
  * SPDX-License-Identifier: LicenseRef-SEL
  */
 
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Calendar, CalendarClock, RefreshCw } from 'lucide-react';
 import { Button } from '@/components/ui/button';
@@ -31,13 +31,41 @@ export function PeriodSelector({ onRefresh, loading }: PeriodSelectorProps) {
   const [customFrom, setCustomFrom] = useState('');
   const [customTo, setCustomTo] = useState('');
 
-  const currentValue = period.kind === 'preset' ? period.preset : 'custom';
+  const triggerRef = useRef<HTMLButtonElement>(null);
+  const selectOpen = useRef(false);
+  const pendingCustom = useRef(false);
+  const restoreTriggerFocus = useRef(false);
+
+  // Custom is an action, not a preset: the same action must be selectable
+  // again after a custom range has been applied.
+  const currentValue = period.kind === 'preset' ? period.preset : '';
+  const customLabel = (
+    <span className="flex items-center gap-2">
+      <Calendar aria-hidden="true" className="h-3.5 w-3.5" />
+      {t('dashboard.customEllipsis', 'Custom...')}
+    </span>
+  );
 
   const handleSelectChange = (value: string) => {
     if (value === 'custom') {
-      setCustomOpen(true);
+      // Selecting an item closes Radix Select. Wait until its focus scope
+      // is removed, otherwise focus restoration dismisses the new popover.
+      if (selectOpen.current) {
+        pendingCustom.current = true;
+      } else {
+        // Closed-trigger keyboard typeahead has no closing focus scope.
+        setCustomOpen(true);
+      }
     } else {
       setPreset(value as PresetKey);
+    }
+  };
+
+  const handleSelectCloseAutoFocus = (event: Event) => {
+    if (pendingCustom.current) {
+      pendingCustom.current = false;
+      event.preventDefault();
+      setCustomOpen(true);
     }
   };
 
@@ -50,6 +78,7 @@ export function PeriodSelector({ onRefresh, loading }: PeriodSelectorProps) {
         from: new Date(customFrom),
         to: new Date(customTo),
       });
+      restoreTriggerFocus.current = true;
       setCustomOpen(false);
     }
   };
@@ -58,30 +87,51 @@ export function PeriodSelector({ onRefresh, loading }: PeriodSelectorProps) {
     <div className="flex items-center gap-2">
       <Popover open={customOpen} onOpenChange={setCustomOpen}>
         <PopoverAnchor>
-          <Select value={currentValue} onValueChange={handleSelectChange}>
-            <SelectTrigger variant="pill" aria-label={t('dashboard.period', 'Period')}>
+          <Select
+            value={currentValue}
+            onValueChange={handleSelectChange}
+            onOpenChange={(open) => {
+              selectOpen.current = open;
+            }}
+          >
+            <SelectTrigger ref={triggerRef} variant="pill" aria-label={t('dashboard.period', 'Period')}>
               <CalendarClock aria-hidden="true" className="size-3.5 shrink-0 text-muted-foreground" />
-              <SelectValue />
+              <SelectValue placeholder={customLabel} />
             </SelectTrigger>
-            <SelectContent>
+            <SelectContent onCloseAutoFocus={handleSelectCloseAutoFocus}>
               {PRESET_KEYS.map((key) => (
                 <SelectItem key={key} value={key}>
                   {presetLabel(t, key)}
                 </SelectItem>
               ))}
-              <SelectItem value="custom">
-                <div className="flex items-center gap-2">
-                  <Calendar className="h-3.5 w-3.5" />
-                  {t('dashboard.customEllipsis', 'Custom...')}
-                </div>
-              </SelectItem>
+              <SelectItem value="custom">{customLabel}</SelectItem>
             </SelectContent>
           </Select>
         </PopoverAnchor>
 
-        <PopoverContent className="w-72 p-4" align="end">
+        <PopoverContent
+          className="w-72 p-4"
+          align="end"
+          aria-labelledby="custom-period-title"
+          onEscapeKeyDown={() => {
+            restoreTriggerFocus.current = true;
+          }}
+          onCloseAutoFocus={(event) => {
+            if (restoreTriggerFocus.current) {
+              restoreTriggerFocus.current = false;
+              event.preventDefault();
+              // No PopoverTrigger is mounted: restore focus after Apply/Escape,
+              // but do not steal focus from a later outside interaction.
+              if (document.activeElement === document.body) {
+                triggerRef.current?.focus({ preventScroll: true });
+              }
+            }
+          }}
+        >
           <div className="space-y-3">
-            <h4 className="section-title text-sm">{t('dashboard.customRange', 'Custom range')}</h4>
+            <h4 id="custom-period-title" className="section-title text-sm">
+              {t('dashboard.customRange', 'Custom range')}
+            </h4>
             <div className="space-y-2">
               <Label htmlFor="custom-from" className="text-xs">
                 {t('dashboard.from', 'From')}
