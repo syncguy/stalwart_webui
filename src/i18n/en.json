@@ -779,7 +779,7 @@
       "missingDate": "Enter both dates.",
       "invalidDate": "Enter a valid local date and time.",
       "invalidTime": "Enter time as HH:MM (00:00–23:59), or leave it empty.",
-      "bounds": "Dates must be within the supported years 1970–3000 in local time and UTC.",
+      "bounds": "The earliest date is {{date}}.",
       "future": "Dates and explicit times cannot be in the future.",
       "order": "Start must be earlier than end."
     },
