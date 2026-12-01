@@ -871,7 +871,81 @@ const stage53Delta = [
     "reason": "Offline 1.2.2 test and deterministic report only; no package workflow change."
   }
 ];
+// Astra 023-01: date editor only; keep all prior ledger entries intact.
+const dashboardDateEditorDelta = [
+  {
+    "path": "src/features/dashboard/components/PeriodSelector.tsx",
+    "beforeBlob": "6ae7819ec04f3f48825aef0004ef4819fde713f2",
+    "afterBlob": "2cc27d74409b615faf8b2b18f158d34bc2a31ff4",
+    "before": "3ca2b623a695a417bba423a5cca1309439da866463ced9fb6565c4a6ee23f4eb",
+    "after": "5200a58b1c3c21167022b48785e18ab118872d3f7c8c2beeb3c488b67c25a5b3",
+    "reason": "Astra 023-01: local date and optional time form, initialization, validation, accessibility, unchanged focus paths."
+  },
+  {
+    "path": "src/features/dashboard/webuiRuPeriodDraft.ts",
+    "beforeBlob": null,
+    "afterBlob": "195e96c08339d6898c0faa8d19940396da752884",
+    "before": null,
+    "after": "314f69d175f94c7ab09bd6e6dc5adbc5c09670e821be8c42ac7496efe961d451",
+    "reason": "Pure local calendar parsing, inclusive date-only end, preserve exact unchanged instant and DST fold, reject invalid/future bounds."
+  },
+  {
+    "path": "src/i18n/en.json",
+    "beforeBlob": "576f936d22ad9b37eff16d5c6835dea86197ab13",
+    "afterBlob": "60482e346d9fad91386d4f9b84dbbac3c1644e89",
+    "before": "9f0334aa7b1694d77f0c64bf19e4b4a5610b52efd239d55fc0cf3b45064ad461",
+    "after": "17014983f37b8677bdc456dda01209706c6cf4c1abdfbc11494934723e16a371",
+    "reason": "Exactly nine new fork-owned period editor labels and messages; existing entries unchanged."
+  },
+  {
+    "path": "src/i18n/ru.json",
+    "beforeBlob": "811ff6f19932fb920aa0505a819879f103c2e2aa",
+    "afterBlob": "f0e336980e6b1bd14d47cdba88204fee8b2f4047",
+    "before": "3aa6904cf40fab8f609a5b259fdbdbdac7816aba5def88b6b8ba0e926c45eecb",
+    "after": "f618974eb76e7fba4c338c4e4c69b55c3743d19941c0a068541f547e259983bb",
+    "reason": "Matching nine Russian period editor labels and messages; existing entries unchanged."
+  },
+  {
+    "path": "scripts/check-webuiRu-dashboard-period-browser.mjs",
+    "beforeBlob": "49d8230730bbcb13e69d3b478b36aa581e9c973b",
+    "afterBlob": "2de75c84d1232b14706b699688b48baaf69ed9bd",
+    "before": "6f34bd785c0275480ad1d73760e70574c81cf1d61112a391a3930df166ed2bd3",
+    "after": "e633de0a708234b4262dc8b8f9b383656bd3381684bdfc6797d89ca2bfb942d5",
+    "reason": "Extend real DOM regression for date-only, validation, UTC filter, three time zones, precise persistence and narrow viewport."
+  },
+  {
+    "path": "scripts/check-webuiRu-dashboard-period.mjs",
+    "beforeBlob": null,
+    "afterBlob": "a1324872caa11a7a8085b75d3f6350004e9dccc1",
+    "before": null,
+    "after": "58222e961a1fd15287f433ca165e9e463c0aae42cd7edf8b2529bc9c5e5514ed",
+    "reason": "Independent UTC/Tomsk/New York pure editor regression."
+  },
+  {
+    "path": "scripts/check-webuiRu-stage51b.mjs",
+    "beforeBlob": "3a6272dd44d8c869f5678d14fb6e3e6319a8e293",
+    "afterBlob": "47fab5bdb8bb2fb9290db1a66bf505ac7bd3fa56",
+    "before": "a25eb37358f165c6e8cd6e79fd2c9e06d9c0089e34c6ccce838f25290b3ae035",
+    "after": "6c9e2fc320b5c706feb7178401aab8bf999cd102d77a3f89db86d4199521662d",
+    "reason": "Run the new pure date editor regression in the existing offline test step."
+  },
+  {
+    "path": "scripts/check-locale-candidates.mjs",
+    "beforeBlob": "da324ad4d3a39c9086c7467c6a896579c1986453",
+    "afterBlob": "4c4399fe50934d7c26b25c3084e0caef9d3c8e65",
+    "before": "6deb403aca31c821e0cb3b4b7ee735d9fcaed30df1eca7ce5d3c1b29da37d4f4",
+    "after": "59a9bcb51f36644c73bd154f999e588e6559d08888b6efe57b8cf613aecc19bb",
+    "reason": "Exact nine new translated client keys; historical client counts remain unchanged after excluding their namespace."
+  }
+];
+function undoDashboardDateEditorDigest(file,current) {
+  const entry=dashboardDateEditorDelta.find(e=>e.path===file);
+  if(!entry) return current;
+  assert.equal(current,entry.after,'Unreviewed 023-01 file drift: '+file);
+  return entry.before;
+}
 function undoStage53Digest(file,current) {
+  current=undoDashboardDateEditorDigest(file,current);
   const entry=stage53Delta.find(e=>e.path===file);
   if(!entry) return current;
   assert.equal(current,entry.after,'Unreviewed Stage53 file drift: '+file);
@@ -971,6 +1045,11 @@ export function loadWebuiRuStage49Review(root) {
 export function historicalSourceFor49(root, actual) {
   const packet = loadWebuiRuStage49Review(root);
   const historical = { ...actual };
+  for(const entry of dashboardDateEditorDelta.filter(e=>e.path.startsWith('src/') && /\.tsx?$/.test(e.path))){
+    assert.equal(historical[entry.path],entry.afterBlob,'Unreviewed 023-01 source drift: '+entry.path);
+    if(entry.beforeBlob===null)delete historical[entry.path];
+    else historical[entry.path]=entry.beforeBlob;
+  }
   for(const entry of stage53Delta.filter(e=>e.path.startsWith('src/') && /\.tsx?$/.test(e.path))){
     assert.equal(historical[entry.path],entry.afterBlob,'Unreviewed Stage53 source drift: '+entry.path);
     if(entry.beforeBlob===null)delete historical[entry.path];
@@ -1042,9 +1121,13 @@ export function historicalDigestFor49(root, file, current) {
 }
 export function verifyWebuiRuStage49Files(root) {
   const packet = loadWebuiRuStage49Review(root);
+  for(const entry of dashboardDateEditorDelta){
+    assert.ok(entry.reason);
+    assert.equal(digest(fs.readFileSync(path.join(root,entry.path))),entry.after,'Unreviewed 023-01 file drift: '+entry.path);
+  }
   for(const entry of stage53Delta){
     assert.ok(entry.reason);
-    assert.equal(digest(fs.readFileSync(path.join(root,entry.path))),entry.after,'Unreviewed Stage53 file drift: '+entry.path);
+    assert.equal(undoDashboardDateEditorDigest(entry.path,digest(fs.readFileSync(path.join(root,entry.path)))),entry.after,'Unreviewed Stage53 file drift: '+entry.path);
   }
   for(const entry of dashboardPeriodDelta){
     assert.ok(entry.reason);
