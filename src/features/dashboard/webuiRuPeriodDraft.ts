@@ -1,0 +1,90 @@
+// Fork-owned editor logic. Local calendar values are not UTC strings.
+type Edge = 'from' | 'to';
+
+export interface WebuiRuPeriodBoundary {
+  date: string;
+  time: string;
+  original: Date;
+}
+
+export interface WebuiRuPeriodDraft {
+  from: WebuiRuPeriodBoundary;
+  to: WebuiRuPeriodBoundary;
+}
+
+export const WEBUI_RU_MIN_PERIOD_DATE = '1970-01-01';
+const MAX_UTC_YEAR = 3000;
+const pad = (n: number, length = 2) => String(n).padStart(length, '0');
+
+export function webuiRuLocalDate(value: Date): string {
+  return `${pad(value.getFullYear(), 4)}-${pad(value.getMonth() + 1)}-${pad(value.getDate())}`;
+}
+
+function localTime(value: Date): string {
+  return `${pad(value.getHours())}:${pad(value.getMinutes())}`;
+}
+
+function boundaryFields(value: Date, edge: Edge): { date: string; time: string } {
+  const time = localTime(value);
+  const defaultTime =
+    edge === 'from'
+      ? time === '00:00' && value.getSeconds() === 0 && value.getMilliseconds() === 0
+      : time === '23:59' && value.getSeconds() === 59 && value.getMilliseconds() === 999;
+  return { date: webuiRuLocalDate(value), time: defaultTime ? '' : time };
+}
+
+export function webuiRuPeriodDraft(window: { from: Date; to: Date }): WebuiRuPeriodDraft {
+  return {
+    from: { ...boundaryFields(window.from, 'from'), original: window.from },
+    to: { ...boundaryFields(window.to, 'to'), original: window.to },
+  };
+}
+
+type Reason = 'missingDate' | 'invalidDate' | 'invalidTime' | 'bounds' | 'future' | 'order';
+type Invalid = { ok: false; reason: Reason; edge: Edge | 'both' };
+type Valid = { ok: true; from: Date; to: Date };
+const invalid = (reason: Reason, edge: Edge | 'both'): Invalid => ({ ok: false, reason, edge });
+
+function resolveBoundary(boundary: WebuiRuPeriodBoundary, edge: Edge, now: Date): Date | Invalid {
+  const { date, time, original } = boundary;
+  if (!date) return invalid('missingDate', edge);
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) return invalid('invalidDate', edge);
+  if (date < WEBUI_RU_MIN_PERIOD_DATE || date > '3000-12-31') return invalid('bounds', edge);
+  if (time && !/^(?:[01]\d|2[0-3]):[0-5]\d$/.test(time)) return invalid('invalidTime', edge);
+  const today = webuiRuLocalDate(now);
+  if (date > today) return invalid('future', edge);
+
+  const initial = boundaryFields(original, edge);
+  let instant: Date;
+  if (date === initial.date && time === initial.time) {
+    // Keep seconds, milliseconds and the actual offset of a persisted DST fold.
+    instant = original;
+  } else {
+    const minute = time || (edge === 'from' ? '00:00' : '23:59');
+    // A date-only end includes the entire last minute. Explicit times denote
+    // exact minute boundaries. Parse local time and reject calendar/DST rollover.
+    instant = new Date(`${date}T${minute}:${!time && edge === 'to' ? '59.999' : '00.000'}`);
+    if (!Number.isFinite(instant.getTime()) || webuiRuLocalDate(instant) !== date || localTime(instant) !== minute) {
+      return invalid('invalidDate', edge);
+    }
+  }
+
+  // The server parser accepts UTC years 1970..3000; check the actual instant,
+  // not only the local calendar year near a timezone boundary.
+  if (!Number.isFinite(instant.getTime()) || instant.getTime() < 0 || instant.getUTCFullYear() > MAX_UTC_YEAR) {
+    return invalid('bounds', edge);
+  }
+  // Today is a valid whole-day filter even before 23:59. Explicit future
+  // times and future dates are invalid; only the empty end-time gets this exception.
+  if (instant > now && !(edge === 'to' && !time && date === today)) return invalid('future', edge);
+  return instant;
+}
+
+export function webuiRuValidatePeriod(draft: WebuiRuPeriodDraft, now: Date): Valid | Invalid {
+  const from = resolveBoundary(draft.from, 'from', now);
+  if (!(from instanceof Date)) return from;
+  const to = resolveBoundary(draft.to, 'to', now);
+  if (!(to instanceof Date)) return to;
+  if (from >= to) return invalid('order', 'both');
+  return { ok: true, from, to };
+}
