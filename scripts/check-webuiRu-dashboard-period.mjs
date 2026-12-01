@@ -1,7 +1,7 @@
 // Pure editor regression: real local Date behavior in three time zones.
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
-import { webuiRuPeriodDraft, webuiRuValidatePeriod } from '../src/features/dashboard/webuiRuPeriodDraft.ts';
+import { webuiRuFormatTimeInput, webuiRuPeriodDraft, webuiRuValidatePeriod } from '../src/features/dashboard/webuiRuPeriodDraft.ts';
 
 if (!process.argv.includes('--zone')) {
   for (const TZ of ['UTC', 'Asia/Tomsk', 'America/New_York']) {
@@ -32,6 +32,16 @@ if (!process.argv.includes('--zone')) {
     assert.equal(r.reason, reason, JSON.stringify(r));
     count++;
   };
+  for (const [input, expected] of [
+    ['', ''], ['0', '0'], ['2', '2'], ['09', '09'], ['12:', '12:'],
+    ['123', '12:3'], ['1234', '12:34'], ['0000', '00:00'], ['2359', '23:59'],
+    ['23:5', '23:5'], ['23:59', '23:59'], ['444444444', null], ['00000', null],
+    ['3', null], ['24', null], ['24:00', null], ['12:6', null], ['12:60', null],
+    ['12:345', null], ['12::', null], ['12.34', null], ['ab', null], [' 1234', null],
+  ]) {
+    assert.equal(webuiRuFormatTimeInput(input), expected, JSON.stringify(input));
+    count++;
+  }
   valid(draft(), original.from, original.to);
   const day = draft(['2026-11-29', ''], ['2026-11-29', '']);
   const offsets = {
