@@ -1158,7 +1158,81 @@ const dashboardServerClockDelta = [
     "reason": "Real editor and actual wire history request with client wall clock skew; synthetic JMAP Date/echo failures, retries, cancel and fresh revalidation."
   }
 ];
+// Operator-approved Directory terminology and create-caption semantics, 2026-12-01.
+const directoryCaptionDelta = [
+  {
+    "path": "src/components/forms/DynamicForm.tsx",
+    "beforeBlob": "90447636301f8d7afc9f2087d037b57490854d56",
+    "afterBlob": "9440fbf49e1dc222e5a68e557145c700b4f1a2b8",
+    "before": "5966ac78da598e2022f3d2d00fc012a81993391de50f247b9bbdc26aaa835aea",
+    "after": "6f2265edc680f833decdbcb829c06149f899a8c2488b61423dc31bfdf0e906fe",
+    "reason": "Display-only create-title override, default title untouched."
+  },
+  {
+    "path": "src/components/lists/DynamicList.tsx",
+    "beforeBlob": "916604af4b49d7e08436bed506a3b6330dc9cb4d",
+    "afterBlob": "81ff95f1818f35b67ce8a305a89ec63d5d965772",
+    "before": "b57e265654e66b4ac1e2ef3764ce4040b83925fdd245d54251dc4ff486edad47",
+    "after": "a846c2886d0f91793dd2ac064c7f0f8b19e58c32408559b7c24bf7047a5fa115",
+    "reason": "Display-only create-caption override, route and ACL unchanged."
+  },
+  {
+    "path": "src/i18n/webuiRuPresentationText.ts",
+    "beforeBlob": "afa1e952eb7202199d93459f75c9fe3f1471d1d3",
+    "afterBlob": "26fbd6c6bfaf1de3d88008b70880d430ee85d072",
+    "before": "2bb8056e3c2af06621e8fbf0212d15eabdd50053958859eb6cbe1c75050babab",
+    "after": "0d3f152a4577390e848ebf3d68e495488a89dc15fefa080b82293ffb34298b31",
+    "reason": "Exact Directory noun/action labels and two guarded create caption slots."
+  },
+  {
+    "path": "src/i18n/schema/webuiRu-stage50-effective.json",
+    "beforeBlob": "cbee3830d5f9258b3ebef61b04fc31ee8240ca1e",
+    "afterBlob": "c3fb2c8a44ab253e47815b602b2e0732dedb4296",
+    "before": "22899ec94bdbd03e818199e22e3f9e60b19f3e6c6acc5243781075f412b332cb",
+    "after": "8cc9bc45045f99967a8ac5e69c861b0bba287d3dd075df17de5157192e698dd5",
+    "reason": "Five exact Directory display slots in existing generated effective catalogue; immutable old Stage52 output proven."
+  },
+  {
+    "path": "scripts/data/stage54-directory-review.json",
+    "beforeBlob": null,
+    "afterBlob": "a3d11f72f5117a11678e2a26617bf053695af63c",
+    "before": null,
+    "after": "32d46875482703c63761d8b373a0835d96196fcf32aaee802b72366259df06e6",
+    "reason": "Separate exact editorial ledger, source/guard bindings."
+  },
+  {
+    "path": "scripts/lib/webuiRu-stage50-effective.mjs",
+    "beforeBlob": "e44ac07bfa05ba39080fc8186eea1369db17c01d",
+    "afterBlob": "e6ccf6531f24bc081e9787549048ec20d33d04fa",
+    "before": "52294f2e92d186b0cf7dcd499d19ac8e308fdfa88ef3503c5b152de358a5f951",
+    "after": "a30985388bb0c338f2f9bc2a1de24c7677732d1f1b421158f16bc1936eaec66f",
+    "reason": "Fold separate reviewed Directory delta after exact historical Stage52 reproduction."
+  },
+  {
+    "path": "scripts/check-webuiRu-stage50-effective.mjs",
+    "beforeBlob": "cea1b5405890020b7d4bc82a82940f576ae7e1d2",
+    "afterBlob": "00d913f5d64621df6c62c5ef737e3296b40471a6",
+    "before": "c48971efc13a71f6e334fc3c6471b15857735f3a14e0e18021e3f692e45f999a",
+    "after": "70c12d7713d6ca48f87db18bb6b57414004263408f5d9f0da6cafcaf55dd9508",
+    "reason": "Verify exact old and new ledger counts and exhaustive guard equivalence."
+  },
+  {
+    "path": "scripts/check-webuiRu-stage49-components.mjs",
+    "beforeBlob": "3ac76b3fc1cd5160d617785d560e7672eb2134ea",
+    "afterBlob": "aef6177a8ff7aa76117fd16fdf47464c100c18cd",
+    "before": "f38acfb3246b5fcae798bbb4a93d2511c4b0eb6290da7a596de1a045e7cda99e",
+    "after": "59be1336688ecf620011e95e308e7ef4e5c841d4ff60cac50176e92ed39526d0",
+    "reason": "Actual list/form SSR caption, ACL, original drift, EN and unknown schema regression."
+  }
+];
+function undoDirectoryCaptionDigest(file,current) {
+  const entry=directoryCaptionDelta.find(e=>e.path===file);
+  if(!entry) return current;
+  assert.equal(current,entry.after,'Unreviewed Directory caption drift: '+file);
+  return entry.before;
+}
 function undoDashboardServerClockDigest(file,current) {
+  current=undoDirectoryCaptionDigest(file,current);
   const entry=dashboardServerClockDelta.find(e=>e.path===file);
   if(!entry) return current;
   assert.equal(current,entry.after,'Unreviewed dashboard server clock drift: '+file);
@@ -1293,6 +1367,11 @@ export function loadWebuiRuStage49Review(root) {
 export function historicalSourceFor49(root, actual) {
   const packet = loadWebuiRuStage49Review(root);
   const historical = { ...actual };
+  for(const entry of directoryCaptionDelta.filter(e=>e.path.startsWith('src/') && /\.tsx?$/.test(e.path))){
+    assert.equal(historical[entry.path],entry.afterBlob,'Unreviewed Directory caption source drift: '+entry.path);
+    if(entry.beforeBlob===null)delete historical[entry.path];
+    else historical[entry.path]=entry.beforeBlob;
+  }
   for(const entry of dashboardServerClockDelta.filter(e=>e.path.startsWith('src/') && /\.tsx?$/.test(e.path))){
     assert.equal(historical[entry.path],entry.afterBlob,'Unreviewed dashboard server clock source drift: '+entry.path);
     if(entry.beforeBlob===null)delete historical[entry.path];
@@ -1382,9 +1461,13 @@ export function historicalDigestFor49(root, file, current) {
 }
 export function verifyWebuiRuStage49Files(root) {
   const packet = loadWebuiRuStage49Review(root);
+  for(const entry of directoryCaptionDelta){
+    assert.ok(entry.reason);
+    assert.equal(digest(fs.readFileSync(path.join(root,entry.path))),entry.after,'Unreviewed Directory caption file drift: '+entry.path);
+  }
   for(const entry of dashboardServerClockDelta){
     assert.ok(entry.reason);
-    assert.equal(digest(fs.readFileSync(path.join(root,entry.path))),entry.after,'Unreviewed dashboard server clock drift: '+entry.path);
+    assert.equal(undoDirectoryCaptionDigest(entry.path,digest(fs.readFileSync(path.join(root,entry.path)))),entry.after,'Unreviewed dashboard server clock drift: '+entry.path);
   }
   for(const entry of dashboardCalendarBoundsDelta){
     assert.ok(entry.reason);

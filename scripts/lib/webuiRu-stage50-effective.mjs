@@ -137,28 +137,45 @@ export function generateReviewedEffective(root, reference, pins, pairMaps) {
   const ledger = readJson(bytes,ledgerPath);
   assert.equal(ledger.stage,52);
   assert.equal(ledger.base,'5881d45a56fc5df18650c8293d8c751eae976cb9');
-  let bindings = 0;
-  for (const [slot,e] of Object.entries(ledger.entries)) {
-    const locations = pairMaps.flatMap(p=>p.get(slot+'\0'+e.original)?.locations??[]);
-    assert.equal(locations.length,e.bindings,slot);
-    assert.ok(locations.length && e.ru !== e.before && e.ru !== e.original,slot);
-    const hashes = [...new Set(locations.map(b=>b.schemaHash))].sort(compare);
-    const base = new Set(hashes.map(h=>reference.oracle.stage49SchemaText(h,'ru',slot,e.original)));
-    assert.equal(base.size,1,slot);
-    for(const h of hashes) assert.equal(reference.oracle.schemaText(h,'ru',slot,e.original),e.before,slot);
-    const prior = effective.entries[slot];
-    if (prior) {
-      assert.equal(prior.original,e.original,slot);
-      assert.equal(prior.ru,e.before,slot);
-      assert.deepEqual(effective.scopes[prior.scope],hashes,slot);
-    } else assert.equal([...base][0],e.before,slot);
-    let scope=effective.scopes.findIndex(s=>JSON.stringify(s)===JSON.stringify(hashes));
-    if(scope<0){scope=effective.scopes.length;effective.scopes.push(hashes);}
-    effective.entries[slot]={original:e.original,before:[...base][0],ru:e.ru,scope};
-    bindings+=locations.length;
-  }
+  const fold = entries => {
+    let bindings = 0;
+    for (const [slot,e] of Object.entries(entries)) {
+      const locations = pairMaps.flatMap(p=>p.get(slot+'\0'+e.original)?.locations??[]);
+      assert.equal(locations.length,e.bindings,slot);
+      assert.ok(locations.length && e.ru !== e.before && e.ru !== e.original,slot);
+      const hashes = [...new Set(locations.map(b=>b.schemaHash))].sort(compare);
+      const base = new Set(hashes.map(h=>reference.oracle.stage49SchemaText(h,'ru',slot,e.original)));
+      assert.equal(base.size,1,slot);
+      for(const h of hashes) assert.equal(reference.oracle.schemaText(h,'ru',slot,e.original),e.before,slot);
+      const prior = effective.entries[slot];
+      if (prior) {
+        assert.equal(prior.original,e.original,slot);
+        assert.equal(prior.ru,e.before,slot);
+        assert.deepEqual(effective.scopes[prior.scope],hashes,slot);
+      } else assert.equal([...base][0],e.before,slot);
+      let scope=effective.scopes.findIndex(s=>JSON.stringify(s)===JSON.stringify(hashes));
+      if(scope<0){scope=effective.scopes.length;effective.scopes.push(hashes);}
+      effective.entries[slot]={original:e.original,before:[...base][0],ru:e.ru,scope};
+      bindings+=locations.length;
+    }
+    return bindings;
+  };
+  const bindings = fold(ledger.entries);
   effective.entries=Object.fromEntries(Object.entries(effective.entries).sort(([a],[b])=>compare(a,b)));
   effective.meta.reviewedEditorial={stage:52,ledgerSha256:digest(bytes),slots:Object.keys(ledger.entries).length,bindings};
   effective.meta.uniqueSlots=Object.keys(effective.entries).length;
-  return {effective,ledger};
+  assert.equal(digest(json(effective)), '22899ec94bdbd03e818199e22e3f9e60b19f3e6c6acc5243781075f412b332cb',
+    'Historical Stage52 generated output drift');
+  const directoryPath = 'scripts/data/stage54-directory-review.json';
+  const directoryBytes = fs.readFileSync(path.join(root,directoryPath),'utf8');
+  const directory = readJson(directoryBytes,directoryPath);
+  assert.equal(directory.stage,54);
+  assert.equal(directory.base,'d3d6153f518d7e8700259c38dd7fea6edf3b7d5c');
+  assert.equal(Object.keys(directory.entries).length,5);
+  for(const slot of Object.keys(directory.entries)) assert.ok(!Object.hasOwn(ledger.entries,slot),slot);
+  const directoryBindings = fold(directory.entries);
+  effective.entries=Object.fromEntries(Object.entries(effective.entries).sort(([a],[b])=>compare(a,b)));
+  effective.meta.directoryEditorial={stage:54,ledgerSha256:digest(directoryBytes),slots:Object.keys(directory.entries).length,bindings:directoryBindings};
+  effective.meta.uniqueSlots=Object.keys(effective.entries).length;
+  return {effective,ledger:{entries:{...ledger.entries,...directory.entries}},directory};
 }

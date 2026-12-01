@@ -8,12 +8,18 @@
       "kwT7MmoeiBb3I_igtxtQv6B4rBeqrYXNI0Eb40_edhM"
     ],
     "orderedRecords": 249,
-    "uniqueSlots": 287,
+    "uniqueSlots": 292,
     "reviewedEditorial": {
       "stage": 52,
       "ledgerSha256": "866e858b7bca97b57e04363202471cece229f47cdc1b6ad00566644cfd5f77fa",
       "slots": 47,
       "bindings": 176
+    },
+    "directoryEditorial": {
+      "stage": 54,
+      "ledgerSha256": "32d46875482703c63761d8b373a0835d96196fcf32aaee802b72366259df06e6",
+      "slots": 5,
+      "bindings": 20
     }
   },
   "scopes": [
@@ -1161,6 +1167,30 @@
       "ru": "Пользовательские почтовые ящики",
       "scope": 0
     },
+    "list/x:Directory/plural": {
+      "original": "directories",
+      "before": "каталоги",
+      "ru": "внешние каталоги",
+      "scope": 0
+    },
+    "list/x:Directory/singular": {
+      "original": "directory",
+      "before": "каталог",
+      "ru": "внешний каталог",
+      "scope": 0
+    },
+    "list/x:Directory/subtitle": {
+      "original": "Manage directories",
+      "before": "Управление каталогами",
+      "ru": "Управление внешними каталогами",
+      "scope": 0
+    },
+    "list/x:Directory/title": {
+      "original": "Directories",
+      "before": "Каталоги",
+      "ru": "Внешние каталоги",
+      "scope": 0
+    },
     "list/x:ExternalPublicKey/PendingExternalPublicKey/column/nextFingerprint": {
       "original": "New Fingerprint",
       "before": "Новый отпечаток",
@@ -1525,6 +1555,12 @@
       "original": "Auto-Expunge",
       "before": "Автоматическое удаление",
       "ru": "Автоудаление",
+      "scope": 0
+    },
+    "nav/link/Settings/x:Directory": {
+      "original": "Directories",
+      "before": "Каталоги",
+      "ru": "Внешние каталоги",
       "scope": 0
     },
     "nav/link/Settings/x:DsnReportSettings": {

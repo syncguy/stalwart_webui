@@ -104,7 +104,13 @@ const pendingKey: Readonly<Record<string, Label>> = {
   }
 };
 
-const labels: Readonly<Record<string, Label>> = { ...sieveNav, ...encryptionNav, ...domainNav, ...ipNav, ...senderNav, ...pendingKey };
+// Full create captions, separate from the noun used for edit/delete/count.
+const createActions: Readonly<Record<string, Label>> = {
+  'webuiRu.createAction.button/x:Directory': { original: 'directory', ru: 'Подключить внешний каталог' },
+  'webuiRu.createAction.title/x:Directory': { original: 'directory', ru: 'Подключение внешнего каталога' },
+};
+
+const labels: Readonly<Record<string, Label>> = { ...sieveNav, ...encryptionNav, ...domainNav, ...ipNav, ...senderNav, ...pendingKey, ...createActions };
 
 // Only the caller can authorize translation for a known schema and RU.
 export function webuiRuPresentationLabel(slot: string, original: string): string | undefined {
@@ -115,6 +121,7 @@ export function webuiRuPresentationLabel(slot: string, original: string): string
 
 type ActionForm = { original: string; display: string; action: string };
 const actionForms: Readonly<Record<string, ActionForm>> = {
+  'list/x:Directory/singular': { original: 'directory', display: 'внешний каталог', action: 'внешний каталог' },
   "list/x:Account/User/singular": {
     "original": "user",
     "display": "почтовый ящик",

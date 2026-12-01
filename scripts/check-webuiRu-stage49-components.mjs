@@ -17,8 +17,8 @@ import './lib/offline-guard.mjs';
 const read=p=>fs.readFileSync(p,'utf8');
 const parse=p=>JSON.parse(read(p));
 const mod=(p,deps={})=>sourceModule(read(p),p,deps);
-const stage52=parse('scripts/data/webuiRu-stage52-recipients.json').entries;
-const revised=(slot,original,prior)=>stage52[slot]?.original===original&&stage52[slot]?.before===prior?stage52[slot].ru:prior;
+const reviewedEditorial={...parse('scripts/data/webuiRu-stage52-recipients.json').entries,...parse('scripts/data/stage54-directory-review.json').entries};
+const revised=(slot,original,prior)=>reviewedEditorial[slot]?.original===original&&reviewedEditorial[slot]?.before===prior?reviewedEditorial[slot].ru:prior;
 const app=i18next.createInstance();
 await app.init({lng:'ru',fallbackLng:'en',resources:{en:{translation:parse('src/i18n/en.json')},ru:{translation:parse('src/i18n/ru.json')}},interpolation:{escapeValue:false}});
 const t=app.t.bind(app), h=React.createElement;
@@ -174,7 +174,7 @@ const {DynamicList}=component('src/components/lists/DynamicList.tsx',{
   '@/components/common/ConfirmDialog':{ConfirmDialog:()=>null},'@/components/common/EnterpriseUpsell':{EnterpriseUpsell:()=>null},
   '@/hooks/usePermissions':{useIsCommunity:()=>false,usePermissionCheckers:()=>({hasObjectPermission:(_prefix,operation)=>operation!=='Create'||allowCreate})},
   '@/hooks/useResolvedView':{useResolvedView:()=>resolved},'@/lib/layout':layout,'@/lib/permissions':{canAccessView:()=>true},'@/lib/schemaResolver':inputs.resolver,
-  '@/stores/schemaStore':{useSchemaStore:f=>f({schema:formSchema,viewToSection:{'x:Account/User':'Management','x:Account/Group':'Management','x:Account/Resource':'Management','x:Log':'Management','x:NetworkListener':'Settings','x:MailingList':'Management','x:Role':'Management','x:Passkey':'Account','x:ExternalPublicKey/PendingExternalPublicKey':'Settings',...Object.fromEntries(['x:MtaHook','x:MtaMilter','x:MtaInboundThrottle','x:MtaOutboundThrottle','x:MtaQueueQuota','x:MemoryLookupKeyValue','x:MtaConnectionStrategy'].map(name=>[name,'Settings']))}})},
+  '@/stores/schemaStore':{useSchemaStore:f=>f({schema:formSchema,viewToSection:{'x:Account/User':'Management','x:Account/Group':'Management','x:Account/Resource':'Management','x:Log':'Management','x:Directory':'Settings','x:NetworkListener':'Settings','x:MailingList':'Management','x:Role':'Management','x:Passkey':'Account','x:ExternalPublicKey/PendingExternalPublicKey':'Settings',...Object.fromEntries(['x:MtaHook','x:MtaMilter','x:MtaInboundThrottle','x:MtaOutboundThrottle','x:MtaQueueQuota','x:MemoryLookupKeyValue','x:MtaConnectionStrategy'].map(name=>[name,'Settings']))}})},
   './FilterBar':{FilterBar:()=>null},'./ListTable':{ListTable:p=>p.renderRowActions?.({},'raw-id','RAW_NAME')??null},
   './ListStates':listStates,'./MassActionBar':{MassActionBar:p=>{massProps=p;return null;}},
   './Pagination':{Pagination},'./RowActions':{RowActions:p=>{rowProps=p;return null;}},'./SelectionBanner':{SelectionBanner:()=>null},
@@ -222,6 +222,51 @@ for(const pin of inputs.pins)for(const hash of [pin.schemaHash,'unknown'])for(co
   assert.ok(footer.includes(language==='ru'?'Показано 1–5 из 20':'Showing 1-5 of 20 resources'),footer);
 }
 console.log('PASS Stage49 grammar: actual Resource button and Resource/MailRule create/edit titles, deletion/count labels, RU/EN/RU, unknown hash, raw route/data preserved');
+
+// Operator-approved Directory: full create captions are not the edit/delete noun.
+// Real DynamicList/DynamicForm with isolated controls, no network or mutation.
+let directoryCases=0;
+for(const pin of [...historicalPins,...inputs.pins,...loadWebuiRuStage53Pins()]) {
+  const intact=JSON.stringify(pin.data);
+  for(const hash of [pin.schemaHash,'unknown']) for(const language of ['ru','en','ru']) {
+    activeHash=hash;await app.changeLanguage(language);
+    for(const drift of [false,true]) {
+      formSchema=drift?structuredClone(pin.data):pin.data;
+      if(drift)formSchema.lists['x:Directory'].singularName='directory changed';
+      resolved=resolvedView(formSchema,'x:Directory');
+      const raw=resolved.list.singularName,localized=language==='ru'&&hash!=='unknown';
+      const custom=localized&&!drift;
+      const buttonText=custom?'Подключить внешний каталог':language==='en'?'Create '+raw:'Создать';
+      const formText=custom?'Подключение внешнего каталога':language==='en'?'Create '+raw:'Создать';
+      const data={description:'RAW_DIRECTORY'};
+      formModel={schema:formSchema,resolved,mode:'create',isSingleton:false,state:{data,original:{},fieldErrors:{},variant:'Ldap'},parentForm:formSchema.forms['x:Directory'],variantForm:formSchema.forms['x:LdapDirectory'],sections:[],guard:{},save:fatal,remove:fatal};
+      assert.ok(render(DynamicForm,{viewName:'x:Directory',objectId:null}).includes('>'+formText+'</h1>'),formText);
+      formModel.mode='edit';
+      const edit=custom?'Изменить внешний каталог':language==='en'?'Edit '+raw:'Изменить';
+      assert.ok(render(DynamicForm,{viewName:'x:Directory',objectId:'raw-id'}).includes('>'+edit+': RAW_DIRECTORY</h1>'),edit);
+      for(const allowed of [false,true]) {
+        allowCreate=allowed;clicks.length=0;
+        const html=render(DynamicList,{viewName:'x:Directory'});
+        assert.ok(html.includes(localized?'Внешние каталоги':'Directories'));
+        assert.ok(html.includes(localized?'Управление внешними каталогами':'Manage directories'));
+        const button=clicks.find(p=>JSON.stringify(p.children)?.includes(buttonText));
+        assert.equal(!!button,allowed,buttonText);
+        if(button){button.onClick();assert.equal(navigations.at(-1),'/Settings/x:Directory/new');}
+      }
+      assert.equal(JSON.stringify(data),'{"description":"RAW_DIRECTORY"}');
+      assert.equal(display('nav/link/Settings/x:Directory','Directories'),localized?'Внешние каталоги':'Directories');
+      assert.equal(display('nav/container/Management/Directory','Directory'),localized?'Каталог':'Directory');
+      for(const [slot,value] of [['plural','directories'],['singular',raw]])
+        assert.equal(display('list/x:Directory/'+slot,value),localized&&(slot==='plural'||!drift)?slot==='plural'?'внешние каталоги':'внешний каталог':value);
+      directoryCases++;
+    }
+  }
+  assert.equal(JSON.stringify(pin.data),intact);
+}
+allowCreate=true;
+assert.equal(directoryCases,72);
+console.log('PASS Directory: 72 exact-schema/RU-EN-RU/unknown/original-drift cases; actual list, form create/edit, Create ACL, raw route/data and unchanged Management Directory.');
+
 
 // Stage51B: real form and list confirmation paths (never confirm mutation).
 let deletionCases=0;

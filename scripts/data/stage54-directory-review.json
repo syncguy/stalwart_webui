@@ -1,0 +1,38 @@
+{
+  "stage": 54,
+  "base": "d3d6153f518d7e8700259c38dd7fea6edf3b7d5c",
+  "reason": "Operator-approved external directory terminology; full create captions remain separate display-only presentation keys.",
+  "entries": {
+    "list/x:Directory/plural": {
+      "original": "directories",
+      "before": "каталоги",
+      "ru": "внешние каталоги",
+      "bindings": 4
+    },
+    "list/x:Directory/singular": {
+      "original": "directory",
+      "before": "каталог",
+      "ru": "внешний каталог",
+      "bindings": 4,
+      "action": "внешний каталог"
+    },
+    "list/x:Directory/subtitle": {
+      "original": "Manage directories",
+      "before": "Управление каталогами",
+      "ru": "Управление внешними каталогами",
+      "bindings": 4
+    },
+    "list/x:Directory/title": {
+      "original": "Directories",
+      "before": "Каталоги",
+      "ru": "Внешние каталоги",
+      "bindings": 4
+    },
+    "nav/link/Settings/x:Directory": {
+      "original": "Directories",
+      "before": "Каталоги",
+      "ru": "Внешние каталоги",
+      "bindings": 4
+    }
+  }
+}

@@ -62,7 +62,13 @@ function useFormTitle(model: DynamicFormModel): string {
   }
   const rawName = resolved.list?.singularName ?? resolved.object.objectType.description;
   const name = actionNameFor(resolved.list ? `list/${listKey}/singular` : `object/${objectKey}/description`, rawName);
-  if (mode === 'create') return name === null ? t('common.create', 'Create') : t('form.createTitle', 'Create {{name}}', { name });
+  if (mode === 'create') {
+    if (resolved.list) {
+      const title = display(`webuiRu.createAction.title/${listKey}`, rawName);
+      if (title !== rawName) return title;
+    }
+    return name === null ? t('common.create', 'Create') : t('form.createTitle', 'Create {{name}}', { name });
+  }
   if (resolved.object.viewName === 'x:ExternalPublicKey/PendingExternalPublicKey' && rawName === 'pending key change') {
     const reviewTitle = display('webuiRu.pendingKey.editTitle', rawName);
     if (reviewTitle !== rawName) return reviewTitle;

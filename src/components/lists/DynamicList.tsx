@@ -108,6 +108,7 @@ function DynamicListView({ viewName, schema, resolved, list, accountId, activeAc
   const subtitle = display(`list/${listKey}/subtitle`, list.subtitle);
   const singularName = display(`list/${listKey}/singular`, list.singularName);
   const actionName = actionNameFor(`list/${listKey}/singular`, list.singularName);
+  const createCaption = display(`webuiRu.createAction.button/${listKey}`, list.singularName);
   const fields = getListFields(resolved.resolvedSchema);
   const labelProperty = getDisplayProperty(schema, viewName);
   const listState = useDynamicList(objectName, list, accountId, labelProperty in fields ? labelProperty : undefined);
@@ -259,7 +260,7 @@ function DynamicListView({ viewName, schema, resolved, list, accountId, activeAc
         {canCreate && section && (
           <Button onClick={() => navigate(`/${section}/${viewName}/new`)}>
             <Plus aria-hidden />
-            {actionName === null ? t('common.create', 'Create') : t('list.create', 'Create {{name}}', { name: actionName })}
+            {createCaption !== list.singularName ? createCaption : actionName === null ? t('common.create', 'Create') : t('list.create', 'Create {{name}}', { name: actionName })}
           </Button>
         )}
       </div>
