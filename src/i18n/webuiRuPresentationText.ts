@@ -38,7 +38,7 @@ const encryptionNav: Readonly<Record<string, Label>> = {
   },
   "webuiRu.encryptionNav.settings": {
     "original": "Settings",
-    "ru": "Настройки"
+    "ru": "Общие настройки"
   },
   "webuiRu.encryptionNav.externalKeys": {
     "original": "External Keys",

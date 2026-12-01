@@ -1,0 +1,20 @@
+{
+  "stage": 54,
+  "base": "ea9814b431a4ebc1754aba382c4f206b55f05a18",
+  "reason": "Operator-approved menu-only general settings labels for Metrics and the localized Encryption Gateway group.",
+  "entries": {
+    "nav/link/Settings/x:Metrics": {
+      "original": "General",
+      "before": "Общие",
+      "ru": "Общие настройки",
+      "bindings": 4
+    }
+  },
+  "presentation": {
+    "webuiRu.encryptionNav.settings": {
+      "original": "Settings",
+      "before": "Настройки",
+      "ru": "Общие настройки"
+    }
+  }
+}

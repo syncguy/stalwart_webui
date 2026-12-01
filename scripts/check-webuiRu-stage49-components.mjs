@@ -17,7 +17,8 @@ import './lib/offline-guard.mjs';
 const read=p=>fs.readFileSync(p,'utf8');
 const parse=p=>JSON.parse(read(p));
 const mod=(p,deps={})=>sourceModule(read(p),p,deps);
-const reviewedEditorial={...parse('scripts/data/webuiRu-stage52-recipients.json').entries,...parse('scripts/data/stage54-directory-review.json').entries,...parse('scripts/data/stage54-menu-review.json').entries};
+const reviewedFollowup=parse('scripts/data/stage54-metrics-gateway-review.json');
+const reviewedEditorial={...parse('scripts/data/webuiRu-stage52-recipients.json').entries,...parse('scripts/data/stage54-directory-review.json').entries,...parse('scripts/data/stage54-menu-review.json').entries,...reviewedFollowup.entries,...reviewedFollowup.presentation};
 const revised=(slot,original,prior)=>reviewedEditorial[slot]?.original===original&&reviewedEditorial[slot]?.before===prior?reviewedEditorial[slot].ru:prior;
 const app=i18next.createInstance();
 await app.init({lng:'ru',fallbackLng:'en',resources:{en:{translation:parse('src/i18n/en.json')},ru:{translation:parse('src/i18n/ru.json')}},interpolation:{escapeValue:false}});
@@ -847,7 +848,7 @@ const encryptionIds=[
   'x:SymmetricKey',
 ];
 const encryptionLabels={
-  ru:['Хранение писем','Шлюз шифрования','Ключи хранилища','Настройки','Поиск ключей','Внешние ключи','Замена ключей','Доверие S/MIME','Якоря доверия'],
+  ru:['Хранение писем','Шлюз шифрования','Ключи хранилища','Общие настройки','Поиск ключей','Внешние ключи','Замена ключей','Доверие S/MIME','Якоря доверия'],
   en:['Encryption at Rest','Encryption Gateway','Symmetric Keys','Settings','Key Discovery','External Keys','Pending Key Changes','S/MIME Trust','Trust Anchors'],
 };
 let encryptionProfiles=0,encryptionNegatives=0,encryptionRenderCases=0;
@@ -871,7 +872,7 @@ for(const pin of [...historicalPins,...inputs.pins]){
     for(const id of encryptionIds)assert.equal(navTree.activeViewName(grouped,'/Settings/'+id+'/new','Settings'),id);
   }
   for(const [slot,e] of Object.entries(historicalStage50.webuiRuEncryptionNavLabels)){
-    assert.equal(schema.schemaText(pin.schemaHash,'ru',slot,e.original),e.ru);
+    assert.equal(schema.schemaText(pin.schemaHash,'ru',slot,e.original),revised(slot,e.original,e.ru));
     assert.equal(schema.schemaText(pin.schemaHash,'en',slot,e.original),e.original);
     assert.equal(schema.schemaText('unknown','ru',slot,e.original),e.original);
     assert.equal(schema.schemaText(pin.schemaHash,'ru',slot,e.original+' changed'),e.original+' changed');
@@ -1331,6 +1332,35 @@ renderSection='Settings';
 assert.equal(menu54SSR,48);
 console.log('PASS Stage54: 48 actual Sidebar SSR cases for HTTP and ARF, exact menu captions, original fallback, unchanged raw routes/visibility and page title.');
 
+
+// Exact menu-only follow-up for Metrics and the synthetic Gateway Settings label.
+let metricsGatewaySSR=0;
+for(const pin of [...historicalPins,...inputs.pins,...loadWebuiRuStage53Pins()]){
+  const snapshot=JSON.stringify(pin.data);
+  renderLayout=pin.data.layouts.find(l=>l.name==='Settings');
+  for(const [id,original,knownOriginal] of [['x:Metrics','General','General'],['x:Encryption/EncryptionGateway','Gateway','Settings']]){
+    renderPath='/Settings/'+id;renderLock=()=>false;
+    for(const hash of [pin.schemaHash,'unknown'])for(const lang of ['ru','en']){
+      renderHash=activeHash=hash;await app.changeLanguage(lang);
+      const expected=hash===pin.schemaHash?(lang==='ru'?'Общие настройки':knownOriginal):original;
+      renderVisibility=key=>key===id;
+      const html=render(RenderedSidebar,{width:240,maxWidth:520,onWidthChange:fatal});
+      assert.ok(html.includes('href="'+renderPath+'"'),id);
+      assert.ok(html.includes('>'+expected+'<'),id+' '+expected);
+      assert.ok(html.includes('aria-current="page"'));
+      renderVisibility=()=>false;
+      assert.ok(!render(RenderedSidebar,{width:240,maxWidth:520,onWidthChange:fatal}).includes('href="'+renderPath+'"'));
+      metricsGatewaySSR++;
+    }
+  }
+  assert.equal(JSON.stringify(pin.data),snapshot);
+  activeHash=pin.schemaHash;await app.changeLanguage('ru');
+  assert.equal(display('nav/link/Settings/x:Encryption/EncryptionGateway','Gateway'),'Шлюз');
+  assert.equal(display('form/x:Metrics/title','Metrics'),'Метрики');
+  assert.equal(display('form/x:Encryption/EncryptionGateway/title','Encryption Gateway'),'Шлюз шифрования');
+}
+assert.equal(metricsGatewaySSR,48);
+console.log('PASS Stage54: 48 actual Sidebar SSR cases for Metrics and Encryption Gateway, unchanged raw routes, ACL, titles and fallback.');
 
 // Stage52 recipient terminology: actual list and form consumers, exact raw routes,
 // known/unknown schemas and EN fallback. No mutations, permission changes or server.

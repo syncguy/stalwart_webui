@@ -9,7 +9,7 @@ const root=process.cwd();
 const reference=loadStage50Reference(root);
 const pins=[...historicalPins,...webuiRuPins];
 const pairs=[collectPairs(historicalPins),collectPairs(webuiRuPins)];
-const {effective:expected,ledger}=generateReviewedEffective(root,reference,pins,pairs);
+const {effective:expected,ledger,presentation}=generateReviewedEffective(root,reference,pins,pairs);
 const generated=json(expected);
 if(process.argv.includes('--write')){
   fs.writeFileSync(effectivePath,generated);
@@ -23,7 +23,13 @@ const effective=readJson(actual,effectivePath);
 const {oracle}=reference, runtime=loadStage50Runtime(root,reference,effective);
 const {domains,presentations,actionSlots,stageSlots}=stage50Domains(reference,pairs);
 assert.equal(Object.keys(effective.entries).length,246+Object.keys(ledger.entries).filter(s=>!domains.has(s)).length);
-assert.equal(Object.keys(ledger.entries).length,54);
+assert.equal(Object.keys(ledger.entries).length,55);
+assert.equal(effective.meta.metricsGatewayEditorial.slots,1);
+assert.equal(effective.meta.metricsGatewayEditorial.bindings,4);
+assert.equal(effective.meta.metricsGatewayEditorial.presentationSlots,1);
+for(const [slot,e] of Object.entries(presentation)) {
+  assert.deepEqual({original:e.original,ru:e.before}, {original:presentations.get(slot).original,ru:presentations.get(slot).ru});
+}
 assert.equal(effective.meta.menuEditorial.slots,2);
 assert.equal(effective.meta.menuEditorial.bindings,8);
 assert.equal(effective.meta.reviewedEditorial.slots,47);
@@ -39,7 +45,9 @@ function eq(hash,language,slot,original) {
   const e=ledger.entries[slot];
   const prior=oracle.schemaText(...args);
   const applied=e?.original===original && e.before===prior && language.split(/[-_]/)[0].toLowerCase()==='ru' && effective.scopes[effective.entries[slot].scope].includes(hash);
-  assert.equal(runtime.schemaText(...args),applied?e.ru:prior,JSON.stringify(args));
+  const p=presentation[slot];
+  const presentationApplied=p?.original===original && p.before===prior && oracle.canTranslateSchema(hash,language);
+  assert.equal(runtime.schemaText(...args),presentationApplied?p.ru:applied?e.ru:prior,JSON.stringify(args));
   const expectedAction=e?.action && language.split(/[-_]/)[0].toLowerCase()==='ru'
     ? (applied?e.action:null) : oracle.schemaActionName(...args);
   assert.equal(runtime.schemaActionName(...args),expectedAction,'action '+JSON.stringify(args));
@@ -109,7 +117,7 @@ for(const field of ['before','original','scope']){
 // by the production resolver; all runtime imports are explicitly mapped above.
 const source=fs.readFileSync('src/i18n/webuiRuSchemaText.ts','utf8');
 assert.ok(!source.includes('stage50Oracle')&&!source.includes('scripts/')&&!source.includes('stage50SecondSchemaText')&&!source.includes('stage50FourthSchemaText'));
-const summary={baseline:'2beb8727d1279e5da325fe86dd2269cf2813faa9',oracleSha256:digest(fs.readFileSync(oraclePath)),effectiveSha256:digest(actual),slots:Object.keys(effective.entries).length,records:249,stage52:effective.meta.reviewedEditorial,stage54:effective.meta.directoryEditorial,menu:effective.meta.menuEditorial,stage52Checks,scopes:effective.scopes,overlap,bindingCount,bindingComparisons,domainComparisons,actionComparisons,presentationComparisons,guardChecks,limits:'Display/source/synthetic equivalence on pinned schemas; no browser, server, ACL, JMAP, traffic or deployment proof.'};
+const summary={baseline:'2beb8727d1279e5da325fe86dd2269cf2813faa9',oracleSha256:digest(fs.readFileSync(oraclePath)),effectiveSha256:digest(actual),slots:Object.keys(effective.entries).length,records:249,stage52:effective.meta.reviewedEditorial,stage54:effective.meta.directoryEditorial,menu:effective.meta.menuEditorial,metricsGateway:effective.meta.metricsGatewayEditorial,stage52Checks,scopes:effective.scopes,overlap,bindingCount,bindingComparisons,domainComparisons,actionComparisons,presentationComparisons,guardChecks,limits:'Display/source/synthetic equivalence on pinned schemas; no browser, server, ACL, JMAP, traffic or deployment proof.'};
 fs.mkdirSync('.artifacts/webuiRu-stage50-equivalence',{recursive:true});
 fs.writeFileSync('.artifacts/webuiRu-stage50-equivalence/summary.json',json(summary));
 console.log('PASS effective catalogue / exact Stage50 history and Stage52 editorial delta: '+JSON.stringify(summary));

@@ -1276,7 +1276,65 @@ const menuCaptionDelta = [
     "reason": "48 real Sidebar SSR scenarios and exact historical replay of the approved menu changes."
   }
 ];
+// Operator-approved Metrics and Encryption Gateway menu-only captions, 2026-12-01.
+const metricsGatewayCaptionDelta = [
+  {
+    "path": "scripts/data/stage54-metrics-gateway-review.json",
+    "beforeBlob": null,
+    "afterBlob": "54a67b368fdf75124cc19be45f84ec4d9d4457b9",
+    "before": null,
+    "after": "67edce101dc4273f9586abaa6f094acf04419ae9b5f40d78ce92299891ca4f9f",
+    "reason": "One schema slot and one localized presentation slot, exact original/prior guards."
+  },
+  {
+    "path": "src/i18n/schema/webuiRu-stage50-effective.json",
+    "beforeBlob": "0a454376037742ca7f6198d9d6dbc59561e366e9",
+    "afterBlob": "7951e1e07d926f7dcc47fd04df310ebb767d82f5",
+    "before": "6430942b081d4219c07c86637466513fae01c48ac61982cd8d119b66738979bb",
+    "after": "5427c7275e26cb9c30bfceae99ef0f97761aae288ca0713e7ffd89c67aca6f6c",
+    "reason": "Generated one-slot schema delta, preserve previous catalogue."
+  },
+  {
+    "path": "scripts/lib/webuiRu-stage50-effective.mjs",
+    "beforeBlob": "680804828a7bc3a1baa2d8fbc9f5e50c868a9121",
+    "afterBlob": "0a6cd1bc54feb3257dd0dcb36c7558b969b2366c",
+    "before": "fac6522826ab2257979439d621398417efc4aa6a952eef3bc6963a71e9709a01",
+    "after": "c1cdd422bf55baf7eb900d6ecdffefc43b73c4a64d4bf662cb5fb4ca575f3ddb",
+    "reason": "Fold exact Metrics menu ledger after historical output."
+  },
+  {
+    "path": "scripts/check-webuiRu-stage50-effective.mjs",
+    "beforeBlob": "d787919916dc092dcf7db015695189601123d83f",
+    "afterBlob": "6bb994a5899588aebfd606e74824b77bbbde3a9c",
+    "before": "be66c295aa3fe89c14539c594bbf342d947077ea529b6206e76752dabdac1242",
+    "after": "da3eb63383a8268016f845ac145a5cbd82f35906ba98e375caf798a72a2dcd6b",
+    "reason": "Exact schema and local presentation equivalence."
+  },
+  {
+    "path": "src/i18n/webuiRuPresentationText.ts",
+    "beforeBlob": "26fbd6c6bfaf1de3d88008b70880d430ee85d072",
+    "afterBlob": "b8666b7e1cb18ce84c2d1844d32acf1c4a6e48e1",
+    "before": "0d3f152a4577390e848ebf3d68e495488a89dc15fefa080b82293ffb34298b31",
+    "after": "d80195940be3e6edede636657dd9eecefdc47a69bf1b5f873e91d25ba28a415c",
+    "reason": "One localized Gateway Settings caption."
+  },
+  {
+    "path": "scripts/check-webuiRu-stage49-components.mjs",
+    "beforeBlob": "8dce0b7cad2c127378437997d371214647fa8fa9",
+    "afterBlob": "adad5ec2eb8592af18c555737c12f84afa883873",
+    "before": "747902d3bf8a7071d948d86ef22998d7fd2c1f91bfb78e80c3905d6ad18d7736",
+    "after": "0eac57b84d7773f29cf7c3f6863681cc3f38c51a235b67747b9a96bcd4ec5748",
+    "reason": "48 real Sidebar SSR cases, preserve raw routes, fallback and permissions."
+  }
+];
+function undoMetricsGatewayCaptionDigest(file,current) {
+  const entry=metricsGatewayCaptionDelta.find(e=>e.path===file);
+  if(!entry) return current;
+  assert.equal(current,entry.after,'Unreviewed Metrics/Gateway caption drift: '+file);
+  return entry.before;
+}
 function undoMenuCaptionDigest(file,current) {
+  current=undoMetricsGatewayCaptionDigest(file,current);
   const entry=menuCaptionDelta.find(e=>e.path===file);
   if(!entry) return current;
   assert.equal(current,entry.after,'Unreviewed menu caption drift: '+file);
@@ -1425,6 +1483,10 @@ export function loadWebuiRuStage49Review(root) {
 export function historicalSourceFor49(root, actual) {
   const packet = loadWebuiRuStage49Review(root);
   const historical = { ...actual };
+  for(const entry of metricsGatewayCaptionDelta.filter(e=>e.path.startsWith('src/') && /\.tsx?$/.test(e.path))){
+    assert.equal(historical[entry.path],entry.afterBlob,'Unreviewed Metrics/Gateway source drift: '+entry.path);
+    historical[entry.path]=entry.beforeBlob;
+  }
   for(const entry of directoryCaptionDelta.filter(e=>e.path.startsWith('src/') && /\.tsx?$/.test(e.path))){
     assert.equal(historical[entry.path],entry.afterBlob,'Unreviewed Directory caption source drift: '+entry.path);
     if(entry.beforeBlob===null)delete historical[entry.path];
@@ -1519,9 +1581,13 @@ export function historicalDigestFor49(root, file, current) {
 }
 export function verifyWebuiRuStage49Files(root) {
   const packet = loadWebuiRuStage49Review(root);
+  for(const entry of metricsGatewayCaptionDelta){
+    assert.ok(entry.reason);
+    assert.equal(digest(fs.readFileSync(path.join(root,entry.path))),entry.after,'Unreviewed Metrics/Gateway caption file drift: '+entry.path);
+  }
   for(const entry of menuCaptionDelta){
     assert.ok(entry.reason);
-    assert.equal(digest(fs.readFileSync(path.join(root,entry.path))),entry.after,'Unreviewed menu caption file drift: '+entry.path);
+    assert.equal(undoMetricsGatewayCaptionDigest(entry.path,digest(fs.readFileSync(path.join(root,entry.path)))),entry.after,'Unreviewed menu caption file drift: '+entry.path);
   }
   for(const entry of directoryCaptionDelta){
     assert.ok(entry.reason);

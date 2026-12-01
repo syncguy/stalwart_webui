@@ -8,7 +8,7 @@
       "kwT7MmoeiBb3I_igtxtQv6B4rBeqrYXNI0Eb40_edhM"
     ],
     "orderedRecords": 249,
-    "uniqueSlots": 294,
+    "uniqueSlots": 295,
     "reviewedEditorial": {
       "stage": 52,
       "ledgerSha256": "866e858b7bca97b57e04363202471cece229f47cdc1b6ad00566644cfd5f77fa",
@@ -26,6 +26,13 @@
       "ledgerSha256": "a52c47de8ec550ef731dec30ef1291a05f23390e31832741d46e6f1658f5f3d1",
       "slots": 2,
       "bindings": 8
+    },
+    "metricsGatewayEditorial": {
+      "stage": 54,
+      "ledgerSha256": "67edce101dc4273f9586abaa6f094acf04419ae9b5f40d78ce92299891ca4f9f",
+      "slots": 1,
+      "bindings": 4,
+      "presentationSlots": 1
     }
   },
   "scopes": [
@@ -1621,6 +1628,12 @@
       "original": "In-Memory Key-Values",
       "before": "Пары ключ–значение в памяти",
       "ru": "Пары ключ–значение",
+      "scope": 0
+    },
+    "nav/link/Settings/x:Metrics": {
+      "original": "General",
+      "before": "Общие",
+      "ru": "Общие настройки",
       "scope": 0
     },
     "nav/link/Settings/x:Metrics/CollectorOtel": {

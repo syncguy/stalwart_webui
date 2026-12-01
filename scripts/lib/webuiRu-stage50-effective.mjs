@@ -191,5 +191,19 @@ export function generateReviewedEffective(root, reference, pins, pairMaps) {
   effective.entries=Object.fromEntries(Object.entries(effective.entries).sort(([a],[b])=>compare(a,b)));
   effective.meta.menuEditorial={stage:54,ledgerSha256:digest(menuBytes),slots:Object.keys(menu.entries).length,bindings:menuBindings};
   effective.meta.uniqueSlots=Object.keys(effective.entries).length;
-  return {effective,ledger:{entries:{...ledger.entries,...directory.entries,...menu.entries}},directory};
+  assert.equal(digest(json(effective)), '6430942b081d4219c07c86637466513fae01c48ac61982cd8d119b66738979bb',
+    'Historical Stage54 HTTP/ARF generated output drift');
+  const followPath='scripts/data/stage54-metrics-gateway-review.json';
+  const followBytes=fs.readFileSync(path.join(root,followPath),'utf8');
+  const follow=readJson(followBytes,followPath);
+  assert.equal(follow.stage,54);
+  assert.equal(follow.base,'ea9814b431a4ebc1754aba382c4f206b55f05a18');
+  assert.deepEqual(Object.keys(follow.entries),['nav/link/Settings/x:Metrics']);
+  for(const slot of Object.keys(follow.entries)) assert.ok(!Object.hasOwn(ledger.entries,slot)&&!Object.hasOwn(directory.entries,slot)&&!Object.hasOwn(menu.entries,slot),slot);
+  assert.deepEqual(follow.presentation,{'webuiRu.encryptionNav.settings':{original:'Settings',before:'Настройки',ru:'Общие настройки'}});
+  const followBindings=fold(follow.entries);
+  effective.entries=Object.fromEntries(Object.entries(effective.entries).sort(([a],[b])=>compare(a,b)));
+  effective.meta.metricsGatewayEditorial={stage:54,ledgerSha256:digest(followBytes),slots:Object.keys(follow.entries).length,bindings:followBindings,presentationSlots:Object.keys(follow.presentation).length};
+  effective.meta.uniqueSlots=Object.keys(effective.entries).length;
+  return {effective,ledger:{entries:{...ledger.entries,...directory.entries,...menu.entries,...follow.entries}},directory,presentation:follow.presentation};
 }
