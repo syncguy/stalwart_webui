@@ -8,7 +8,7 @@
       "kwT7MmoeiBb3I_igtxtQv6B4rBeqrYXNI0Eb40_edhM"
     ],
     "orderedRecords": 249,
-    "uniqueSlots": 295,
+    "uniqueSlots": 296,
     "reviewedEditorial": {
       "stage": 52,
       "ledgerSha256": "866e858b7bca97b57e04363202471cece229f47cdc1b6ad00566644cfd5f77fa",
@@ -29,9 +29,9 @@
     },
     "metricsGatewayEditorial": {
       "stage": 54,
-      "ledgerSha256": "67edce101dc4273f9586abaa6f094acf04419ae9b5f40d78ce92299891ca4f9f",
-      "slots": 1,
-      "bindings": 4,
+      "ledgerSha256": "9706009f98f85d70efe6fdf56bb24389155152182dc5f2d91cf68bfe09695bb0",
+      "slots": 2,
+      "bindings": 8,
       "presentationSlots": 1
     }
   },
@@ -1694,6 +1694,12 @@
       "original": "Listeners",
       "before": "Слушатели",
       "ru": "Прослушиватели",
+      "scope": 0
+    },
+    "nav/link/Settings/x:ReportSettings": {
+      "original": "General",
+      "before": "Общие",
+      "ru": "Общие настройки",
       "scope": 0
     },
     "nav/link/Settings/x:Security": {

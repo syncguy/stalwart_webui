@@ -23,9 +23,9 @@ const effective=readJson(actual,effectivePath);
 const {oracle}=reference, runtime=loadStage50Runtime(root,reference,effective);
 const {domains,presentations,actionSlots,stageSlots}=stage50Domains(reference,pairs);
 assert.equal(Object.keys(effective.entries).length,246+Object.keys(ledger.entries).filter(s=>!domains.has(s)).length);
-assert.equal(Object.keys(ledger.entries).length,55);
-assert.equal(effective.meta.metricsGatewayEditorial.slots,1);
-assert.equal(effective.meta.metricsGatewayEditorial.bindings,4);
+assert.equal(Object.keys(ledger.entries).length,56);
+assert.equal(effective.meta.metricsGatewayEditorial.slots,2);
+assert.equal(effective.meta.metricsGatewayEditorial.bindings,8);
 assert.equal(effective.meta.metricsGatewayEditorial.presentationSlots,1);
 for(const [slot,e] of Object.entries(presentation)) {
   assert.deepEqual({original:e.original,ru:e.before}, {original:presentations.get(slot).original,ru:presentations.get(slot).ru});

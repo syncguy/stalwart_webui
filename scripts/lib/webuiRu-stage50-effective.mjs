@@ -198,7 +198,7 @@ export function generateReviewedEffective(root, reference, pins, pairMaps) {
   const follow=readJson(followBytes,followPath);
   assert.equal(follow.stage,54);
   assert.equal(follow.base,'ea9814b431a4ebc1754aba382c4f206b55f05a18');
-  assert.deepEqual(Object.keys(follow.entries),['nav/link/Settings/x:Metrics']);
+  assert.deepEqual(Object.keys(follow.entries),['nav/link/Settings/x:Metrics','nav/link/Settings/x:ReportSettings']);
   for(const slot of Object.keys(follow.entries)) assert.ok(!Object.hasOwn(ledger.entries,slot)&&!Object.hasOwn(directory.entries,slot)&&!Object.hasOwn(menu.entries,slot),slot);
   assert.deepEqual(follow.presentation,{'webuiRu.encryptionNav.settings':{original:'Settings',before:'Настройки',ru:'Общие настройки'}});
   const followBindings=fold(follow.entries);

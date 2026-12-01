@@ -1276,39 +1276,39 @@ const menuCaptionDelta = [
     "reason": "48 real Sidebar SSR scenarios and exact historical replay of the approved menu changes."
   }
 ];
-// Operator-approved Metrics and Encryption Gateway menu-only captions, 2026-12-01.
+// Operator-approved Metrics, Reporting and Encryption Gateway menu-only captions, 2026-12-01.
 const metricsGatewayCaptionDelta = [
   {
     "path": "scripts/data/stage54-metrics-gateway-review.json",
     "beforeBlob": null,
-    "afterBlob": "54a67b368fdf75124cc19be45f84ec4d9d4457b9",
+    "afterBlob": "4aba9d59396010e15b702d425f9ce1567a00efd7",
     "before": null,
-    "after": "67edce101dc4273f9586abaa6f094acf04419ae9b5f40d78ce92299891ca4f9f",
-    "reason": "One schema slot and one localized presentation slot, exact original/prior guards."
+    "after": "9706009f98f85d70efe6fdf56bb24389155152182dc5f2d91cf68bfe09695bb0",
+    "reason": "Two schema slots and one localized presentation slot, exact original/prior guards."
   },
   {
     "path": "src/i18n/schema/webuiRu-stage50-effective.json",
     "beforeBlob": "0a454376037742ca7f6198d9d6dbc59561e366e9",
-    "afterBlob": "7951e1e07d926f7dcc47fd04df310ebb767d82f5",
+    "afterBlob": "bea1ed9903c2a0ee5b8f38291a1dabfa00c757ab",
     "before": "6430942b081d4219c07c86637466513fae01c48ac61982cd8d119b66738979bb",
-    "after": "5427c7275e26cb9c30bfceae99ef0f97761aae288ca0713e7ffd89c67aca6f6c",
-    "reason": "Generated one-slot schema delta, preserve previous catalogue."
+    "after": "34a6725bdba4b8684e8bd6dedd76d1477d0be716861a3698abb33cb0c8a722e9",
+    "reason": "Generated two-slot schema delta, preserve previous historical catalogue."
   },
   {
     "path": "scripts/lib/webuiRu-stage50-effective.mjs",
     "beforeBlob": "680804828a7bc3a1baa2d8fbc9f5e50c868a9121",
-    "afterBlob": "0a6cd1bc54feb3257dd0dcb36c7558b969b2366c",
+    "afterBlob": "7bc7d9c7fef6466f0ef00eca3ee56ecc544f9a3c",
     "before": "fac6522826ab2257979439d621398417efc4aa6a952eef3bc6963a71e9709a01",
-    "after": "c1cdd422bf55baf7eb900d6ecdffefc43b73c4a64d4bf662cb5fb4ca575f3ddb",
-    "reason": "Fold exact Metrics menu ledger after historical output."
+    "after": "9b9a3a3267b8f88c04595929d7d66d0f22d381af91475f54f722840191795c38",
+    "reason": "Fold exact Metrics/Reporting menu ledger after historical output."
   },
   {
     "path": "scripts/check-webuiRu-stage50-effective.mjs",
     "beforeBlob": "d787919916dc092dcf7db015695189601123d83f",
-    "afterBlob": "6bb994a5899588aebfd606e74824b77bbbde3a9c",
+    "afterBlob": "b4978bc157688e596f358a9def222b2bb46ba1c0",
     "before": "be66c295aa3fe89c14539c594bbf342d947077ea529b6206e76752dabdac1242",
-    "after": "da3eb63383a8268016f845ac145a5cbd82f35906ba98e375caf798a72a2dcd6b",
-    "reason": "Exact schema and local presentation equivalence."
+    "after": "efe7acf3dd6203281a8b500bfe58fd56d53e3cd2cbed7116c57c756f4497f1ac",
+    "reason": "Exact schema and local presentation equivalence, two menu slots."
   },
   {
     "path": "src/i18n/webuiRuPresentationText.ts",
@@ -1321,10 +1321,10 @@ const metricsGatewayCaptionDelta = [
   {
     "path": "scripts/check-webuiRu-stage49-components.mjs",
     "beforeBlob": "8dce0b7cad2c127378437997d371214647fa8fa9",
-    "afterBlob": "adad5ec2eb8592af18c555737c12f84afa883873",
+    "afterBlob": "8a46579acfb62cf598f06bd1e6e991790c9c027e",
     "before": "747902d3bf8a7071d948d86ef22998d7fd2c1f91bfb78e80c3905d6ad18d7736",
-    "after": "0eac57b84d7773f29cf7c3f6863681cc3f38c51a235b67747b9a96bcd4ec5748",
-    "reason": "48 real Sidebar SSR cases, preserve raw routes, fallback and permissions."
+    "after": "a75d93df3f923d9e1c488d518d6248621abf8237a28d28cc2038b5e81f79b461",
+    "reason": "72 real Sidebar SSR cases, preserve raw routes, fallback and permissions."
   }
 ];
 function undoMetricsGatewayCaptionDigest(file,current) {

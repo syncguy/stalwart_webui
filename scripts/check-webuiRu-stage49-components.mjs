@@ -1333,12 +1333,12 @@ assert.equal(menu54SSR,48);
 console.log('PASS Stage54: 48 actual Sidebar SSR cases for HTTP and ARF, exact menu captions, original fallback, unchanged raw routes/visibility and page title.');
 
 
-// Exact menu-only follow-up for Metrics and the synthetic Gateway Settings label.
+// Exact menu-only follow-up for Metrics, Reporting and the synthetic Gateway Settings label.
 let metricsGatewaySSR=0;
 for(const pin of [...historicalPins,...inputs.pins,...loadWebuiRuStage53Pins()]){
   const snapshot=JSON.stringify(pin.data);
   renderLayout=pin.data.layouts.find(l=>l.name==='Settings');
-  for(const [id,original,knownOriginal] of [['x:Metrics','General','General'],['x:Encryption/EncryptionGateway','Gateway','Settings']]){
+  for(const [id,original,knownOriginal] of [['x:Metrics','General','General'],['x:ReportSettings','General','General'],['x:Encryption/EncryptionGateway','Gateway','Settings']]){
     renderPath='/Settings/'+id;renderLock=()=>false;
     for(const hash of [pin.schemaHash,'unknown'])for(const lang of ['ru','en']){
       renderHash=activeHash=hash;await app.changeLanguage(lang);
@@ -1357,10 +1357,11 @@ for(const pin of [...historicalPins,...inputs.pins,...loadWebuiRuStage53Pins()])
   activeHash=pin.schemaHash;await app.changeLanguage('ru');
   assert.equal(display('nav/link/Settings/x:Encryption/EncryptionGateway','Gateway'),'Шлюз');
   assert.equal(display('form/x:Metrics/title','Metrics'),'Метрики');
+  assert.equal(display('form/x:ReportSettings/title','Reporting'),'Отчётность');
   assert.equal(display('form/x:Encryption/EncryptionGateway/title','Encryption Gateway'),'Шлюз шифрования');
 }
-assert.equal(metricsGatewaySSR,48);
-console.log('PASS Stage54: 48 actual Sidebar SSR cases for Metrics and Encryption Gateway, unchanged raw routes, ACL, titles and fallback.');
+assert.equal(metricsGatewaySSR,72);
+console.log('PASS Stage54: 72 actual Sidebar SSR cases for Metrics, Reporting and Encryption Gateway, unchanged raw routes, ACL, titles and fallback.');
 
 // Stage52 recipient terminology: actual list and form consumers, exact raw routes,
 // known/unknown schemas and EN fallback. No mutations, permission changes or server.
