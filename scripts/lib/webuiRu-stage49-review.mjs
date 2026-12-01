@@ -957,7 +957,73 @@ const astraIdentityDelta = [
     "reason": "Assert exact new terms in both editions and EN/unknown/changed-original fallbacks; reconstruct prior catalogue digest."
   }
 ];
+// Operator feedback on laboratory ZIP #33.1; date bounds remain unchanged.
+const dashboardTimeInputDelta = [
+  {
+    "path": "src/features/dashboard/components/PeriodSelector.tsx",
+    "beforeBlob": "2cc27d74409b615faf8b2b18f158d34bc2a31ff4",
+    "afterBlob": "9f0551fb941fc0da06b9ab7ba09b41c86b27caf1",
+    "before": "5200a58b1c3c21167022b48785e18ab118872d3f7c8c2beeb3c488b67c25a5b3",
+    "after": "121bee5f7167d27ceb6b21fcaf9046a8abd4695e9dbeba51a180e5e20e79a0b0",
+    "reason": "Operator feedback on #33.1: independently clear optional time, retain focus and reject non-format input."
+  },
+  {
+    "path": "src/features/dashboard/webuiRuPeriodDraft.ts",
+    "beforeBlob": "195e96c08339d6898c0faa8d19940396da752884",
+    "afterBlob": "940ddc3a73fa54f5fbab210fe5151c6482eaee29",
+    "before": "314f69d175f94c7ab09bd6e6dc5adbc5c09670e821be8c42ac7496efe961d451",
+    "after": "4c7dc5f836d53acc315a7adeb265cb75efb16a0d35a4116675a6329e54a42915",
+    "reason": "Bounded HH:MM editing prefixes, automatic colon, retain strict final validation."
+  },
+  {
+    "path": "src/i18n/en.json",
+    "beforeBlob": "60482e346d9fad91386d4f9b84dbbac3c1644e89",
+    "afterBlob": "4ea7016dd470c2373f19105c4418d6e7c315c9fd",
+    "before": "17014983f37b8677bdc456dda01209706c6cf4c1abdfbc11494934723e16a371",
+    "after": "1c1c980b370b619661ed1ded5fa2daba0f527877a2bcdf3fd699d9f69c9086d8",
+    "reason": "Two new explicit accessible clear-time labels."
+  },
+  {
+    "path": "src/i18n/ru.json",
+    "beforeBlob": "f0e336980e6b1bd14d47cdba88204fee8b2f4047",
+    "afterBlob": "6bf3e0858b488d8a572963e09a847a5952ec1afe",
+    "before": "f618974eb76e7fba4c338c4e4c69b55c3743d19941c0a068541f547e259983bb",
+    "after": "4793e769cc683ac00ec0defffdb8bf5a78356279d5e645f6199b770e0ff60396",
+    "reason": "Matching two Russian clear-time labels."
+  },
+  {
+    "path": "scripts/check-locale-candidates.mjs",
+    "beforeBlob": "4c4399fe50934d7c26b25c3084e0caef9d3c8e65",
+    "afterBlob": "de3da0ab266ae606219c2c14b31274e5fd6555a1",
+    "before": "59a9bcb51f36644c73bd154f999e588e6559d08888b6efe57b8cf613aecc19bb",
+    "after": "1cfdd636401257116b68b7a42184422459a8b0af6261e230a2531ef6dd70e88e",
+    "reason": "Account for two additional time control labels without changing prior baselines."
+  },
+  {
+    "path": "scripts/check-webuiRu-dashboard-period.mjs",
+    "beforeBlob": "a1324872caa11a7a8085b75d3f6350004e9dccc1",
+    "afterBlob": "1a83784e09827b46efba0c03c0c4b29566e46318",
+    "before": "58222e961a1fd15287f433ca165e9e463c0aae42cd7edf8b2529bc9c5e5514ed",
+    "after": "0b30c47e826fdaf7ff284e011d15a2180abc72f4852d62b9f19763f33002e7c2",
+    "reason": "Strict time-edit prefix and range regression, alongside existing final validation."
+  },
+  {
+    "path": "scripts/check-webuiRu-dashboard-period-browser.mjs",
+    "beforeBlob": "2de75c84d1232b14706b699688b48baaf69ed9bd",
+    "afterBlob": "fe3f7972bf0d9193f073bd6f3de6f4706dc37a17",
+    "before": "e633de0a708234b4262dc8b8f9b383656bd3381684bdfc6797d89ca2bfb942d5",
+    "after": "24a2a71a2740fc736d55fc56e7a63c9dd5dcc02cb05feaf9d4ba70fa6e613ac7",
+    "reason": "Keyboard entry, invalid input, independent clear, focus, optional defaults and unchanged range before Apply."
+  }
+];
+function undoDashboardTimeInputDigest(file,current) {
+  const entry=dashboardTimeInputDelta.find(e=>e.path===file);
+  if(!entry) return current;
+  assert.equal(current,entry.after,'Unreviewed dashboard time input drift: '+file);
+  return entry.before;
+}
 function undoAstraIdentityDigest(file,current) {
+  current=undoDashboardTimeInputDigest(file,current);
   const entry=astraIdentityDelta.find(e=>e.path===file);
   if(!entry) return current;
   assert.equal(current,entry.after,'Unreviewed 023-02 file drift: '+file);
@@ -1071,6 +1137,10 @@ export function loadWebuiRuStage49Review(root) {
 export function historicalSourceFor49(root, actual) {
   const packet = loadWebuiRuStage49Review(root);
   const historical = { ...actual };
+  for(const entry of dashboardTimeInputDelta.filter(e=>e.path.startsWith('src/') && /\.tsx?$/.test(e.path))){
+    assert.equal(historical[entry.path],entry.afterBlob,'Unreviewed dashboard time input source drift: '+entry.path);
+    historical[entry.path]=entry.beforeBlob;
+  }
   for(const entry of dashboardDateEditorDelta.filter(e=>e.path.startsWith('src/') && /\.tsx?$/.test(e.path))){
     assert.equal(historical[entry.path],entry.afterBlob,'Unreviewed 023-01 source drift: '+entry.path);
     if(entry.beforeBlob===null)delete historical[entry.path];
@@ -1147,6 +1217,10 @@ export function historicalDigestFor49(root, file, current) {
 }
 export function verifyWebuiRuStage49Files(root) {
   const packet = loadWebuiRuStage49Review(root);
+  for(const entry of dashboardTimeInputDelta){
+    assert.ok(entry.reason);
+    assert.equal(digest(fs.readFileSync(path.join(root,entry.path))),entry.after,'Unreviewed dashboard time input drift: '+entry.path);
+  }
   for(const entry of astraIdentityDelta){
     assert.ok(entry.reason);
     assert.equal(digest(fs.readFileSync(path.join(root,entry.path))),entry.after,'Unreviewed 023-02 file drift: '+entry.path);
