@@ -773,6 +773,8 @@
     "dashboardPeriod": {
       "fromTime": "Start time",
       "toTime": "End time",
+      "clearFromTime": "Clear start time",
+      "clearToTime": "Clear end time",
       "help": "Local time ({{zone}}). Time is optional: defaults to 00:00 and 23:59 (inclusive).",
       "missingDate": "Enter both dates.",
       "invalidDate": "Enter a valid local date and time.",
