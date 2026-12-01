@@ -7,7 +7,7 @@
 import { useRef, useState } from 'react';
 import type { FormEvent } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Calendar, CalendarClock, RefreshCw } from 'lucide-react';
+import { Calendar, CalendarClock, RefreshCw, X } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Popover, PopoverAnchor, PopoverContent } from '@/components/ui/popover';
@@ -20,6 +20,7 @@ import { presetLabel, PRESET_KEYS } from '../types/metrics';
 import { periodWindow } from '../helpers';
 import {
   WEBUI_RU_MIN_PERIOD_DATE,
+  webuiRuFormatTimeInput,
   webuiRuLocalDate,
   webuiRuPeriodDraft,
   webuiRuValidatePeriod,
@@ -40,6 +41,7 @@ export function PeriodSelector({ onRefresh, loading }: PeriodSelectorProps) {
   const [editor, setEditor] = useState<{ draft: WebuiRuPeriodDraft; now: Date } | null>(null);
 
   const triggerRef = useRef<HTMLButtonElement>(null);
+  const timeInputs = useRef<Record<'from' | 'to', HTMLInputElement | null>>({ from: null, to: null });
   const selectOpen = useRef(false);
   const pendingCustom = useRef(false);
   const restoreTriggerFocus = useRef(false);
@@ -177,6 +179,9 @@ export function PeriodSelector({ onRefresh, loading }: PeriodSelectorProps) {
               {(['from', 'to'] as const).map((edge) => {
                 const isFrom = edge === 'from';
                 const invalid = error?.edge === edge || error?.edge === 'both';
+                const clearTimeLabel = isFrom
+                  ? t('webuiRu.dashboardPeriod.clearFromTime', 'Clear start time')
+                  : t('webuiRu.dashboardPeriod.clearToTime', 'Clear end time');
                 return (
                   <div key={edge} className="grid grid-cols-[minmax(0,1fr)_7rem] gap-2">
                     <div className="min-w-0 space-y-2">
@@ -202,17 +207,40 @@ export function PeriodSelector({ onRefresh, loading }: PeriodSelectorProps) {
                           ? t('webuiRu.dashboardPeriod.fromTime', 'Start time')
                           : t('webuiRu.dashboardPeriod.toTime', 'End time')}
                       </Label>
-                      <Input
-                        id={`custom-${edge}-time`}
-                        type="text"
-                        autoComplete="off"
-                        spellCheck={false}
-                        placeholder={isFrom ? '00:00' : '23:59'}
-                        value={editor.draft[edge].time}
-                        onChange={(e) => updateBoundary(edge, 'time', e.target.value)}
-                        aria-invalid={invalid && error?.reason !== 'missingDate' && error?.reason !== 'bounds'}
-                        aria-describedby="custom-period-help custom-period-status"
-                      />
+                      <div className="relative">
+                        <Input
+                          ref={(element) => { timeInputs.current[edge] = element; }}
+                          id={`custom-${edge}-time`}
+                          type="text"
+                          inputMode="numeric"
+                          autoComplete="off"
+                          spellCheck={false}
+                          placeholder={isFrom ? '00:00' : '23:59'}
+                          value={editor.draft[edge].time}
+                          onChange={(e) => {
+                            const formatted = webuiRuFormatTimeInput(e.target.value);
+                            if (formatted !== null) updateBoundary(edge, 'time', formatted);
+                          }}
+                          aria-invalid={invalid && error?.reason !== 'missingDate' && error?.reason !== 'bounds'}
+                          aria-describedby="custom-period-help custom-period-status"
+                          className="pr-8"
+                        />
+                        <Button
+                          type="button"
+                          variant="ghost"
+                          size="icon-sm"
+                          className="absolute right-1 top-1/2 size-6 -translate-y-1/2"
+                          aria-label={clearTimeLabel}
+                          title={clearTimeLabel}
+                          disabled={!editor.draft[edge].time}
+                          onClick={() => {
+                            timeInputs.current[edge]?.focus();
+                            updateBoundary(edge, 'time', '');
+                          }}
+                        >
+                          <X aria-hidden="true" />
+                        </Button>
+                      </div>
                     </div>
                   </div>
                 );
