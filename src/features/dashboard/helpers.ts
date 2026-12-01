@@ -19,9 +19,9 @@ import type {
 import { PRESET_MS, BUCKET_CONFIG, CUSTOM_BUCKET_COUNT, SPARKLINE_BUCKET_COUNT } from './types/metrics';
 import { formatCompactNumber, formatDate, formatElapsed, formatPercent, formatSize, formatTime } from '@/lib/format';
 
-export function periodWindow(p: Period): { from: Date; to: Date } {
+export function periodWindow(p: Period, serverNow: Date): { from: Date; to: Date } {
   if (p.kind === 'custom') return { from: p.from, to: p.to };
-  const to = new Date();
+  const to = serverNow;
   const ms = PRESET_MS[p.preset];
   return { from: new Date(to.getTime() - ms), to };
 }
