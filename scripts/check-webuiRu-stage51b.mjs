@@ -82,3 +82,6 @@ function visit(node) {
 visit(oauth);
 assert.deepEqual(keys,['response_type','client_id','redirect_uri','code_challenge','code_challenge_method','state','login_hint']);
 console.log('PASS Stage51B: OAuth authorization parameter contract; prompt removed, PKCE/state/login_hint retained (static only).');
+
+// Independent date-editor regression, also exercised by the existing offline job.
+await import("./check-webuiRu-dashboard-period.mjs");
