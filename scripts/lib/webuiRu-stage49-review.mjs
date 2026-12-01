@@ -1016,7 +1016,65 @@ const dashboardTimeInputDelta = [
     "reason": "Keyboard entry, invalid input, independent clear, focus, optional defaults and unchanged range before Apply."
   }
 ];
+// Operator-approved practical Dashboard calendar bounds, 2026-12-01.
+const dashboardCalendarBoundsDelta = [
+  {
+    "path": "src/features/dashboard/components/PeriodSelector.tsx",
+    "beforeBlob": "9f0551fb941fc0da06b9ab7ba09b41c86b27caf1",
+    "afterBlob": "0e1840b23699c93110b09651e576009f8b07c80e",
+    "before": "121bee5f7167d27ceb6b21fcaf9046a8abd4695e9dbeba51a180e5e20e79a0b0",
+    "after": "97baee71622584592d7182b0bde4fa2f1ddd5a2b13ce95e858307ac63197ff3a",
+    "reason": "Operator-approved minimum date in native field and localized date instead of parser-year diagnostic."
+  },
+  {
+    "path": "src/features/dashboard/webuiRuPeriodDraft.ts",
+    "beforeBlob": "940ddc3a73fa54f5fbab210fe5151c6482eaee29",
+    "afterBlob": "31187941d993e4acf5209b1935ebbbacc8fd48e3",
+    "before": "4c7dc5f836d53acc315a7adeb265cb75efb16a0d35a4116675a6329e54a42915",
+    "after": "568370feb7bee7ac4239a2dfb0ac3032f051fb2eb8d9bd821a44d21377e04867",
+    "reason": "Metric Snowflake epoch calendar floor in browser timezone; dynamic today ceiling; parser guard retained internally."
+  },
+  {
+    "path": "src/i18n/en.json",
+    "beforeBlob": "4ea7016dd470c2373f19105c4418d6e7c315c9fd",
+    "afterBlob": "7e81ad7bfaf8484990b0a024c2fd00989ef4becb",
+    "before": "1c1c980b370b619661ed1ded5fa2daba0f527877a2bcdf3fd699d9f69c9086d8",
+    "after": "bc1df0fa49ea7278ac6ed71156ae2c41184f678c57045394ee6b4bd58c5721a3",
+    "reason": "Human-readable earliest date message, with matching date interpolation."
+  },
+  {
+    "path": "src/i18n/ru.json",
+    "beforeBlob": "6bf3e0858b488d8a572963e09a847a5952ec1afe",
+    "afterBlob": "dc300441b6908f089eab92d748c62c30c271f26a",
+    "before": "4793e769cc683ac00ec0defffdb8bf5a78356279d5e645f6199b770e0ff60396",
+    "after": "a83812a0a02726930e66b3a2d931b9ac4ac4549de4182609e54864db1333aef7",
+    "reason": "Human-readable earliest date message, with matching date interpolation."
+  },
+  {
+    "path": "scripts/check-webuiRu-dashboard-period.mjs",
+    "beforeBlob": "1a83784e09827b46efba0c03c0c4b29566e46318",
+    "afterBlob": "f9e6efea05db37f7726b48fee0e48ef1e0ebdd4e",
+    "before": "0b30c47e826fdaf7ff284e011d15a2180abc72f4852d62b9f19763f33002e7c2",
+    "after": "06a371042994079e146b1170e1e1cfd0d625303093ae923fb8bd487baff3c89e",
+    "reason": "Exact epoch, local-day floor, pre-epoch date rejection and moving current-year ceiling regression."
+  },
+  {
+    "path": "scripts/check-webuiRu-dashboard-period-browser.mjs",
+    "beforeBlob": "fe3f7972bf0d9193f073bd6f3de6f4706dc37a17",
+    "afterBlob": "5205f6f355990656364692c8a222c9aa61455727",
+    "before": "24a2a71a2740fc736d55fc56e7a63c9dd5dcc02cb05feaf9d4ba70fa6e613ac7",
+    "after": "9dc51cd4f7a67d485900281cf2ab41e57db8db72674e8b28e6340121e186d0ef",
+    "reason": "Native minimum and maximum, localized earliest-date warning and first selectable local day."
+  }
+];
+function undoDashboardCalendarBoundsDigest(file,current) {
+  const entry=dashboardCalendarBoundsDelta.find(e=>e.path===file);
+  if(!entry) return current;
+  assert.equal(current,entry.after,'Unreviewed dashboard calendar bounds drift: '+file);
+  return entry.before;
+}
 function undoDashboardTimeInputDigest(file,current) {
+  current=undoDashboardCalendarBoundsDigest(file,current);
   const entry=dashboardTimeInputDelta.find(e=>e.path===file);
   if(!entry) return current;
   assert.equal(current,entry.after,'Unreviewed dashboard time input drift: '+file);
@@ -1137,6 +1195,10 @@ export function loadWebuiRuStage49Review(root) {
 export function historicalSourceFor49(root, actual) {
   const packet = loadWebuiRuStage49Review(root);
   const historical = { ...actual };
+  for(const entry of dashboardCalendarBoundsDelta.filter(e=>e.path.startsWith('src/') && /\.tsx?$/.test(e.path))){
+    assert.equal(historical[entry.path],entry.afterBlob,'Unreviewed dashboard calendar bounds source drift: '+entry.path);
+    historical[entry.path]=entry.beforeBlob;
+  }
   for(const entry of dashboardTimeInputDelta.filter(e=>e.path.startsWith('src/') && /\.tsx?$/.test(e.path))){
     assert.equal(historical[entry.path],entry.afterBlob,'Unreviewed dashboard time input source drift: '+entry.path);
     historical[entry.path]=entry.beforeBlob;
@@ -1217,9 +1279,13 @@ export function historicalDigestFor49(root, file, current) {
 }
 export function verifyWebuiRuStage49Files(root) {
   const packet = loadWebuiRuStage49Review(root);
+  for(const entry of dashboardCalendarBoundsDelta){
+    assert.ok(entry.reason);
+    assert.equal(digest(fs.readFileSync(path.join(root,entry.path))),entry.after,'Unreviewed dashboard calendar bounds drift: '+entry.path);
+  }
   for(const entry of dashboardTimeInputDelta){
     assert.ok(entry.reason);
-    assert.equal(digest(fs.readFileSync(path.join(root,entry.path))),entry.after,'Unreviewed dashboard time input drift: '+entry.path);
+    assert.equal(undoDashboardCalendarBoundsDigest(entry.path,digest(fs.readFileSync(path.join(root,entry.path)))),entry.after,'Unreviewed dashboard time input drift: '+entry.path);
   }
   for(const entry of astraIdentityDelta){
     assert.ok(entry.reason);
