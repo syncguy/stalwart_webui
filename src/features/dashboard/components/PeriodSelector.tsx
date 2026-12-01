@@ -5,6 +5,7 @@
  */
 
 import { useRef, useState } from 'react';
+import type { FormEvent } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Calendar, CalendarClock, RefreshCw } from 'lucide-react';
 import { Button } from '@/components/ui/button';
@@ -16,6 +17,14 @@ import { cn } from '@/lib/utils';
 import { useDashboardStore } from '../stores/dashboardStore';
 import type { PresetKey } from '../types/metrics';
 import { presetLabel, PRESET_KEYS } from '../types/metrics';
+import { periodWindow } from '../helpers';
+import {
+  WEBUI_RU_MIN_PERIOD_DATE,
+  webuiRuLocalDate,
+  webuiRuPeriodDraft,
+  webuiRuValidatePeriod,
+} from '../webuiRuPeriodDraft';
+import type { WebuiRuPeriodDraft } from '../webuiRuPeriodDraft';
 
 interface PeriodSelectorProps {
   onRefresh: () => void;
@@ -28,8 +37,7 @@ export function PeriodSelector({ onRefresh, loading }: PeriodSelectorProps) {
   const setPreset = useDashboardStore((s) => s.setPreset);
   const setPeriod = useDashboardStore((s) => s.setPeriod);
   const [customOpen, setCustomOpen] = useState(false);
-  const [customFrom, setCustomFrom] = useState('');
-  const [customTo, setCustomTo] = useState('');
+  const [editor, setEditor] = useState<{ draft: WebuiRuPeriodDraft; now: Date } | null>(null);
 
   const triggerRef = useRef<HTMLButtonElement>(null);
   const selectOpen = useRef(false);
@@ -46,6 +54,12 @@ export function PeriodSelector({ onRefresh, loading }: PeriodSelectorProps) {
     </span>
   );
 
+  const openCustom = () => {
+    const window = periodWindow(useDashboardStore.getState().period);
+    setEditor({ draft: webuiRuPeriodDraft(window), now: new Date() });
+    setCustomOpen(true);
+  };
+
   const handleSelectChange = (value: string) => {
     if (value === 'custom') {
       // Selecting an item closes Radix Select. Wait until its focus scope
@@ -54,7 +68,7 @@ export function PeriodSelector({ onRefresh, loading }: PeriodSelectorProps) {
         pendingCustom.current = true;
       } else {
         // Closed-trigger keyboard typeahead has no closing focus scope.
-        setCustomOpen(true);
+        openCustom();
       }
     } else {
       setPreset(value as PresetKey);
@@ -65,22 +79,49 @@ export function PeriodSelector({ onRefresh, loading }: PeriodSelectorProps) {
     if (pendingCustom.current) {
       pendingCustom.current = false;
       event.preventDefault();
-      setCustomOpen(true);
+      openCustom();
     }
   };
 
-  const customValid = !!customFrom && !!customTo && new Date(customFrom) < new Date(customTo);
+  const updateBoundary = (edge: 'from' | 'to', field: 'date' | 'time', value: string) => {
+    const now = new Date();
+    setEditor(
+      (previous) =>
+        previous && {
+          draft: {
+            ...previous.draft,
+            [edge]: { ...previous.draft[edge], [field]: value },
+          },
+          now,
+        },
+    );
+  };
 
-  const handleApplyCustom = () => {
-    if (customValid) {
-      setPeriod({
-        kind: 'custom',
-        from: new Date(customFrom),
-        to: new Date(customTo),
-      });
-      restoreTriggerFocus.current = true;
-      setCustomOpen(false);
+  const validation = editor && webuiRuValidatePeriod(editor.draft, editor.now);
+  const error = validation && !validation.ok ? validation : null;
+  const messages = {
+    missingDate: t('webuiRu.dashboardPeriod.missingDate', 'Enter both dates.'),
+    invalidDate: t('webuiRu.dashboardPeriod.invalidDate', 'Enter a valid local date and time.'),
+    invalidTime: t('webuiRu.dashboardPeriod.invalidTime', 'Enter time as HH:MM (00:00–23:59), or leave it empty.'),
+    bounds: t(
+      'webuiRu.dashboardPeriod.bounds',
+      'Dates must be within the supported years 1970–3000 in local time and UTC.',
+    ),
+    future: t('webuiRu.dashboardPeriod.future', 'Dates and explicit times cannot be in the future.'),
+    order: t('webuiRu.dashboardPeriod.order', 'Start must be earlier than end.'),
+  };
+  const handleApplyCustom = (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    if (!editor) return;
+    const now = new Date();
+    const result = webuiRuValidatePeriod(editor.draft, now);
+    if (!result.ok) {
+      setEditor({ ...editor, now });
+      return;
     }
+    setPeriod({ kind: 'custom', from: result.from, to: result.to });
+    restoreTriggerFocus.current = true;
+    setCustomOpen(false);
   };
 
   return (
@@ -110,7 +151,7 @@ export function PeriodSelector({ onRefresh, loading }: PeriodSelectorProps) {
         </PopoverAnchor>
 
         <PopoverContent
-          className="w-72 p-4"
+          className="w-80 max-w-[calc(100vw-1rem)] p-4"
           align="end"
           aria-labelledby="custom-period-title"
           onEscapeKeyDown={() => {
@@ -128,36 +169,77 @@ export function PeriodSelector({ onRefresh, loading }: PeriodSelectorProps) {
             }
           }}
         >
-          <div className="space-y-3">
-            <h4 id="custom-period-title" className="section-title text-sm">
-              {t('dashboard.customRange', 'Custom range')}
-            </h4>
-            <div className="space-y-2">
-              <Label htmlFor="custom-from" className="text-xs">
-                {t('dashboard.from', 'From')}
-              </Label>
-              <Input
-                id="custom-from"
-                type="datetime-local"
-                value={customFrom}
-                onChange={(e) => setCustomFrom(e.target.value)}
-              />
-            </div>
-            <div className="space-y-2">
-              <Label htmlFor="custom-to" className="text-xs">
-                {t('dashboard.to', 'To')}
-              </Label>
-              <Input
-                id="custom-to"
-                type="datetime-local"
-                value={customTo}
-                onChange={(e) => setCustomTo(e.target.value)}
-              />
-            </div>
-            <Button size="sm" className="w-full" onClick={handleApplyCustom} disabled={!customValid}>
-              {t('common.apply', 'Apply')}
-            </Button>
-          </div>
+          {editor && (
+            <form className="space-y-3" onSubmit={handleApplyCustom}>
+              <h4 id="custom-period-title" className="section-title text-sm">
+                {t('dashboard.customRange', 'Custom range')}
+              </h4>
+              {(['from', 'to'] as const).map((edge) => {
+                const isFrom = edge === 'from';
+                const invalid = error?.edge === edge || error?.edge === 'both';
+                return (
+                  <div key={edge} className="grid grid-cols-[minmax(0,1fr)_7rem] gap-2">
+                    <div className="min-w-0 space-y-2">
+                      <Label htmlFor={`custom-${edge}`} className="text-xs">
+                        {isFrom ? t('dashboard.from', 'From') : t('dashboard.to', 'To')}
+                      </Label>
+                      <Input
+                        id={`custom-${edge}`}
+                        type="date"
+                        required
+                        min={WEBUI_RU_MIN_PERIOD_DATE}
+                        max={webuiRuLocalDate(editor.now)}
+                        value={editor.draft[edge].date}
+                        onChange={(e) => updateBoundary(edge, 'date', e.target.value)}
+                        aria-invalid={invalid && error?.reason !== 'invalidTime'}
+                        aria-describedby="custom-period-help custom-period-status"
+                        className="min-w-0"
+                      />
+                    </div>
+                    <div className="space-y-2">
+                      <Label htmlFor={`custom-${edge}-time`} className="text-xs">
+                        {isFrom
+                          ? t('webuiRu.dashboardPeriod.fromTime', 'Start time')
+                          : t('webuiRu.dashboardPeriod.toTime', 'End time')}
+                      </Label>
+                      <Input
+                        id={`custom-${edge}-time`}
+                        type="text"
+                        autoComplete="off"
+                        spellCheck={false}
+                        placeholder={isFrom ? '00:00' : '23:59'}
+                        value={editor.draft[edge].time}
+                        onChange={(e) => updateBoundary(edge, 'time', e.target.value)}
+                        aria-invalid={invalid && error?.reason !== 'missingDate' && error?.reason !== 'bounds'}
+                        aria-describedby="custom-period-help custom-period-status"
+                      />
+                    </div>
+                  </div>
+                );
+              })}
+              <p id="custom-period-help" className="text-xs text-muted-foreground">
+                {t(
+                  'webuiRu.dashboardPeriod.help',
+                  'Local time ({{zone}}). Time is optional: defaults to 00:00 and 23:59 (inclusive).',
+                  {
+                    zone: Intl.DateTimeFormat().resolvedOptions().timeZone,
+                  },
+                )}
+              </p>
+              <p id="custom-period-status" role="status" className="text-xs text-destructive" hidden={!error}>
+                {error && messages[error.reason]}
+              </p>
+              <Button
+                type="submit"
+                size="sm"
+                className="w-full"
+                disabled={!validation?.ok}
+                aria-describedby="custom-period-status"
+              >
+                {t('common.apply', 'Apply')}
+              </Button>
+            </form>
+          )}
         </PopoverContent>
       </Popover>
 
