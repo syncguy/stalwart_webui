@@ -370,7 +370,7 @@
     },
     "field/x:Jmap/maxSignatureSize/description": {
       "original": "Maximum size in bytes of the text and HTML signatures of a JMAP Identity",
-      "ru": "Максимальный размер в байтах текстовой и HTML-подписей идентификатора JMAP",
+      "ru": "Максимальный размер в байтах текстовой и HTML-подписей профиля отправителя JMAP",
       "hashes": [
         "EcVM8mQ6kU75IP847jlrU1pKJ9pjMOocOTjbemNR9J4",
         "oLqEFcJg7RaPAj9d1ZE1xTSXbBw2j9hxPXMmvoLUPyw"
@@ -834,7 +834,7 @@
     },
     "form/x:Jmap/JmapLimits/section/section-5": {
       "original": "Identity Limits",
-      "ru": "Ограничения идентификаторов",
+      "ru": "Ограничения профилей отправителя",
       "hashes": [
         "EcVM8mQ6kU75IP847jlrU1pKJ9pjMOocOTjbemNR9J4",
         "oLqEFcJg7RaPAj9d1ZE1xTSXbBw2j9hxPXMmvoLUPyw"
