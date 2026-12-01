@@ -21,6 +21,34 @@ assert.equal(delta.meta.serverVersion,'1.2.2');
 assert.deepEqual(delta.meta.baseHashes,Object.fromEntries(pins.map(p=>[p.schemaHash,p.baseHash])));
 assert.equal(new Set([...allOld,...newHashes]).size,6);
 assert.equal(currentPairs.size,12677);assert.equal(nextPairs.size,12842);
+// Astra 023-02: exact two wording corrections; restore the accepted Stage53
+// catalogue byte-for-byte to prove no other entries, keys or scopes changed.
+const identityCorrections = [
+  ['field/x:Jmap/maxSignatureSize/description',
+    'Maximum size in bytes of the text and HTML signatures of a JMAP Identity',
+    'Максимальный размер в байтах текстовой и HTML-подписей идентификатора JMAP',
+    'Максимальный размер в байтах текстовой и HTML-подписей профиля отправителя JMAP'],
+  ['form/x:Jmap/JmapLimits/section/section-5',
+    'Identity Limits', 'Ограничения идентификаторов', 'Ограничения профилей отправителя'],
+];
+const previousIdentityCatalog=structuredClone(delta);
+for(const [slot,original,oldRu,newRu] of identityCorrections){
+  const entry=delta.entries[slot];
+  assert.equal(entry.original,original);
+  assert.equal(entry.ru,newRu);
+  assert.deepEqual([...entry.hashes].sort(),[...newHashes].sort());
+  previousIdentityCatalog.entries[slot].ru=oldRu;
+  for(const pin of pins){
+    assert.equal(schema.schemaText(pin.schemaHash,'ru',slot,original),newRu);
+    assert.equal(schema.schemaText(pin.schemaHash,'en',slot,original),original);
+    assert.equal(schema.schemaText(pin.schemaHash,'ru',slot,original+' changed'),original+' changed');
+  }
+  assert.equal(schema.schemaText('unknown','ru',slot,original),original);
+}
+assert.equal(digest(json(previousIdentityCatalog)),'e138116bf018407a6dc88fed64912b33dd3eb1f78ca5b6be71447cc1fdcf3c34',
+  '023-02 changed more than the two reviewed RU text values');
+console.log('PASS Astra 023-02: two exact JMAP Identity translations, both editions, EN/unknown/original guards, byte-identical reconstructed prior catalogue.');
+
 const addScopes=new Map(),removeScopes=new Map();
 const languages=['ru','ru-RU','RU_ru','en','de'];
 let inherited=0,newBindings=0,removedBindings=0,guardChecks=0,languageChecks=0;
