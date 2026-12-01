@@ -4,7 +4,7 @@
  * SPDX-License-Identifier: LicenseRef-SEL
  */
 
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import type { FormEvent } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Calendar, CalendarClock, RefreshCw, X } from 'lucide-react';
@@ -18,6 +18,8 @@ import { useDashboardStore } from '../stores/dashboardStore';
 import type { PresetKey } from '../types/metrics';
 import { presetLabel, PRESET_KEYS } from '../types/metrics';
 import { periodWindow } from '../helpers';
+import { fetchDashboardServerClock } from '../queries';
+import { webuiRuServerNow, type WebuiRuServerClock } from '../webuiRuServerClock';
 import {
   WEBUI_RU_METRIC_EPOCH_MS,
   webuiRuFormatTimeInput,
@@ -39,7 +41,10 @@ export function PeriodSelector({ onRefresh, loading }: PeriodSelectorProps) {
   const setPreset = useDashboardStore((s) => s.setPreset);
   const setPeriod = useDashboardStore((s) => s.setPeriod);
   const [customOpen, setCustomOpen] = useState(false);
-  const [editor, setEditor] = useState<{ draft: WebuiRuPeriodDraft; now: Date } | null>(null);
+  const [editor, setEditor] = useState<{ draft: WebuiRuPeriodDraft; now: Date; clock: WebuiRuServerClock } | null>(null);
+  const [clockStatus, setClockStatus] = useState<'loading' | 'ready' | 'applying' | 'error'>('loading');
+  const requestRef = useRef<AbortController | null>(null);
+  useEffect(() => () => requestRef.current?.abort(), []);
 
   const triggerRef = useRef<HTMLButtonElement>(null);
   const timeInputs = useRef<Record<'from' | 'to', HTMLInputElement | null>>({ from: null, to: null });
@@ -57,10 +62,37 @@ export function PeriodSelector({ onRefresh, loading }: PeriodSelectorProps) {
     </span>
   );
 
+  const startClockRequest = () => {
+    requestRef.current?.abort();
+    const controller = new AbortController();
+    requestRef.current = controller;
+    return controller;
+  };
+
+  const loadEditor = async () => {
+    const controller = startClockRequest();
+    setClockStatus('loading');
+    setEditor(null);
+    try {
+      const clock = await fetchDashboardServerClock(controller.signal);
+      if (controller.signal.aborted) return;
+      const now = webuiRuServerNow(clock);
+      const window = periodWindow(useDashboardStore.getState().period, now);
+      setEditor({ draft: webuiRuPeriodDraft(window), now, clock });
+      setClockStatus('ready');
+    } catch {
+      if (!controller.signal.aborted) setClockStatus('error');
+    }
+  };
+
   const openCustom = () => {
-    const window = periodWindow(useDashboardStore.getState().period);
-    setEditor({ draft: webuiRuPeriodDraft(window), now: new Date() });
     setCustomOpen(true);
+    void loadEditor();
+  };
+
+  const changeCustomOpen = (open: boolean) => {
+    if (!open) requestRef.current?.abort();
+    setCustomOpen(open);
   };
 
   const handleSelectChange = (value: string) => {
@@ -87,7 +119,11 @@ export function PeriodSelector({ onRefresh, loading }: PeriodSelectorProps) {
   };
 
   const updateBoundary = (edge: 'from' | 'to', field: 'date' | 'time', value: string) => {
-    const now = new Date();
+    // If an edit races a pending Apply, abort that request rather than apply
+    // an older draft. An edit can only advance the sampled server clock.
+    requestRef.current?.abort();
+    if (clockStatus === 'applying') setClockStatus('ready');
+    const now = editor ? webuiRuServerNow(editor.clock) : null;
     setEditor(
       (previous) =>
         previous && {
@@ -95,7 +131,8 @@ export function PeriodSelector({ onRefresh, loading }: PeriodSelectorProps) {
             ...previous.draft,
             [edge]: { ...previous.draft[edge], [field]: value },
           },
-          now,
+          now: now ?? previous.now,
+          clock: previous.clock,
         },
     );
   };
@@ -120,23 +157,30 @@ export function PeriodSelector({ onRefresh, loading }: PeriodSelectorProps) {
     future: t('webuiRu.dashboardPeriod.future', 'Dates and explicit times cannot be in the future.'),
     order: t('webuiRu.dashboardPeriod.order', 'Start must be earlier than end.'),
   };
-  const handleApplyCustom = (event: FormEvent<HTMLFormElement>) => {
+  const handleApplyCustom = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    if (!editor) return;
-    const now = new Date();
-    const result = webuiRuValidatePeriod(editor.draft, now);
-    if (!result.ok) {
-      setEditor({ ...editor, now });
-      return;
+    if (!editor || clockStatus === 'applying') return;
+    const controller = startClockRequest();
+    setClockStatus('applying');
+    try {
+      const clock = await fetchDashboardServerClock(controller.signal);
+      if (controller.signal.aborted) return;
+      const now = webuiRuServerNow(clock);
+      const result = webuiRuValidatePeriod(editor.draft, now);
+      setEditor({ ...editor, now, clock });
+      setClockStatus('ready');
+      if (!result.ok) return;
+      setPeriod({ kind: 'custom', from: result.from, to: result.to });
+      restoreTriggerFocus.current = true;
+      changeCustomOpen(false);
+    } catch {
+      if (!controller.signal.aborted) setClockStatus('error');
     }
-    setPeriod({ kind: 'custom', from: result.from, to: result.to });
-    restoreTriggerFocus.current = true;
-    setCustomOpen(false);
   };
 
   return (
     <div className="flex items-center gap-2">
-      <Popover open={customOpen} onOpenChange={setCustomOpen}>
+      <Popover open={customOpen} onOpenChange={changeCustomOpen}>
         <PopoverAnchor>
           <Select
             value={currentValue}
@@ -179,11 +223,26 @@ export function PeriodSelector({ onRefresh, loading }: PeriodSelectorProps) {
             }
           }}
         >
+          <h4 id="custom-period-title" className="section-title mb-3 text-sm">
+            {t('dashboard.customRange', 'Custom range')}
+          </h4>
+          {clockStatus === 'loading' && (
+            <p role="status" className="text-xs text-muted-foreground">
+              {t('webuiRu.dashboardPeriod.serverTimeLoading', 'Obtaining server time…')}
+            </p>
+          )}
+          {clockStatus === 'error' && (
+            <div role="alert" className="mb-3 space-y-2 text-xs text-destructive">
+              <p>{t('webuiRu.dashboardPeriod.serverTimeUnavailable', 'Could not obtain server time. Try again.')}</p>
+              {!editor && (
+                <Button type="button" size="sm" onClick={() => void loadEditor()}>
+                  {t('common.retry', 'Retry')}
+                </Button>
+              )}
+            </div>
+          )}
           {editor && (
             <form className="space-y-3" onSubmit={handleApplyCustom}>
-              <h4 id="custom-period-title" className="section-title text-sm">
-                {t('dashboard.customRange', 'Custom range')}
-              </h4>
               {(['from', 'to'] as const).map((edge) => {
                 const isFrom = edge === 'from';
                 const invalid = error?.edge === edge || error?.edge === 'both';
@@ -198,6 +257,7 @@ export function PeriodSelector({ onRefresh, loading }: PeriodSelectorProps) {
                       </Label>
                       <Input
                         id={`custom-${edge}`}
+                        autoFocus={isFrom}
                         type="date"
                         required
                         min={webuiRuMinPeriodDate()}
@@ -269,7 +329,7 @@ export function PeriodSelector({ onRefresh, loading }: PeriodSelectorProps) {
                 type="submit"
                 size="sm"
                 className="w-full"
-                disabled={!validation?.ok}
+                disabled={!validation?.ok || clockStatus === 'applying'}
                 aria-describedby="custom-period-status"
               >
                 {t('common.apply', 'Apply')}
