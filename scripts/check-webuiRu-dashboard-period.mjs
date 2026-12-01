@@ -1,7 +1,7 @@
 // Pure editor regression: real local Date behavior in three time zones.
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
-import { webuiRuFormatTimeInput, webuiRuPeriodDraft, webuiRuValidatePeriod } from '../src/features/dashboard/webuiRuPeriodDraft.ts';
+import { WEBUI_RU_METRIC_EPOCH_MS, webuiRuMinPeriodDate, webuiRuFormatTimeInput, webuiRuPeriodDraft, webuiRuValidatePeriod } from '../src/features/dashboard/webuiRuPeriodDraft.ts';
 
 if (!process.argv.includes('--zone')) {
   for (const TZ of ['UTC', 'Asia/Tomsk', 'America/New_York']) {
@@ -42,6 +42,17 @@ if (!process.argv.includes('--zone')) {
     assert.equal(webuiRuFormatTimeInput(input), expected, JSON.stringify(input));
     count++;
   }
+  assert.equal(new Date(WEBUI_RU_METRIC_EPOCH_MS).toISOString(), '2021-09-22T03:06:40.000Z');
+  const minDate = process.env.TZ === 'America/New_York' ? '2021-09-21' : '2021-09-22';
+  const beforeMin = process.env.TZ === 'America/New_York' ? '2021-09-20' : '2021-09-21';
+  assert.equal(webuiRuMinPeriodDate(), minDate);
+  valid(draft([minDate, ''], [minDate, '']), new Date(minDate + 'T00:00:00'), new Date(minDate + 'T23:59:59.999'));
+  invalid(draft([beforeMin, '']), 'bounds');
+  invalid(draft([minDate, ''], [beforeMin, '']), 'bounds');
+  const nextYear = draft(['2027-01-01', ''], ['2027-01-01', '']);
+  invalid(nextYear, 'future');
+  assert.equal(webuiRuValidatePeriod(nextYear, new Date('2027-01-01T12:00:00')).ok, true);
+  count += 3;
   valid(draft(), original.from, original.to);
   const day = draft(['2026-11-29', ''], ['2026-11-29', '']);
   const offsets = {
@@ -60,7 +71,7 @@ if (!process.argv.includes('--zone')) {
   valid(draft(['2026-12-01', ''], ['2026-12-01', '']), new Date('2026-12-01T00:00:00'), new Date('2026-12-01T23:59:59.999'));
   valid(draft(['2024-02-29', ''], ['2024-03-01', '']), new Date('2024-02-29T00:00:00'), new Date('2024-03-01T23:59:59.999'));
   for (const [date, time, reason] of [
-    ['', '', 'missingDate'], ['123456-01-01', '', 'invalidDate'], ['9999-01-01', '', 'bounds'],
+    ['', '', 'missingDate'], ['123456-01-01', '', 'invalidDate'], ['9999-01-01', '', 'future'],
     ['1969-12-31', '', 'bounds'], ['2026-02-29', '', 'invalidDate'], ['2026-04-31', '', 'invalidDate'],
     ['2026-11-29', '09:', 'invalidTime'], ['2026-11-29', '24:00', 'invalidTime'],
     ['2026-11-29', '10:60', 'invalidTime'], ['2026-11-29', '10:10:10', 'invalidTime'],
@@ -70,7 +81,7 @@ if (!process.argv.includes('--zone')) {
   invalid(draft(['2026-11-29', '10:00'], ['2026-11-29', '10:00']), 'order');
   invalid(draft(['2026-12-01', ''], ['2026-12-01', '12:01']), 'future');
   invalid(draft(null, ['2026-12-02', '']), 'future');
-  if (process.env.TZ === 'Asia/Tomsk') invalid(draft(['1970-01-01', '']), 'bounds');
+  invalid(draft(['1970-01-01', '']), 'bounds');
   if (process.env.TZ === 'America/New_York') {
     invalid(draft(['2026-03-08', '02:30']), 'invalidDate');
     valid(draft(['2026-03-08', ''], ['2026-03-08', '']), new Date('2026-03-08T05:00:00Z'), new Date('2026-03-09T03:59:59.999Z'));
