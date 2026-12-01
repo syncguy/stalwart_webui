@@ -102,7 +102,7 @@ async function send(
     headers.set('Authorization', `Bearer ${accessToken}`);
   }
   try {
-    const response = await fetch(`${getApiBaseUrl()}${path}`, { ...options, headers, redirect: 'follow' });
+    const response = await fetch(`${getApiBaseUrl()}${path}`, { ...options, headers, redirect: options?.redirect ?? 'follow' });
     return { response, token: accessToken };
   } catch (err) {
     if (isAbortError(err)) throw err;
