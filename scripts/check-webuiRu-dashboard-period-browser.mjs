@@ -63,6 +63,10 @@ createRoot(document.getElementById('root')!).render(
     const t = catalog.dashboard;
     const utc = (local) => new Date(local + ({ 'Asia/Tomsk': '+07:00', UTC: 'Z', 'America/New_York': '-05:00' }[timezoneId])).toISOString();
     const expected = { kind: 'custom', from: utc(start), to: utc(end) };
+    const minDate = timezoneId === 'America/New_York' ? '2021-09-21' : '2021-09-22';
+    const beforeMin = timezoneId === 'America/New_York' ? '2021-09-20' : '2021-09-21';
+    const minLabel = new Intl.DateTimeFormat(language, { timeZone: timezoneId,
+      year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date('2021-09-22T03:06:40Z'));
     const context = await browser.newContext({ timezoneId, locale: language, viewport: { width: 1024, height: 768 }, serviceWorkers: 'block' });
     const external = [];
     const errors = [];
@@ -144,7 +148,7 @@ createRoot(document.getElementById('root')!).render(
       };
       const expectError = async (key) => {
         assert.equal(await apply.isEnabled(), false, key + ' allowed');
-        assert.equal(await status.innerText(), messages[key]);
+        assert.equal(await status.innerText(), messages[key].replace('{{date}}', minLabel));
         assert(await status.isVisible());
       };
       const expectUnchanged = async (period, count) => {
@@ -158,7 +162,8 @@ createRoot(document.getElementById('root')!).render(
         await expectUnchanged(preset(), 0);
         assert.equal(await from.getAttribute('type'), 'date');
         assert.equal(await to.getAttribute('max'), '2026-12-01');
-        assert.equal(await from.getAttribute('min'), '1970-01-01');
+        assert.equal(await from.getAttribute('min'), minDate);
+        assert.equal(await to.getAttribute('min'), minDate);
         assert.equal(await from.inputValue(), '2026-11-30');
         assert.equal(await to.inputValue(), '2026-12-01');
         assert.equal(await apply.isEnabled(), true, 'Active preset not initialized');
@@ -171,7 +176,14 @@ createRoot(document.getElementById('root')!).render(
         await setRange(start, end);
         assert.equal(await apply.isEnabled(), true, 'Valid range rejected');
         await from.fill('123456-01-01'); await expectError('invalidDate');
-        await from.fill('9999-01-01'); await expectError('bounds');
+        await from.fill('9999-01-01'); await expectError('future');
+        assert(await from.evaluate(el => el.validity.rangeOverflow));
+        await from.fill(beforeMin); await expectError('bounds');
+        assert(await from.evaluate(el => el.validity.rangeUnderflow));
+        await setRange(minDate, minDate);
+        assert(await apply.isEnabled(), 'Epoch calendar day rejected');
+        await to.fill(beforeMin); await expectError('bounds');
+        await setRange(start, end);
         await from.fill('1969-12-31'); await expectError('bounds');
         await from.fill('2026-12-02'); await expectError('future');
         await setRange(start, end);
