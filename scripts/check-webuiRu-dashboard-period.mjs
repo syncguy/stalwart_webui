@@ -1,6 +1,7 @@
 // Pure editor regression: real local Date behavior in three time zones.
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
+import { webuiRuParseServerClock, webuiRuServerNow, WebuiRuServerClockError } from '../src/features/dashboard/webuiRuServerClock.ts';
 import { WEBUI_RU_METRIC_EPOCH_MS, webuiRuMinPeriodDate, webuiRuFormatTimeInput, webuiRuPeriodDraft, webuiRuValidatePeriod } from '../src/features/dashboard/webuiRuPeriodDraft.ts';
 
 if (!process.argv.includes('--zone')) {
@@ -40,6 +41,16 @@ if (!process.argv.includes('--zone')) {
     ['12:345', null], ['12::', null], ['12.34', null], ['ab', null], [' 1234', null],
   ]) {
     assert.equal(webuiRuFormatTimeInput(input), expected, JSON.stringify(input));
+    count++;
+  }
+  const clock = webuiRuParseServerClock('Tue, 01 Dec 2026 12:00:34 GMT', 100);
+  assert.equal(webuiRuServerNow(clock, 100).toISOString(), '2026-12-01T12:00:34.000Z');
+  assert.equal(webuiRuServerNow(clock, 850).toISOString(), '2026-12-01T12:00:34.750Z');
+  assert.equal(webuiRuServerNow(clock, 50).toISOString(), '2026-12-01T12:00:34.000Z');
+  count += 3;
+  for (const bad of [null, '', 'not a date', '2026-12-01T12:00:34Z',
+    'Mon, 01 Dec 2026 12:00:34 GMT', 'Thu, 01 Jan 1970 00:00:00 GMT']) {
+    assert.throws(() => webuiRuParseServerClock(bad, 100), WebuiRuServerClockError);
     count++;
   }
   assert.equal(new Date(WEBUI_RU_METRIC_EPOCH_MS).toISOString(), '2021-09-22T03:06:40.000Z');
