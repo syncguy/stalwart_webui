@@ -8,7 +8,7 @@
       "kwT7MmoeiBb3I_igtxtQv6B4rBeqrYXNI0Eb40_edhM"
     ],
     "orderedRecords": 249,
-    "uniqueSlots": 292,
+    "uniqueSlots": 294,
     "reviewedEditorial": {
       "stage": 52,
       "ledgerSha256": "866e858b7bca97b57e04363202471cece229f47cdc1b6ad00566644cfd5f77fa",
@@ -20,6 +20,12 @@
       "ledgerSha256": "32d46875482703c63761d8b373a0835d96196fcf32aaee802b72366259df06e6",
       "slots": 5,
       "bindings": 20
+    },
+    "menuEditorial": {
+      "stage": 54,
+      "ledgerSha256": "a52c47de8ec550ef731dec30ef1291a05f23390e31832741d46e6f1658f5f3d1",
+      "slots": 2,
+      "bindings": 8
     }
   },
   "scopes": [
@@ -1521,6 +1527,12 @@
       "ru": "Почтовые ящики",
       "scope": 0
     },
+    "nav/link/Management/x:ArfExternalReport": {
+      "original": "ARF",
+      "before": "Отчёты ARF",
+      "ru": "ARF",
+      "scope": 0
+    },
     "nav/link/Management/x:MailingList": {
       "original": "Mailing Lists",
       "before": "Списки рассылки",
@@ -1585,6 +1597,12 @@
       "original": "Pending Key Changes",
       "before": "Ожидающие изменения ключей",
       "ru": "Замена ключей",
+      "scope": 0
+    },
+    "nav/link/Settings/x:Http": {
+      "original": "General",
+      "before": "Общие",
+      "ru": "Общие настройки",
       "scope": 0
     },
     "nav/link/Settings/x:Jmap/JmapWebsocket": {

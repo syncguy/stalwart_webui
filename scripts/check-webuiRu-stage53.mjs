@@ -119,7 +119,7 @@ for(const [slot,e] of Object.entries(delta.entries)){
   catalog.entries[slot]={original:e.original,ru:e.ru};
   if(e.ru===e.original)policy.technical.push({slot,original:e.original,reason:'Exact 1.2.2 example URI/email, keep raw'});
 }
-// Six operator-approved compact menu captions intentionally equal the original.
+// Seven operator-approved compact menu captions intentionally equal the original.
 // Require their exact effective-catalogue evidence and new/old pair identity.
 const effective=readJson(fs.readFileSync('src/i18n/schema/webuiRu-stage50-effective.json','utf8'),'effective');
 const compactOriginals=[
@@ -129,6 +129,7 @@ const compactOriginals=[
   ['nav/container/Settings/Spam Filter/DNSBL','DNSBL'],
   ['nav/link/Settings/x:Metrics/CollectorOtel','OpenTelemetry'],
   ['nav/link/Settings/x:Metrics/CollectorPrometheus','Prometheus'],
+  ['nav/link/Management/x:ArfExternalReport','ARF'],
 ];
 for(const [slot,original] of compactOriginals){
   const e=effective.entries[slot];

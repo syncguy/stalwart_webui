@@ -1225,7 +1225,65 @@ const directoryCaptionDelta = [
     "reason": "Actual list/form SSR caption, ACL, original drift, EN and unknown schema regression."
   }
 ];
+// Operator-approved HTTP and ARF menu-only captions, 2026-12-01.
+const menuCaptionDelta = [
+  {
+    "path": "scripts/data/stage54-menu-review.json",
+    "beforeBlob": null,
+    "afterBlob": "99eb05cbb4ae19bea3368d5c572587aab0440244",
+    "before": null,
+    "after": "a52c47de8ec550ef731dec30ef1291a05f23390e31832741d46e6f1658f5f3d1",
+    "reason": "Two exact approved menu slots, explicit ARF keep-original decision."
+  },
+  {
+    "path": "src/i18n/schema/webuiRu-stage50-effective.json",
+    "beforeBlob": "c3fb2c8a44ab253e47815b602b2e0732dedb4296",
+    "afterBlob": "0a454376037742ca7f6198d9d6dbc59561e366e9",
+    "before": "8cc9bc45045f99967a8ac5e69c861b0bba287d3dd075df17de5157192e698dd5",
+    "after": "6430942b081d4219c07c86637466513fae01c48ac61982cd8d119b66738979bb",
+    "reason": "Generated two-slot menu delta, preserve exact preceding catalogue."
+  },
+  {
+    "path": "scripts/lib/webuiRu-stage50-effective.mjs",
+    "beforeBlob": "e6ccf6531f24bc081e9787549048ec20d33d04fa",
+    "afterBlob": "680804828a7bc3a1baa2d8fbc9f5e50c868a9121",
+    "before": "a30985388bb0c338f2f9bc2a1de24c7677732d1f1b421158f16bc1936eaec66f",
+    "after": "fac6522826ab2257979439d621398417efc4aa6a952eef3bc6963a71e9709a01",
+    "reason": "Fold menu ledger after byte-identical Directory output; exact identity requires explicit keepOriginal."
+  },
+  {
+    "path": "scripts/check-webuiRu-stage50-effective.mjs",
+    "beforeBlob": "00d913f5d64621df6c62c5ef737e3296b40471a6",
+    "afterBlob": "d787919916dc092dcf7db015695189601123d83f",
+    "before": "70c12d7713d6ca48f87db18bb6b57414004263408f5d9f0da6cafcaf55dd9508",
+    "after": "be66c295aa3fe89c14539c594bbf342d947077ea529b6206e76752dabdac1242",
+    "reason": "Verify exact two new slots and all prior entries and guards."
+  },
+  {
+    "path": "scripts/check-webuiRu-stage53.mjs",
+    "beforeBlob": "d4151d14cd92df6716c2f43a835b896e5450ac25",
+    "afterBlob": "44156dff736e9f9e9e47d5991bd3e19b7b338056",
+    "before": "633512fa28bd3c2305fc28a48d4ed367474d66fd0740d6f89e2fa21cddc6a662",
+    "after": "4e55b9b96a7265abbe522dada2f61d7b18e650da81654bdabd6973cf9336fcd6",
+    "reason": "Explicit keep-original classification for ARF menu only."
+  },
+  {
+    "path": "scripts/check-webuiRu-stage49-components.mjs",
+    "beforeBlob": "aef6177a8ff7aa76117fd16fdf47464c100c18cd",
+    "afterBlob": "8dce0b7cad2c127378437997d371214647fa8fa9",
+    "before": "59be1336688ecf620011e95e308e7ef4e5c841d4ff60cac50176e92ed39526d0",
+    "after": "747902d3bf8a7071d948d86ef22998d7fd2c1f91bfb78e80c3905d6ad18d7736",
+    "reason": "48 real Sidebar SSR scenarios and exact historical replay of the approved menu changes."
+  }
+];
+function undoMenuCaptionDigest(file,current) {
+  const entry=menuCaptionDelta.find(e=>e.path===file);
+  if(!entry) return current;
+  assert.equal(current,entry.after,'Unreviewed menu caption drift: '+file);
+  return entry.before;
+}
 function undoDirectoryCaptionDigest(file,current) {
+  current=undoMenuCaptionDigest(file,current);
   const entry=directoryCaptionDelta.find(e=>e.path===file);
   if(!entry) return current;
   assert.equal(current,entry.after,'Unreviewed Directory caption drift: '+file);
@@ -1461,9 +1519,13 @@ export function historicalDigestFor49(root, file, current) {
 }
 export function verifyWebuiRuStage49Files(root) {
   const packet = loadWebuiRuStage49Review(root);
+  for(const entry of menuCaptionDelta){
+    assert.ok(entry.reason);
+    assert.equal(digest(fs.readFileSync(path.join(root,entry.path))),entry.after,'Unreviewed menu caption file drift: '+entry.path);
+  }
   for(const entry of directoryCaptionDelta){
     assert.ok(entry.reason);
-    assert.equal(digest(fs.readFileSync(path.join(root,entry.path))),entry.after,'Unreviewed Directory caption file drift: '+entry.path);
+    assert.equal(undoMenuCaptionDigest(entry.path,digest(fs.readFileSync(path.join(root,entry.path)))),entry.after,'Unreviewed Directory caption file drift: '+entry.path);
   }
   for(const entry of dashboardServerClockDelta){
     assert.ok(entry.reason);
@@ -1479,7 +1541,7 @@ export function verifyWebuiRuStage49Files(root) {
   }
   for(const entry of astraIdentityDelta){
     assert.ok(entry.reason);
-    assert.equal(digest(fs.readFileSync(path.join(root,entry.path))),entry.after,'Unreviewed 023-02 file drift: '+entry.path);
+    assert.equal(undoMenuCaptionDigest(entry.path,digest(fs.readFileSync(path.join(root,entry.path)))),entry.after,'Unreviewed 023-02 file drift: '+entry.path);
   }
   for(const entry of dashboardDateEditorDelta){
     assert.ok(entry.reason);

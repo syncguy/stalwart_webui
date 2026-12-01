@@ -142,7 +142,8 @@ export function generateReviewedEffective(root, reference, pins, pairMaps) {
     for (const [slot,e] of Object.entries(entries)) {
       const locations = pairMaps.flatMap(p=>p.get(slot+'\0'+e.original)?.locations??[]);
       assert.equal(locations.length,e.bindings,slot);
-      assert.ok(locations.length && e.ru !== e.before && e.ru !== e.original,slot);
+      assert.ok(locations.length && e.ru !== e.before,slot);
+      assert.equal(e.ru === e.original, e.keepOriginal === true, slot);
       const hashes = [...new Set(locations.map(b=>b.schemaHash))].sort(compare);
       const base = new Set(hashes.map(h=>reference.oracle.stage49SchemaText(h,'ru',slot,e.original)));
       assert.equal(base.size,1,slot);
@@ -177,5 +178,18 @@ export function generateReviewedEffective(root, reference, pins, pairMaps) {
   effective.entries=Object.fromEntries(Object.entries(effective.entries).sort(([a],[b])=>compare(a,b)));
   effective.meta.directoryEditorial={stage:54,ledgerSha256:digest(directoryBytes),slots:Object.keys(directory.entries).length,bindings:directoryBindings};
   effective.meta.uniqueSlots=Object.keys(effective.entries).length;
-  return {effective,ledger:{entries:{...ledger.entries,...directory.entries}},directory};
+  assert.equal(digest(json(effective)), '8cc9bc45045f99967a8ac5e69c861b0bba287d3dd075df17de5157192e698dd5',
+    'Historical Stage54 Directory generated output drift');
+  const menuPath='scripts/data/stage54-menu-review.json';
+  const menuBytes=fs.readFileSync(path.join(root,menuPath),'utf8');
+  const menu=readJson(menuBytes,menuPath);
+  assert.equal(menu.stage,54);
+  assert.equal(menu.base,'31bb16a616a186c9877400e49e2c1f1749eed56d');
+  assert.deepEqual(Object.keys(menu.entries).sort(),['nav/link/Management/x:ArfExternalReport','nav/link/Settings/x:Http']);
+  for(const slot of Object.keys(menu.entries)) assert.ok(!Object.hasOwn(ledger.entries,slot)&&!Object.hasOwn(directory.entries,slot),slot);
+  const menuBindings=fold(menu.entries);
+  effective.entries=Object.fromEntries(Object.entries(effective.entries).sort(([a],[b])=>compare(a,b)));
+  effective.meta.menuEditorial={stage:54,ledgerSha256:digest(menuBytes),slots:Object.keys(menu.entries).length,bindings:menuBindings};
+  effective.meta.uniqueSlots=Object.keys(effective.entries).length;
+  return {effective,ledger:{entries:{...ledger.entries,...directory.entries,...menu.entries}},directory};
 }

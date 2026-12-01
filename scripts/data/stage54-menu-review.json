@@ -1,0 +1,20 @@
+{
+  "stage": 54,
+  "base": "31bb16a616a186c9877400e49e2c1f1749eed56d",
+  "reason": "Operator-approved exact menu-only HTTP General and ARF labels; no global changes.",
+  "entries": {
+    "nav/link/Management/x:ArfExternalReport": {
+      "original": "ARF",
+      "before": "Отчёты ARF",
+      "ru": "ARF",
+      "bindings": 4,
+      "keepOriginal": true
+    },
+    "nav/link/Settings/x:Http": {
+      "original": "General",
+      "before": "Общие",
+      "ru": "Общие настройки",
+      "bindings": 4
+    }
+  }
+}

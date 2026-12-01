@@ -17,7 +17,7 @@ import './lib/offline-guard.mjs';
 const read=p=>fs.readFileSync(p,'utf8');
 const parse=p=>JSON.parse(read(p));
 const mod=(p,deps={})=>sourceModule(read(p),p,deps);
-const reviewedEditorial={...parse('scripts/data/webuiRu-stage52-recipients.json').entries,...parse('scripts/data/stage54-directory-review.json').entries};
+const reviewedEditorial={...parse('scripts/data/webuiRu-stage52-recipients.json').entries,...parse('scripts/data/stage54-directory-review.json').entries,...parse('scripts/data/stage54-menu-review.json').entries};
 const revised=(slot,original,prior)=>reviewedEditorial[slot]?.original===original&&reviewedEditorial[slot]?.before===prior?reviewedEditorial[slot].ru:prior;
 const app=i18next.createInstance();
 await app.init({lng:'ru',fallbackLng:'en',resources:{en:{translation:parse('src/i18n/en.json')},ru:{translation:parse('src/i18n/ru.json')}},interpolation:{escapeValue:false}});
@@ -1295,6 +1295,42 @@ for(const pin of [...historicalPins,...inputs.pins]){
 }
 assert.equal(commonSettingsSSR,64);
 console.log('PASS RU-52-04: '+commonSettingsSSR+' actual Sidebar SSR language/schema cases, original menu routes and unknown fallback.');
+
+// Two operator-approved exact menu-only captions, including intentional ARF identity.
+let menu54SSR=0;
+for(const pin of [...historicalPins,...inputs.pins,...loadWebuiRuStage53Pins()]) {
+  const snapshot=JSON.stringify(pin.data);
+  for(const [section,id,original,ru] of [
+    ['Settings','x:Http','General','Общие настройки'],
+    ['Management','x:ArfExternalReport','ARF','ARF'],
+  ]) {
+    renderSection=section;
+    renderLayout=pin.data.layouts.find(l=>l.name===section);
+    renderPath='/'+section+'/'+id;renderLock=()=>false;
+    for(const hash of [pin.schemaHash,'unknown'])for(const lang of ['ru','en']){
+      renderHash=activeHash=hash;await app.changeLanguage(lang);
+      const expected=hash===pin.schemaHash&&lang==='ru'?ru:original;
+      renderVisibility=key=>key===id;
+      const html=render(RenderedSidebar,{width:240,maxWidth:520,onWidthChange:fatal});
+      assert.ok(html.includes('href="'+renderPath+'"'),id);
+      assert.ok(html.includes('>'+expected+'<'),id+' '+expected);
+      assert.ok(html.includes('aria-current="page"'));
+      if(id==='x:ArfExternalReport')assert.ok(!html.includes('>Отчёты ARF<'));
+      assert.equal(display('nav/link/'+section+'/'+id,original+' changed'),original+' changed');
+      renderVisibility=()=>false;
+      assert.ok(!render(RenderedSidebar,{width:240,maxWidth:520,onWidthChange:fatal}).includes('href="'+renderPath+'"'));
+      menu54SSR++;
+    }
+  }
+  assert.equal(JSON.stringify(pin.data),snapshot);
+  activeHash=pin.schemaHash;await app.changeLanguage('ru');
+  assert.equal(display('list/x:ArfExternalReport/title','ARF Reports'),'Входящие отчёты ARF');
+  assert.equal(display('nav/link/Settings/x:Http/HttpSecurity','Security'),'Безопасность');
+}
+renderSection='Settings';
+assert.equal(menu54SSR,48);
+console.log('PASS Stage54: 48 actual Sidebar SSR cases for HTTP and ARF, exact menu captions, original fallback, unchanged raw routes/visibility and page title.');
+
 
 // Stage52 recipient terminology: actual list and form consumers, exact raw routes,
 // known/unknown schemas and EN fallback. No mutations, permission changes or server.
