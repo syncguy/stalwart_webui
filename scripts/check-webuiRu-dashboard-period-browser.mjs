@@ -30,15 +30,21 @@ import '@/i18n';
 import '@/index.css';
 import { PeriodSelector } from '@/features/dashboard/components/PeriodSelector';
 import { useDashboardStore } from '@/features/dashboard/stores/dashboardStore';
-import { historyMetricsFilter } from '@/features/dashboard/queries';
-import { periodWindow } from '@/features/dashboard/helpers';
+import { fetchHistoryMetrics, historyMetricsFilter } from '@/features/dashboard/queries';
+import { useAuthStore } from '@/stores/authStore';
+useAuthStore.getState().setSession({ fixture: { name: 'Fixture', isPersonal: true, hasManagement: true } }, 'fixture', '/jmap');
+useAuthStore.setState({ accessToken: 'fixture-token', refreshToken: null, tokenExpiresAt: null });
 let changes = 0;
 let refreshes = 0;
 useDashboardStore.subscribe((state, previous) => { if (state.period !== previous.period) changes++; });
 Object.assign(window, {
   readPeriod: () => JSON.parse(JSON.stringify(useDashboardStore.getState().period)),
   readChanges: () => changes,
-  readFilter: () => historyMetricsFilter(periodWindow(useDashboardStore.getState().period), new Set(['raw-test']), null),
+  readFilter: async () => {
+    const ids = new Set(['raw-test']);
+    const { window } = await fetchHistoryMetrics(useDashboardStore.getState().period, ids, null);
+    return historyMetricsFilter(window, ids, null);
+  },
   readRefreshes: () => refreshes,
 });
 createRoot(document.getElementById('root')!).render(
@@ -50,6 +56,9 @@ createRoot(document.getElementById('root')!).render(
 `);
   server = await createServer({
     root,
+    // Isolated fixture must not inherit the project's developer API URL.
+    mode: 'webuiRu-browser-fixture',
+    define: { 'import.meta.env.VITE_API_BASE_URL': JSON.stringify('') },
     server: { host: '127.0.0.1', port: 0, strictPort: true, hmr: false, ws: false },
   });
   await server.listen();
@@ -70,11 +79,37 @@ createRoot(document.getElementById('root')!).render(
     const context = await browser.newContext({ timezoneId, locale: language, viewport: { width: 1024, height: 768 }, serviceWorkers: 'block' });
     const external = [];
     const errors = [];
+    const wireFilters = [];
+    let serverDate = 'Tue, 01 Dec 2026 12:00:34 GMT';
+    let clockMode = 'valid';
     try {
-      await context.route('**/*', (route) => {
-        const url = route.request().url();
-        if (new URL(url).origin === origin && route.request().method() === 'GET') return route.continue();
-        external.push(url);
+      await context.route('**/*', async (route) => {
+        const request = route.request();
+        const url = new URL(request.url());
+        if (url.origin === origin && request.method() === 'GET') return route.continue();
+        if (url.origin === origin && url.pathname === '/jmap' && request.method() === 'POST') {
+          assert.equal(request.headers()['authorization'], 'Bearer fixture-token');
+          const body = request.postDataJSON();
+          assert.equal(body.methodCalls.length, 1);
+          const [method, args, id] = body.methodCalls[0];
+          const headers = { 'Content-Type': 'application/json' };
+          if (clockMode !== 'missing') headers.Date = clockMode === 'invalid' ? 'not a date' : serverDate;
+          if (clockMode === 'cached') headers.Age = '5';
+          if (method === 'Core/echo') {
+            assert.deepEqual(body.using, ['urn:ietf:params:jmap:core']);
+            assert.equal(id, 'clock');
+            assert.equal(typeof args.webuiRuClock, 'string');
+            if (clockMode === 'delay') await new Promise(resolve => setTimeout(resolve, 400));
+            if (clockMode === 'redirect') return route.fulfill({ status: 302, headers: { Location: origin + '/not-a-clock' } });
+            const result = clockMode === 'nonce' ? { webuiRuClock: 'not the nonce' } : args;
+            return route.fulfill({ status: 200, headers, body: JSON.stringify({ methodResponses: [[method, result, id]] }) }).catch(() => {});
+          }
+          assert.equal(method, 'x:Metric/query');
+          assert.equal(args.accountId, 'fixture');
+          wireFilters.push(args.filter);
+          return route.fulfill({ status: 200, headers, body: JSON.stringify({ methodResponses: [[method, { ids: [] }, id]] }) });
+        }
+        external.push(request.url());
         return route.abort();
       });
       await context.routeWebSocket('**/*', (socket) => {
@@ -88,7 +123,7 @@ createRoot(document.getElementById('root')!).render(
       });
       const page = await context.newPage();
       page.setDefaultTimeout(10000);
-      await page.clock.setFixedTime(new Date('2026-12-01T12:00:34.567Z'));
+      await page.clock.setFixedTime(new Date('2042-08-19T12:00:34.567Z'));
       page.on('pageerror', (error) => errors.push(error.message));
       const openFixture = async (initial) => {
         await page.goto(origin + '/' + relative + '/');
@@ -116,6 +151,7 @@ createRoot(document.getElementById('root')!).render(
       const visibleStable = async (label) => {
         // Wait past both Radix close/unmount animation and focus restoration,
         // not just a transient visible frame.
+        await from.waitFor({ state: 'visible' });
         await page.waitForTimeout(600);
         assert(await dialog.isVisible(), language + ': ' + label + ' dialog did not stay open');
         assert(await page.getByRole('dialog', { name: t.customRange }).isVisible(), 'Dialog accessible name missing');
@@ -158,7 +194,29 @@ createRoot(document.getElementById('root')!).render(
 
       if (only !== 'repeat') {
         await openFixture(preset());
-        await openMouse();
+        // The browser's wall clock deliberately differs by almost 16 years.
+        // Test the actual metrics wire request, not just the selector.
+        const wire = await page.evaluate(() => window.readFilter());
+        assert.deepEqual(wire, wireFilters.at(-1));
+        assert(Date.parse(wire.timestampIsLessThanOrEqual) >= Date.parse(serverDate));
+        assert(Date.parse(wire.timestampIsLessThanOrEqual) < Date.parse(serverDate) + 2000);
+        assert.equal(Date.parse(wire.timestampIsLessThanOrEqual) - Date.parse(wire.timestampIsGreaterThanOrEqual), 86400000);
+        for (const mode of ['missing', 'invalid', 'cached', 'nonce', 'redirect']) {
+          clockMode = mode;
+          const before = wireFilters.length;
+          await assert.rejects(page.evaluate(() => window.readFilter()), /Dashboard server time unavailable/);
+          assert.equal(wireFilters.length, before, mode + ' clock allowed a metrics query');
+        }
+        clockMode = 'missing';
+        await trigger.click();
+        await page.getByRole('option', { name: t.customEllipsis, exact: true }).click();
+        await page.getByRole('alert').waitFor();
+        assert((await page.getByRole('alert').innerText()).includes(messages.serverTimeUnavailable));
+        assert.equal(await apply.count(), 0);
+        await expectUnchanged(preset(), 0);
+        clockMode = 'valid';
+        await page.getByRole('button', { name: catalog.common.retry, exact: true }).click();
+        await visibleStable('retry');
         await expectUnchanged(preset(), 0);
         assert.equal(await from.getAttribute('type'), 'date');
         assert.equal(await to.getAttribute('max'), '2026-12-01');
@@ -225,6 +283,14 @@ createRoot(document.getElementById('root')!).render(
         await expectUnchanged(preset(), 0);
         await openKeyboard();
         await setRange(start, end);
+        clockMode = 'missing';
+        await apply.click();
+        await page.getByRole('alert').waitFor();
+        assert((await page.getByRole('alert').innerText()).includes(messages.serverTimeUnavailable));
+        assert(await dialog.isVisible());
+        await expectUnchanged(preset(), 0);
+        assert.equal(await from.inputValue(), start.slice(0, 10));
+        clockMode = 'valid';
         await apply.focus();
         await page.keyboard.press('Enter');
         await closed(true);
@@ -263,6 +329,24 @@ createRoot(document.getElementById('root')!).render(
         await toTime.fill('23:59'); await expectError('future');
         await from.press('Escape'); await closed(true);
         await expectUnchanged(day, 2);
+        await openMouse();
+        await setRange(start, end);
+        serverDate = 'Fri, 30 Oct 2026 12:00:34 GMT';
+        await apply.click();
+        await status.waitFor({ state: 'visible' });
+        await expectError('future');
+        await expectUnchanged(day, 2);
+        await from.press('Escape'); await closed(true);
+        serverDate = 'Tue, 01 Dec 2026 12:00:34 GMT';
+        await openMouse();
+        await setRange(start, end);
+        clockMode = 'delay';
+        await apply.click();
+        await outside.click();
+        await closed();
+        await page.waitForTimeout(600);
+        await expectUnchanged(day, 2);
+        clockMode = 'valid';
         console.log(language + '/' + timezoneId + ': preset initialization, mouse/keyboard, localized validation, whole day, UTC filter, cancel, apply, re-open, outside click PASS');
       }
 
