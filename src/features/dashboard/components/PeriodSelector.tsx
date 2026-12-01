@@ -19,9 +19,10 @@ import type { PresetKey } from '../types/metrics';
 import { presetLabel, PRESET_KEYS } from '../types/metrics';
 import { periodWindow } from '../helpers';
 import {
-  WEBUI_RU_MIN_PERIOD_DATE,
+  WEBUI_RU_METRIC_EPOCH_MS,
   webuiRuFormatTimeInput,
   webuiRuLocalDate,
+  webuiRuMinPeriodDate,
   webuiRuPeriodDraft,
   webuiRuValidatePeriod,
 } from '../webuiRuPeriodDraft';
@@ -33,7 +34,7 @@ interface PeriodSelectorProps {
 }
 
 export function PeriodSelector({ onRefresh, loading }: PeriodSelectorProps) {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const period = useDashboardStore((s) => s.period);
   const setPreset = useDashboardStore((s) => s.setPreset);
   const setPeriod = useDashboardStore((s) => s.setPeriod);
@@ -107,7 +108,14 @@ export function PeriodSelector({ onRefresh, loading }: PeriodSelectorProps) {
     invalidTime: t('webuiRu.dashboardPeriod.invalidTime', 'Enter time as HH:MM (00:00–23:59), or leave it empty.'),
     bounds: t(
       'webuiRu.dashboardPeriod.bounds',
-      'Dates must be within the supported years 1970–3000 in local time and UTC.',
+      'The earliest date is {{date}}.',
+      {
+        date: new Date(WEBUI_RU_METRIC_EPOCH_MS).toLocaleDateString(i18n.resolvedLanguage, {
+          year: 'numeric',
+          month: '2-digit',
+          day: '2-digit',
+        }),
+      },
     ),
     future: t('webuiRu.dashboardPeriod.future', 'Dates and explicit times cannot be in the future.'),
     order: t('webuiRu.dashboardPeriod.order', 'Start must be earlier than end.'),
@@ -192,7 +200,7 @@ export function PeriodSelector({ onRefresh, loading }: PeriodSelectorProps) {
                         id={`custom-${edge}`}
                         type="date"
                         required
-                        min={WEBUI_RU_MIN_PERIOD_DATE}
+                        min={webuiRuMinPeriodDate()}
                         max={webuiRuLocalDate(editor.now)}
                         value={editor.draft[edge].date}
                         onChange={(e) => updateBoundary(edge, 'date', e.target.value)}
