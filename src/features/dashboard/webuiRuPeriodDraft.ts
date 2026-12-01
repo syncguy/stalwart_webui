@@ -12,8 +12,10 @@ export interface WebuiRuPeriodDraft {
   to: WebuiRuPeriodBoundary;
 }
 
-export const WEBUI_RU_MIN_PERIOD_DATE = '1970-01-01';
-const MAX_UTC_YEAR = 3000;
+// Stalwart's Snowflake metric IDs count milliseconds from this epoch.
+// Keep this distinct from the UTCDateTime parser's technical limits and actual retention.
+export const WEBUI_RU_METRIC_EPOCH_MS = 1_632_280_000 * 1000;
+const SERVER_MAX_UTC_YEAR = 3000;
 const pad = (n: number, length = 2) => String(n).padStart(length, '0');
 
 // Accept only valid prefixes of a 24-hour HH:MM value. A compact sequence
@@ -26,6 +28,12 @@ export function webuiRuFormatTimeInput(value: string): string | null {
 
 export function webuiRuLocalDate(value: Date): string {
   return `${pad(value.getFullYear(), 4)}-${pad(value.getMonth() + 1)}-${pad(value.getDate())}`;
+}
+
+export function webuiRuMinPeriodDate(): string {
+  // The day containing the epoch depends on the browser's local timezone.
+  // Keep the entire first calendar day selectable (including date-only defaults).
+  return webuiRuLocalDate(new Date(WEBUI_RU_METRIC_EPOCH_MS));
 }
 
 function localTime(value: Date): string {
@@ -57,7 +65,7 @@ function resolveBoundary(boundary: WebuiRuPeriodBoundary, edge: Edge, now: Date)
   const { date, time, original } = boundary;
   if (!date) return invalid('missingDate', edge);
   if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) return invalid('invalidDate', edge);
-  if (date < WEBUI_RU_MIN_PERIOD_DATE || date > '3000-12-31') return invalid('bounds', edge);
+  if (date < webuiRuMinPeriodDate()) return invalid('bounds', edge);
   if (time && !/^(?:[01]\d|2[0-3]):[0-5]\d$/.test(time)) return invalid('invalidTime', edge);
   const today = webuiRuLocalDate(now);
   if (date > today) return invalid('future', edge);
@@ -79,8 +87,8 @@ function resolveBoundary(boundary: WebuiRuPeriodBoundary, edge: Edge, now: Date)
 
   // The server parser accepts UTC years 1970..3000; check the actual instant,
   // not only the local calendar year near a timezone boundary.
-  if (!Number.isFinite(instant.getTime()) || instant.getTime() < 0 || instant.getUTCFullYear() > MAX_UTC_YEAR) {
-    return invalid('bounds', edge);
+  if (!Number.isFinite(instant.getTime()) || instant.getTime() < 0 || instant.getUTCFullYear() > SERVER_MAX_UTC_YEAR) {
+    return invalid('invalidDate', edge);
   }
   // Today is a valid whole-day filter even before 23:59. Explicit future
   // times and future dates are invalid; only the empty end-time gets this exception.
