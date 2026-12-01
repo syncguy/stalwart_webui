@@ -746,10 +746,18 @@ console.log('Stage44 evidence and active inventory verified; browser/ACL accepta
 const newNotices = active44.client.messages.filter(c => c.messageId.startsWith('destroyContents.'));
 assert.deepEqual(newNotices.map(c => c.messageId).sort(), ['destroyContents.AddressBook','destroyContents.Calendar','destroyContents.Mailbox']);
 assert.ok(newNotices.every(c => c.classification === 'translated'));
-assert.equal(active44.client.messages.filter(c => !c.messageId.startsWith('webuiRu.build.') && !c.messageId.startsWith('destroyContents.')).length,683);
-assert.equal(active44.client.messages.filter(c => !c.messageId.startsWith('webuiRu.build.')).length,686);
-assert.equal(active44.client.messages.filter(c => c.messageId.startsWith('webuiRu.build.')).length,4);
-assert.equal(active44.client.messages.filter(c=>c.classification==='translated' && !c.messageId.startsWith('webuiRu.build.')).length,676);
+// UI-52-02 / Astra 023-01: the new fork-owned editor strings are accounted
+// for separately without relaxing the previously reviewed client baseline.
+const periodMessages = active44.client.messages.filter(c => c.messageId.startsWith('webuiRu.dashboardPeriod.'));
+assert.deepEqual(periodMessages.map(c=>c.messageId).sort(), [
+  'bounds','fromTime','future','help','invalidDate','invalidTime','missingDate','order','toTime',
+].map(k=>'webuiRu.dashboardPeriod.'+k));
+assert.ok(periodMessages.every(c=>c.classification==='translated'));
+const priorClient = active44.client.messages.filter(c => !c.messageId.startsWith('webuiRu.dashboardPeriod.'));
+assert.equal(priorClient.filter(c => !c.messageId.startsWith('webuiRu.build.') && !c.messageId.startsWith('destroyContents.')).length,683);
+assert.equal(priorClient.filter(c => !c.messageId.startsWith('webuiRu.build.')).length,686);
+assert.equal(priorClient.filter(c => c.messageId.startsWith('webuiRu.build.')).length,4);
+assert.equal(priorClient.filter(c=>c.classification==='translated' && !c.messageId.startsWith('webuiRu.build.')).length,676);
 assert.equal(active44.client.messages.filter(c=>c.classification==='technical').length,8);
 assert.equal(active44.client.messages.filter(c=>c.classification==='keep-original').length,2);
 assert.ok(active44.client.dynamicCalls.every(c=>c.classification==='reviewed-schema-lookup'));
