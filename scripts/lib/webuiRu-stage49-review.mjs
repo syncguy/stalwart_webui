@@ -1067,7 +1067,105 @@ const dashboardCalendarBoundsDelta = [
     "reason": "Native minimum and maximum, localized earliest-date warning and first selectable local day."
   }
 ];
+// Operator-approved server-origin Dashboard time, 2026-12-01.
+const dashboardServerClockDelta = [
+  {
+    "path": "src/features/dashboard/components/PeriodSelector.tsx",
+    "beforeBlob": "0e1840b23699c93110b09651e576009f8b07c80e",
+    "afterBlob": "fcab34421cf0a7e2b4ec2c4932118e6f36b83b87",
+    "before": "97baee71622584592d7182b0bde4fa2f1ddd5a2b13ce95e858307ac63197ff3a",
+    "after": "28647df97e1de66d31d7b758bcde6662707b4d10726ac3858a0d563d1b34e48a",
+    "reason": "Fresh server-clock sample on open/apply, cancel in-flight request and preserve period editor/focus, no client wall-clock fallback."
+  },
+  {
+    "path": "src/features/dashboard/components/DashboardView.tsx",
+    "beforeBlob": "145504d723f5c039b11b130e5b06e369cb9295bc",
+    "afterBlob": "e6540841726ac65085bc5c99a4f2b8b7e5eb08f5",
+    "before": "6ad3f2942244f5eb8fc4b7506b31fb28d2a2152216ebacb0f02c079c2714d359",
+    "after": "d449148963bb202f1c154c527c55c06cf1e46bd7949ba3cd7d74d9f9d69cb9b1",
+    "reason": "Show only server-referenced historical windows, localize clock failure or invalid persisted period and allow retry."
+  },
+  {
+    "path": "src/features/dashboard/helpers.ts",
+    "beforeBlob": "8546d97c80d81b2a3527736ab6b37c71dfd0c844",
+    "afterBlob": "a690577bcbc1514881ee94c29cc519483e904cae",
+    "before": "6c21de7751ca661e4fb1d07422620dd0dcab4201c00c42aadd42b84ad60bfab7",
+    "after": "b9a3ad8e2671c3dc5a3d15992ef670247142b9348a449bf4be6ae2a9a4db735a",
+    "reason": "Require explicit server-referenced instant for presets."
+  },
+  {
+    "path": "src/features/dashboard/queries.ts",
+    "beforeBlob": "c6471f6eba2e88fef0ce1b3c9d4a24b58d2eaa64",
+    "afterBlob": "31f95d6f9be6ebc1f61353beb5ac031d0197a2ad",
+    "before": "f79fd788994a3e4ed9986d3f47c91c98c0d103c0b41fa0046c04a60e486815f8",
+    "after": "5bfdc3055abf21761e63f0d19f7aeb89da7e3b1824beb2611022264c8b4d55da",
+    "reason": "Fresh authenticated Core/echo response, validate Date/Age/nonce, no cache/redirect, revalidate persisted period; actual history window derives from server."
+  },
+  {
+    "path": "src/features/dashboard/webuiRuServerClock.ts",
+    "beforeBlob": null,
+    "afterBlob": "87178a4b10450cd86c5b571fa91c784d80389b90",
+    "before": null,
+    "after": "7ddf69ce1296dcb95b013fd9c137a4cfcf3572b763078bcc2d3b6fa9e73c8766",
+    "reason": "Strict header parser and monotonic elapsed-time projection, separate clock and range error types."
+  },
+  {
+    "path": "src/services/api.ts",
+    "beforeBlob": "73cb9cc0faccc9a5203430d719e51938def99721",
+    "afterBlob": "73029f9c14001a86fd5ecba26ede29cc3f30675e",
+    "before": "1b0021a29fdf52587a878345c48a185371d9d426b0ad6583a5dfd1607b893975",
+    "after": "747c791cb2d05c45be911b5523aa3460ed8c2e100e9f5b62d5f53f09d3d5622e",
+    "reason": "Honor caller-specific redirect policy; default remains follow for existing callers."
+  },
+  {
+    "path": "src/i18n/en.json",
+    "beforeBlob": "7e81ad7bfaf8484990b0a024c2fd00989ef4becb",
+    "afterBlob": "f002f68bd2cdac66a07c5ab2bb24cc960680b991",
+    "before": "bc1df0fa49ea7278ac6ed71156ae2c41184f678c57045394ee6b4bd58c5721a3",
+    "after": "5a12388ae89e5ce4815b7b0db9cb4b5efbc19e114d663bceeb1fd477ddc5d2f2",
+    "reason": "Three explicit new server clock/range messages."
+  },
+  {
+    "path": "src/i18n/ru.json",
+    "beforeBlob": "dc300441b6908f089eab92d748c62c30c271f26a",
+    "afterBlob": "a4febeaecd3727ab2de8f199c20d31f7132e8fc4",
+    "before": "a83812a0a02726930e66b3a2d931b9ac4ac4549de4182609e54864db1333aef7",
+    "after": "c4f3bc3421f1af836875eb75a92773e82d2c55e0f01d6af39dfe184dc524bd7d",
+    "reason": "Matching Russian clock/range messages."
+  },
+  {
+    "path": "scripts/check-locale-candidates.mjs",
+    "beforeBlob": "de3da0ab266ae606219c2c14b31274e5fd6555a1",
+    "afterBlob": "31be6f6ce18a3bb54b5bc648cc8fe0d2357ffc99",
+    "before": "1cfdd636401257116b68b7a42184422459a8b0af6261e230a2531ef6dd70e88e",
+    "after": "0610e17f248e28046b206b653d03d41bbe2c8884ecb324c8c1d1dc5dc0dcfd30",
+    "reason": "Account for three new fork-owned messages without changing historical counts."
+  },
+  {
+    "path": "scripts/check-webuiRu-dashboard-period.mjs",
+    "beforeBlob": "f9e6efea05db37f7726b48fee0e48ef1e0ebdd4e",
+    "afterBlob": "44861330b761884a09ff4dd57490c63bfb3586c9",
+    "before": "06a371042994079e146b1170e1e1cfd0d625303093ae923fb8bd487baff3c89e",
+    "after": "5238d062d127cc50f3340926c8b82413201851416db01dbf78979d286337889f",
+    "reason": "Clock header parser and monotonic projection regression."
+  },
+  {
+    "path": "scripts/check-webuiRu-dashboard-period-browser.mjs",
+    "beforeBlob": "5205f6f355990656364692c8a222c9aa61455727",
+    "afterBlob": "0ade5dae35ae88e8e3a67e34c313bca425f0b004",
+    "before": "9dc51cd4f7a67d485900281cf2ab41e57db8db72674e8b28e6340121e186d0ef",
+    "after": "b67112de7ea55cc9ca9e6d6ee31b12dab2ab36872b1fc2b2b6ad723edbaa2b76",
+    "reason": "Real editor and actual wire history request with client wall clock skew; synthetic JMAP Date/echo failures, retries, cancel and fresh revalidation."
+  }
+];
+function undoDashboardServerClockDigest(file,current) {
+  const entry=dashboardServerClockDelta.find(e=>e.path===file);
+  if(!entry) return current;
+  assert.equal(current,entry.after,'Unreviewed dashboard server clock drift: '+file);
+  return entry.before;
+}
 function undoDashboardCalendarBoundsDigest(file,current) {
+  current=undoDashboardServerClockDigest(file,current);
   const entry=dashboardCalendarBoundsDelta.find(e=>e.path===file);
   if(!entry) return current;
   assert.equal(current,entry.after,'Unreviewed dashboard calendar bounds drift: '+file);
@@ -1195,6 +1293,11 @@ export function loadWebuiRuStage49Review(root) {
 export function historicalSourceFor49(root, actual) {
   const packet = loadWebuiRuStage49Review(root);
   const historical = { ...actual };
+  for(const entry of dashboardServerClockDelta.filter(e=>e.path.startsWith('src/') && /\.tsx?$/.test(e.path))){
+    assert.equal(historical[entry.path],entry.afterBlob,'Unreviewed dashboard server clock source drift: '+entry.path);
+    if(entry.beforeBlob===null)delete historical[entry.path];
+    else historical[entry.path]=entry.beforeBlob;
+  }
   for(const entry of dashboardCalendarBoundsDelta.filter(e=>e.path.startsWith('src/') && /\.tsx?$/.test(e.path))){
     assert.equal(historical[entry.path],entry.afterBlob,'Unreviewed dashboard calendar bounds source drift: '+entry.path);
     historical[entry.path]=entry.beforeBlob;
@@ -1279,9 +1382,13 @@ export function historicalDigestFor49(root, file, current) {
 }
 export function verifyWebuiRuStage49Files(root) {
   const packet = loadWebuiRuStage49Review(root);
+  for(const entry of dashboardServerClockDelta){
+    assert.ok(entry.reason);
+    assert.equal(digest(fs.readFileSync(path.join(root,entry.path))),entry.after,'Unreviewed dashboard server clock drift: '+entry.path);
+  }
   for(const entry of dashboardCalendarBoundsDelta){
     assert.ok(entry.reason);
-    assert.equal(digest(fs.readFileSync(path.join(root,entry.path))),entry.after,'Unreviewed dashboard calendar bounds drift: '+entry.path);
+    assert.equal(undoDashboardServerClockDigest(entry.path,digest(fs.readFileSync(path.join(root,entry.path)))),entry.after,'Unreviewed dashboard calendar bounds drift: '+entry.path);
   }
   for(const entry of dashboardTimeInputDelta){
     assert.ok(entry.reason);
