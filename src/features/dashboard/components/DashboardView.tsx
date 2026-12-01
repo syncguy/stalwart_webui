@@ -16,6 +16,7 @@ import type { Metric } from '../types/metrics';
 import { useDashboardStore } from '../stores/dashboardStore';
 import { useLiveMetricsStore } from '../stores/liveMetricsStore';
 import { useClusterNodes, useHistoryMetrics } from '../queries';
+import { WebuiRuServerClockError, WebuiRuSavedRangeError } from '../webuiRuServerClock';
 import { useCanAccess } from '@/hooks/usePermissions';
 import { errorMessage } from '@/lib/jmapErrors';
 import {
@@ -24,7 +25,6 @@ import {
   dashboardItems,
   distinctNodeIds,
   nodeOptions,
-  periodWindow,
 } from '../helpers';
 import { StatCard } from './StatCard';
 import { DashboardChart } from './DashboardChart';
@@ -95,11 +95,11 @@ export function DashboardView({ dashboardId, section }: DashboardViewProps) {
   const historyIds = useMemo(() => collectHistoryMetricIds(items), [items]);
   const liveIds = useMemo(() => collectLiveMetricIds(items), [items]);
 
-  const history = useHistoryMetrics(period, historyIds, nodeId);
-  const allNodesHistory = useHistoryMetrics(period, historyIds, null, nodeId === null);
+  const history = useHistoryMetrics(period, historyIds, nodeId, Boolean(dashboard));
+  const allNodesHistory = useHistoryMetrics(period, historyIds, null, Boolean(dashboard) && nodeId === null);
   const clusterNodes = useClusterNodes(canReadNodes);
   const historySamples = history.data?.metrics ?? EMPTY_METRICS;
-  const historyWindow = history.data?.window ?? periodWindow(period);
+  const historyWindow = history.data?.window;
   const nodes = nodeOptions(
     clusterNodes.data,
     distinctNodeIds(allNodesHistory.data?.metrics ?? historySamples),
@@ -120,8 +120,8 @@ export function DashboardView({ dashboardId, section }: DashboardViewProps) {
   const { refetch: refetchHistory } = history;
 
   const handleRefresh = useCallback(() => {
-    if (historyIds.size > 0) void refetchHistory();
-  }, [historyIds, refetchHistory]);
+    void refetchHistory();
+  }, [refetchHistory]);
 
   if (!dashboard) {
     if (dashboards.length === 0) {
@@ -168,7 +168,11 @@ export function DashboardView({ dashboardId, section }: DashboardViewProps) {
           className="flex items-center gap-2 rounded-xl bg-destructive-soft p-4 text-sm text-destructive"
         >
           <AlertCircle aria-hidden="true" className="h-4 w-4 shrink-0" />
-          {errorMessage(history.error, t('dashboard.failedFetchMetrics', 'Failed to fetch metrics'))}
+          {history.error instanceof WebuiRuServerClockError
+            ? t('webuiRu.dashboardPeriod.serverTimeUnavailable', 'Could not obtain server time. Try again.')
+            : history.error instanceof WebuiRuSavedRangeError
+              ? t('webuiRu.dashboardPeriod.savedRangeInvalid', 'The saved period is invalid for the current server time. Select another period.')
+              : errorMessage(history.error, t('dashboard.failedFetchMetrics', 'Failed to fetch metrics'))}
         </div>
       )}
 
@@ -182,7 +186,13 @@ export function DashboardView({ dashboardId, section }: DashboardViewProps) {
         </div>
       )}
 
-      {items.length > 0 && (
+      {!historyWindow && history.isFetching && (
+        <p role="status" className="text-sm text-muted-foreground">
+          {t('common.loading', 'Loading...')}
+        </p>
+      )}
+
+      {historyWindow && items.length > 0 && (
         <div className="grid grid-flow-row-dense grid-cols-12 gap-3.5 xl:grid-flow-row">
           {items.map((item, i) => {
             const key = `${item.type}-${item.title}-${i}`;
