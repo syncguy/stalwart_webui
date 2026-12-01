@@ -750,7 +750,7 @@ assert.ok(newNotices.every(c => c.classification === 'translated'));
 // for separately without relaxing the previously reviewed client baseline.
 const periodMessages = active44.client.messages.filter(c => c.messageId.startsWith('webuiRu.dashboardPeriod.'));
 assert.deepEqual(periodMessages.map(c=>c.messageId).sort(), [
-  'bounds','clearFromTime','clearToTime','fromTime','future','help','invalidDate','invalidTime','missingDate','order','toTime',
+  'bounds','clearFromTime','clearToTime','fromTime','future','help','invalidDate','invalidTime','missingDate','order','savedRangeInvalid','serverTimeLoading','serverTimeUnavailable','toTime',
 ].map(k=>'webuiRu.dashboardPeriod.'+k));
 assert.ok(periodMessages.every(c=>c.classification==='translated'));
 const priorClient = active44.client.messages.filter(c => !c.messageId.startsWith('webuiRu.dashboardPeriod.'));
