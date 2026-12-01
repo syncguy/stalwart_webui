@@ -16,6 +16,14 @@ export const WEBUI_RU_MIN_PERIOD_DATE = '1970-01-01';
 const MAX_UTC_YEAR = 3000;
 const pad = (n: number, length = 2) => String(n).padStart(length, '0');
 
+// Accept only valid prefixes of a 24-hour HH:MM value. A compact sequence
+// of three or four digits acquires its colon; invalid edits are not accepted.
+// Do not turn incomplete text into an empty optional boundary.
+export function webuiRuFormatTimeInput(value: string): string | null {
+  const formatted = /^\d{3,4}$/.test(value) ? value.slice(0, 2) + ':' + value.slice(2) : value;
+  return /^(?:[0-2]?|(?:[01]\d|2[0-3])(?::(?:[0-5]\d?)?)?)$/.test(formatted) ? formatted : null;
+}
+
 export function webuiRuLocalDate(value: Date): string {
   return `${pad(value.getFullYear(), 4)}-${pad(value.getMonth() + 1)}-${pad(value.getDate())}`;
 }
