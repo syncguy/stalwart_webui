@@ -938,7 +938,33 @@ const dashboardDateEditorDelta = [
     "reason": "Exact nine new translated client keys; historical client counts remain unchanged after excluding their namespace."
   }
 ];
+// Astra 023-02: preserve the accepted Stage53 catalogue and all earlier evidence.
+const astraIdentityDelta = [
+  {
+    "path": "src/i18n/schema/webuiRu-1.2.2.json",
+    "beforeBlob": "d3a45d0e4e58f64c1d20826dc04b0f3ab891e256",
+    "afterBlob": "3206ba0cc9fe798f612c0c0e47494b55e11fcbff",
+    "before": "e138116bf018407a6dc88fed64912b33dd3eb1f78ca5b6be71447cc1fdcf3c34",
+    "after": "ea881735f0412b07aec963f1653b7cbebba2cdbcf1841484e2323cdcfe77746f",
+    "reason": "Astra 023-02: exactly two RU JMAP Identity corrections; originals, keys, hashes and all other values unchanged."
+  },
+  {
+    "path": "scripts/check-webuiRu-stage53.mjs",
+    "beforeBlob": "124fb7ded6f254fe431fcc7d61727007d4977698",
+    "afterBlob": "d4151d14cd92df6716c2f43a835b896e5450ac25",
+    "before": "68b4424d541109f530f8ae75459d94c9f95dbe701a157488247f4e8428638c93",
+    "after": "633512fa28bd3c2305fc28a48d4ed367474d66fd0740d6f89e2fa21cddc6a662",
+    "reason": "Assert exact new terms in both editions and EN/unknown/changed-original fallbacks; reconstruct prior catalogue digest."
+  }
+];
+function undoAstraIdentityDigest(file,current) {
+  const entry=astraIdentityDelta.find(e=>e.path===file);
+  if(!entry) return current;
+  assert.equal(current,entry.after,'Unreviewed 023-02 file drift: '+file);
+  return entry.before;
+}
 function undoDashboardDateEditorDigest(file,current) {
+  current=undoAstraIdentityDigest(file,current);
   const entry=dashboardDateEditorDelta.find(e=>e.path===file);
   if(!entry) return current;
   assert.equal(current,entry.after,'Unreviewed 023-01 file drift: '+file);
@@ -1121,9 +1147,13 @@ export function historicalDigestFor49(root, file, current) {
 }
 export function verifyWebuiRuStage49Files(root) {
   const packet = loadWebuiRuStage49Review(root);
+  for(const entry of astraIdentityDelta){
+    assert.ok(entry.reason);
+    assert.equal(digest(fs.readFileSync(path.join(root,entry.path))),entry.after,'Unreviewed 023-02 file drift: '+entry.path);
+  }
   for(const entry of dashboardDateEditorDelta){
     assert.ok(entry.reason);
-    assert.equal(digest(fs.readFileSync(path.join(root,entry.path))),entry.after,'Unreviewed 023-01 file drift: '+entry.path);
+    assert.equal(undoAstraIdentityDigest(entry.path,digest(fs.readFileSync(path.join(root,entry.path)))),entry.after,'Unreviewed 023-01 file drift: '+entry.path);
   }
   for(const entry of stage53Delta){
     assert.ok(entry.reason);
