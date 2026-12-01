@@ -103,6 +103,8 @@ createRoot(document.getElementById('root')!).render(
       const toTime = page.locator('#custom-to-time');
       const status = page.locator('#custom-period-status');
       const messages = catalog.webuiRu.dashboardPeriod;
+      const clearFrom = page.getByRole('button', { name: messages.clearFromTime, exact: true });
+      const clearTo = page.getByRole('button', { name: messages.clearToTime, exact: true });
       const apply = page.getByRole('button', { name: catalog.common.apply, exact: true });
       const outside = page.locator('#outside');
       const read = () => page.evaluate(() => window.readPeriod());
@@ -173,8 +175,35 @@ createRoot(document.getElementById('root')!).render(
         await from.fill('1969-12-31'); await expectError('bounds');
         await from.fill('2026-12-02'); await expectError('future');
         await setRange(start, end);
-        await toTime.fill('24:00'); await expectError('invalidTime');
+        // Invalid edits are rejected, rather than truncated to a different valid time.
+        for (const invalid of ['24:00', '444444444', '00000', '12:60', 'abc']) {
+          await toTime.fill(invalid);
+          assert.equal(await toTime.inputValue(), '15:45', 'Accepted invalid edit: ' + invalid);
+        }
         await toTime.fill('12:'); await expectError('invalidTime');
+        await clearTo.click();
+        assert.equal(await toTime.inputValue(), '');
+        assert.equal(await fromTime.inputValue(), '12:34');
+        assert(await clearTo.isDisabled());
+        assert(await toTime.evaluate(el => document.activeElement === el));
+        assert(await dialog.isVisible());
+        await toTime.pressSequentially('2359');
+        assert.equal(await toTime.inputValue(), '23:59');
+        await toTime.pressSequentially('00000');
+        assert.equal(await toTime.inputValue(), '23:59');
+        await clearFrom.click();
+        assert.equal(await fromTime.inputValue(), '');
+        assert.equal(await toTime.inputValue(), '23:59');
+        assert(await clearFrom.isDisabled());
+        assert(await fromTime.evaluate(el => document.activeElement === el));
+        assert(await dialog.isVisible());
+        await fromTime.pressSequentially('1234');
+        assert.equal(await fromTime.inputValue(), '12:34');
+        await clearFrom.click();
+        await fromTime.pressSequentially('00000');
+        assert.equal(await fromTime.inputValue(), '00:00');
+        await expectUnchanged(preset(), 0);
+        await setRange(start, end);
         if (timezoneId === 'America/New_York') {
           await from.fill('2026-03-08'); await fromTime.fill('02:30'); await expectError('invalidDate');
         }
@@ -200,7 +229,8 @@ createRoot(document.getElementById('root')!).render(
         const box = await dialog.boundingBox();
         assert(box.x >= 0 && box.x + box.width <= 360, 'Dialog overflows narrow viewport');
         await page.setViewportSize({ width: 1024, height: 768 });
-        await setRange('2026-11-28', '2026-11-28');
+        await setRange('2026-11-28T10:15', '2026-11-28T14:35');
+        await clearFrom.click(); await clearTo.click();
         assert.equal(await fromTime.inputValue(), '');
         assert.equal(await toTime.inputValue(), '');
         assert.equal(await apply.isEnabled(), true, 'Whole calendar day rejected');
