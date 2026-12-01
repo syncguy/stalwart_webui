@@ -30,12 +30,15 @@ import '@/i18n';
 import '@/index.css';
 import { PeriodSelector } from '@/features/dashboard/components/PeriodSelector';
 import { useDashboardStore } from '@/features/dashboard/stores/dashboardStore';
+import { historyMetricsFilter } from '@/features/dashboard/queries';
+import { periodWindow } from '@/features/dashboard/helpers';
 let changes = 0;
 let refreshes = 0;
 useDashboardStore.subscribe((state, previous) => { if (state.period !== previous.period) changes++; });
 Object.assign(window, {
   readPeriod: () => JSON.parse(JSON.stringify(useDashboardStore.getState().period)),
   readChanges: () => changes,
+  readFilter: () => historyMetricsFilter(periodWindow(useDashboardStore.getState().period), new Set(['raw-test']), null),
   readRefreshes: () => refreshes,
 });
 createRoot(document.getElementById('root')!).render(
@@ -55,11 +58,10 @@ createRoot(document.getElementById('root')!).render(
   browser = await chromium.launch({ executablePath, headless: true, args: ['--disable-dev-shm-usage'] });
   console.log('Browser:', browser.version());
 
-  for (const language of ['ru', 'en']) {
+  for (const [language, timezoneId] of [['ru', 'Asia/Tomsk'], ['en', 'UTC'], ['en', 'America/New_York']]) {
     const catalog = JSON.parse(await readFile(path.join(root, 'src/i18n', language + '.json'), 'utf8'));
     const t = catalog.dashboard;
-    const timezoneId = language === 'ru' ? 'Asia/Tomsk' : 'UTC';
-    const utc = (local) => new Date(local + (language === 'ru' ? '+07:00' : 'Z')).toISOString();
+    const utc = (local) => new Date(local + ({ 'Asia/Tomsk': '+07:00', UTC: 'Z', 'America/New_York': '-05:00' }[timezoneId])).toISOString();
     const expected = { kind: 'custom', from: utc(start), to: utc(end) };
     const context = await browser.newContext({ timezoneId, locale: language, viewport: { width: 1024, height: 768 }, serviceWorkers: 'block' });
     const external = [];
@@ -81,7 +83,8 @@ createRoot(document.getElementById('root')!).render(
         socket.close();
       });
       const page = await context.newPage();
-      page.setDefaultTimeout(5000);
+      page.setDefaultTimeout(10000);
+      await page.clock.setFixedTime(new Date('2026-12-01T12:00:34.567Z'));
       page.on('pageerror', (error) => errors.push(error.message));
       const openFixture = async (initial) => {
         await page.goto(origin + '/' + relative + '/');
@@ -96,6 +99,10 @@ createRoot(document.getElementById('root')!).render(
       const dialog = page.getByRole('dialog');
       const from = page.locator('#custom-from');
       const to = page.locator('#custom-to');
+      const fromTime = page.locator('#custom-from-time');
+      const toTime = page.locator('#custom-to-time');
+      const status = page.locator('#custom-period-status');
+      const messages = catalog.webuiRu.dashboardPeriod;
       const apply = page.getByRole('button', { name: catalog.common.apply, exact: true });
       const outside = page.locator('#outside');
       const read = () => page.evaluate(() => window.readPeriod());
@@ -129,7 +136,15 @@ createRoot(document.getElementById('root')!).render(
         await page.waitForTimeout(350);
         if (restoreFocus) assert(await trigger.evaluate((el) => document.activeElement === el), 'Focus not restored to period trigger');
       };
-      const setRange = async (a, b) => { await from.fill(a); await to.fill(b); };
+      const setRange = async (a, b) => {
+        await from.fill(a.slice(0, 10)); await fromTime.fill(a.slice(11));
+        await to.fill(b.slice(0, 10)); await toTime.fill(b.slice(11));
+      };
+      const expectError = async (key) => {
+        assert.equal(await apply.isEnabled(), false, key + ' allowed');
+        assert.equal(await status.innerText(), messages[key]);
+        assert(await status.isVisible());
+      };
       const expectUnchanged = async (period, count) => {
         assert.deepEqual(await read(), period);
         assert.equal(await changes(), count);
@@ -139,13 +154,31 @@ createRoot(document.getElementById('root')!).render(
         await openFixture(preset());
         await openMouse();
         await expectUnchanged(preset(), 0);
-        assert.equal(await apply.isEnabled(), false, 'Empty range allowed');
+        assert.equal(await from.getAttribute('type'), 'date');
+        assert.equal(await to.getAttribute('max'), '2026-12-01');
+        assert.equal(await from.getAttribute('min'), '1970-01-01');
+        assert.equal(await from.inputValue(), '2026-11-30');
+        assert.equal(await to.inputValue(), '2026-12-01');
+        assert.equal(await apply.isEnabled(), true, 'Active preset not initialized');
+        await from.fill('');
+        await expectError('missingDate');
         await setRange(end, start);
-        assert.equal(await apply.isEnabled(), false, 'Reversed range allowed');
+        await expectError('order');
         await setRange(start, start);
-        assert.equal(await apply.isEnabled(), false, 'Zero range allowed');
+        await expectError('order');
         await setRange(start, end);
         assert.equal(await apply.isEnabled(), true, 'Valid range rejected');
+        await from.fill('123456-01-01'); await expectError('invalidDate');
+        await from.fill('9999-01-01'); await expectError('bounds');
+        await from.fill('1969-12-31'); await expectError('bounds');
+        await from.fill('2026-12-02'); await expectError('future');
+        await setRange(start, end);
+        await toTime.fill('24:00'); await expectError('invalidTime');
+        await toTime.fill('12:'); await expectError('invalidTime');
+        if (timezoneId === 'America/New_York') {
+          await from.fill('2026-03-08'); await fromTime.fill('02:30'); await expectError('invalidDate');
+        }
+        await setRange(start, end);
         await from.press('Escape');
         await closed(true);
         await expectUnchanged(preset(), 0);
@@ -162,12 +195,45 @@ createRoot(document.getElementById('root')!).render(
         await closed();
         assert(await outside.evaluate((el) => document.activeElement === el), 'Outside focus stolen');
         await expectUnchanged(expected, 1);
-        console.log(language + ': mouse/keyboard, validation, cancel, apply, re-open, outside click PASS');
+        await openMouse();
+        await page.setViewportSize({ width: 360, height: 640 });
+        const box = await dialog.boundingBox();
+        assert(box.x >= 0 && box.x + box.width <= 360, 'Dialog overflows narrow viewport');
+        await page.setViewportSize({ width: 1024, height: 768 });
+        await setRange('2026-11-28', '2026-11-28');
+        assert.equal(await fromTime.inputValue(), '');
+        assert.equal(await toTime.inputValue(), '');
+        assert.equal(await apply.isEnabled(), true, 'Whole calendar day rejected');
+        await apply.click();
+        await closed(true);
+        const day = { kind: 'custom', from: utc('2026-11-28T00:00:00.000'), to: utc('2026-11-28T23:59:59.999') };
+        await expectUnchanged(day, 2);
+        assert.deepEqual(await page.evaluate(() => window.readFilter()), {
+          timestampIsGreaterThanOrEqual: day.from, timestampIsLessThanOrEqual: day.to, metric: ['raw-test'],
+        });
+        await openMouse();
+        assert.equal(await from.inputValue(), '2026-11-28');
+        assert.equal(await to.inputValue(), '2026-11-28');
+        assert.equal(await fromTime.inputValue(), '');
+        assert.equal(await toTime.inputValue(), '');
+        await setRange('2026-12-01', '2026-12-01');
+        assert.equal(await apply.isEnabled(), true, 'Today date-only end rejected');
+        await toTime.fill('23:59'); await expectError('future');
+        await from.press('Escape'); await closed(true);
+        await expectUnchanged(day, 2);
+        console.log(language + '/' + timezoneId + ': preset initialization, mouse/keyboard, localized validation, whole day, UTC filter, cancel, apply, re-open, outside click PASS');
       }
 
       if (only !== 'first') {
         // Independent negative control for persisted custom period: this must
         // work even when the first-open focus race is not exercised.
+        const precise = timezoneId === 'America/New_York'
+          ? { kind: 'custom', from: '2026-11-01T06:30:15.123Z', to: '2026-11-01T08:00:59.999Z' }
+          : { ...expected, from: utc('2026-11-01T12:34:12.345'), to: utc('2026-11-02T15:45:56.789') };
+        await openFixture(precise);
+        await openMouse();
+        await apply.click(); await closed(true);
+        await expectUnchanged(precise, 1);
         await openFixture(expected);
         assert.deepEqual(await read(), expected);
         assert((await trigger.innerText()).includes(t.customEllipsis));
@@ -216,7 +282,11 @@ createRoot(document.getElementById('root')!).render(
         }
         await page.getByRole('button', { name: t.refresh, exact: true }).click();
         assert.equal(await page.evaluate(() => window.readRefreshes()), 1);
-        console.log(language + ': persisted custom, repeated apply, outside focus, preset, select dismissal, refresh PASS');
+        await openMouse();
+        assert.equal(await from.inputValue(), '2026-11-30');
+        assert.equal(await to.inputValue(), '2026-12-01');
+        await from.press('Escape'); await closed(true);
+        console.log(language + '/' + timezoneId + ': exact persisted instant (including DST fold), repeated apply, outside focus, preset, select dismissal, refresh PASS');
       }
       assert.deepEqual(errors, [], 'Browser errors');
       assert.deepEqual(external, [], 'Unexpected non-fixture requests');
