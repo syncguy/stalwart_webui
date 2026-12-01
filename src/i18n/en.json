@@ -770,6 +770,17 @@
     "noMatch": "No entries match “{{search}}”."
   },
   "webuiRu": {
+    "dashboardPeriod": {
+      "fromTime": "Start time",
+      "toTime": "End time",
+      "help": "Local time ({{zone}}). Time is optional: defaults to 00:00 and 23:59 (inclusive).",
+      "missingDate": "Enter both dates.",
+      "invalidDate": "Enter a valid local date and time.",
+      "invalidTime": "Enter time as HH:MM (00:00–23:59), or leave it empty.",
+      "bounds": "Dates must be within the supported years 1970–3000 in local time and UTC.",
+      "future": "Dates and explicit times cannot be in the future.",
+      "order": "Start must be earlier than end."
+    },
     "actions": {
       "updateAppsScopeWarning": "Updates all configured web applications, not only this interface. Check every application's resource URL and external download policy before continuing.",
       "negativeCacheExplanation": "Clears cached unsuccessful lookup results so the next requests check again. Stored data is not deleted."
