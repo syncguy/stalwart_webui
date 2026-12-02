@@ -205,5 +205,17 @@ export function generateReviewedEffective(root, reference, pins, pairMaps) {
   effective.entries=Object.fromEntries(Object.entries(effective.entries).sort(([a],[b])=>compare(a,b)));
   effective.meta.metricsGatewayEditorial={stage:54,ledgerSha256:digest(followBytes),slots:Object.keys(follow.entries).length,bindings:followBindings,presentationSlots:Object.keys(follow.presentation).length};
   effective.meta.uniqueSlots=Object.keys(effective.entries).length;
-  return {effective,ledger:{entries:{...ledger.entries,...directory.entries,...menu.entries,...follow.entries}},directory,presentation:follow.presentation};
+  assert.equal(digest(json(effective)), '34a6725bdba4b8684e8bd6dedd76d1477d0be716861a3698abb33cb0c8a722e9',
+    'Historical Stage54 generated output drift');
+  const nextPath='scripts/data/stage55-editorial-review.json';
+  const nextBytes=fs.readFileSync(path.join(root,nextPath),'utf8');
+  const next=readJson(nextBytes,nextPath);
+  assert.equal(next.stage,55);
+  assert.equal(next.base,'2c499b758ab4dc14f0cf5b0a7849f456f789c9d9');
+  for(const slot of Object.keys(next.entries)) assert.ok(!Object.hasOwn(effective.entries,slot),slot);
+  const nextBindings=fold(next.entries);
+  effective.entries=Object.fromEntries(Object.entries(effective.entries).sort(([a],[b])=>compare(a,b)));
+  effective.meta.stage55Editorial={stage:55,ledgerSha256:digest(nextBytes),slots:Object.keys(next.entries).length,bindings:nextBindings};
+  effective.meta.uniqueSlots=Object.keys(effective.entries).length;
+  return {effective,ledger:{entries:{...ledger.entries,...directory.entries,...menu.entries,...follow.entries,...next.entries}},directory,presentation:follow.presentation};
 }

@@ -106,11 +106,23 @@ const pendingKey: Readonly<Record<string, Label>> = {
 
 // Full create captions, separate from the noun used for edit/delete/count.
 const createActions: Readonly<Record<string, Label>> = {
+  'webuiRu.createAction.button/x:DnsServer': { original: 'DNS server', ru: 'Подключить провайдера DNS' },
+  'webuiRu.createAction.title/x:DnsServer': { original: 'DNS server', ru: 'Подключить провайдера DNS' },
+  'webuiRu.createAction.button/x:Certificate': { original: 'certificate', ru: 'Добавить сертификат' },
+  'webuiRu.createAction.title/x:Certificate': { original: 'certificate', ru: 'Добавить сертификат' },
+  'webuiRu.createAction.button/x:EventTracingLevel': { original: 'event', ru: 'Настроить уровень события' },
+  'webuiRu.createAction.title/x:EventTracingLevel': { original: 'event', ru: 'Настроить уровень события' },
   'webuiRu.createAction.button/x:Directory': { original: 'directory', ru: 'Подключить внешний каталог' },
   'webuiRu.createAction.title/x:Directory': { original: 'directory', ru: 'Подключение внешнего каталога' },
 };
 
-const labels: Readonly<Record<string, Label>> = { ...sieveNav, ...encryptionNav, ...domainNav, ...ipNav, ...senderNav, ...pendingKey, ...createActions };
+const dataStoreNav: Readonly<Record<string, Label>> = {
+  'webuiRu.dataStoreNav.root': { original: 'Data Store', ru: 'Хранилище данных' },
+  'webuiRu.dataStoreNav.settings': { original: 'General Settings', ru: 'Основные настройки' },
+  'webuiRu.dataStoreNav.backup': { original: 'Backup', ru: 'Резервирование' },
+};
+
+const labels: Readonly<Record<string, Label>> = { ...sieveNav, ...encryptionNav, ...domainNav, ...ipNav, ...senderNav, ...pendingKey, ...createActions, ...dataStoreNav };
 
 // Only the caller can authorize translation for a known schema and RU.
 export function webuiRuPresentationLabel(slot: string, original: string): string | undefined {
@@ -121,6 +133,9 @@ export function webuiRuPresentationLabel(slot: string, original: string): string
 
 type ActionForm = { original: string; display: string; action: string };
 const actionForms: Readonly<Record<string, ActionForm>> = {
+  'list/Mailbox/singular': { original: 'mailbox', display: 'папка', action: 'папку' },
+  'list/x:DnsServer/singular': { original: 'DNS server', display: 'провайдер DNS', action: 'провайдера DNS' },
+  'list/x:EventTracingLevel/singular': { original: 'event', display: 'уровень события', action: 'уровень события' },
   'list/x:Directory/singular': { original: 'directory', display: 'внешний каталог', action: 'внешний каталог' },
   "list/x:Account/User/singular": {
     "original": "user",

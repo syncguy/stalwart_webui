@@ -119,6 +119,7 @@ passGroup('source section index survives filtering; serverSet fields do not beco
 
 let options=[],selected,changed;
 const {VariantSelect}=mod('src/components/forms/VariantSelect.tsx',{
+    '@/components/ui/combobox':{Combobox:({options})=>h('div',null,options.map(o=>h('span',{key:o.value,'data-option':o.value},o.label)))},
  '@/components/ui/select':{Select:p=>{selected=p.value;changed=p.onValueChange;return h(React.Fragment,null,p.children);},SelectContent:pass,SelectTrigger:pass,SelectValue:()=>null,SelectItem:p=>{options.push(p.value);return h('span',null,p.children);}},
  '@/components/forms/FieldRow':{FieldLabel:({label})=>h('label',null,label)},'@/components/forms/formLogic':{VARIANT_FIELD:'@type'},
 });

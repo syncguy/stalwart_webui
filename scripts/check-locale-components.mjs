@@ -727,6 +727,7 @@ if(catalog.entries['enum/MetricType/acme.auth-error/label']){
 if(catalog.entries['variant/x:DataStore/Sqlite/label']){
   let select25,items25=[];
   const {VariantSelect}=component('src/components/forms/VariantSelect.tsx',{
+    '@/components/ui/combobox':{Combobox:({options})=>h('div',null,options.map(o=>h('span',{key:o.value,'data-option':o.value},o.label)))},
     '@/components/ui/select':{
       Select:props=>{select25=props;return h('div',null,props.children);},
       SelectContent:passthrough,SelectTrigger:passthrough,SelectValue:()=>null,
@@ -956,6 +957,7 @@ if(catalog.entries['enum/SieveCapability/body/label']){
   });
   const selectDeps27={Select:props=>{select27=props;return h('div',null,props.children);},SelectContent:passthrough,SelectTrigger:passthrough,SelectValue:()=>null,SelectItem:props=>{options27.push(props);return h('span',null,props.children);}};
   const {VariantSelect}=component('src/components/forms/VariantSelect.tsx',{
+    '@/components/ui/combobox':{Combobox:({options})=>h('div',null,options.map(o=>h('span',{key:o.value,'data-option':o.value},o.label)))},
     '@/components/ui/select':selectDeps27,
     '@/components/forms/FieldRow':{FieldLabel:props=>h('span',null,props.label)},
     '@/components/forms/formContext':{fieldIds:()=>({inputId:'classifier-type',labelId:'classifier-label'}),useFieldScope:()=>({path:[]}),useFormContext:()=>({idPrefix:'synthetic'}),useInPanel:()=>false},
@@ -1382,6 +1384,7 @@ if(catalog.entries['enum/Permission/sysAccountGet/label']){
 if(catalog.entries['variant/x:Coordinator/Kafka/label']){
   let select30,items30=[];
   const {VariantSelect}=component('src/components/forms/VariantSelect.tsx',{
+    '@/components/ui/combobox':{Combobox:({options})=>h('div',null,options.map(o=>h('span',{key:o.value,'data-option':o.value},o.label)))},
     '@/components/ui/select':{
       Select:props=>{select30=props;return h('div',null,props.children);},
       SelectContent:passthrough,SelectTrigger:passthrough,SelectValue:()=>null,
@@ -1595,6 +1598,7 @@ if(catalog.entries['enum/ClientIpSource/forwarded/label']){
 // Stage32: report settings and retention schedules; display only, no report or cleanup jobs.
 if(catalog.entries['variant/x:Cron/Daily/label']){
   const {VariantSelect}=component('src/components/forms/VariantSelect.tsx',{
+    '@/components/ui/combobox':{Combobox:({options})=>h('div',null,options.map(o=>h('span',{key:o.value,'data-option':o.value},o.label)))},
     '@/components/ui/select':{
       Select:()=>{throw Error('Cron selector must remain segmented');},
       SelectContent:passthrough,SelectTrigger:passthrough,SelectValue:()=>null,SelectItem:passthrough,
@@ -1723,6 +1727,7 @@ if(catalog.entries['enum/ClusterTaskType/accountMaintenance/label']){
   });
   const selectDeps33={Select:props=>{select33=props;return h('div',null,props.children);},SelectContent:passthrough,SelectTrigger:passthrough,SelectValue:()=>null,SelectItem:props=>{options33.push(props);return h('span',null,props.children);}};
   const {VariantSelect}=component('src/components/forms/VariantSelect.tsx',{
+    '@/components/ui/combobox':{Combobox:({options})=>h('div',null,options.map(o=>h('span',{key:o.value,'data-option':o.value},o.label)))},
     '@/components/ui/select':selectDeps33,
     '@/components/forms/FieldRow':{FieldLabel:props=>h('span',null,props.label)},
     '@/components/forms/formContext':{fieldIds:()=>({inputId:'lookup-type',labelId:'lookup-label'}),useFieldScope:()=>({path:[]}),useFormContext:()=>({idPrefix:'synthetic'}),useInPanel:()=>false},
@@ -1919,6 +1924,7 @@ if(catalog.entries['variant/x:TaskRetryStrategy/FixedDelay/label']){
     '@/components/forms/widgets/RemovablePill':{RemovablePill:()=>null},
   });
   const {VariantSelect}=component('src/components/forms/VariantSelect.tsx',{
+    '@/components/ui/combobox':{Combobox:({options})=>h('div',null,options.map(o=>h('span',{key:o.value,'data-option':o.value},o.label)))},
     '@/components/ui/select':{
       Select:props=>{selected34=props;return h('div',null,props.children);},
       SelectContent:passthrough,SelectTrigger:passthrough,SelectValue:()=>null,
@@ -2394,6 +2400,7 @@ if(catalog.entries['variant/x:TaskRetryStrategy/FixedDelay/label']){
     '@/lib/schemaResolver':resolver19,'@/lib/embeddedSchema':embedded19,
   });
   const {VariantSelect:VariantSelect39}=component('src/components/forms/VariantSelect.tsx',{
+    '@/components/ui/combobox':{Combobox:props=>{select39=props;options39=props.options.map(o=>({value:o.value,children:o.label}));return h('div',null,options39.map(o=>h('span',{key:o.value},o.children)));}},
     '@/components/ui/select':{
       Select:props=>{select39=props;return h('div',null,props.children);},
       SelectContent:passthrough,SelectTrigger:passthrough,SelectValue:()=>null,

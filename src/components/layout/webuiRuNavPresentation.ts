@@ -213,10 +213,79 @@ function accountSenderPresentation(layout: Layout, nodes: NavNode[]): NavNode[] 
   return nodes.map((n, i) => i === index ? { ...original, children: [rules, senders, vacation, scripts] } : n);
 }
 
+// Stage55: the server backs up only DataStore. Move the existing backup link
+// into a presentation-only group; older schemas and unexpected trees stay raw.
+const backupSchemas: Readonly<Record<string, boolean>> = {
+  'oLqEFcJg7RaPAj9d1ZE1xTSXbBw2j9hxPXMmvoLUPyw': true,
+  'EcVM8mQ6kU75IP847jlrU1pKJ9pjMOocOTjbemNR9J4': false,
+};
+
+function dataStoreBackupPresentation(layout: Layout, nodes: NavNode[], hash: string | null): NavNode[] {
+  if (!hash || !Object.hasOwn(backupSchemas, hash)) return nodes;
+  const ee = backupSchemas[hash];
+  const storeLinks = [
+    ['Data Store', 'x:DataStore'], ['Blob Store', 'x:BlobStore'],
+    ['Search Store', 'x:SearchStore'], ['In-Memory Store', 'x:InMemoryStore'],
+    ...(ee ? [['Tracing Store', 'x:TracingStore'], ['Metrics Store', 'x:MetricsStore']] : []),
+  ];
+  const retentionLinks = [
+    ['Auto-Expunge', 'x:DataRetention/DataExpunge'],
+    ['Data Cleanup', 'x:DataRetention/DataCleanup'],
+    ['Backup', 'x:DataRetention/DataBackup'],
+    ...(ee ? [['Archiving', 'x:DataRetention/ArchivingRetention'],
+      ['Telemetry', 'x:DataRetention/TelemetryRetention']] : []),
+  ];
+  const slot = 'nav/container/Settings/Storage';
+  const retentionSlot = slot + '/Data Retention';
+  const matches = layout.items.filter(i => 'container' in i && i.container.name === 'Storage');
+  if (matches.length !== 1 || !('container' in matches[0])) return nodes;
+  const raw = matches[0];
+  const items = raw.container.items;
+  const count = storeLinks.length;
+  const retention = items[count];
+  const cache = items[count + 1];
+  const rawLink = (item: typeof items[number] | undefined, [name, viewName]: string[]) =>
+    item?.type === 'link' && Object.keys(item).length === 3 && item.name === name && item.viewName === viewName;
+  if (Object.keys(raw).length !== 1 || Object.keys(raw.container).length !== 3 ||
+      raw.container.icon !== 'database' || items.length !== count + 2 ||
+      !storeLinks.every((pair, i) => rawLink(items[i], pair)) ||
+      !rawLink(cache, ['Cache', 'x:Cache']) ||
+      retention?.type !== 'container' || Object.keys(retention).length !== 3 ||
+      retention.name !== 'Data Retention' || retention.items.length !== retentionLinks.length ||
+      !retentionLinks.every((pair, i) => rawLink(retention.items[i], pair))) return nodes;
+  const groups = nodes.filter(n => n.displaySlot === slot);
+  const storage = groups[0];
+  const link = (node: NavNode | undefined, [name, viewName]: string[]) =>
+    node?.kind === 'link' && node.name === name && node.viewName === viewName &&
+    node.displaySlot === 'nav/link/Settings/' + viewName;
+  if (groups.length !== 1 || storage?.kind !== 'container' || storage.name !== 'Storage' ||
+      storage.icon !== 'database' || storage.children.length !== count + 2 ||
+      !storeLinks.every((pair, i) => link(storage.children[i], pair)) ||
+      !link(storage.children[count + 1], ['Cache', 'x:Cache'])) return nodes;
+  const oldRetention = storage.children[count];
+  if (oldRetention.kind !== 'container' || oldRetention.name !== 'Data Retention' ||
+      oldRetention.displaySlot !== retentionSlot || oldRetention.children.length !== retentionLinks.length ||
+      !retentionLinks.every((pair, i) => link(oldRetention.children[i], pair))) return nodes;
+  const data = storage.children[0], backup = oldRetention.children[2];
+  if (data.kind !== 'link' || backup.kind !== 'link') return nodes;
+  const group: NavNode = {
+    kind: 'container', name: 'Data Store', displaySlot: 'webuiRu.dataStoreNav.root',
+    children: [
+      { ...data, name: 'General Settings', displaySlot: 'webuiRu.dataStoreNav.settings' },
+      { ...backup, displaySlot: 'webuiRu.dataStoreNav.backup' },
+    ],
+  };
+  return nodes.map(n => n === storage ? { ...storage, children: [
+    group, ...storage.children.slice(1, count),
+    { ...oldRetention, children: oldRetention.children.filter((_, i) => i !== 2) },
+    storage.children[count + 1],
+  ] } : n);
+}
+
 /** Re-review independent exact-tree guards on new upstream menu/schema versions. */
 export function webuiRuNavPresentation(layout: Layout, nodes: NavNode[], hash: string | null): NavNode[] {
   if (!canTranslateSchema(hash, 'ru')) return nodes;
   if (layout.name === 'Account') return accountSenderPresentation(layout, nodes);
   if (layout.name !== 'Settings') return nodes;
-  return securityIpPresentation(layout, spamDomainPresentation(layout, encryptionPresentation(layout, sievePresentation(layout, nodes, hash))));
+  return dataStoreBackupPresentation(layout, securityIpPresentation(layout, spamDomainPresentation(layout, encryptionPresentation(layout, sievePresentation(layout, nodes, hash)))), hash);
 }

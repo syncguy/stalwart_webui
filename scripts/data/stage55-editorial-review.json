@@ -1,0 +1,1542 @@
+{
+  "stage": 55,
+  "base": "2c499b758ab4dc14f0cf5b0a7849f456f789c9d9",
+  "reason": "Operator-approved DNS providers, protocol and store variants, certificate/event actions, mailbox folder terminology and menu captions. Exact scoped display only.",
+  "entries": {
+    "enum/DnsResolverProtocol/tcp/label": {
+      "original": "TCP",
+      "before": "Протокол TCP",
+      "ru": "TCP",
+      "bindings": 4,
+      "keepOriginal": true
+    },
+    "enum/DnsResolverProtocol/udp/label": {
+      "original": "UDP",
+      "before": "Протокол UDP",
+      "ru": "UDP",
+      "bindings": 4,
+      "keepOriginal": true
+    },
+    "enum/IpProtocol/tcp/label": {
+      "original": "TCP",
+      "before": "Протокол TCP",
+      "ru": "TCP",
+      "bindings": 4,
+      "keepOriginal": true
+    },
+    "enum/IpProtocol/udp/label": {
+      "original": "UDP",
+      "before": "Протокол UDP",
+      "ru": "UDP",
+      "bindings": 4,
+      "keepOriginal": true
+    },
+    "enum/MtaProtocol/lmtp/label": {
+      "original": "LMTP",
+      "before": "Протокол LMTP",
+      "ru": "LMTP",
+      "bindings": 4,
+      "keepOriginal": true
+    },
+    "enum/NetworkListenerProtocol/imap/label": {
+      "original": "IMAP4",
+      "before": "Протокол IMAP4",
+      "ru": "IMAP4",
+      "bindings": 4,
+      "keepOriginal": true
+    },
+    "enum/NetworkListenerProtocol/lmtp/label": {
+      "original": "LMTP",
+      "before": "Протокол LMTP",
+      "ru": "LMTP",
+      "bindings": 4,
+      "keepOriginal": true
+    },
+    "enum/NetworkListenerProtocol/manageSieve/label": {
+      "original": "ManageSieve",
+      "before": "Протокол ManageSieve",
+      "ru": "ManageSieve",
+      "bindings": 4,
+      "keepOriginal": true
+    },
+    "enum/ServiceProtocol/caldav/label": {
+      "original": "CalDAV",
+      "before": "Протокол CalDAV",
+      "ru": "CalDAV",
+      "bindings": 4,
+      "keepOriginal": true
+    },
+    "enum/ServiceProtocol/carddav/label": {
+      "original": "CardDAV",
+      "before": "Протокол CardDAV",
+      "ru": "CardDAV",
+      "bindings": 4,
+      "keepOriginal": true
+    },
+    "enum/ServiceProtocol/managesieve/label": {
+      "original": "ManageSieve",
+      "before": "Протокол ManageSieve",
+      "ru": "ManageSieve",
+      "bindings": 4,
+      "keepOriginal": true
+    },
+    "field/Mailbox/isSubscribed/description": {
+      "original": "Whether the user has subscribed to see this mailbox in their client",
+      "before": "Подписан ли пользователь на отображение этой почтовой папки в своём клиенте.",
+      "ru": "Подписан ли пользователь на отображение этой папки в своём клиенте.",
+      "bindings": 4
+    },
+    "field/Mailbox/myRights/description": {
+      "original": "Access rights the current user has on this mailbox",
+      "before": "Права текущего пользователя на эту почтовую папку.",
+      "ru": "Права текущего пользователя на эту папку.",
+      "bindings": 4
+    },
+    "field/Mailbox/name/description": {
+      "original": "User-visible name for the mailbox (e.g. \"Inbox\"). Must be unique among siblings sharing the same parent.",
+      "before": "Название почтовой папки, отображаемое пользователю (например, «Входящие»). Должно быть уникальным среди папок с общей родительской папкой.",
+      "ru": "Название папки, отображаемое пользователю (например, «Входящие»). Должно быть уникальным среди папок с общей родительской папкой.",
+      "bindings": 4
+    },
+    "field/Mailbox/parentId/description": {
+      "original": "Identifier of the parent mailbox, or null if this is a top-level mailbox",
+      "before": "Идентификатор родительской почтовой папки или null для папки верхнего уровня.",
+      "ru": "Идентификатор родительской папки или null для папки верхнего уровня.",
+      "bindings": 4
+    },
+    "field/Mailbox/shareWith/description": {
+      "original": "Share this mailbox with other accounts, and specify the access rights they have on it.",
+      "before": "Предоставьте другим учётным записям доступ к этой почтовой папке и укажите их права.",
+      "ru": "Предоставьте другим учётным записям доступ к этой папке и укажите их права.",
+      "bindings": 4
+    },
+    "field/Mailbox/totalEmails/description": {
+      "original": "Total number of emails in this mailbox",
+      "before": "Общее число писем в этой почтовой папке.",
+      "ru": "Общее число писем в этой папке.",
+      "bindings": 4
+    },
+    "field/MailboxRights/mayCreateChild/description": {
+      "original": "May create child mailboxes with this mailbox as parent (IMAP ACL \"k\")",
+      "before": "Разрешено создавать вложенные почтовые папки в этой папке (IMAP ACL \"k\").",
+      "ru": "Разрешено создавать вложенные папки в этой папке (IMAP ACL \"k\").",
+      "bindings": 4
+    },
+    "field/MailboxRights/mayDelete/description": {
+      "original": "May delete this mailbox (IMAP ACL \"x\")",
+      "before": "Разрешено удалять эту почтовую папку (IMAP ACL \"x\").",
+      "ru": "Разрешено удалять эту папку (IMAP ACL \"x\").",
+      "bindings": 4
+    },
+    "field/MailboxRights/maySubmit/description": {
+      "original": "May submit messages directly to this mailbox (IMAP ACL \"p\")",
+      "before": "Разрешено отправлять сообщения непосредственно в эту почтовую папку (IMAP ACL \"p\").",
+      "ru": "Разрешено отправлять сообщения непосредственно в эту папку (IMAP ACL \"p\").",
+      "bindings": 4
+    },
+    "form/Mailbox/field/parentId": {
+      "original": "Parent Mailbox",
+      "before": "Родительский ящик",
+      "ru": "Родительская папка",
+      "bindings": 4
+    },
+    "form/Mailbox/section/section-0": {
+      "original": "Mailbox",
+      "before": "Почтовый ящик",
+      "ru": "Папка",
+      "bindings": 4
+    },
+    "form/x:DnsServer/field/@type": {
+      "original": "DNS server type",
+      "before": "Тип сервера DNS",
+      "ru": "Провайдер",
+      "bindings": 4
+    },
+    "form/x:Email/EmailStorage/title": {
+      "original": "Email Storage",
+      "before": "Хранение почты",
+      "ru": "Хранение писем",
+      "bindings": 4
+    },
+    "list/Mailbox/plural": {
+      "original": "mailboxes",
+      "before": "почтовые ящики",
+      "ru": "папки",
+      "bindings": 4
+    },
+    "list/Mailbox/singular": {
+      "original": "mailbox",
+      "before": "почтовый ящик",
+      "ru": "папка",
+      "bindings": 4,
+      "action": "папку"
+    },
+    "list/Mailbox/subtitle": {
+      "original": "Manage email mailboxes",
+      "before": "Управление почтовыми ящиками",
+      "ru": "Управление папками почтового ящика",
+      "bindings": 4
+    },
+    "list/Mailbox/title": {
+      "original": "Mailboxes",
+      "before": "Почтовые ящики",
+      "ru": "Настройки папок почтового ящика",
+      "bindings": 4
+    },
+    "list/x:DnsServer/column/@type": {
+      "original": "DNS server type",
+      "before": "Тип сервера DNS",
+      "ru": "Провайдер",
+      "bindings": 4
+    },
+    "list/x:DnsServer/plural": {
+      "original": "DNS servers",
+      "before": "серверы DNS",
+      "ru": "провайдеры DNS",
+      "bindings": 4
+    },
+    "list/x:DnsServer/singular": {
+      "original": "DNS server",
+      "before": "сервер DNS",
+      "ru": "провайдер DNS",
+      "bindings": 4,
+      "action": "провайдера DNS"
+    },
+    "list/x:DnsServer/subtitle": {
+      "original": "Manage DNS servers",
+      "before": "Управление серверами DNS",
+      "ru": "Управление провайдерами DNS",
+      "bindings": 4
+    },
+    "list/x:DnsServer/title": {
+      "original": "DNS servers",
+      "before": "Серверы DNS",
+      "ru": "Провайдеры DNS",
+      "bindings": 4
+    },
+    "list/x:EventTracingLevel/plural": {
+      "original": "events",
+      "before": "события",
+      "ru": "уровни событий",
+      "bindings": 4
+    },
+    "list/x:EventTracingLevel/singular": {
+      "original": "event",
+      "before": "событие",
+      "ru": "уровень события",
+      "bindings": 4,
+      "action": "уровень события"
+    },
+    "list/x:EventTracingLevel/title": {
+      "original": "Custom event levels",
+      "before": "Индивидуальные уровни событий",
+      "ru": "Индивидуальные уровни журналирования",
+      "bindings": 4
+    },
+    "nav/link/Account/Mailbox": {
+      "original": "Mailboxes",
+      "before": "Почтовые ящики",
+      "ru": "Настройки папок",
+      "bindings": 4
+    },
+    "nav/link/Account/x:AccountSettings": {
+      "original": "Settings",
+      "before": "Настройки",
+      "ru": "Общие настройки",
+      "bindings": 4
+    },
+    "nav/link/Settings/x:DnsResolver": {
+      "original": "DNS Resolver",
+      "before": "Резолвер DNS",
+      "ru": "Резолвер",
+      "bindings": 4
+    },
+    "nav/link/Settings/x:DnsServer": {
+      "original": "DNS Providers",
+      "before": "Провайдеры DNS",
+      "ru": "Провайдеры",
+      "bindings": 4
+    },
+    "nav/link/Settings/x:Email/EmailStorage": {
+      "original": "Storage",
+      "before": "Хранение",
+      "ru": "Хранение писем",
+      "bindings": 4
+    },
+    "nav/link/Settings/x:SpamDnsblSettings": {
+      "original": "Settings",
+      "before": "Настройки",
+      "ru": "Общие настройки",
+      "bindings": 4
+    },
+    "object/x:DnsServer/description": {
+      "original": "Defines a DNS server for automatic record management.",
+      "before": "Определяет сервер DNS для автоматического управления записями.",
+      "ru": "Подключение к провайдеру или серверу DNS для автоматического управления записями.",
+      "bindings": 4
+    },
+    "variant/x:BlobStore/Azure/label": {
+      "original": "Azure blob storage",
+      "before": "Хранилище BLOB-объектов Azure",
+      "ru": "Azure Blob Storage",
+      "bindings": 4
+    },
+    "variant/x:BlobStore/FoundationDb/label": {
+      "original": "FoundationDB",
+      "before": "Хранилище FoundationDB",
+      "ru": "FoundationDB",
+      "bindings": 4,
+      "keepOriginal": true
+    },
+    "variant/x:BlobStore/MySql/label": {
+      "original": "mySQL",
+      "before": "Хранилище mySQL",
+      "ru": "mySQL",
+      "bindings": 4,
+      "keepOriginal": true
+    },
+    "variant/x:BlobStore/PostgreSql/label": {
+      "original": "PostgreSQL",
+      "before": "Хранилище PostgreSQL",
+      "ru": "PostgreSQL",
+      "bindings": 4,
+      "keepOriginal": true
+    },
+    "variant/x:BlobStore/S3/label": {
+      "original": "S3-compatible",
+      "before": "S3-совместимое хранилище",
+      "ru": "S3-совместимое",
+      "bindings": 4
+    },
+    "variant/x:BlobStoreBase/Azure/label": {
+      "original": "Azure blob storage",
+      "before": "Хранилище BLOB-объектов Azure",
+      "ru": "Azure Blob Storage",
+      "bindings": 2
+    },
+    "variant/x:BlobStoreBase/FoundationDb/label": {
+      "original": "FoundationDB",
+      "before": "Хранилище FoundationDB",
+      "ru": "FoundationDB",
+      "bindings": 2,
+      "keepOriginal": true
+    },
+    "variant/x:BlobStoreBase/MySql/label": {
+      "original": "mySQL",
+      "before": "Хранилище mySQL",
+      "ru": "mySQL",
+      "bindings": 2,
+      "keepOriginal": true
+    },
+    "variant/x:BlobStoreBase/PostgreSql/label": {
+      "original": "PostgreSQL",
+      "before": "Хранилище PostgreSQL",
+      "ru": "PostgreSQL",
+      "bindings": 2,
+      "keepOriginal": true
+    },
+    "variant/x:BlobStoreBase/S3/label": {
+      "original": "S3-compatible",
+      "before": "S3-совместимое хранилище",
+      "ru": "S3-совместимое",
+      "bindings": 2
+    },
+    "variant/x:DataStore/FoundationDb/label": {
+      "original": "FoundationDB",
+      "before": "Хранилище FoundationDB",
+      "ru": "FoundationDB",
+      "bindings": 4,
+      "keepOriginal": true
+    },
+    "variant/x:DataStore/MySql/label": {
+      "original": "mySQL",
+      "before": "Хранилище mySQL",
+      "ru": "mySQL",
+      "bindings": 4,
+      "keepOriginal": true
+    },
+    "variant/x:DataStore/PostgreSql/label": {
+      "original": "PostgreSQL",
+      "before": "Хранилище PostgreSQL",
+      "ru": "PostgreSQL",
+      "bindings": 4,
+      "keepOriginal": true
+    },
+    "variant/x:DataStore/RocksDb/label": {
+      "original": "RocksDB",
+      "before": "Хранилище RocksDB",
+      "ru": "RocksDB",
+      "bindings": 4,
+      "keepOriginal": true
+    },
+    "variant/x:DataStore/Sqlite/label": {
+      "original": "SQLite",
+      "before": "Хранилище SQLite",
+      "ru": "SQLite",
+      "bindings": 4,
+      "keepOriginal": true
+    },
+    "variant/x:DnsServer/Alidns/label": {
+      "original": "Alibaba Cloud DNS",
+      "before": "Провайдер: Alibaba Cloud DNS",
+      "ru": "Alibaba Cloud DNS",
+      "bindings": 4,
+      "keepOriginal": true
+    },
+    "variant/x:DnsServer/ArvanCloud/label": {
+      "original": "ArvanCloud",
+      "before": "Провайдер: ArvanCloud",
+      "ru": "ArvanCloud",
+      "bindings": 4,
+      "keepOriginal": true
+    },
+    "variant/x:DnsServer/Autodns/label": {
+      "original": "InterNetX AutoDNS",
+      "before": "Провайдер: InterNetX AutoDNS",
+      "ru": "InterNetX AutoDNS",
+      "bindings": 4,
+      "keepOriginal": true
+    },
+    "variant/x:DnsServer/AzureDns/label": {
+      "original": "Microsoft Azure DNS",
+      "before": "Провайдер: Microsoft Azure DNS",
+      "ru": "Microsoft Azure DNS",
+      "bindings": 4,
+      "keepOriginal": true
+    },
+    "variant/x:DnsServer/BaiduCloud/label": {
+      "original": "Baidu Cloud DNS",
+      "before": "Провайдер: Baidu Cloud DNS",
+      "ru": "Baidu Cloud DNS",
+      "bindings": 4,
+      "keepOriginal": true
+    },
+    "variant/x:DnsServer/BluecatV2/label": {
+      "original": "BlueCat Address Manager",
+      "before": "Провайдер: BlueCat Address Manager",
+      "ru": "BlueCat Address Manager",
+      "bindings": 4,
+      "keepOriginal": true
+    },
+    "variant/x:DnsServer/Bunny/label": {
+      "original": "BunnyDNS",
+      "before": "Провайдер: BunnyDNS",
+      "ru": "BunnyDNS",
+      "bindings": 4,
+      "keepOriginal": true
+    },
+    "variant/x:DnsServer/ClouDns/label": {
+      "original": "ClouDNS",
+      "before": "Провайдер: ClouDNS",
+      "ru": "ClouDNS",
+      "bindings": 4,
+      "keepOriginal": true
+    },
+    "variant/x:DnsServer/Cloudflare/label": {
+      "original": "Cloudflare",
+      "before": "Провайдер: Cloudflare",
+      "ru": "Cloudflare",
+      "bindings": 4,
+      "keepOriginal": true
+    },
+    "variant/x:DnsServer/Constellix/label": {
+      "original": "Constellix",
+      "before": "Провайдер: Constellix",
+      "ru": "Constellix",
+      "bindings": 4,
+      "keepOriginal": true
+    },
+    "variant/x:DnsServer/Cpanel/label": {
+      "original": "cPanel",
+      "before": "Провайдер: cPanel",
+      "ru": "cPanel",
+      "bindings": 4,
+      "keepOriginal": true
+    },
+    "variant/x:DnsServer/Ddnss/label": {
+      "original": "DDNSS.de",
+      "before": "Провайдер: DDNSS.de",
+      "ru": "DDNSS.de",
+      "bindings": 4,
+      "keepOriginal": true
+    },
+    "variant/x:DnsServer/DeSEC/label": {
+      "original": "DeSEC",
+      "before": "Провайдер: DeSEC",
+      "ru": "DeSEC",
+      "bindings": 4,
+      "keepOriginal": true
+    },
+    "variant/x:DnsServer/DigitalOcean/label": {
+      "original": "DigitalOcean",
+      "before": "Провайдер: DigitalOcean",
+      "ru": "DigitalOcean",
+      "bindings": 4,
+      "keepOriginal": true
+    },
+    "variant/x:DnsServer/DnsMadeEasy/label": {
+      "original": "DNS Made Easy",
+      "before": "Провайдер: DNS Made Easy",
+      "ru": "DNS Made Easy",
+      "bindings": 4,
+      "keepOriginal": true
+    },
+    "variant/x:DnsServer/Dnsimple/label": {
+      "original": "DNSimple",
+      "before": "Провайдер: DNSimple",
+      "ru": "DNSimple",
+      "bindings": 4,
+      "keepOriginal": true
+    },
+    "variant/x:DnsServer/Domeneshop/label": {
+      "original": "Domeneshop",
+      "before": "Провайдер: Domeneshop",
+      "ru": "Domeneshop",
+      "bindings": 4,
+      "keepOriginal": true
+    },
+    "variant/x:DnsServer/Dreamhost/label": {
+      "original": "Dreamhost",
+      "before": "Провайдер: Dreamhost",
+      "ru": "Dreamhost",
+      "bindings": 4,
+      "keepOriginal": true
+    },
+    "variant/x:DnsServer/DuckDns/label": {
+      "original": "DuckDNS",
+      "before": "Провайдер: DuckDNS",
+      "ru": "DuckDNS",
+      "bindings": 4,
+      "keepOriginal": true
+    },
+    "variant/x:DnsServer/Dynu/label": {
+      "original": "Dynu",
+      "before": "Провайдер: Dynu",
+      "ru": "Dynu",
+      "bindings": 4,
+      "keepOriginal": true
+    },
+    "variant/x:DnsServer/EasyDns/label": {
+      "original": "EasyDNS",
+      "before": "Провайдер: EasyDNS",
+      "ru": "EasyDNS",
+      "bindings": 4,
+      "keepOriginal": true
+    },
+    "variant/x:DnsServer/EdgeDns/label": {
+      "original": "Akamai EdgeDNS",
+      "before": "Провайдер: Akamai EdgeDNS",
+      "ru": "Akamai EdgeDNS",
+      "bindings": 4,
+      "keepOriginal": true
+    },
+    "variant/x:DnsServer/Exoscale/label": {
+      "original": "Exoscale",
+      "before": "Провайдер: Exoscale",
+      "ru": "Exoscale",
+      "bindings": 4,
+      "keepOriginal": true
+    },
+    "variant/x:DnsServer/FreeMyIp/label": {
+      "original": "freemyip.com",
+      "before": "Провайдер: freemyip.com",
+      "ru": "freemyip.com",
+      "bindings": 4,
+      "keepOriginal": true
+    },
+    "variant/x:DnsServer/GandiV5/label": {
+      "original": "Gandi LiveDNS v5",
+      "before": "Провайдер: Gandi LiveDNS v5",
+      "ru": "Gandi LiveDNS v5",
+      "bindings": 4,
+      "keepOriginal": true
+    },
+    "variant/x:DnsServer/Gcore/label": {
+      "original": "Gcore",
+      "before": "Провайдер: Gcore",
+      "ru": "Gcore",
+      "bindings": 4,
+      "keepOriginal": true
+    },
+    "variant/x:DnsServer/Glesys/label": {
+      "original": "GleSYS",
+      "before": "Провайдер: GleSYS",
+      "ru": "GleSYS",
+      "bindings": 4,
+      "keepOriginal": true
+    },
+    "variant/x:DnsServer/Godaddy/label": {
+      "original": "GoDaddy",
+      "before": "Провайдер: GoDaddy",
+      "ru": "GoDaddy",
+      "bindings": 4,
+      "keepOriginal": true
+    },
+    "variant/x:DnsServer/GoogleCloudDns/label": {
+      "original": "Google Cloud DNS",
+      "before": "Провайдер: Google Cloud DNS",
+      "ru": "Google Cloud DNS",
+      "bindings": 4,
+      "keepOriginal": true
+    },
+    "variant/x:DnsServer/Hetzner/label": {
+      "original": "Hetzner",
+      "before": "Провайдер: Hetzner",
+      "ru": "Hetzner",
+      "bindings": 4,
+      "keepOriginal": true
+    },
+    "variant/x:DnsServer/HostingDe/label": {
+      "original": "hosting.de",
+      "before": "Провайдер: hosting.de",
+      "ru": "hosting.de",
+      "bindings": 4,
+      "keepOriginal": true
+    },
+    "variant/x:DnsServer/Hostinger/label": {
+      "original": "Hostinger",
+      "before": "Провайдер: Hostinger",
+      "ru": "Hostinger",
+      "bindings": 4,
+      "keepOriginal": true
+    },
+    "variant/x:DnsServer/HuaweiCloud/label": {
+      "original": "Huawei Cloud DNS",
+      "before": "Провайдер: Huawei Cloud DNS",
+      "ru": "Huawei Cloud DNS",
+      "bindings": 4,
+      "keepOriginal": true
+    },
+    "variant/x:DnsServer/Hurricane/label": {
+      "original": "Hurricane Electric",
+      "before": "Провайдер: Hurricane Electric",
+      "ru": "Hurricane Electric",
+      "bindings": 4,
+      "keepOriginal": true
+    },
+    "variant/x:DnsServer/IbmCloud/label": {
+      "original": "IBM Cloud",
+      "before": "Провайдер: IBM Cloud",
+      "ru": "IBM Cloud",
+      "bindings": 4,
+      "keepOriginal": true
+    },
+    "variant/x:DnsServer/Infoblox/label": {
+      "original": "Infoblox NIOS WAPI",
+      "before": "Провайдер: Infoblox NIOS WAPI",
+      "ru": "Infoblox NIOS WAPI",
+      "bindings": 4,
+      "keepOriginal": true
+    },
+    "variant/x:DnsServer/Infomaniak/label": {
+      "original": "Infomaniak",
+      "before": "Провайдер: Infomaniak",
+      "ru": "Infomaniak",
+      "bindings": 4,
+      "keepOriginal": true
+    },
+    "variant/x:DnsServer/Inwx/label": {
+      "original": "INWX",
+      "before": "Провайдер: INWX",
+      "ru": "INWX",
+      "bindings": 4,
+      "keepOriginal": true
+    },
+    "variant/x:DnsServer/Ionos/label": {
+      "original": "IONOS",
+      "before": "Провайдер: IONOS",
+      "ru": "IONOS",
+      "bindings": 4,
+      "keepOriginal": true
+    },
+    "variant/x:DnsServer/Ipv64/label": {
+      "original": "IPv64",
+      "before": "Провайдер: IPv64",
+      "ru": "IPv64",
+      "bindings": 4,
+      "keepOriginal": true
+    },
+    "variant/x:DnsServer/Joker/label": {
+      "original": "Joker",
+      "before": "Провайдер: Joker",
+      "ru": "Joker",
+      "bindings": 4,
+      "keepOriginal": true
+    },
+    "variant/x:DnsServer/Lightsail/label": {
+      "original": "AWS Lightsail",
+      "before": "Провайдер: AWS Lightsail",
+      "ru": "AWS Lightsail",
+      "bindings": 4,
+      "keepOriginal": true
+    },
+    "variant/x:DnsServer/Linode/label": {
+      "original": "Linode",
+      "before": "Провайдер: Linode",
+      "ru": "Linode",
+      "bindings": 4,
+      "keepOriginal": true
+    },
+    "variant/x:DnsServer/LuaDns/label": {
+      "original": "LuaDNS",
+      "before": "Провайдер: LuaDNS",
+      "ru": "LuaDNS",
+      "bindings": 4,
+      "keepOriginal": true
+    },
+    "variant/x:DnsServer/MythicBeasts/label": {
+      "original": "Mythic Beasts",
+      "before": "Провайдер: Mythic Beasts",
+      "ru": "Mythic Beasts",
+      "bindings": 4,
+      "keepOriginal": true
+    },
+    "variant/x:DnsServer/NameDotCom/label": {
+      "original": "Name.com",
+      "before": "Провайдер: Name.com",
+      "ru": "Name.com",
+      "bindings": 4,
+      "keepOriginal": true
+    },
+    "variant/x:DnsServer/NameSilo/label": {
+      "original": "NameSilo",
+      "before": "Провайдер: NameSilo",
+      "ru": "NameSilo",
+      "bindings": 4,
+      "keepOriginal": true
+    },
+    "variant/x:DnsServer/Namecheap/label": {
+      "original": "Namecheap",
+      "before": "Провайдер: Namecheap",
+      "ru": "Namecheap",
+      "bindings": 4,
+      "keepOriginal": true
+    },
+    "variant/x:DnsServer/Netcup/label": {
+      "original": "Netcup",
+      "before": "Провайдер: Netcup",
+      "ru": "Netcup",
+      "bindings": 4,
+      "keepOriginal": true
+    },
+    "variant/x:DnsServer/Netlify/label": {
+      "original": "Netlify",
+      "before": "Провайдер: Netlify",
+      "ru": "Netlify",
+      "bindings": 4,
+      "keepOriginal": true
+    },
+    "variant/x:DnsServer/Nifcloud/label": {
+      "original": "Nifcloud",
+      "before": "Провайдер: Nifcloud",
+      "ru": "Nifcloud",
+      "bindings": 4,
+      "keepOriginal": true
+    },
+    "variant/x:DnsServer/Ns1/label": {
+      "original": "NS1",
+      "before": "Провайдер: NS1",
+      "ru": "NS1",
+      "bindings": 4,
+      "keepOriginal": true
+    },
+    "variant/x:DnsServer/OracleCloud/label": {
+      "original": "Oracle Cloud",
+      "before": "Провайдер: Oracle Cloud",
+      "ru": "Oracle Cloud",
+      "bindings": 4,
+      "keepOriginal": true
+    },
+    "variant/x:DnsServer/Ovh/label": {
+      "original": "OVH",
+      "before": "Провайдер: OVH",
+      "ru": "OVH",
+      "bindings": 4,
+      "keepOriginal": true
+    },
+    "variant/x:DnsServer/Plesk/label": {
+      "original": "Plesk",
+      "before": "Провайдер: Plesk",
+      "ru": "Plesk",
+      "bindings": 4,
+      "keepOriginal": true
+    },
+    "variant/x:DnsServer/Porkbun/label": {
+      "original": "Porkbun",
+      "before": "Провайдер: Porkbun",
+      "ru": "Porkbun",
+      "bindings": 4,
+      "keepOriginal": true
+    },
+    "variant/x:DnsServer/PowerDns/label": {
+      "original": "PowerDNS Authoritative",
+      "before": "Авторитетный сервер PowerDNS",
+      "ru": "PowerDNS Authoritative",
+      "bindings": 4,
+      "keepOriginal": true
+    },
+    "variant/x:DnsServer/Route53/label": {
+      "original": "AWS Route53",
+      "before": "Провайдер: AWS Route53",
+      "ru": "AWS Route53",
+      "bindings": 4,
+      "keepOriginal": true
+    },
+    "variant/x:DnsServer/Safedns/label": {
+      "original": "ANS SafeDNS",
+      "before": "Провайдер: ANS SafeDNS",
+      "ru": "ANS SafeDNS",
+      "bindings": 4,
+      "keepOriginal": true
+    },
+    "variant/x:DnsServer/Scaleway/label": {
+      "original": "Scaleway",
+      "before": "Провайдер: Scaleway",
+      "ru": "Scaleway",
+      "bindings": 4,
+      "keepOriginal": true
+    },
+    "variant/x:DnsServer/Spaceship/label": {
+      "original": "Spaceship",
+      "before": "Провайдер: Spaceship",
+      "ru": "Spaceship",
+      "bindings": 4,
+      "keepOriginal": true
+    },
+    "variant/x:DnsServer/TencentCloud/label": {
+      "original": "Tencent Cloud DNSPod",
+      "before": "Провайдер: Tencent Cloud DNSPod",
+      "ru": "Tencent Cloud DNSPod",
+      "bindings": 4,
+      "keepOriginal": true
+    },
+    "variant/x:DnsServer/Transip/label": {
+      "original": "TransIP",
+      "before": "Провайдер: TransIP",
+      "ru": "TransIP",
+      "bindings": 4,
+      "keepOriginal": true
+    },
+    "variant/x:DnsServer/Tsig/label": {
+      "original": "RFC2136 (TSIG)",
+      "before": "Динамическое обновление RFC2136 (TSIG)",
+      "ru": "RFC2136 (TSIG)",
+      "bindings": 4,
+      "keepOriginal": true
+    },
+    "variant/x:DnsServer/UltraDns/label": {
+      "original": "UltraDNS",
+      "before": "Провайдер: UltraDNS",
+      "ru": "UltraDNS",
+      "bindings": 4,
+      "keepOriginal": true
+    },
+    "variant/x:DnsServer/Vercel/label": {
+      "original": "Vercel",
+      "before": "Провайдер: Vercel",
+      "ru": "Vercel",
+      "bindings": 4,
+      "keepOriginal": true
+    },
+    "variant/x:DnsServer/Volcengine/label": {
+      "original": "Volcano Engine",
+      "before": "Провайдер: Volcano Engine",
+      "ru": "Volcano Engine",
+      "bindings": 4,
+      "keepOriginal": true
+    },
+    "variant/x:DnsServer/Vultr/label": {
+      "original": "Vultr",
+      "before": "Провайдер: Vultr",
+      "ru": "Vultr",
+      "bindings": 4,
+      "keepOriginal": true
+    },
+    "variant/x:DnsServer/WebSupport/label": {
+      "original": "WebSupport",
+      "before": "Провайдер: WebSupport",
+      "ru": "WebSupport",
+      "bindings": 4,
+      "keepOriginal": true
+    },
+    "variant/x:DnsServer/YandexCloud/label": {
+      "original": "Yandex Cloud",
+      "before": "Провайдер: Yandex Cloud",
+      "ru": "Yandex Cloud",
+      "bindings": 4,
+      "keepOriginal": true
+    },
+    "variant/x:DnsServerBootstrap/Alidns/label": {
+      "original": "Alibaba Cloud DNS",
+      "before": "Провайдер: Alibaba Cloud DNS",
+      "ru": "Alibaba Cloud DNS",
+      "bindings": 4,
+      "keepOriginal": true
+    },
+    "variant/x:DnsServerBootstrap/ArvanCloud/label": {
+      "original": "ArvanCloud",
+      "before": "Провайдер: ArvanCloud",
+      "ru": "ArvanCloud",
+      "bindings": 4,
+      "keepOriginal": true
+    },
+    "variant/x:DnsServerBootstrap/Autodns/label": {
+      "original": "InterNetX AutoDNS",
+      "before": "Провайдер: InterNetX AutoDNS",
+      "ru": "InterNetX AutoDNS",
+      "bindings": 4,
+      "keepOriginal": true
+    },
+    "variant/x:DnsServerBootstrap/AzureDns/label": {
+      "original": "Microsoft Azure DNS",
+      "before": "Провайдер: Microsoft Azure DNS",
+      "ru": "Microsoft Azure DNS",
+      "bindings": 4,
+      "keepOriginal": true
+    },
+    "variant/x:DnsServerBootstrap/BaiduCloud/label": {
+      "original": "Baidu Cloud DNS",
+      "before": "Провайдер: Baidu Cloud DNS",
+      "ru": "Baidu Cloud DNS",
+      "bindings": 4,
+      "keepOriginal": true
+    },
+    "variant/x:DnsServerBootstrap/BluecatV2/label": {
+      "original": "BlueCat Address Manager",
+      "before": "Провайдер: BlueCat Address Manager",
+      "ru": "BlueCat Address Manager",
+      "bindings": 4,
+      "keepOriginal": true
+    },
+    "variant/x:DnsServerBootstrap/Bunny/label": {
+      "original": "BunnyDNS",
+      "before": "Провайдер: BunnyDNS",
+      "ru": "BunnyDNS",
+      "bindings": 4,
+      "keepOriginal": true
+    },
+    "variant/x:DnsServerBootstrap/ClouDns/label": {
+      "original": "ClouDNS",
+      "before": "Провайдер: ClouDNS",
+      "ru": "ClouDNS",
+      "bindings": 4,
+      "keepOriginal": true
+    },
+    "variant/x:DnsServerBootstrap/Cloudflare/label": {
+      "original": "Cloudflare",
+      "before": "Провайдер: Cloudflare",
+      "ru": "Cloudflare",
+      "bindings": 4,
+      "keepOriginal": true
+    },
+    "variant/x:DnsServerBootstrap/Constellix/label": {
+      "original": "Constellix",
+      "before": "Провайдер: Constellix",
+      "ru": "Constellix",
+      "bindings": 4,
+      "keepOriginal": true
+    },
+    "variant/x:DnsServerBootstrap/Cpanel/label": {
+      "original": "cPanel",
+      "before": "Провайдер: cPanel",
+      "ru": "cPanel",
+      "bindings": 4,
+      "keepOriginal": true
+    },
+    "variant/x:DnsServerBootstrap/Ddnss/label": {
+      "original": "DDNSS.de",
+      "before": "Провайдер: DDNSS.de",
+      "ru": "DDNSS.de",
+      "bindings": 4,
+      "keepOriginal": true
+    },
+    "variant/x:DnsServerBootstrap/DeSEC/label": {
+      "original": "DeSEC",
+      "before": "Провайдер: DeSEC",
+      "ru": "DeSEC",
+      "bindings": 4,
+      "keepOriginal": true
+    },
+    "variant/x:DnsServerBootstrap/DigitalOcean/label": {
+      "original": "DigitalOcean",
+      "before": "Провайдер: DigitalOcean",
+      "ru": "DigitalOcean",
+      "bindings": 4,
+      "keepOriginal": true
+    },
+    "variant/x:DnsServerBootstrap/DnsMadeEasy/label": {
+      "original": "DNS Made Easy",
+      "before": "Провайдер: DNS Made Easy",
+      "ru": "DNS Made Easy",
+      "bindings": 4,
+      "keepOriginal": true
+    },
+    "variant/x:DnsServerBootstrap/Dnsimple/label": {
+      "original": "DNSimple",
+      "before": "Провайдер: DNSimple",
+      "ru": "DNSimple",
+      "bindings": 4,
+      "keepOriginal": true
+    },
+    "variant/x:DnsServerBootstrap/Domeneshop/label": {
+      "original": "Domeneshop",
+      "before": "Провайдер: Domeneshop",
+      "ru": "Domeneshop",
+      "bindings": 4,
+      "keepOriginal": true
+    },
+    "variant/x:DnsServerBootstrap/Dreamhost/label": {
+      "original": "Dreamhost",
+      "before": "Провайдер: Dreamhost",
+      "ru": "Dreamhost",
+      "bindings": 4,
+      "keepOriginal": true
+    },
+    "variant/x:DnsServerBootstrap/DuckDns/label": {
+      "original": "DuckDNS",
+      "before": "Провайдер: DuckDNS",
+      "ru": "DuckDNS",
+      "bindings": 4,
+      "keepOriginal": true
+    },
+    "variant/x:DnsServerBootstrap/Dynu/label": {
+      "original": "Dynu",
+      "before": "Провайдер: Dynu",
+      "ru": "Dynu",
+      "bindings": 4,
+      "keepOriginal": true
+    },
+    "variant/x:DnsServerBootstrap/EasyDns/label": {
+      "original": "EasyDNS",
+      "before": "Провайдер: EasyDNS",
+      "ru": "EasyDNS",
+      "bindings": 4,
+      "keepOriginal": true
+    },
+    "variant/x:DnsServerBootstrap/EdgeDns/label": {
+      "original": "Akamai EdgeDNS",
+      "before": "Провайдер: Akamai EdgeDNS",
+      "ru": "Akamai EdgeDNS",
+      "bindings": 4,
+      "keepOriginal": true
+    },
+    "variant/x:DnsServerBootstrap/Exoscale/label": {
+      "original": "Exoscale",
+      "before": "Провайдер: Exoscale",
+      "ru": "Exoscale",
+      "bindings": 4,
+      "keepOriginal": true
+    },
+    "variant/x:DnsServerBootstrap/FreeMyIp/label": {
+      "original": "freemyip.com",
+      "before": "Провайдер: freemyip.com",
+      "ru": "freemyip.com",
+      "bindings": 4,
+      "keepOriginal": true
+    },
+    "variant/x:DnsServerBootstrap/GandiV5/label": {
+      "original": "Gandi LiveDNS v5",
+      "before": "Провайдер: Gandi LiveDNS v5",
+      "ru": "Gandi LiveDNS v5",
+      "bindings": 4,
+      "keepOriginal": true
+    },
+    "variant/x:DnsServerBootstrap/Gcore/label": {
+      "original": "Gcore",
+      "before": "Провайдер: Gcore",
+      "ru": "Gcore",
+      "bindings": 4,
+      "keepOriginal": true
+    },
+    "variant/x:DnsServerBootstrap/Glesys/label": {
+      "original": "GleSYS",
+      "before": "Провайдер: GleSYS",
+      "ru": "GleSYS",
+      "bindings": 4,
+      "keepOriginal": true
+    },
+    "variant/x:DnsServerBootstrap/Godaddy/label": {
+      "original": "GoDaddy",
+      "before": "Провайдер: GoDaddy",
+      "ru": "GoDaddy",
+      "bindings": 4,
+      "keepOriginal": true
+    },
+    "variant/x:DnsServerBootstrap/GoogleCloudDns/label": {
+      "original": "Google Cloud DNS",
+      "before": "Провайдер: Google Cloud DNS",
+      "ru": "Google Cloud DNS",
+      "bindings": 4,
+      "keepOriginal": true
+    },
+    "variant/x:DnsServerBootstrap/Hetzner/label": {
+      "original": "Hetzner",
+      "before": "Провайдер: Hetzner",
+      "ru": "Hetzner",
+      "bindings": 4,
+      "keepOriginal": true
+    },
+    "variant/x:DnsServerBootstrap/HostingDe/label": {
+      "original": "hosting.de",
+      "before": "Провайдер: hosting.de",
+      "ru": "hosting.de",
+      "bindings": 4,
+      "keepOriginal": true
+    },
+    "variant/x:DnsServerBootstrap/Hostinger/label": {
+      "original": "Hostinger",
+      "before": "Провайдер: Hostinger",
+      "ru": "Hostinger",
+      "bindings": 4,
+      "keepOriginal": true
+    },
+    "variant/x:DnsServerBootstrap/HuaweiCloud/label": {
+      "original": "Huawei Cloud DNS",
+      "before": "Провайдер: Huawei Cloud DNS",
+      "ru": "Huawei Cloud DNS",
+      "bindings": 4,
+      "keepOriginal": true
+    },
+    "variant/x:DnsServerBootstrap/Hurricane/label": {
+      "original": "Hurricane Electric",
+      "before": "Провайдер: Hurricane Electric",
+      "ru": "Hurricane Electric",
+      "bindings": 4,
+      "keepOriginal": true
+    },
+    "variant/x:DnsServerBootstrap/IbmCloud/label": {
+      "original": "IBM Cloud",
+      "before": "Провайдер: IBM Cloud",
+      "ru": "IBM Cloud",
+      "bindings": 4,
+      "keepOriginal": true
+    },
+    "variant/x:DnsServerBootstrap/Infoblox/label": {
+      "original": "Infoblox NIOS WAPI",
+      "before": "Провайдер: Infoblox NIOS WAPI",
+      "ru": "Infoblox NIOS WAPI",
+      "bindings": 4,
+      "keepOriginal": true
+    },
+    "variant/x:DnsServerBootstrap/Infomaniak/label": {
+      "original": "Infomaniak",
+      "before": "Провайдер: Infomaniak",
+      "ru": "Infomaniak",
+      "bindings": 4,
+      "keepOriginal": true
+    },
+    "variant/x:DnsServerBootstrap/Inwx/label": {
+      "original": "INWX",
+      "before": "Провайдер: INWX",
+      "ru": "INWX",
+      "bindings": 4,
+      "keepOriginal": true
+    },
+    "variant/x:DnsServerBootstrap/Ionos/label": {
+      "original": "IONOS",
+      "before": "Провайдер: IONOS",
+      "ru": "IONOS",
+      "bindings": 4,
+      "keepOriginal": true
+    },
+    "variant/x:DnsServerBootstrap/Ipv64/label": {
+      "original": "IPv64",
+      "before": "Провайдер: IPv64",
+      "ru": "IPv64",
+      "bindings": 4,
+      "keepOriginal": true
+    },
+    "variant/x:DnsServerBootstrap/Joker/label": {
+      "original": "Joker",
+      "before": "Провайдер: Joker",
+      "ru": "Joker",
+      "bindings": 4,
+      "keepOriginal": true
+    },
+    "variant/x:DnsServerBootstrap/Lightsail/label": {
+      "original": "AWS Lightsail",
+      "before": "Провайдер: AWS Lightsail",
+      "ru": "AWS Lightsail",
+      "bindings": 4,
+      "keepOriginal": true
+    },
+    "variant/x:DnsServerBootstrap/Linode/label": {
+      "original": "Linode",
+      "before": "Провайдер: Linode",
+      "ru": "Linode",
+      "bindings": 4,
+      "keepOriginal": true
+    },
+    "variant/x:DnsServerBootstrap/LuaDns/label": {
+      "original": "LuaDNS",
+      "before": "Провайдер: LuaDNS",
+      "ru": "LuaDNS",
+      "bindings": 4,
+      "keepOriginal": true
+    },
+    "variant/x:DnsServerBootstrap/Manual/label": {
+      "original": "Manual DNS server management",
+      "before": "Ручное управление DNS-сервером",
+      "ru": "Manual DNS server management",
+      "bindings": 4,
+      "keepOriginal": true
+    },
+    "variant/x:DnsServerBootstrap/MythicBeasts/label": {
+      "original": "Mythic Beasts",
+      "before": "Провайдер: Mythic Beasts",
+      "ru": "Mythic Beasts",
+      "bindings": 4,
+      "keepOriginal": true
+    },
+    "variant/x:DnsServerBootstrap/NameDotCom/label": {
+      "original": "Name.com",
+      "before": "Провайдер: Name.com",
+      "ru": "Name.com",
+      "bindings": 4,
+      "keepOriginal": true
+    },
+    "variant/x:DnsServerBootstrap/NameSilo/label": {
+      "original": "NameSilo",
+      "before": "Провайдер: NameSilo",
+      "ru": "NameSilo",
+      "bindings": 4,
+      "keepOriginal": true
+    },
+    "variant/x:DnsServerBootstrap/Namecheap/label": {
+      "original": "Namecheap",
+      "before": "Провайдер: Namecheap",
+      "ru": "Namecheap",
+      "bindings": 4,
+      "keepOriginal": true
+    },
+    "variant/x:DnsServerBootstrap/Netcup/label": {
+      "original": "Netcup",
+      "before": "Провайдер: Netcup",
+      "ru": "Netcup",
+      "bindings": 4,
+      "keepOriginal": true
+    },
+    "variant/x:DnsServerBootstrap/Netlify/label": {
+      "original": "Netlify",
+      "before": "Провайдер: Netlify",
+      "ru": "Netlify",
+      "bindings": 4,
+      "keepOriginal": true
+    },
+    "variant/x:DnsServerBootstrap/Nifcloud/label": {
+      "original": "Nifcloud",
+      "before": "Провайдер: Nifcloud",
+      "ru": "Nifcloud",
+      "bindings": 4,
+      "keepOriginal": true
+    },
+    "variant/x:DnsServerBootstrap/Ns1/label": {
+      "original": "NS1",
+      "before": "Провайдер: NS1",
+      "ru": "NS1",
+      "bindings": 4,
+      "keepOriginal": true
+    },
+    "variant/x:DnsServerBootstrap/OracleCloud/label": {
+      "original": "Oracle Cloud",
+      "before": "Провайдер: Oracle Cloud",
+      "ru": "Oracle Cloud",
+      "bindings": 4,
+      "keepOriginal": true
+    },
+    "variant/x:DnsServerBootstrap/Ovh/label": {
+      "original": "OVH",
+      "before": "Провайдер: OVH",
+      "ru": "OVH",
+      "bindings": 4,
+      "keepOriginal": true
+    },
+    "variant/x:DnsServerBootstrap/Plesk/label": {
+      "original": "Plesk",
+      "before": "Провайдер: Plesk",
+      "ru": "Plesk",
+      "bindings": 4,
+      "keepOriginal": true
+    },
+    "variant/x:DnsServerBootstrap/Porkbun/label": {
+      "original": "Porkbun",
+      "before": "Провайдер: Porkbun",
+      "ru": "Porkbun",
+      "bindings": 4,
+      "keepOriginal": true
+    },
+    "variant/x:DnsServerBootstrap/PowerDns/label": {
+      "original": "PowerDNS Authoritative",
+      "before": "Авторитетный сервер PowerDNS",
+      "ru": "PowerDNS Authoritative",
+      "bindings": 4,
+      "keepOriginal": true
+    },
+    "variant/x:DnsServerBootstrap/Route53/label": {
+      "original": "AWS Route53",
+      "before": "Провайдер: AWS Route53",
+      "ru": "AWS Route53",
+      "bindings": 4,
+      "keepOriginal": true
+    },
+    "variant/x:DnsServerBootstrap/Safedns/label": {
+      "original": "ANS SafeDNS",
+      "before": "Провайдер: ANS SafeDNS",
+      "ru": "ANS SafeDNS",
+      "bindings": 4,
+      "keepOriginal": true
+    },
+    "variant/x:DnsServerBootstrap/Scaleway/label": {
+      "original": "Scaleway",
+      "before": "Провайдер: Scaleway",
+      "ru": "Scaleway",
+      "bindings": 4,
+      "keepOriginal": true
+    },
+    "variant/x:DnsServerBootstrap/Spaceship/label": {
+      "original": "Spaceship",
+      "before": "Провайдер: Spaceship",
+      "ru": "Spaceship",
+      "bindings": 4,
+      "keepOriginal": true
+    },
+    "variant/x:DnsServerBootstrap/TencentCloud/label": {
+      "original": "Tencent Cloud DNSPod",
+      "before": "Провайдер: Tencent Cloud DNSPod",
+      "ru": "Tencent Cloud DNSPod",
+      "bindings": 4,
+      "keepOriginal": true
+    },
+    "variant/x:DnsServerBootstrap/Transip/label": {
+      "original": "TransIP",
+      "before": "Провайдер: TransIP",
+      "ru": "TransIP",
+      "bindings": 4,
+      "keepOriginal": true
+    },
+    "variant/x:DnsServerBootstrap/Tsig/label": {
+      "original": "RFC2136 (TSIG)",
+      "before": "Динамическое обновление RFC2136 (TSIG)",
+      "ru": "RFC2136 (TSIG)",
+      "bindings": 4,
+      "keepOriginal": true
+    },
+    "variant/x:DnsServerBootstrap/UltraDns/label": {
+      "original": "UltraDNS",
+      "before": "Провайдер: UltraDNS",
+      "ru": "UltraDNS",
+      "bindings": 4,
+      "keepOriginal": true
+    },
+    "variant/x:DnsServerBootstrap/Vercel/label": {
+      "original": "Vercel",
+      "before": "Провайдер: Vercel",
+      "ru": "Vercel",
+      "bindings": 4,
+      "keepOriginal": true
+    },
+    "variant/x:DnsServerBootstrap/Volcengine/label": {
+      "original": "Volcano Engine",
+      "before": "Провайдер: Volcano Engine",
+      "ru": "Volcano Engine",
+      "bindings": 4,
+      "keepOriginal": true
+    },
+    "variant/x:DnsServerBootstrap/Vultr/label": {
+      "original": "Vultr",
+      "before": "Провайдер: Vultr",
+      "ru": "Vultr",
+      "bindings": 4,
+      "keepOriginal": true
+    },
+    "variant/x:DnsServerBootstrap/WebSupport/label": {
+      "original": "WebSupport",
+      "before": "Провайдер: WebSupport",
+      "ru": "WebSupport",
+      "bindings": 4,
+      "keepOriginal": true
+    },
+    "variant/x:DnsServerBootstrap/YandexCloud/label": {
+      "original": "Yandex Cloud",
+      "before": "Провайдер: Yandex Cloud",
+      "ru": "Yandex Cloud",
+      "bindings": 4,
+      "keepOriginal": true
+    },
+    "variant/x:InMemoryStore/Keep/label": {
+      "original": "Stalwart Keep",
+      "before": "Хранилище Stalwart Keep",
+      "ru": "Stalwart Keep",
+      "bindings": 4,
+      "keepOriginal": true
+    },
+    "variant/x:InMemoryStore/Redis/label": {
+      "original": "Redis/Valkey",
+      "before": "Хранилище Redis/Valkey",
+      "ru": "Redis/Valkey",
+      "bindings": 4,
+      "keepOriginal": true
+    },
+    "variant/x:InMemoryStore/RedisCluster/label": {
+      "original": "Redis Cluster",
+      "before": "Режим Redis Cluster",
+      "ru": "Redis Cluster",
+      "bindings": 4,
+      "keepOriginal": true
+    },
+    "variant/x:InMemoryStore/RedisSentinel/label": {
+      "original": "Redis Sentinel",
+      "before": "Хранилище Redis Sentinel",
+      "ru": "Redis Sentinel",
+      "bindings": 4,
+      "keepOriginal": true
+    },
+    "variant/x:InMemoryStoreBase/Redis/label": {
+      "original": "Redis/Valkey",
+      "before": "Хранилище Redis/Valkey",
+      "ru": "Redis/Valkey",
+      "bindings": 2,
+      "keepOriginal": true
+    },
+    "variant/x:InMemoryStoreBase/RedisCluster/label": {
+      "original": "Redis Cluster",
+      "before": "Режим Redis Cluster",
+      "ru": "Redis Cluster",
+      "bindings": 2,
+      "keepOriginal": true
+    },
+    "variant/x:InMemoryStoreBase/RedisSentinel/label": {
+      "original": "Redis Sentinel",
+      "before": "Хранилище Redis Sentinel",
+      "ru": "Redis Sentinel",
+      "bindings": 2,
+      "keepOriginal": true
+    },
+    "variant/x:LookupStore/Keep/label": {
+      "original": "Stalwart Keep",
+      "before": "Хранилище Stalwart Keep",
+      "ru": "Stalwart Keep",
+      "bindings": 4,
+      "keepOriginal": true
+    },
+    "variant/x:LookupStore/MySql/label": {
+      "original": "mySQL",
+      "before": "Хранилище mySQL",
+      "ru": "mySQL",
+      "bindings": 4,
+      "keepOriginal": true
+    },
+    "variant/x:LookupStore/PostgreSql/label": {
+      "original": "PostgreSQL",
+      "before": "Хранилище PostgreSQL",
+      "ru": "PostgreSQL",
+      "bindings": 4,
+      "keepOriginal": true
+    },
+    "variant/x:LookupStore/Redis/label": {
+      "original": "Redis/Valkey",
+      "before": "Хранилище Redis/Valkey",
+      "ru": "Redis/Valkey",
+      "bindings": 4,
+      "keepOriginal": true
+    },
+    "variant/x:LookupStore/RedisCluster/label": {
+      "original": "Redis Cluster",
+      "before": "Режим Redis Cluster",
+      "ru": "Redis Cluster",
+      "bindings": 4,
+      "keepOriginal": true
+    },
+    "variant/x:LookupStore/RedisSentinel/label": {
+      "original": "Redis Sentinel",
+      "before": "Хранилище Redis Sentinel",
+      "ru": "Redis Sentinel",
+      "bindings": 4,
+      "keepOriginal": true
+    },
+    "variant/x:LookupStore/Sqlite/label": {
+      "original": "SQLite",
+      "before": "Хранилище SQLite",
+      "ru": "SQLite",
+      "bindings": 4,
+      "keepOriginal": true
+    },
+    "variant/x:MetricsStore/FoundationDb/label": {
+      "original": "FoundationDB",
+      "before": "Хранилище FoundationDB",
+      "ru": "FoundationDB",
+      "bindings": 2,
+      "keepOriginal": true
+    },
+    "variant/x:MetricsStore/MySql/label": {
+      "original": "mySQL",
+      "before": "Хранилище mySQL",
+      "ru": "mySQL",
+      "bindings": 2,
+      "keepOriginal": true
+    },
+    "variant/x:MetricsStore/PostgreSql/label": {
+      "original": "PostgreSQL",
+      "before": "Хранилище PostgreSQL",
+      "ru": "PostgreSQL",
+      "bindings": 2,
+      "keepOriginal": true
+    },
+    "variant/x:SearchStore/ElasticSearch/label": {
+      "original": "ElasticSearch",
+      "before": "Хранилище ElasticSearch",
+      "ru": "ElasticSearch",
+      "bindings": 4,
+      "keepOriginal": true
+    },
+    "variant/x:SearchStore/FoundationDb/label": {
+      "original": "FoundationDB",
+      "before": "Хранилище FoundationDB",
+      "ru": "FoundationDB",
+      "bindings": 4,
+      "keepOriginal": true
+    },
+    "variant/x:SearchStore/Meilisearch/label": {
+      "original": "MeiliSearch",
+      "before": "Хранилище MeiliSearch",
+      "ru": "MeiliSearch",
+      "bindings": 4,
+      "keepOriginal": true
+    },
+    "variant/x:SearchStore/MySql/label": {
+      "original": "mySQL",
+      "before": "Хранилище mySQL",
+      "ru": "mySQL",
+      "bindings": 4,
+      "keepOriginal": true
+    },
+    "variant/x:SearchStore/PostgreSql/label": {
+      "original": "PostgreSQL",
+      "before": "Хранилище PostgreSQL",
+      "ru": "PostgreSQL",
+      "bindings": 4,
+      "keepOriginal": true
+    },
+    "variant/x:TracingStore/FoundationDb/label": {
+      "original": "FoundationDB",
+      "before": "Хранилище FoundationDB",
+      "ru": "FoundationDB",
+      "bindings": 2,
+      "keepOriginal": true
+    },
+    "variant/x:TracingStore/MySql/label": {
+      "original": "mySQL",
+      "before": "Хранилище mySQL",
+      "ru": "mySQL",
+      "bindings": 2,
+      "keepOriginal": true
+    },
+    "variant/x:TracingStore/PostgreSql/label": {
+      "original": "PostgreSQL",
+      "before": "Хранилище PostgreSQL",
+      "ru": "PostgreSQL",
+      "bindings": 2,
+      "keepOriginal": true
+    }
+  }
+}

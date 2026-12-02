@@ -7,6 +7,7 @@
 import type { KeyboardEvent } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
+import { Combobox } from '@/components/ui/combobox';
 import { FieldLabel } from '@/components/forms/FieldRow';
 import { fieldIds, useFieldScope, useFormContext, useInPanel } from '@/components/forms/formContext';
 import { VARIANT_FIELD } from '@/components/forms/formLogic';
@@ -124,6 +125,26 @@ function DropdownVariants({ id, labelledBy, ariaLabel, variants, value, onChange
   );
 }
 
+// Reuse the same local searchable selector used for enum fields. Only the DNS
+// provider variants need this control; raw names remain the submitted @type.
+function SearchableVariants({ id, labelledBy, ariaLabel, variants, value, onChange, readOnly }: VariantControlProps) {
+  const { t } = useTranslation();
+  return (
+    <Combobox
+      id={id}
+      aria-labelledby={labelledBy}
+      aria-label={ariaLabel}
+      options={variants.map(v => ({ value: v.name, label: v.label, keywords: [v.name] }))}
+      value={value}
+      onValueChange={onChange}
+      disabled={readOnly}
+      placeholder={t('form.selectType', 'Select type...')}
+      searchPlaceholder={t('common.searchPlaceholder', 'Search...')}
+      emptyText={t('field.noMatches', 'No matches')}
+    />
+  );
+}
+
 export function VariantSelect({
   label,
   variantScope,
@@ -147,7 +168,7 @@ export function VariantSelect({
   // Keep the UI control type stable while switching languages in a dirty form.
   // Translating labels must not change whether the selector is segmented.
   const segmented = isSegmented(variants);
-  const Control = segmented ? SegmentedVariants : DropdownVariants;
+  const Control = variantScope === 'x:DnsServer' ? SearchableVariants : segmented ? SegmentedVariants : DropdownVariants;
   const controlProps = {
     id: ids.inputId,
     variants: localizedVariants,

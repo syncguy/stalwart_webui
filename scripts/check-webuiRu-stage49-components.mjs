@@ -18,7 +18,7 @@ const read=p=>fs.readFileSync(p,'utf8');
 const parse=p=>JSON.parse(read(p));
 const mod=(p,deps={})=>sourceModule(read(p),p,deps);
 const reviewedFollowup=parse('scripts/data/stage54-metrics-gateway-review.json');
-const reviewedEditorial={...parse('scripts/data/webuiRu-stage52-recipients.json').entries,...parse('scripts/data/stage54-directory-review.json').entries,...parse('scripts/data/stage54-menu-review.json').entries,...reviewedFollowup.entries,...reviewedFollowup.presentation};
+const reviewedEditorial={...parse('scripts/data/webuiRu-stage52-recipients.json').entries,...parse('scripts/data/stage54-directory-review.json').entries,...parse('scripts/data/stage54-menu-review.json').entries,...reviewedFollowup.entries,...reviewedFollowup.presentation,...parse('scripts/data/stage55-editorial-review.json').entries};
 const revised=(slot,original,prior)=>reviewedEditorial[slot]?.original===original&&reviewedEditorial[slot]?.before===prior?reviewedEditorial[slot].ru:prior;
 const app=i18next.createInstance();
 await app.init({lng:'ru',fallbackLng:'en',resources:{en:{translation:parse('src/i18n/en.json')},ru:{translation:parse('src/i18n/ru.json')}},interpolation:{escapeValue:false}});
@@ -175,7 +175,7 @@ const {DynamicList}=component('src/components/lists/DynamicList.tsx',{
   '@/components/common/ConfirmDialog':{ConfirmDialog:()=>null},'@/components/common/EnterpriseUpsell':{EnterpriseUpsell:()=>null},
   '@/hooks/usePermissions':{useIsCommunity:()=>false,usePermissionCheckers:()=>({hasObjectPermission:(_prefix,operation)=>operation!=='Create'||allowCreate})},
   '@/hooks/useResolvedView':{useResolvedView:()=>resolved},'@/lib/layout':layout,'@/lib/permissions':{canAccessView:()=>true},'@/lib/schemaResolver':inputs.resolver,
-  '@/stores/schemaStore':{useSchemaStore:f=>f({schema:formSchema,viewToSection:{'x:Account/User':'Management','x:Account/Group':'Management','x:Account/Resource':'Management','x:Log':'Management','x:Directory':'Settings','x:NetworkListener':'Settings','x:MailingList':'Management','x:Role':'Management','x:Passkey':'Account','x:ExternalPublicKey/PendingExternalPublicKey':'Settings',...Object.fromEntries(['x:MtaHook','x:MtaMilter','x:MtaInboundThrottle','x:MtaOutboundThrottle','x:MtaQueueQuota','x:MemoryLookupKeyValue','x:MtaConnectionStrategy'].map(name=>[name,'Settings']))}})},
+  '@/stores/schemaStore':{useSchemaStore:f=>f({schema:formSchema,viewToSection:{'x:Account/User':'Management','x:Account/Group':'Management','x:Account/Resource':'Management','x:Log':'Management','x:Directory':'Settings','x:NetworkListener':'Settings','x:MailingList':'Management','x:Role':'Management','x:Passkey':'Account','Mailbox':'Account','x:DnsServer':'Settings','x:Certificate':'Settings','x:EventTracingLevel':'Settings','x:ExternalPublicKey/PendingExternalPublicKey':'Settings',...Object.fromEntries(['x:MtaHook','x:MtaMilter','x:MtaInboundThrottle','x:MtaOutboundThrottle','x:MtaQueueQuota','x:MemoryLookupKeyValue','x:MtaConnectionStrategy'].map(name=>[name,'Settings']))}})},
   './FilterBar':{FilterBar:()=>null},'./ListTable':{ListTable:p=>p.renderRowActions?.({},'raw-id','RAW_NAME')??null},
   './ListStates':listStates,'./MassActionBar':{MassActionBar:p=>{massProps=p;return null;}},
   './Pagination':{Pagination},'./RowActions':{RowActions:p=>{rowProps=p;return null;}},'./SelectionBanner':{SelectionBanner:()=>null},
@@ -472,6 +472,7 @@ console.log('PASS Stage50 second pass: '+secondFormCases+' actual list/create/ed
 // Real VariantSelect with synthetic form state. Raw variant values, selected
 // radio, and segmented control must survive RU -> EN -> RU.
 const {VariantSelect}=component('src/components/forms/VariantSelect.tsx',{
+    '@/components/ui/combobox':{Combobox:({options})=>h('div',null,options.map(o=>h('span',{key:o.value,'data-option':o.value},o.label)))},
   '@/components/ui/select':{Select:passthrough,SelectContent:passthrough,SelectItem:passthrough,SelectTrigger:passthrough,SelectValue:()=>null},
   '@/components/forms/FieldRow':{FieldLabel:({label})=>h('label',null,label)},
   '@/components/forms/formContext':{...formContext,useInPanel:()=>false},
@@ -1527,6 +1528,7 @@ console.log('PASS UI-52-05: '+senderSSR+' sender Sidebar SSR cases, '+senderGuar
 
 // Stage53 actual singleton header, dropdown choice and new log filter controls.
 const {VariantSelect:Stage53VariantSelect}=component('src/components/forms/VariantSelect.tsx',{
+    '@/components/ui/combobox':{Combobox:({options})=>h('div',null,options.map(o=>h('span',{key:o.value,'data-option':o.value},o.label)))},
   '@/components/ui/select':{Select:({value,children})=>h('div',{'data-value':value},children),SelectContent:passthrough,
     SelectItem:({value,children})=>h('div',{'data-option':value},children),SelectTrigger:passthrough,SelectValue:()=>null},
   '@/components/forms/FieldRow':{FieldLabel:({label})=>h('label',null,label)},
@@ -1579,3 +1581,95 @@ for(const pin of updatedPins){
 }
 assert.equal(stage53FormCases,8);
 console.log('PASS Stage53 singleton Backup header/subtitle, SMTP auth dropdown and three new log filters: '+stage53FormCases+' actual SSR cases; original schema and values retained.');
+
+// Stage55: exact original-backed captions; actual DynamicList and DynamicForm
+// consumers, no mutation. Keep raw schema, route and permission identity.
+let stage55Captions=0;
+for(const pin of [...historicalPins,...inputs.pins,...updatedPins]){
+  formSchema=pin.data;
+  const snap=JSON.stringify(formSchema);
+  for(const language of ['ru','en']){
+    await app.changeLanguage(language);
+    activeHash=pin.schemaHash;
+    for(const [name,button,heading,edit] of [
+      ['x:DnsServer','Подключить провайдера DNS','Провайдеры DNS','Изменить провайдера DNS'],
+      ['x:Certificate','Добавить сертификат','Сертификаты TLS','Изменить сертификат'],
+      ['x:EventTracingLevel','Настроить уровень события','Индивидуальные уровни журналирования','Изменить уровень события'],
+      ['Mailbox','Создать папку','Настройки папок почтового ящика','Изменить папку'],
+    ]){
+      resolved=resolvedView(formSchema,name);
+      const raw=resolved.list.singularName;
+      const selected=resolved.list.labelProperty?{[resolved.list.labelProperty]:'RAW_LABEL'}:{};
+      formModel={schema:formSchema,resolved,mode:'create',isSingleton:false,state:{data:selected,original:{},fieldErrors:{}},parentForm:null,variantForm:null,sections:[],guard:{},save:fatal,remove:fatal,canUpdate:true,canDestroy:true};
+      const expected=language==='ru'?button:'Create '+raw;
+      const html=render(DynamicForm,{viewName:name,objectId:null});
+      assert.ok(html.includes('>'+expected+'</h1>'),html);
+      formModel.mode='edit';
+      assert.ok(render(DynamicForm,{viewName:name,objectId:'raw-id'}).includes('>'+(language==='ru'?edit:'Edit '+raw)+(resolved.list.labelProperty?': RAW_LABEL':'')+'</h1>'), name);
+      allowCreate=true;
+      const listHtml=render(DynamicList,{viewName:name});
+      assert.ok(listHtml.includes(expected)&&listHtml.includes(language==='ru'?heading:resolved.list.title),name+' '+language+' '+listHtml);
+      stage55Captions++;
+    }
+  }
+  assert.equal(JSON.stringify(formSchema),snap);
+}
+// Actual VariantSelect mapped to the established combobox API. Exercise raw
+// option identities, order, selection, read-only, RU/EN, and local filter.
+let capturedProviders;
+const {VariantSelect:ProviderSelect}=component('src/components/forms/VariantSelect.tsx',{
+  '@/components/ui/combobox':{Combobox:p=>{capturedProviders=p;return h('span',null,p.options.find(o=>o.value===p.value)?.label);}},
+  '@/components/ui/select':{Select:fatal,SelectContent:fatal,SelectItem:fatal,SelectTrigger:fatal,SelectValue:fatal},
+  '@/components/forms/FieldRow':{FieldLabel:({label})=>h('label',null,label)},
+  '@/components/forms/formContext':{...formContext,useInPanel:()=>false},
+  '@/components/forms/formLogic':{VARIANT_FIELD:'@type'},
+});
+const {filterComboboxOptions}=mod('src/components/ui/comboboxSearch.ts');
+let providerCases=0;
+for(const pin of [...historicalPins,...inputs.pins,...updatedPins]){
+  formSchema=pin.data;
+  const variants=pin.data.schemas['x:DnsServer'].variants,snap=JSON.stringify(variants);
+  for(const hash of [pin.schemaHash,'unknown'])for(const lang of ['ru','en'])for(const readOnly of [false,true]){
+    activeHash=hash;await app.changeLanguage(lang);
+    let selected;
+    render(ProviderSelect,{variantScope:'x:DnsServer',variants,value:'Tsig',onChange:v=>{selected=v;},readOnly});
+    assert.equal(capturedProviders.value,'Tsig');
+    assert.equal(capturedProviders.disabled,readOnly);
+    assert.deepEqual(JSON.parse(JSON.stringify(capturedProviders.options.map(o=>[o.value,o.label]))),JSON.parse(JSON.stringify(variants.map(v=>[v.name,v.label]))));
+    assert.equal(filterComboboxOptions(capturedProviders.options,'cloudFLARE')[0].value,'Cloudflare');
+    assert.equal(filterComboboxOptions(capturedProviders.options,'RFC2136')[0].value,'Tsig');
+    assert.equal(filterComboboxOptions(capturedProviders.options,'no-such-provider-123').length,0);
+    capturedProviders.onValueChange('Cloudflare');assert.equal(selected,'Cloudflare');
+    assert.equal(JSON.stringify(variants),snap);
+    providerCases++;
+  }
+}
+// Grouping is guarded to 1.2.2; preserve every leaf exactly once.
+const leaves=nodes=>nodes.flatMap(n=>n.kind==='link'?[n.viewName]:leaves(n.children));
+let storageCases=0;
+for(const pin of updatedPins){
+  const settings=pin.data.layouts.find(l=>l.name==='Settings');
+  const original=navTree.layoutNavNodes(settings),snapshot=JSON.stringify(original);
+  const result=navPresentation.webuiRuNavPresentation(settings,original,pin.schemaHash);
+  const storage=result.find(n=>n.displaySlot==='nav/container/Settings/Storage');
+  const data=storage.children[0], retention=storage.children.find(n=>n.displaySlot.endsWith('/Data Retention'));
+  assert.equal(data.displaySlot,'webuiRu.dataStoreNav.root');
+  assert.deepEqual(JSON.parse(JSON.stringify(leaves(data.children))),['x:DataStore','x:DataRetention/DataBackup']);
+  assert.ok(!leaves(retention.children).includes('x:DataRetention/DataBackup'));
+  assert.deepEqual([...leaves(result)].sort(),[...leaves(original)].sort());
+  assert.equal(JSON.stringify(original),snapshot);
+  for(const hash of ['unknown',null,...historicalPins.map(p=>p.schemaHash),...inputs.pins.map(p=>p.schemaHash)]){
+    const fallback=navPresentation.webuiRuNavPresentation(settings,original,hash);
+    assert.equal(fallback.find(n=>n.displaySlot==='nav/container/Settings/Storage'),original.find(n=>n.displaySlot==='nav/container/Settings/Storage'));
+  }
+  const bad=structuredClone(settings);
+  bad.items.find(i=>i.container?.name==='Storage').container.items[0].name='Changed';
+  const badNodes=navTree.layoutNavNodes(bad);
+  assert.equal(navPresentation.webuiRuNavPresentation(bad,badNodes,pin.schemaHash).find(n=>n.displaySlot==='nav/container/Settings/Storage'),badNodes.find(n=>n.displaySlot==='nav/container/Settings/Storage'));
+  activeHash=pin.schemaHash;await app.changeLanguage('ru');
+  assert.equal(display(data.displaySlot,data.name),'Хранилище данных');
+  assert.equal(display(data.children[0].displaySlot,data.children[0].name),'Основные настройки');
+  assert.equal(display(data.children[1].displaySlot,data.children[1].name),'Резервирование');
+  storageCases++;
+}
+console.log('PASS Stage55 '+JSON.stringify({stage55Captions,providerCases,storageCases})+' display/selection/guard cases; no server mutation.');

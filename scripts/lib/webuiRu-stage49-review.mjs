@@ -1327,7 +1327,121 @@ const metricsGatewayCaptionDelta = [
     "reason": "72 real Sidebar SSR cases, preserve raw routes, fallback and permissions."
   }
 ];
+// Stage55 source delta; do not alter historical review records.
+const stage55Delta = [
+  {
+    "path": "scripts/check-locale-components.mjs",
+    "beforeBlob": "7c781996f905c587fb3aac22d7e15bea7c4f4000",
+    "afterBlob": "ab34e2f97323b5c477158158efec610ab99ae87b",
+    "before": "388b621ceaafb5a15ab705bb95cee9c71db53ebe31228bb1f1eeac8501758bf7",
+    "after": "8ccec7ae89778160ae6c8d31a441f4481bd359cce7bb60ede8d9089462355531",
+    "reason": "Stage55 operator-approved exact localization, navigation, searchable DNS provider or corresponding verification."
+  },
+  {
+    "path": "scripts/check-webuiRu-stage49-components.mjs",
+    "beforeBlob": "8a46579acfb62cf598f06bd1e6e991790c9c027e",
+    "afterBlob": "f824e21aa33274ab052e4450ae7ec7a5fc6aeae7",
+    "before": "a75d93df3f923d9e1c488d518d6248621abf8237a28d28cc2038b5e81f79b461",
+    "after": "cf5e1af48758da8d49a139e0cdc6bd673401a7506aa47c8d08bd6c06f0036165",
+    "reason": "Stage55 operator-approved exact localization, navigation, searchable DNS provider or corresponding verification."
+  },
+  {
+    "path": "scripts/check-webuiRu-stage50-effective.mjs",
+    "beforeBlob": "b4978bc157688e596f358a9def222b2bb46ba1c0",
+    "afterBlob": "fdfb205fdaf37faa7bf84d0b760a8784697b0584",
+    "before": "efe7acf3dd6203281a8b500bfe58fd56d53e3cd2cbed7116c57c756f4497f1ac",
+    "after": "d559f9729bb853fe7614803bcad371831da8e659da31f9489d974393929dc6c4",
+    "reason": "Stage55 operator-approved exact localization, navigation, searchable DNS provider or corresponding verification."
+  },
+  {
+    "path": "scripts/check-webuiRu-stage53.mjs",
+    "beforeBlob": "44156dff736e9f9e9e47d5991bd3e19b7b338056",
+    "afterBlob": "dc1cfe851e6c73d282690e9b0b834686270c2f9a",
+    "before": "4e55b9b96a7265abbe522dada2f61d7b18e650da81654bdabd6973cf9336fcd6",
+    "after": "a725f75d2ed42cffd970fd3315374b4a9bee912f80d9843602caf133c855294d",
+    "reason": "Stage55 operator-approved exact localization, navigation, searchable DNS provider or corresponding verification."
+  },
+  {
+    "path": "scripts/check-webuiRu-stage55-dns-browser.mjs",
+    "beforeBlob": null,
+    "afterBlob": "ce5dbf08707d0d9b78041929669751c3ac331487",
+    "before": null,
+    "after": "bc97c4ef61499e31cb59e367036d244859f86a3801e5f4331fa1adf23fe76a96",
+    "reason": "Stage55 operator-approved exact localization, navigation, searchable DNS provider or corresponding verification."
+  },
+  {
+    "path": "scripts/data/stage55-editorial-review.json",
+    "beforeBlob": null,
+    "afterBlob": "7209f9ea765e1aba8e90abd403fb03e00e7b11e7",
+    "before": null,
+    "after": "7577cfc7482eb3f25016aec8dfa33d0773410485884d7e8bfd0c8e70ba405db9",
+    "reason": "Stage55 operator-approved exact localization, navigation, searchable DNS provider or corresponding verification."
+  },
+  {
+    "path": "scripts/lib/locale-stage44-components.mjs",
+    "beforeBlob": "04b2bfdb5081364eb60ebc35ec0d9f1de9e85149",
+    "afterBlob": "a0e6dd5394e99dd83271cdc056815e327d28df1c",
+    "before": "a5108b67ffd9ed9904fe9f6d78f3f0d4e9ddb3cc21589027557947200ee39042",
+    "after": "910566b3a6d7a9902906ddf4109e4305866cf8ba3686196a5a949816672ffde1",
+    "reason": "Stage55 operator-approved exact localization, navigation, searchable DNS provider or corresponding verification."
+  },
+  {
+    "path": "scripts/lib/webuiRu-stage50-effective.mjs",
+    "beforeBlob": "7bc7d9c7fef6466f0ef00eca3ee56ecc544f9a3c",
+    "afterBlob": "b61aa186f93d096fec57fc0164ba02965d5b7b63",
+    "before": "9b9a3a3267b8f88c04595929d7d66d0f22d381af91475f54f722840191795c38",
+    "after": "a7f4956dc05198c89f7815d23775aa9c49b4c1163776965dcfedab9b2bad44b3",
+    "reason": "Stage55 operator-approved exact localization, navigation, searchable DNS provider or corresponding verification."
+  },
+  {
+    "path": "src/components/forms/VariantSelect.tsx",
+    "beforeBlob": "7f4eca3faf92b0d33ec7ee87fcf9e6da49c74b3c",
+    "afterBlob": "9259c6bb18def3422a3eaac6134f9ca51cbb2f08",
+    "before": "e1eed1acac6623f77cef1be048646f30487e0270fcb4c26340c695055e6d3474",
+    "after": "741dc5333ddb14810c80c61595826d32d4310d467ca5c1e09cbd56cb22ab17bd",
+    "reason": "Stage55 operator-approved exact localization, navigation, searchable DNS provider or corresponding verification."
+  },
+  {
+    "path": "src/components/layout/webuiRuNavPresentation.ts",
+    "beforeBlob": "de11a0937d9c056fb062ff7bc34bc7439aeb9a28",
+    "afterBlob": "8db48d47b1caca12d90d59c2d8a97e5ffa5b7f16",
+    "before": "50b70ae5963bf57b01a5229a24e45eae31682b38de8c79da91015591a9cbea13",
+    "after": "dbc3e969c8e2e68e55f45457f6405c3a2edf2f00ce3f7a89f3131ad3f8aff3d8",
+    "reason": "Stage55 operator-approved exact localization, navigation, searchable DNS provider or corresponding verification."
+  },
+  {
+    "path": "src/i18n/ru.json",
+    "beforeBlob": "a4febeaecd3727ab2de8f199c20d31f7132e8fc4",
+    "afterBlob": "d1c5908182437fbba8a3835350308b08a497ede5",
+    "before": "c4f3bc3421f1af836875eb75a92773e82d2c55e0f01d6af39dfe184dc524bd7d",
+    "after": "d4b8a2a92386d403b1153c1fe446875de6de1a767782cb80b353036249d6cc0d",
+    "reason": "Stage55 operator-approved exact localization, navigation, searchable DNS provider or corresponding verification."
+  },
+  {
+    "path": "src/i18n/schema/webuiRu-stage50-effective.json",
+    "beforeBlob": "bea1ed9903c2a0ee5b8f38291a1dabfa00c757ab",
+    "afterBlob": "1910ab37f24e98105c1f828da59dd170fb15cf19",
+    "before": "34a6725bdba4b8684e8bd6dedd76d1477d0be716861a3698abb33cb0c8a722e9",
+    "after": "93e69b73f62eebacf37553a704f0844eae4167b633bf8c5e1b16fdab6bfe6e9a",
+    "reason": "Stage55 operator-approved exact localization, navigation, searchable DNS provider or corresponding verification."
+  },
+  {
+    "path": "src/i18n/webuiRuPresentationText.ts",
+    "beforeBlob": "b8666b7e1cb18ce84c2d1844d32acf1c4a6e48e1",
+    "afterBlob": "3282fed297f1fe9b1fc75197b7b7313cd454fa48",
+    "before": "d80195940be3e6edede636657dd9eecefdc47a69bf1b5f873e91d25ba28a415c",
+    "after": "c5d9c4201735d6e2db7d446cf72bc2caf61f09844c7c4fe0f81089d508dee2eb",
+    "reason": "Stage55 operator-approved exact localization, navigation, searchable DNS provider or corresponding verification."
+  }
+];
+function undoStage55Digest(file,current) {
+  const entry=stage55Delta.find(e=>e.path===file);
+  if(!entry) return current;
+  assert.equal(current,entry.after,'Unreviewed Stage55 file drift: '+file);
+  return entry.before;
+}
 function undoMetricsGatewayCaptionDigest(file,current) {
+  current=undoStage55Digest(file,current);
   const entry=metricsGatewayCaptionDelta.find(e=>e.path===file);
   if(!entry) return current;
   assert.equal(current,entry.after,'Unreviewed Metrics/Gateway caption drift: '+file);
@@ -1483,6 +1597,10 @@ export function loadWebuiRuStage49Review(root) {
 export function historicalSourceFor49(root, actual) {
   const packet = loadWebuiRuStage49Review(root);
   const historical = { ...actual };
+  for(const entry of stage55Delta.filter(e=>e.path.startsWith('src/') && /\.tsx?$/.test(e.path))){
+    assert.equal(historical[entry.path],entry.afterBlob,'Unreviewed Stage55 source drift: '+entry.path);
+    historical[entry.path]=entry.beforeBlob;
+  }
   for(const entry of metricsGatewayCaptionDelta.filter(e=>e.path.startsWith('src/') && /\.tsx?$/.test(e.path))){
     assert.equal(historical[entry.path],entry.afterBlob,'Unreviewed Metrics/Gateway source drift: '+entry.path);
     historical[entry.path]=entry.beforeBlob;
@@ -1581,9 +1699,13 @@ export function historicalDigestFor49(root, file, current) {
 }
 export function verifyWebuiRuStage49Files(root) {
   const packet = loadWebuiRuStage49Review(root);
+  for(const entry of stage55Delta){
+    assert.ok(entry.reason);
+    assert.equal(digest(fs.readFileSync(path.join(root,entry.path))),entry.after,'Unreviewed Stage55 file drift: '+entry.path);
+  }
   for(const entry of metricsGatewayCaptionDelta){
     assert.ok(entry.reason);
-    assert.equal(digest(fs.readFileSync(path.join(root,entry.path))),entry.after,'Unreviewed Metrics/Gateway caption file drift: '+entry.path);
+    assert.equal(undoStage55Digest(entry.path,digest(fs.readFileSync(path.join(root,entry.path)))),entry.after,'Unreviewed Metrics/Gateway caption file drift: '+entry.path);
   }
   for(const entry of menuCaptionDelta){
     assert.ok(entry.reason);

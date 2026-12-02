@@ -142,6 +142,15 @@ for(const [slot,original] of compactOriginals){
   }
   policy.keepOriginal.push({slot,original,reason:'Operator-approved compact protocol/product name in effective Stage50 menu catalogue'});
 }
+const stage55=readJson(fs.readFileSync('scripts/data/stage55-editorial-review.json','utf8'),'stage55');
+for(const [slot,e] of Object.entries(stage55.entries)){
+  if(!e.keepOriginal)continue;
+  const row=nextPairs.get(slot+'\0'+e.original);
+  assert.ok(row&&currentPairs.has(key(row)),slot);
+  assert.equal(effective.entries[slot].ru,e.original,slot);
+  for(const b of row.locations)assert.equal(schema.schemaText(b.schemaHash,'ru',slot,e.original),e.original,slot);
+  policy.keepOriginal.push({slot,original:e.original,reason:'Operator-approved exact product or protocol name'});
+}
 const live={...inputs,pins,schema,catalog,policy,inventory:{...inputs.inventory,rows:[...nextPairs.values()]}};
 const packet=structuredClone(loadStage44Packet(process.cwd()));
 for(const r of packet.rows){
