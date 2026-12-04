@@ -1434,7 +1434,153 @@ const stage55Delta = [
     "reason": "Stage55 operator-approved exact localization, navigation, searchable DNS provider or corresponding verification."
   }
 ];
+// Stage56: retain exact Stage55 historical replay after the reviewed 2.1.3 merge.
+const stage56Delta = [
+  {
+    "path": "CHANGELOG.md",
+    "beforeBlob": "b8abfe417a4616e8b9c4bb457cfc4215548edecc",
+    "afterBlob": "f785dde5af101c995027ebdd19ba645e84fcd1ec",
+    "before": "2f75dec87e075f8d1b0656cc6ebb9792ef4ac60938a404147fe0d6e6063929fd",
+    "after": "5c8cc59f97851205e3eafab2859056246b4e569c06ad4e2d812978ffab4a2c7d",
+    "reason": "Reviewed WebUI 2.1.3 upstream delta / exact Stalwart 1.2.3 schema translation and regression evidence."
+  },
+  {
+    "path": "index.html",
+    "beforeBlob": "5d7acc9f2b4ed7d90ed634511a88707e04e116dd",
+    "afterBlob": "6607d6dc2acf25ec4b392bbb9a474c75508fb8f1",
+    "before": "5e79b2fe632dfe1c0e0ad867569354d71ac439b3c5605198952bd9692afc9069",
+    "after": "f9e6ba75d6e94e64313be7d7422284d04801e09cda07938527fda98d42bf496c",
+    "reason": "Reviewed WebUI 2.1.3 upstream delta / exact Stalwart 1.2.3 schema translation and regression evidence."
+  },
+  {
+    "path": "package.json",
+    "beforeBlob": "5ba86f802520c04f9d03c5398df2db5ae15b499d",
+    "afterBlob": "6816c30b640c264e3b3e146e29a6664fd3a5c3cf",
+    "before": "199d12ab74cc7ab10f42801463830725a60eea699f0a2e4ded3b092a6911ae77",
+    "after": "b0e1375df9807759b83e64b7971b42ffcc1211e4751b349841103ea43d36581c",
+    "reason": "Reviewed WebUI 2.1.3 upstream delta / exact Stalwart 1.2.3 schema translation and regression evidence."
+  },
+  {
+    "path": "package-lock.json",
+    "beforeBlob": "87a503000b1a19ae04d6a34c09fcd82c78e9ea93",
+    "afterBlob": "47c5a1fe8b7f78281c6c1b12dd7098d058af290d",
+    "before": "3874f26c66c918c8dc26fbe1eef6ce227bbc0147958f760c52f36dfc30b0797d",
+    "after": "1a6d711923e9a7975344f96419ba9df1a2685965c5f978ba01d78227dcc05d4c",
+    "reason": "Reviewed WebUI 2.1.3 upstream delta / exact Stalwart 1.2.3 schema translation and regression evidence."
+  },
+  {
+    "path": "src/components/forms/DynamicForm.tsx",
+    "beforeBlob": "9440fbf49e1dc222e5a68e557145c700b4f1a2b8",
+    "afterBlob": "3717633e9da74105eba4349302cc36a2b9bcd7c3",
+    "before": "6f2265edc680f833decdbcb829c06149f899a8c2488b61423dc31bfdf0e906fe",
+    "after": "f3e098f1025ae274e67a30326f0d0d1f970315d34623737f0704abe8d8b34762",
+    "reason": "Reviewed WebUI 2.1.3 upstream delta / exact Stalwart 1.2.3 schema translation and regression evidence."
+  },
+  {
+    "path": "src/i18n/webuiRuSchemaText.ts",
+    "beforeBlob": "e89c3ec804f5c922068567ef180d88c3a88f2a45",
+    "afterBlob": "556679bbcbc98aef757cb67c928e0f6ad15c1331",
+    "before": "05f2e603cb957060ed0a69f0efa13f4c1d61a484ad40180973b89ec245071e7d",
+    "after": "8e643551566efbbb650b7f5a581a6a3bd611613f3ca02d9e7c4c8232cb91ab01",
+    "reason": "Reviewed WebUI 2.1.3 upstream delta / exact Stalwart 1.2.3 schema translation and regression evidence."
+  },
+  {
+    "path": "scripts/check-locales.mjs",
+    "beforeBlob": "4a3de9d6d6551d1c708eedfeaffe068150524d14",
+    "afterBlob": "afb3bc3ca951b39a242cee909f96d84561a87707",
+    "before": "94c0c19eb75824c2c7674afbf157c9ad9e5ad20addb850787bd10c7ff19797e5",
+    "after": "a22813595d44f9c07b8cfc8d76fb1a926bd6c8c75f080a1c6c8be34ed5fc0705",
+    "reason": "Reviewed WebUI 2.1.3 upstream delta / exact Stalwart 1.2.3 schema translation and regression evidence."
+  },
+  {
+    "path": "scripts/check-webuiRu-stage53.mjs",
+    "beforeBlob": "dc1cfe851e6c73d282690e9b0b834686270c2f9a",
+    "afterBlob": "6313a8df15036e6e23b548e4e424399fbfdaba1d",
+    "before": "a725f75d2ed42cffd970fd3315374b4a9bee912f80d9843602caf133c855294d",
+    "after": "3800e96aada1bb6ea47c215db7c3af72fafd2bcb432b96d62aae6bcc65bbedee",
+    "reason": "Reviewed WebUI 2.1.3 upstream delta / exact Stalwart 1.2.3 schema translation and regression evidence."
+  },
+  {
+    "path": "scripts/lib/webuiRu-stage50-effective.mjs",
+    "beforeBlob": "b61aa186f93d096fec57fc0164ba02965d5b7b63",
+    "afterBlob": "454a753d84bb399a80d9a77bcebca1202a7b51b9",
+    "before": "a7f4956dc05198c89f7815d23775aa9c49b4c1163776965dcfedab9b2bad44b3",
+    "after": "e60e7898c98091f1eeabbd6ae57363c04125b23a9938d6809afa091a6a1bb6cc",
+    "reason": "Reviewed WebUI 2.1.3 upstream delta / exact Stalwart 1.2.3 schema translation and regression evidence."
+  },
+  {
+    "path": "src/i18n/schema/webuiRu-1.2.3.json",
+    "beforeBlob": null,
+    "afterBlob": "95c75180b381c201c1aa454a31743a0874a04e62",
+    "before": null,
+    "after": "f89a4d9b0db24f98f7b7b8ced9d40614247e29468145b0697b842f5024a6855d",
+    "reason": "Reviewed WebUI 2.1.3 upstream delta / exact Stalwart 1.2.3 schema translation and regression evidence."
+  },
+  {
+    "path": "scripts/lib/webuiRu-stage56-pins.mjs",
+    "beforeBlob": null,
+    "afterBlob": "617749f99daa51925f094bd484f29357e8da5746",
+    "before": null,
+    "after": "39a983c74257d1ba4576477629d60ce4fbefa76891c16c0b09ccf111f0d79445",
+    "reason": "Reviewed WebUI 2.1.3 upstream delta / exact Stalwart 1.2.3 schema translation and regression evidence."
+  },
+  {
+    "path": "scripts/check-webuiRu-stage56.mjs",
+    "beforeBlob": null,
+    "afterBlob": "137eebe594cb5d4c19c01d0938c05c1190283356",
+    "before": null,
+    "after": "4327a1867f210253b6de4f5441469ed3467546802f869869484769cd78c98867",
+    "reason": "Reviewed WebUI 2.1.3 upstream delta / exact Stalwart 1.2.3 schema translation and regression evidence."
+  },
+  {
+    "path": "scripts/data/webuiRu-stage56-schema-manifest.json",
+    "beforeBlob": null,
+    "afterBlob": "1de4667ca129aa18931e8c9e9654b12b72cf2391",
+    "before": null,
+    "after": "433b5bb06b70f432ba1a578d3f50f3b4130a2a96fad155c094e296203e5b2e05",
+    "reason": "Reviewed WebUI 2.1.3 upstream delta / exact Stalwart 1.2.3 schema translation and regression evidence."
+  },
+  {
+    "path": "scripts/data/webuiRu-stage56-schema-ee.b64",
+    "beforeBlob": null,
+    "afterBlob": "2636124183308a899e3b90eadbc731e5dab1c6a4",
+    "before": null,
+    "after": "af6e7a6d9059d9908d88daff1bea7a0855957f07584094bbf58be6fc256380ce",
+    "reason": "Reviewed WebUI 2.1.3 upstream delta / exact Stalwart 1.2.3 schema translation and regression evidence."
+  },
+  {
+    "path": "scripts/data/webuiRu-stage56-schema-oss.b64",
+    "beforeBlob": null,
+    "afterBlob": "fc5c451848e8cc61b284b6835d7d8a7841f96a7c",
+    "before": null,
+    "after": "22bdf71367981f154301febd8f0c41a08b463e91ea247d9786305c4c2dc463c4",
+    "reason": "Reviewed WebUI 2.1.3 upstream delta / exact Stalwart 1.2.3 schema translation and regression evidence."
+  },
+  {
+    "path": "scripts/check-webuiRu-stage56-form-browser.mjs",
+    "beforeBlob": null,
+    "afterBlob": "a6093685f16a02eed65b70cc1acaa0d3126083ff",
+    "before": null,
+    "after": "aa86cabcf165ac28452b082d191498e1652a04458c131071625dea9c958a2b97",
+    "reason": "Isolated actual DynamicForm and buffered input/browser regression, no product dependency or remote calls."
+  },
+  {
+    "path": ".github/workflows/webui-ru-coverage.yml",
+    "beforeBlob": "4f0b3e6a6d691067d03e69c8e7db184dd46b0b41",
+    "afterBlob": "8d4aeabd6fdfc2624b48940c45ad9bb439fded4b",
+    "before": "35cfb66aa6716c62b53691e5dfe3ef3e1b03ec94dde4d8ef44bb1917b7fba9a1",
+    "after": "3ce0db87cd693efd4d0701538b9cb7bb0906b03d0ff7b56fa0101cd27882caf2",
+    "reason": "Extend existing report-only coverage workflow for exact 1.2.3 delta, deterministic repeat and four report files; no ZIP or release."
+  }
+];
+function undoStage56Digest(file,current) {
+  const entry=stage56Delta.find(e=>e.path===file);
+  if(!entry) return current;
+  assert.equal(current,entry.after,'Unreviewed Stage56 file drift: '+file);
+  return entry.before;
+}
 function undoStage55Digest(file,current) {
+  current=undoStage56Digest(file,current);
   const entry=stage55Delta.find(e=>e.path===file);
   if(!entry) return current;
   assert.equal(current,entry.after,'Unreviewed Stage55 file drift: '+file);
@@ -1597,6 +1743,11 @@ export function loadWebuiRuStage49Review(root) {
 export function historicalSourceFor49(root, actual) {
   const packet = loadWebuiRuStage49Review(root);
   const historical = { ...actual };
+  for(const entry of stage56Delta.filter(e=>e.path.startsWith('src/') && /\.tsx?$/.test(e.path))){
+    assert.equal(historical[entry.path],entry.afterBlob,'Unreviewed Stage56 source drift: '+entry.path);
+    if(entry.beforeBlob===null)delete historical[entry.path];
+    else historical[entry.path]=entry.beforeBlob;
+  }
   for(const entry of stage55Delta.filter(e=>e.path.startsWith('src/') && /\.tsx?$/.test(e.path))){
     assert.equal(historical[entry.path],entry.afterBlob,'Unreviewed Stage55 source drift: '+entry.path);
     historical[entry.path]=entry.beforeBlob;
@@ -1699,9 +1850,13 @@ export function historicalDigestFor49(root, file, current) {
 }
 export function verifyWebuiRuStage49Files(root) {
   const packet = loadWebuiRuStage49Review(root);
+  for(const entry of stage56Delta){
+    assert.ok(entry.reason);
+    assert.equal(digest(fs.readFileSync(path.join(root,entry.path))),entry.after,'Unreviewed Stage56 file drift: '+entry.path);
+  }
   for(const entry of stage55Delta){
     assert.ok(entry.reason);
-    assert.equal(digest(fs.readFileSync(path.join(root,entry.path))),entry.after,'Unreviewed Stage55 file drift: '+entry.path);
+    assert.equal(undoStage56Digest(entry.path,digest(fs.readFileSync(path.join(root,entry.path)))),entry.after,'Unreviewed Stage55 file drift: '+entry.path);
   }
   for(const entry of metricsGatewayCaptionDelta){
     assert.ok(entry.reason);

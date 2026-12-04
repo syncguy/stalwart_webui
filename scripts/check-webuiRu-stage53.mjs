@@ -190,3 +190,5 @@ console.log('Stage53 '+JSON.stringify({...evidence,classificationChanges:changed
 assert.equal(diagnostics.length,0,'New static renderer diagnostics; see '+folder+'/diagnostic.json');
 assert.ok(grammar.every(r=>r.decision),'New grammatical consumers require review');
 console.log('PASS 1.2.2 delta, inherited exact bindings, raw original/unknown/EN/edition guards and static graph.');
+
+export { live, report, nextPairs, packet };

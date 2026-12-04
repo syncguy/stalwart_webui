@@ -1,0 +1,220 @@
+{
+  "meta": {
+    "serverVersion": "1.2.3",
+    "source": "syncguy/stalwart@win2008r2-smtp-greet:9cf4bc7aab9993b4b8fc722ed1c03097f7729587",
+    "baseHashes": {
+      "4wEz7pT1ZPeLGW6a6YwN3fqpYpC0LDaqXVIDzQLoMg4": "oLqEFcJg7RaPAj9d1ZE1xTSXbBw2j9hxPXMmvoLUPyw",
+      "f3biub1idSo_t1r4H_P1XJLYDswAJOW6XQbEX4CofZo": "EcVM8mQ6kU75IP847jlrU1pKJ9pjMOocOTjbemNR9J4"
+    }
+  },
+  "entries": {
+    "field/x:ArchivedSieveScript/createdAt/description": {
+      "original": "Time the Sieve script was archived, as the server does not record when a script was created",
+      "ru": "Время архивации сценария Sieve, поскольку сервер не хранит время его создания",
+      "hashes": [
+        "4wEz7pT1ZPeLGW6a6YwN3fqpYpC0LDaqXVIDzQLoMg4"
+      ]
+    },
+    "field/x:Bootstrap/publishMx/description": {
+      "original": "With automatic DNS management, also publish the MX record, which directs all incoming mail for the default domain to this server and replaces any MX records at the domain. Enable it when this server is to receive the domain's mail from now on.\nWhen left off, the SPF, DMARC and MTA-STS records are held back as well, because they describe the server that receives the domain's mail; add them to the domain's published records once the MX record points to this server. Has no effect with manual DNS management.",
+      "ru": "При автоматическом управлении DNS также публикуется запись MX, направляющая всю входящую почту основного домена на этот сервер и заменяющая существующие записи MX домена. Включите этот параметр, если с этого момента сервер должен принимать почту домена.\nЕсли параметр выключен, записи SPF, DMARC и MTA-STS также не публикуются, поскольку они описывают сервер, принимающий почту домена. Добавьте их к опубликованным записям домена, когда запись MX будет указывать на этот сервер. При ручном управлении DNS параметр не действует.",
+      "hashes": [
+        "4wEz7pT1ZPeLGW6a6YwN3fqpYpC0LDaqXVIDzQLoMg4",
+        "f3biub1idSo_t1r4H_P1XJLYDswAJOW6XQbEX4CofZo"
+      ]
+    },
+    "field/x:DataRetention/archiveDeletedContactsFor/description": {
+      "original": "How long to keep deleted contact cards in the archive before they are permanently deleted. If null, deleted contact cards will not be archived and will be permanently deleted immediately.",
+      "ru": "Срок хранения удалённых контактов в архиве до окончательного удаления. Если не задан, удалённые контакты не архивируются и сразу удаляются окончательно.",
+      "hashes": [
+        "4wEz7pT1ZPeLGW6a6YwN3fqpYpC0LDaqXVIDzQLoMg4"
+      ]
+    },
+    "field/x:DataRetention/archiveDeletedEmailsFor/description": {
+      "original": "How long to keep deleted email messages in the archive before they are permanently deleted. If null, deleted messages will not be archived and will be permanently deleted immediately.",
+      "ru": "Срок хранения удалённых писем в архиве до окончательного удаления. Если не задан, удалённые письма не архивируются и сразу удаляются окончательно.",
+      "hashes": [
+        "4wEz7pT1ZPeLGW6a6YwN3fqpYpC0LDaqXVIDzQLoMg4"
+      ]
+    },
+    "field/x:DataRetention/archiveDeletedEventsFor/description": {
+      "original": "How long to keep deleted calendar events in the archive before they are permanently deleted. If null, deleted events will not be archived and will be permanently deleted immediately.",
+      "ru": "Срок хранения удалённых событий календаря в архиве до окончательного удаления. Если не задан, удалённые события не архивируются и сразу удаляются окончательно.",
+      "hashes": [
+        "4wEz7pT1ZPeLGW6a6YwN3fqpYpC0LDaqXVIDzQLoMg4"
+      ]
+    },
+    "field/x:DataRetention/archiveDeletedFilesFor/description": {
+      "original": "How long to keep deleted files in the archive before they are permanently deleted. If null, deleted files will not be archived and will be permanently deleted immediately.",
+      "ru": "Срок хранения удалённых файлов в архиве до окончательного удаления. Если не задан, удалённые файлы не архивируются и сразу удаляются окончательно.",
+      "hashes": [
+        "4wEz7pT1ZPeLGW6a6YwN3fqpYpC0LDaqXVIDzQLoMg4"
+      ]
+    },
+    "field/x:DataRetention/archiveDeletedScriptsFor/description": {
+      "original": "How long to keep deleted Sieve scripts in the archive before they are permanently deleted. If null, deleted Sieve scripts will not be archived and will be permanently deleted immediately.",
+      "ru": "Срок хранения удалённых сценариев Sieve в архиве до окончательного удаления. Если не задан, удалённые сценарии не архивируются и сразу удаляются окончательно.",
+      "hashes": [
+        "4wEz7pT1ZPeLGW6a6YwN3fqpYpC0LDaqXVIDzQLoMg4"
+      ]
+    },
+    "field/x:DkimManagementProperties/rsaKeySize/description": {
+      "original": "Size of the RSA keys generated for the RSA signing algorithms. New sizes apply to keys created from then on, at the next rotation or when an RSA algorithm is added",
+      "ru": "Размер ключей RSA, создаваемых для алгоритмов подписи RSA. Новый размер применяется к ключам, создаваемым с этого момента, при следующей ротации или при добавлении алгоритма RSA",
+      "hashes": [
+        "4wEz7pT1ZPeLGW6a6YwN3fqpYpC0LDaqXVIDzQLoMg4",
+        "f3biub1idSo_t1r4H_P1XJLYDswAJOW6XQbEX4CofZo"
+      ]
+    },
+    "field/x:ReportSettings/maxInboundReportEntries/description": {
+      "original": "Maximum number of entries in an inbound report: records, extensions and results in a DMARC report, or policies, failure details, policy strings and MX hosts in a TLS report. Reports with more entries are rejected",
+      "ru": "Максимальное количество элементов входящего отчёта: записей, расширений и результатов в отчёте DMARC либо политик, сведений об ошибках, строк политик и узлов MX в отчёте TLS. Отчёты с большим количеством элементов отклоняются",
+      "hashes": [
+        "4wEz7pT1ZPeLGW6a6YwN3fqpYpC0LDaqXVIDzQLoMg4",
+        "f3biub1idSo_t1r4H_P1XJLYDswAJOW6XQbEX4CofZo"
+      ]
+    },
+    "field/x:TaskRestoreArchivedItem/name/description": {
+      "original": "Name under which the archived file or Sieve script is restored",
+      "ru": "Имя, под которым восстанавливается архивный файл или сценарий Sieve",
+      "hashes": [
+        "4wEz7pT1ZPeLGW6a6YwN3fqpYpC0LDaqXVIDzQLoMg4"
+      ]
+    },
+    "form/x:Bootstrap/field/publishMx": {
+      "original": "Publish MX record and receive mail here",
+      "ru": "Публиковать MX и принимать почту",
+      "hashes": [
+        "4wEz7pT1ZPeLGW6a6YwN3fqpYpC0LDaqXVIDzQLoMg4",
+        "f3biub1idSo_t1r4H_P1XJLYDswAJOW6XQbEX4CofZo"
+      ]
+    },
+    "form/x:DataRetention/ArchivingRetention/field/archiveDeletedEmailsFor": {
+      "original": "Mail",
+      "ru": "Письма",
+      "hashes": [
+        "4wEz7pT1ZPeLGW6a6YwN3fqpYpC0LDaqXVIDzQLoMg4"
+      ]
+    },
+    "form/x:DataRetention/ArchivingRetention/field/archiveDeletedEventsFor": {
+      "original": "Calendar",
+      "ru": "Календарь",
+      "hashes": [
+        "4wEz7pT1ZPeLGW6a6YwN3fqpYpC0LDaqXVIDzQLoMg4"
+      ]
+    },
+    "form/x:DataRetention/ArchivingRetention/field/archiveDeletedContactsFor": {
+      "original": "Address Book",
+      "ru": "Адресная книга",
+      "hashes": [
+        "4wEz7pT1ZPeLGW6a6YwN3fqpYpC0LDaqXVIDzQLoMg4"
+      ]
+    },
+    "form/x:DataRetention/ArchivingRetention/field/archiveDeletedFilesFor": {
+      "original": "Files",
+      "ru": "Файлы",
+      "hashes": [
+        "4wEz7pT1ZPeLGW6a6YwN3fqpYpC0LDaqXVIDzQLoMg4"
+      ]
+    },
+    "form/x:DataRetention/ArchivingRetention/field/archiveDeletedScriptsFor": {
+      "original": "Sieve",
+      "ru": "Sieve",
+      "hashes": [
+        "4wEz7pT1ZPeLGW6a6YwN3fqpYpC0LDaqXVIDzQLoMg4"
+      ]
+    },
+    "form/x:DataRetention/ArchivingRetention/field/archiveDeletedAccountsFor": {
+      "original": "Accounts",
+      "ru": "Учётные записи",
+      "hashes": [
+        "4wEz7pT1ZPeLGW6a6YwN3fqpYpC0LDaqXVIDzQLoMg4"
+      ]
+    },
+    "form/x:DkimManagementProperties/field/rsaKeySize": {
+      "original": "RSA Key Size",
+      "ru": "Размер ключа RSA",
+      "hashes": [
+        "4wEz7pT1ZPeLGW6a6YwN3fqpYpC0LDaqXVIDzQLoMg4",
+        "f3biub1idSo_t1r4H_P1XJLYDswAJOW6XQbEX4CofZo"
+      ]
+    },
+    "form/x:ReportSettings/field/maxInboundReportEntries": {
+      "original": "Max Report Entries",
+      "ru": "Макс. число элементов отчёта",
+      "hashes": [
+        "4wEz7pT1ZPeLGW6a6YwN3fqpYpC0LDaqXVIDzQLoMg4",
+        "f3biub1idSo_t1r4H_P1XJLYDswAJOW6XQbEX4CofZo"
+      ]
+    },
+    "form/x:TaskRestoreArchivedItem/field/name": {
+      "original": "Name",
+      "ru": "Имя",
+      "hashes": [
+        "4wEz7pT1ZPeLGW6a6YwN3fqpYpC0LDaqXVIDzQLoMg4"
+      ]
+    },
+    "enum/DkimRsaKeySize/rsa2048/label": {
+      "original": "2048 bits",
+      "ru": "2048 бит",
+      "hashes": [
+        "4wEz7pT1ZPeLGW6a6YwN3fqpYpC0LDaqXVIDzQLoMg4",
+        "f3biub1idSo_t1r4H_P1XJLYDswAJOW6XQbEX4CofZo"
+      ]
+    },
+    "enum/DkimRsaKeySize/rsa3072/label": {
+      "original": "3072 bits",
+      "ru": "3072 бит",
+      "hashes": [
+        "4wEz7pT1ZPeLGW6a6YwN3fqpYpC0LDaqXVIDzQLoMg4",
+        "f3biub1idSo_t1r4H_P1XJLYDswAJOW6XQbEX4CofZo"
+      ]
+    },
+    "enum/DkimRsaKeySize/rsa4096/label": {
+      "original": "4096 bits",
+      "ru": "4096 бит",
+      "hashes": [
+        "4wEz7pT1ZPeLGW6a6YwN3fqpYpC0LDaqXVIDzQLoMg4",
+        "f3biub1idSo_t1r4H_P1XJLYDswAJOW6XQbEX4CofZo"
+      ]
+    }
+  },
+  "removed": {
+    "field/x:ArchivedSieveScript/contents/description": {
+      "original": "Content of the archived sieve script",
+      "hashes": [
+        "4wEz7pT1ZPeLGW6a6YwN3fqpYpC0LDaqXVIDzQLoMg4"
+      ]
+    },
+    "field/x:ArchivedSieveScript/createdAt/description": {
+      "original": "Creation date of the archived sieve script",
+      "hashes": [
+        "4wEz7pT1ZPeLGW6a6YwN3fqpYpC0LDaqXVIDzQLoMg4"
+      ]
+    },
+    "field/x:DataRetention/archiveDeletedItemsFor/description": {
+      "original": "How long to keep deleted items in the archive before they are permanently deleted. If null, deleted items will not be archived and will be permanently deleted immediately.",
+      "hashes": [
+        "4wEz7pT1ZPeLGW6a6YwN3fqpYpC0LDaqXVIDzQLoMg4"
+      ]
+    },
+    "form/x:ArchivedSieveScript/field/contents": {
+      "original": "Contents",
+      "hashes": [
+        "4wEz7pT1ZPeLGW6a6YwN3fqpYpC0LDaqXVIDzQLoMg4"
+      ]
+    },
+    "form/x:DataRetention/ArchivingRetention/field/archiveDeletedItemsFor": {
+      "original": "Archived Items",
+      "hashes": [
+        "4wEz7pT1ZPeLGW6a6YwN3fqpYpC0LDaqXVIDzQLoMg4"
+      ]
+    },
+    "form/x:DataRetention/ArchivingRetention/field/archiveDeletedAccountsFor": {
+      "original": "Archived Accounts",
+      "hashes": [
+        "4wEz7pT1ZPeLGW6a6YwN3fqpYpC0LDaqXVIDzQLoMg4"
+      ]
+    }
+  }
+}

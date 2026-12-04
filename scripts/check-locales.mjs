@@ -34,7 +34,7 @@ const source = flatten(en);
 const target = flatten(ru);
 const errors = [];
 // Keep fork-owned client keys in one top-level namespace. The pin is the
-// upstream en.json Git blob at WebUI 2.1.2 (51f47f0f81484d49942a82525b5ba99bb7cce867).
+// upstream en.json Git blob at WebUI 2.1.3 (792530ab3c071ca6463159337684a55305d99866); blob unchanged from 2.1.2.
 // Change it only as part of a reviewed upstream upgrade.
 const upstreamEn = { ...en };
 delete upstreamEn.webuiRu;

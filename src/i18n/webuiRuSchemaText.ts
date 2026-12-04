@@ -3,7 +3,8 @@ import * as historical from './schemaText';
 import catalog from './schema/webuiRu-1.2.json';
 import permissions from './schema/webuiRu-permission-1.2.json';
 import effective from './schema/webuiRu-stage50-effective.json';
-import nextCatalog from './schema/webuiRu-1.2.2.json';
+import catalog122 from './schema/webuiRu-1.2.2.json';
+import catalog123 from './schema/webuiRu-1.2.3.json';
 import { webuiRuPresentationLabel, webuiRuEditorialActionName } from './webuiRuPresentationText';
 
 type Entry = { original: string; ru: string; hashes: string[] };
@@ -11,13 +12,17 @@ const additions: Record<string, Entry> = { ...catalog.entries, ...permissions.en
 const baseHashes: Record<string, string> = catalog.meta.baseHashes;
 const removed = new Set<string>(catalog.meta.removedSlots);
 
-// Version 1.2.2 is an exact, edition-bound delta; historical catalogues and
-// their scopes remain immutable. Old-only pairs must not leak into the new schema.
-const nextHashes: Readonly<Record<string, string>> = nextCatalog.meta.baseHashes;
-const nextEntries: Readonly<Record<string, Entry>> = nextCatalog.entries;
-const nextRemoved: Readonly<Record<string, Omit<Entry, 'ru'>>> = nextCatalog.removed;
-function webuiRuNextBase(hash: string | null): string | undefined {
-  return hash && Object.hasOwn(nextHashes, hash) ? nextHashes[hash] : undefined;
+// Exact edition-bound deltas. Each version maps only to its reviewed preceding
+// schema; new or removed pairs intercept fallback. Historical catalogues stay
+// immutable, and a single dispatcher handles both version deltas.
+type VersionDelta = {
+  meta: { baseHashes: Readonly<Record<string, string>> };
+  entries: Readonly<Record<string, Entry>>;
+  removed: Readonly<Record<string, Omit<Entry, 'ru'>>>;
+};
+const versionDeltas: readonly VersionDelta[] = [catalog122, catalog123];
+function webuiRuVersionDelta(hash: string | null): VersionDelta | undefined {
+  return hash ? versionDeltas.find(delta => Object.hasOwn(delta.meta.baseHashes, hash)) : undefined;
 }
 function webuiRuNextMatch(entry: Omit<Entry, 'ru'> | undefined, hash: string, original: string): boolean {
   return entry?.original === original && entry.hashes.includes(hash);
@@ -26,7 +31,7 @@ function webuiRuNextMatch(entry: Omit<Entry, 'ru'> | undefined, hash: string, or
 export function canTranslateSchema(hash: string | null, language: string): boolean {
   return (
     historical.canTranslateSchema(hash, language) ||
-    (language.split(/[-_]/)[0].toLowerCase() === 'ru' && !!hash && (Object.hasOwn(baseHashes, hash) || Object.hasOwn(nextHashes, hash)))
+    (language.split(/[-_]/)[0].toLowerCase() === 'ru' && !!hash && (Object.hasOwn(baseHashes, hash) || !!webuiRuVersionDelta(hash)))
   );
 }
 
@@ -62,12 +67,13 @@ const editorial: Readonly<Record<string, EffectiveEntry>> = effective.entries;
 const scopes: readonly (readonly string[])[] = effective.scopes;
 
 export function schemaText(hash: string | null, language: string, slot: string, original: string): string {
-  const nextBase = webuiRuNextBase(hash);
-  if (hash && nextBase) {
+  const delta = webuiRuVersionDelta(hash);
+  const nextBase = hash && delta?.meta.baseHashes[hash];
+  if (hash && delta && nextBase) {
     if (!canTranslateSchema(hash, language)) return original;
-    const entry = Object.hasOwn(nextEntries, slot) ? nextEntries[slot] : undefined;
+    const entry = Object.hasOwn(delta.entries, slot) ? delta.entries[slot] : undefined;
     if (entry?.original === original) return entry.hashes.includes(hash) ? entry.ru : original;
-    if (Object.hasOwn(nextRemoved, slot) && webuiRuNextMatch(nextRemoved[slot], hash, original)) return original;
+    if (Object.hasOwn(delta.removed, slot) && webuiRuNextMatch(delta.removed[slot], hash, original)) return original;
     return schemaText(nextBase, language, slot, original);
   }
   const prior = stage49SchemaText(hash, language, slot, original);
@@ -81,13 +87,14 @@ export function schemaText(hash: string | null, language: string, slot: string, 
 }
 
 export function schemaActionName(hash: string | null, language: string, slot: string, original: string): string | null {
-  const nextBase = webuiRuNextBase(hash);
-  if (hash && nextBase) {
+  const delta = webuiRuVersionDelta(hash);
+  const nextBase = hash && delta?.meta.baseHashes[hash];
+  if (hash && delta && nextBase) {
     if (!canTranslateSchema(hash, language)) return original;
     // New or withdrawn strings have no reviewed action grammar. Use the
     // existing neutral fallback rather than inventing an inflected caption.
-    if ((Object.hasOwn(nextEntries, slot) && nextEntries[slot].original === original) ||
-        (Object.hasOwn(nextRemoved, slot) && webuiRuNextMatch(nextRemoved[slot], hash, original))) return null;
+    if ((Object.hasOwn(delta.entries, slot) && delta.entries[slot].original === original) ||
+        (Object.hasOwn(delta.removed, slot) && webuiRuNextMatch(delta.removed[slot], hash, original))) return null;
     return schemaActionName(nextBase, language, slot, original);
   }
   const scoped = webuiRuEditorialActionName(language, slot, original,

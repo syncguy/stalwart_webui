@@ -1,0 +1,28 @@
+{
+  "source": "syncguy/stalwart@win2008r2-smtp-greet:9cf4bc7aab9993b4b8fc722ed1c03097f7729587",
+  "version": "1.2.3",
+  "schemas": [
+    {
+      "edition": "enterprise",
+      "file": "schema.json.gz",
+      "fixture": "scripts/data/webuiRu-stage56-schema-ee.b64",
+      "blobSha": "8fdf56082b76e58410a79be6d3be538ef2354d87",
+      "size": 194609,
+      "jsonSize": 1160192,
+      "sha256Gzip": "e30133ee94f564f78b196e9ae98c0dddfaa96290b42c36aa5d5203cd02e8320e",
+      "schemaHash": "4wEz7pT1ZPeLGW6a6YwN3fqpYpC0LDaqXVIDzQLoMg4",
+      "baseHash": "oLqEFcJg7RaPAj9d1ZE1xTSXbBw2j9hxPXMmvoLUPyw"
+    },
+    {
+      "edition": "oss",
+      "file": "schema_oss.json.gz",
+      "fixture": "scripts/data/webuiRu-stage56-schema-oss.b64",
+      "blobSha": "f4d67f9c4fc9db2167527d1459461572d2adc5e3",
+      "size": 173972,
+      "jsonSize": 1019702,
+      "sha256Gzip": "7f76e2b9bd62752a3fb75af81ff3f55c92d80ecc0024e5ba5d06c45f80a87d9a",
+      "schemaHash": "f3biub1idSo_t1r4H_P1XJLYDswAJOW6XQbEX4CofZo",
+      "baseHash": "EcVM8mQ6kU75IP847jlrU1pKJ9pjMOocOTjbemNR9J4"
+    }
+  ]
+}
