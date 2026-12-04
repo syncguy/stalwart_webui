@@ -189,7 +189,8 @@ export function DynamicForm({
   const navigate = useNavigate();
   const canUpdate = useCanAccess(viewName, 'Update');
   const canDestroy = useCanAccess(viewName, 'Destroy');
-  const model = useDynamicForm(viewName, objectId, { accountId, fieldOverrides, createValues, showCreatedValues });
+  const [pendingInput, setPendingInput] = useState(false);
+  const model = useDynamicForm(viewName, objectId, { accountId, fieldOverrides, createValues, showCreatedValues, pendingInput });
   const { schema, resolved, mode, isSingleton, state, isDirty, saving, loading, loadError } = model;
   const formKey = resolved?.object.objectName ?? viewName;
   const sch = resolved?.resolvedSchema;
@@ -200,7 +201,6 @@ export function DynamicForm({
     : sch?.variants.find((v) => v.name === state.variant)?.schemaName;
   const parentSectionCount = model.parentForm?.sections.length ?? 0;
   const [deleteConfirmOpen, setDeleteConfirmOpen] = useState(false);
-  const [pendingInput, setPendingInput] = useState(false);
   const title = useFormTitle(model);
   const sectionPrefix = useId();
   const wide = useSyncExternalStore(subscribeWide, isWide, () => false);

@@ -114,12 +114,13 @@ export interface DynamicFormOptions {
   fieldOverrides?: FieldOverrides;
   createValues?: FieldValues;
   showCreatedValues?: boolean;
+  pendingInput?: boolean;
 }
 
 export function useDynamicForm(
   viewName: string,
   objectId: string | null,
-  { accountId, fieldOverrides, createValues, showCreatedValues = true }: DynamicFormOptions = {},
+  { accountId, fieldOverrides, createValues, showCreatedValues = true, pendingInput = false }: DynamicFormOptions = {},
 ) {
   const { t } = useTranslation();
   const display = useSchemaText();
@@ -166,7 +167,8 @@ export function useDynamicForm(
 
   const setMutation = useJmapSet(objectName);
   const saving = setMutation.isPending;
-  const guard = useUnsavedChangesGuard(isDirty && !saving);
+  // Buffered fields may contain user edits before blur/Enter commits them.
+  const guard = useUnsavedChangesGuard((isDirty || pendingInput) && !saving);
 
   const sch = resolved?.resolvedSchema ?? null;
   const variant = sch?.type === 'multiple' ? sch.variants.find((v) => v.name === state.variant) : undefined;

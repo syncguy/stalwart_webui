@@ -1573,7 +1573,40 @@ const stage56Delta = [
     "reason": "Extend existing report-only coverage workflow for exact 1.2.3 delta, deterministic repeat and four report files; no ZIP or release."
   }
 ];
+const astra027NavigationDelta = [
+  {
+    "path": "src/components/forms/DynamicForm.tsx",
+    "beforeBlob": "3717633e9da74105eba4349302cc36a2b9bcd7c3",
+    "afterBlob": "b34133c6da0a306887318de698151aff563757d3",
+    "before": "f3e098f1025ae274e67a30326f0d0d1f970315d34623737f0704abe8d8b34762",
+    "after": "a0aeea0e037cee8e222f591e02131c91726d7aa63cd1da90634537bec5274e49",
+    "reason": "Astra 027-01: forward existing focused-input state to the navigation/beforeunload guard; no translation, API or renderer-graph change."
+  },
+  {
+    "path": "src/components/forms/useDynamicForm.ts",
+    "beforeBlob": "35819ef0821bdaa96cb7151ca511209d2196f966",
+    "afterBlob": "074adc1cb190d2daf5d69bc02095e486a60374d0",
+    "before": "72295680c878d42c428eaf75678f8a214db26faa04fd17dfef0f64579596a571",
+    "after": "548934390e26327b14c6a10d7053adf48b909e7f973f5b0246af1d5fabf07a89",
+    "reason": "Astra 027-01: forward existing focused-input state to the navigation/beforeunload guard; no translation, API or renderer-graph change."
+  },
+  {
+    "path": "scripts/check-webuiRu-027-navigation-browser.mjs",
+    "beforeBlob": null,
+    "afterBlob": "16519108dd47abc1003c57205afc896e3cbdba96",
+    "before": null,
+    "after": "25efb3246aa4251904673a0d392132fa29658b9222b55fb7c45938e3605d496e",
+    "reason": "Isolated real Chromium POP, beforeunload, cancel/leave, save success/failure and revert regression; old control reproduces loss."
+  }
+];
+function undoAstra027NavigationDigest(file,current) {
+  const entry=astra027NavigationDelta.find(e=>e.path===file);
+  if(!entry) return current;
+  assert.equal(current,entry.after,'Unreviewed Astra 027-01 file drift: '+file);
+  return entry.before;
+}
 function undoStage56Digest(file,current) {
+  current=undoAstra027NavigationDigest(file,current);
   const entry=stage56Delta.find(e=>e.path===file);
   if(!entry) return current;
   assert.equal(current,entry.after,'Unreviewed Stage56 file drift: '+file);
@@ -1743,6 +1776,10 @@ export function loadWebuiRuStage49Review(root) {
 export function historicalSourceFor49(root, actual) {
   const packet = loadWebuiRuStage49Review(root);
   const historical = { ...actual };
+  for(const entry of astra027NavigationDelta.filter(e=>e.path.startsWith('src/'))){
+    assert.equal(historical[entry.path],entry.afterBlob,'Unreviewed Astra 027-01 source drift: '+entry.path);
+    historical[entry.path]=entry.beforeBlob;
+  }
   for(const entry of stage56Delta.filter(e=>e.path.startsWith('src/') && /\.tsx?$/.test(e.path))){
     assert.equal(historical[entry.path],entry.afterBlob,'Unreviewed Stage56 source drift: '+entry.path);
     if(entry.beforeBlob===null)delete historical[entry.path];
@@ -1850,9 +1887,13 @@ export function historicalDigestFor49(root, file, current) {
 }
 export function verifyWebuiRuStage49Files(root) {
   const packet = loadWebuiRuStage49Review(root);
+  for(const entry of astra027NavigationDelta){
+    assert.ok(entry.reason);
+    assert.equal(digest(fs.readFileSync(path.join(root,entry.path))),entry.after,'Unreviewed Astra 027-01 file drift: '+entry.path);
+  }
   for(const entry of stage56Delta){
     assert.ok(entry.reason);
-    assert.equal(digest(fs.readFileSync(path.join(root,entry.path))),entry.after,'Unreviewed Stage56 file drift: '+entry.path);
+    assert.equal(undoAstra027NavigationDigest(entry.path,digest(fs.readFileSync(path.join(root,entry.path)))),entry.after,'Unreviewed Stage56 file drift: '+entry.path);
   }
   for(const entry of stage55Delta){
     assert.ok(entry.reason);
