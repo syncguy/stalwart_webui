@@ -1599,7 +1599,72 @@ const astra027NavigationDelta = [
     "reason": "Isolated real Chromium POP, beforeunload, cancel/leave, save success/failure and revert regression; old control reproduces loss."
   }
 ];
+const gatewaySchemaDelta = [
+  {
+    "path": "src/i18n/webuiRuSchemaText.ts",
+    "beforeBlob": "556679bbcbc98aef757cb67c928e0f6ad15c1331",
+    "afterBlob": "303eb8193ff6fb0d571b1a9f5a1e4b1edac25e3b",
+    "before": "8e643551566efbbb650b7f5a581a6a3bd611613f3ca02d9e7c4c8232cb91ab01",
+    "after": "e9af35a51d5123b3f037367aa8434808b53abbc6290fd6b001649f5e32ab8f09",
+    "reason": "Exact operator-approved SMTP gateway EE/OSS schema delta and offline edit/translation regression; prior catalogues immutable."
+  },
+  {
+    "path": "scripts/lib/webuiRu-stage50-effective.mjs",
+    "beforeBlob": "454a753d84bb399a80d9a77bcebca1202a7b51b9",
+    "afterBlob": "101339e48ff14be52267d0a499f8b581669bdbb2",
+    "before": "e60e7898c98091f1eeabbd6ae57363c04125b23a9938d6809afa091a6a1bb6cc",
+    "after": "8cb12734429fa22e32d135ef821cc6900a46344df5d0dbfaff9d5cab363ff12c",
+    "reason": "Exact operator-approved SMTP gateway EE/OSS schema delta and offline edit/translation regression; prior catalogues immutable."
+  },
+  {
+    "path": "src/i18n/schema/webuiRu-1.2.3-gateway.json",
+    "beforeBlob": null,
+    "afterBlob": "b043b1a63ca54b36ab128c7b1d22adf81cc191ff",
+    "before": null,
+    "after": "094d2282f9a741fb98b0508a9a6281159318a785c59a2bb52db5dfbd0e5524e0",
+    "reason": "Exact operator-approved SMTP gateway EE/OSS schema delta and offline edit/translation regression; prior catalogues immutable."
+  },
+  {
+    "path": "scripts/data/webuiRu-gateway-schema-manifest.json",
+    "beforeBlob": null,
+    "afterBlob": "2fad9395979bbc450742672062d97fc4dc700f5f",
+    "before": null,
+    "after": "365d1f09b3a6e6537f1c1b6f958cebbd71e3026ebec154aa9687f48eb09ad025",
+    "reason": "Exact operator-approved SMTP gateway EE/OSS schema delta and offline edit/translation regression; prior catalogues immutable."
+  },
+  {
+    "path": "scripts/data/webuiRu-gateway-schema-ee.b64",
+    "beforeBlob": null,
+    "afterBlob": "e46a07886deab15452c1c55bc402e8555b4069bb",
+    "before": null,
+    "after": "35a4e6ca6a567a1a1c4dd0fbb269714b379f297883bca9781fa6fef6b74420ea",
+    "reason": "Exact operator-approved SMTP gateway EE/OSS schema delta and offline edit/translation regression; prior catalogues immutable."
+  },
+  {
+    "path": "scripts/data/webuiRu-gateway-schema-oss.b64",
+    "beforeBlob": null,
+    "afterBlob": "fed2d012f10d2f464e5c766613eef25bcb467fa0",
+    "before": null,
+    "after": "cd548bb040852199eb876af31be4ad2f740567f75c739a5ca3f2ad45f34ef92f",
+    "reason": "Exact operator-approved SMTP gateway EE/OSS schema delta and offline edit/translation regression; prior catalogues immutable."
+  },
+  {
+    "path": "scripts/check-webuiRu-gateway-schema.mjs",
+    "beforeBlob": null,
+    "afterBlob": "145cf35b1512a56bdb41629f1e63178f9bc642c1",
+    "before": null,
+    "after": "d6131b34ab1cd09de9d1d2d8577d135efcb72d3d1c89ef9d5d9f4cc50d2d98d5",
+    "reason": "Exact operator-approved SMTP gateway EE/OSS schema delta and offline edit/translation regression; prior catalogues immutable."
+  }
+];
+function undoGatewaySchemaDigest(file,current) {
+  const entry=gatewaySchemaDelta.find(e=>e.path===file);
+  if(!entry) return current;
+  assert.equal(current,entry.after,'Unreviewed gateway schema file drift: '+file);
+  return entry.before;
+}
 function undoAstra027NavigationDigest(file,current) {
+  current=undoGatewaySchemaDigest(file,current);
   const entry=astra027NavigationDelta.find(e=>e.path===file);
   if(!entry) return current;
   assert.equal(current,entry.after,'Unreviewed Astra 027-01 file drift: '+file);
@@ -1776,6 +1841,11 @@ export function loadWebuiRuStage49Review(root) {
 export function historicalSourceFor49(root, actual) {
   const packet = loadWebuiRuStage49Review(root);
   const historical = { ...actual };
+  for(const entry of gatewaySchemaDelta.filter(e=>e.path.startsWith('src/') && /\.tsx?$/.test(e.path))){
+    assert.equal(historical[entry.path],entry.afterBlob,'Unreviewed gateway schema source drift: '+entry.path);
+    if(entry.beforeBlob===null)delete historical[entry.path];
+    else historical[entry.path]=entry.beforeBlob;
+  }
   for(const entry of astra027NavigationDelta.filter(e=>e.path.startsWith('src/'))){
     assert.equal(historical[entry.path],entry.afterBlob,'Unreviewed Astra 027-01 source drift: '+entry.path);
     historical[entry.path]=entry.beforeBlob;
@@ -1887,6 +1957,10 @@ export function historicalDigestFor49(root, file, current) {
 }
 export function verifyWebuiRuStage49Files(root) {
   const packet = loadWebuiRuStage49Review(root);
+  for(const entry of gatewaySchemaDelta){
+    assert.ok(entry.reason);
+    assert.equal(digest(fs.readFileSync(path.join(root,entry.path))),entry.after,'Unreviewed gateway schema file drift: '+entry.path);
+  }
   for(const entry of astra027NavigationDelta){
     assert.ok(entry.reason);
     assert.equal(digest(fs.readFileSync(path.join(root,entry.path))),entry.after,'Unreviewed Astra 027-01 file drift: '+entry.path);
