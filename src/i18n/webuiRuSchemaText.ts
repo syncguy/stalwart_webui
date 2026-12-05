@@ -5,6 +5,7 @@ import permissions from './schema/webuiRu-permission-1.2.json';
 import effective from './schema/webuiRu-stage50-effective.json';
 import catalog122 from './schema/webuiRu-1.2.2.json';
 import catalog123 from './schema/webuiRu-1.2.3.json';
+import catalog123Gateway from './schema/webuiRu-1.2.3-gateway.json';
 import { webuiRuPresentationLabel, webuiRuEditorialActionName } from './webuiRuPresentationText';
 
 type Entry = { original: string; ru: string; hashes: string[] };
@@ -14,13 +15,13 @@ const removed = new Set<string>(catalog.meta.removedSlots);
 
 // Exact edition-bound deltas. Each version maps only to its reviewed preceding
 // schema; new or removed pairs intercept fallback. Historical catalogues stay
-// immutable, and a single dispatcher handles both version deltas.
+// immutable, and a single dispatcher handles version and fork deltas.
 type VersionDelta = {
   meta: { baseHashes: Readonly<Record<string, string>> };
   entries: Readonly<Record<string, Entry>>;
   removed: Readonly<Record<string, Omit<Entry, 'ru'>>>;
 };
-const versionDeltas: readonly VersionDelta[] = [catalog122, catalog123];
+const versionDeltas: readonly VersionDelta[] = [catalog122, catalog123, catalog123Gateway];
 function webuiRuVersionDelta(hash: string | null): VersionDelta | undefined {
   return hash ? versionDeltas.find(delta => Object.hasOwn(delta.meta.baseHashes, hash)) : undefined;
 }
