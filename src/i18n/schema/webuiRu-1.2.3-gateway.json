@@ -1,0 +1,61 @@
+{
+  "meta": {
+    "serverVersion": "1.2.3",
+    "variant": "gateway",
+    "source": "syncguy/stalwart@win2008r2-smtp-greet:cfdd94fcf3836900520537f1b640768530860359",
+    "baseHashes": {
+      "KGsc8UMQJ62xv_q2oJrykuQKdonm4wj16QOTaRhT63g": "4wEz7pT1ZPeLGW6a6YwN3fqpYpC0LDaqXVIDzQLoMg4",
+      "qKm4E1KfOrNqJjU7wwkiXC7X2ex2u_gI-nsNK1N1Fng": "f3biub1idSo_t1r4H_P1XJLYDswAJOW6XQbEX4CofZo"
+    }
+  },
+  "entries": {
+    "field/x:SpamSettings/greylistFor/description": {
+      "original": "How long a sender and recipient pair is remembered after its first delivery attempt was deferred. Once it expires, the pair is greylisted again. If a minimum retry interval is set, the lifetime must be at least one second longer. Only applies to unauthenticated sessions. Disabled when unset.",
+      "ru": "Срок хранения пары адресов отправителя и получателя после первой отложенной попытки доставки. По истечении этого срока пара снова попадает в серый список. Если задан минимальный интервал повторной попытки, срок хранения должен быть как минимум на одну секунду больше. Применяется только к неаутентифицированным сеансам. Если не задан, серый список отключён.",
+      "hashes": [
+        "KGsc8UMQJ62xv_q2oJrykuQKdonm4wj16QOTaRhT63g",
+        "qKm4E1KfOrNqJjU7wwkiXC7X2ex2u_gI-nsNK1N1Fng"
+      ]
+    },
+    "field/x:SpamSettings/greylistRetryAfter/description": {
+      "original": "Minimum time since the first deferred delivery attempt before a retry for the same sender and recipient pair can pass greylisting. Changing this interval does not reset the recorded first attempt. If unset, retries are accepted immediately while the pair is remembered. Requires a configured greylisting lifetime at least one second longer.",
+      "ru": "Минимальное время с первой отложенной попытки доставки, по истечении которого повторная попытка для той же пары адресов отправителя и получателя проходит проверку по серому списку. Изменение интервала не сбрасывает время первой попытки. Если интервал не задан, повторные попытки проходят сразу, пока пара хранится в списке. Требуется задать срок хранения записи как минимум на одну секунду больше.",
+      "hashes": [
+        "KGsc8UMQJ62xv_q2oJrykuQKdonm4wj16QOTaRhT63g",
+        "qKm4E1KfOrNqJjU7wwkiXC7X2ex2u_gI-nsNK1N1Fng"
+      ]
+    },
+    "form/x:SpamSettings/field/greylistFor": {
+      "original": "Entry lifetime",
+      "ru": "Срок хранения записи",
+      "hashes": [
+        "KGsc8UMQJ62xv_q2oJrykuQKdonm4wj16QOTaRhT63g",
+        "qKm4E1KfOrNqJjU7wwkiXC7X2ex2u_gI-nsNK1N1Fng"
+      ]
+    },
+    "form/x:SpamSettings/field/greylistRetryAfter": {
+      "original": "Minimum retry interval",
+      "ru": "Минимальный интервал повторной попытки",
+      "hashes": [
+        "KGsc8UMQJ62xv_q2oJrykuQKdonm4wj16QOTaRhT63g",
+        "qKm4E1KfOrNqJjU7wwkiXC7X2ex2u_gI-nsNK1N1Fng"
+      ]
+    }
+  },
+  "removed": {
+    "field/x:SpamSettings/greylistFor/description": {
+      "original": "How long a sender and recipient pair is remembered after its first delivery attempt was deferred. Retries for the same pair within this period are accepted; once it expires, the pair is greylisted again. Only applies to unauthenticated sessions. Disabled when unset.",
+      "hashes": [
+        "KGsc8UMQJ62xv_q2oJrykuQKdonm4wj16QOTaRhT63g",
+        "qKm4E1KfOrNqJjU7wwkiXC7X2ex2u_gI-nsNK1N1Fng"
+      ]
+    },
+    "form/x:SpamSettings/field/greylistFor": {
+      "original": "Duration",
+      "hashes": [
+        "KGsc8UMQJ62xv_q2oJrykuQKdonm4wj16QOTaRhT63g",
+        "qKm4E1KfOrNqJjU7wwkiXC7X2ex2u_gI-nsNK1N1Fng"
+      ]
+    }
+  }
+}
