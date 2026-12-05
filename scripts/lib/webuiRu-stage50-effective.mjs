@@ -44,6 +44,7 @@ export function loadStage50Runtime(root, reference, effective = null, baseOverri
     './schema/webuiRu-stage50-effective.json':effective ?? readJson(read(effectivePath),effectivePath),
     './schema/webuiRu-1.2.2.json':readJson(read('src/i18n/schema/webuiRu-1.2.2.json'),'src/i18n/schema/webuiRu-1.2.2.json'),
     './schema/webuiRu-1.2.3.json':readJson(read('src/i18n/schema/webuiRu-1.2.3.json'),'src/i18n/schema/webuiRu-1.2.3.json'),
+    './schema/webuiRu-1.2.3-gateway.json':readJson(read('src/i18n/schema/webuiRu-1.2.3-gateway.json'),'src/i18n/schema/webuiRu-1.2.3-gateway.json'),
     './webuiRuPresentationText':presentation,
   });
 }
