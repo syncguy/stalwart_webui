@@ -1601,6 +1601,14 @@ const astra027NavigationDelta = [
 ];
 const gatewaySchemaDelta = [
   {
+    "path": ".github/workflows/webui-ru-coverage.yml",
+    "beforeBlob": "8d4aeabd6fdfc2624b48940c45ad9bb439fded4b",
+    "afterBlob": "cd548914d3c9922a596f2c2cad964815f23541f5",
+    "before": "3ce0db87cd693efd4d0701538b9cb7bb0906b03d0ff7b56fa0101cd27882caf2",
+    "after": "5701f8430c55fca49ab91da848cd02a4f4fd27097cd2484ee686da073f10cd3a",
+    "reason": "Operator-authorized rebuild: run the reviewed standalone gateway schema and duration form checker in the existing offline coverage workflow; preserve the historical Stage56 digest and report-only scope."
+  },
+  {
     "path": "src/i18n/webuiRuSchemaText.ts",
     "beforeBlob": "556679bbcbc98aef757cb67c928e0f6ad15c1331",
     "afterBlob": "303eb8193ff6fb0d571b1a9f5a1e4b1edac25e3b",
