@@ -1,0 +1,163 @@
+{
+  "upstreamWebuiVersion": "2.2.0",
+  "upstreamSource": "41eacd5615ff382211940f209cfd9ca7c305fc6a",
+  "upstreamEnglishBlob": "04e2c3b30ebe07e7ad021e843309fbdfa7d002fb",
+  "baseUpstreamEnglishBlob": "4e31894f691b41badf072dae3485bd0d9131c7cb",
+  "ruSource": "815ab1fcac122bdc313a716a1dfc37fd1e4b9ec4",
+  "minServerVersion": "1.2.4",
+  "status": "staged-not-active",
+  "translations": {
+    "field.tableSummary": {
+      "en": "{{changed}} of {{total}} changed",
+      "ru": "Изменено: {{changed}} из {{total}}"
+    },
+    "image.wrongType": {
+      "en": "Choose a {{types}} image.",
+      "ru": "Выберите изображение в формате {{types}}."
+    },
+    "image.tooLarge": {
+      "en": "The image is {{size}}; the limit is {{limit}}.",
+      "ru": "Размер изображения — {{size}}, допустимый максимум — {{limit}}."
+    },
+    "image.notSquare": {
+      "en": "The image is {{width}} × {{height}}; it must be square.",
+      "ru": "Размер изображения — {{width}} × {{height}}; оно должно быть квадратным."
+    },
+    "image.tooSmall": {
+      "en": "The image is {{width}} × {{height}}; it must be at least {{min}} × {{min}}.",
+      "ru": "Размер изображения — {{width}} × {{height}}; требуется не менее {{min}} × {{min}}."
+    },
+    "image.badUrl": {
+      "en": "Enter an address that starts with https://.",
+      "ru": "Введите адрес, начинающийся с https://."
+    },
+    "image.unreadable": {
+      "en": "The file could not be read as an image.",
+      "ru": "Не удалось прочитать файл как изображение."
+    },
+    "image.onDark": {
+      "en": "Dark",
+      "ru": "На тёмном"
+    },
+    "image.onLight": {
+      "en": "Light",
+      "ru": "На светлом"
+    },
+    "image.squareMin": {
+      "en": "square, at least {{min}} × {{min}}",
+      "ru": "квадратное, не менее {{min}} × {{min}}"
+    },
+    "image.upTo": {
+      "en": "up to {{size}}",
+      "ru": "до {{size}}"
+    },
+    "image.loadFailed": {
+      "en": "The image could not be loaded.",
+      "ru": "Не удалось загрузить изображение."
+    },
+    "image.remote": {
+      "en": "Remote image",
+      "ru": "Внешнее изображение"
+    },
+    "image.useUrl": {
+      "en": "Use a URL",
+      "ru": "По ссылке"
+    },
+    "image.remove": {
+      "en": "Remove",
+      "ru": "Удалить"
+    },
+    "image.drop": {
+      "en": "Drop an image here",
+      "ru": "Перетащите изображение сюда"
+    },
+    "image.upload": {
+      "en": "Upload",
+      "ru": "Загрузить"
+    },
+    "image.url": {
+      "en": "Image URL",
+      "ru": "Адрес изображения"
+    },
+    "image.replace": {
+      "en": "Replace",
+      "ru": "Заменить"
+    },
+    "image.reading": {
+      "en": "Reading the image...",
+      "ru": "Чтение изображения..."
+    },
+    "image.invalid": {
+      "en": "Not an image",
+      "ru": "Не является изображением"
+    },
+    "brand.preview": {
+      "en": "Preview",
+      "ru": "Предпросмотр"
+    },
+    "brand.poweredBy": {
+      "en": "Powered by Stalwart",
+      "ru": "На базе Stalwart"
+    },
+    "brand.previewSignIn": {
+      "en": "Sign in to {{name}}",
+      "ru": "Вход в {{name}}"
+    },
+    "brand.previewCredentials": {
+      "en": "Enter your credentials to continue",
+      "ru": "Для продолжения введите учётные данные"
+    },
+    "brand.previewSignInButton": {
+      "en": "Sign in",
+      "ru": "Войти"
+    },
+    "brand.previewInvite": {
+      "en": "Invitation: Quarterly review",
+      "ru": "Приглашение: итоги квартала"
+    },
+    "brand.previewInviteWhen": {
+      "en": "Thursday, 10:00 to 11:00 · Organizer: carol@example.com",
+      "ru": "Четверг, с 10:00 до 11:00 · Организатор: carol@example.com"
+    },
+    "brand.previewAccept": {
+      "en": "Accept",
+      "ru": "Принять"
+    },
+    "brand.previewMaybe": {
+      "en": "Maybe",
+      "ru": "Возможно"
+    },
+    "brand.previewDecline": {
+      "en": "Decline",
+      "ru": "Отклонить"
+    },
+    "brand.hidePreview": {
+      "en": "Hide preview",
+      "ru": "Скрыть предпросмотр"
+    },
+    "brand.previewSignInTab": {
+      "en": "Sign-in page",
+      "ru": "Страница входа"
+    },
+    "brand.previewEmailTab": {
+      "en": "Email",
+      "ru": "Письмо"
+    },
+    "brand.previewScheme": {
+      "en": "Colour scheme",
+      "ru": "Цветовая схема"
+    },
+    "brand.light": {
+      "en": "Light",
+      "ru": "Светлая"
+    },
+    "brand.dark": {
+      "en": "Dark",
+      "ru": "Тёмная"
+    },
+    "brand.previewNote": {
+      "en": "Uses the values in this form. Empty fields show the built-in look.",
+      "ru": "Предпросмотр использует значения этой формы. Для пустых полей применяется стандартное оформление."
+    }
+  }
+}
