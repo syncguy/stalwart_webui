@@ -38,6 +38,7 @@ interface ComboboxProps {
   'aria-invalid'?: boolean;
   'aria-describedby'?: string;
   'aria-labelledby'?: string;
+  'aria-label'?: string;
 }
 
 export function Combobox({
@@ -60,6 +61,7 @@ export function Combobox({
   const triggerRef = useRef<HTMLButtonElement>(null);
   const [triggerWidth, setTriggerWidth] = useState<number | undefined>(undefined);
   const firstOpenRef = useRef(false);
+  const listRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     if (open && triggerRef.current) {
@@ -107,10 +109,13 @@ export function Combobox({
         <Command shouldFilter={false}>
           <CommandInput
             value={query}
-            onValueChange={setQuery}
+            onValueChange={(next) => {
+              setQuery(next);
+              if (listRef.current) listRef.current.scrollTop = 0;
+            }}
             placeholder={searchPlaceholder}
           />
-          <CommandList>
+          <CommandList ref={listRef}>
             <CommandEmpty>{emptyText}</CommandEmpty>
             <CommandGroup>
               {nullable && !query.trim() && (
