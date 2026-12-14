@@ -2,9 +2,13 @@ name: WebUI RU offline coverage (no ZIP, no release)
 
 on:
   push:
-    branches: [ru]
+    branches: [ru, ru-2.3.0]
     paths:
       - '.github/workflows/webui-ru-coverage.yml'
+      - 'scripts/check-webuiRu-current-*.mjs'
+      - 'scripts/generate-webuiRu-current-*.mjs'
+      - 'scripts/lib/webuiRu-current-*.mjs'
+      - 'scripts/data/webuiRu-current-*'
       - 'scripts/generate-locale-coverage.mjs'
       - 'scripts/check-coverage-inventory.mjs'
       - 'scripts/check-webuiRu-stage49*.mjs'
@@ -174,3 +178,59 @@ jobs:
             .artifacts/webuiRu-stage56/
           if-no-files-found: error
           retention-days: 7
+
+  current-pair:
+    name: Verify current-pair migration candidate without packaging
+    if: github.ref == 'refs/heads/ru-2.3.0'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      CI: 'true'
+      TZ: UTC
+    steps:
+      - name: Check out exact candidate
+        uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Node.js 22
+        uses: actions/setup-node@v6
+        with:
+          node-version: 22
+          cache: npm
+      - name: Install locked candidate dependencies
+        run: npm ci
+      - name: Check out exact corrected historical preflight
+        uses: actions/checkout@v6
+        with:
+          ref: 7d350b44637deaae99d68f8026187543b5649954
+          path: .migration-baseline
+          persist-credentials: false
+      - name: Replay corrected preflight at its exact source
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git -C .migration-baseline rev-parse HEAD)" = 7d350b44637deaae99d68f8026187543b5649954
+          npm ci --prefix .migration-baseline
+          (cd .migration-baseline && NODE_OPTIONS='--import=./scripts/lib/offline-guard.mjs' node scripts/check-webuiRu-current-migration-preflight.mjs)
+          rm -rf .migration-baseline
+      - name: Generate draft catalogue and ledger twice
+        env:
+          NODE_OPTIONS: '--import=./scripts/lib/offline-guard.mjs'
+        shell: bash
+        run: |
+          set -euo pipefail
+          node scripts/generate-webuiRu-current-candidate.mjs --write
+          sha256sum .artifacts/webuiRu-current-migration/{catalog.candidate.json,review.candidate.json,summary.json} > /tmp/current-candidate.sha256
+          node scripts/generate-webuiRu-current-candidate.mjs --write
+          sha256sum -c /tmp/current-candidate.sha256
+      - name: Upload draft migration evidence only (not a WebUI package)
+        uses: actions/upload-artifact@v4
+        with:
+          name: webui-ru-current-migration-${{ github.sha }}
+          path: .artifacts/webuiRu-current-migration/
+          if-no-files-found: error
+          retention-days: 7
+      - name: TypeScript check (candidate, no build)
+        run: npm run typecheck
+      - name: ESLint check (candidate, no build)
+        run: npm run lint
