@@ -94,7 +94,9 @@ export function collectPairs(pins) {
           {view:name, mode:'form-or-readonly'});
         add(pin, pointer('fields',name,'properties',field,'patternHint'),
           'field/' + name + '/' + field + '/patternHint', value.patternHint,
-          'field-pattern-hint', 'formLogic.validation', {view:name, mode:'form'});
+          'field-pattern-hint', name === 'x:BookingProfile' && field === 'slug'
+            ? 'formLogic.validation|ProfileHeaderRow' : 'formLogic.validation',
+          {view:name, mode:'form'});
       }
     }
     for (const [name, form] of all(data.forms)) {

@@ -13,7 +13,12 @@
     "src/i18n/schema/webuiRu-1.2.3-gateway.json": "b043b1a63ca54b36ab128c7b1d22adf81cc191ff",
     "src/i18n/schemaText.ts": "5ef865e357a94243efd8504518cf1c017b8d0dd2",
     "src/i18n/webuiRuPresentationText.ts": "3282fed297f1fe9b1fc75197b7b7313cd454fa48",
-    "src/i18n/webuiRuSchemaText.ts": "303eb8193ff6fb0d571b1a9f5a1e4b1edac25e3b"
+    "src/i18n/webuiRuSchemaText.ts": "303eb8193ff6fb0d571b1a9f5a1e4b1edac25e3b",
+    "scripts/lib/webuiRu-current-collect.mjs": "3354836188b6429d59c361f0ffb9407caf4e17e6",
+    "scripts/lib/locale-source.mjs": "558bd20cf8fc0ff605739f8405e5c83af57a5cec",
+    "scripts/data/webuiRu-current-schema-manifest.json": "4f39c6b8cba0f5018c4225136f018f06d2860c33",
+    "scripts/data/webuiRu-gateway-schema-manifest.json": "2fad9395979bbc450742672062d97fc4dc700f5f",
+    "scripts/check-webuiRu-stage49-pins.mjs": "442a38cb3f630755f738a1c71de7bb49e4a1200f"
   },
   "baseline": {
     "editionCounts": [
@@ -61,5 +66,21 @@
     "Gzip SHA-256/CRC/ISIZE verified; JSON.parse used here; duplicate key check required in Node script.",
     "Census only, no semantic owner/consumer or translation acceptance.",
     "Report counts record independently executed preparation, not output of the candidate Node script."
+  ],
+  "webuiUpstream": "94e17f1d713829b85e85d8a0660c9a4fb653db3d",
+  "gatewaySource": "syncguy/stalwart@win2008r2-smtp-greet:cfdd94fcf3836900520537f1b640768530860359",
+  "oracleDigests": {
+    "gatewayCensus": "4ba66e39c5d5cf8b722c97b0467c5fe25a114dcf7ec415c3c1834c559ad6cb58",
+    "currentCensus": "1f84f0e2e9584801afc09b7a48263ef1a76f33c5d199fc2a191b8535a707b29c",
+    "gatewayFlat": "a85d07b452ac93f29e475918f6291412f9992e7d14306aca30857e0d195961e6"
+  },
+  "oracleDigestSource": "Astra independent review 031, agents@32df7a293e666e6a6d1365c5e303f4cfb07401dd; sorted JSON tuples + LF, compact flat JSON + LF",
+  "pendingConsumerReview": [
+    "ProfileHeaderRow: translate x:BookingProfile.slug patternHint before composition in both saved/unsaved branches",
+    "useDynamicForm: validation and Save errors",
+    "embeddedSchema: variant summary",
+    "LimitsRow: aria-label",
+    "PauseRow: description",
+    "BookingStatusBadge: explanation and label"
   ]
 }

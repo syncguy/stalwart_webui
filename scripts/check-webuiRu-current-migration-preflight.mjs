@@ -28,8 +28,19 @@ function pin(p){
   assert.equal(decoded.length,p.jsonSize);
   return {...p,data:readJson(decoded.toString('utf8'),p.file)};
 }
-const old=json('scripts/data/webuiRu-gateway-schema-manifest.json').schemas.map(pin);
-const next=json('scripts/data/webuiRu-current-schema-manifest.json').schemas.map(pin);
+const gatewayManifest=json('scripts/data/webuiRu-gateway-schema-manifest.json');
+const currentManifest=json('scripts/data/webuiRu-current-schema-manifest.json');
+assert.equal(expected.oldSource,'985bff539bd3cafeccb9946eb3727a767edc4de0');
+assert.equal(expected.serverSource,'283bbb2ac71ec9c94fc9d784f85f12bb97ba8a3f');
+assert.equal(expected.webuiUpstream,'94e17f1d713829b85e85d8a0660c9a4fb653db3d');
+assert.equal(expected.collectorSourceBlob,blob(bytes('scripts/check-webuiRu-stage49-pins.mjs')));
+assert.equal(gatewayManifest.source,expected.gatewaySource);
+assert.equal(currentManifest.format,1);
+assert.equal(currentManifest.source,'syncguy/stalwart@win2008r2:'+expected.serverSource);
+assert.equal(currentManifest.webuiBaseline,expected.oldSource);
+assert.equal(currentManifest.webuiUpstream,expected.webuiUpstream);
+const old=gatewayManifest.schemas.map(pin);
+const next=currentManifest.schemas.map(pin);
 for(const p of [old,next]) assert.deepEqual(p.map(x=>x.edition),['enterprise','oss']);
 const load=(f,imports={})=>sourceModule(read('src/i18n/'+f),f,imports);
 const historical=load('schemaText.ts',{'./schema/ru.json':json('src/i18n/schema/ru.json')});
@@ -53,6 +64,29 @@ function bySlot(p){
   }
   return m;
 }
+// Independent reviewed output pins: counts alone cannot detect a renamed slot.
+const censusLines=pins=>[...collectPairs(pins).values()].flatMap(r=>r.locations.map(l=>
+  JSON.stringify([l.edition,r.slot,r.original,l.sourcePointer]))).sort();
+const lineDigest=lines=>sha(Buffer.from([...lines].sort().join('\n')+'\n','utf8'));
+const flatDigest=table=>sha(Buffer.from(JSON.stringify(table)+'\n','utf8'));
+const gatewayLines=censusLines(old),currentLines=censusLines(next);
+assert.equal(lineDigest(gatewayLines),expected.oracleDigests.gatewayCensus,'Gateway census identity');
+assert.equal(lineDigest(currentLines),expected.oracleDigests.currentCensus,'1.3.0 census identity');
+assert.equal(lineDigest(censusLines([...old].reverse())),expected.oracleDigests.gatewayCensus);
+assert.equal(lineDigest(censusLines([...next].reverse())),expected.oracleDigests.currentCensus);
+// Negative controls reproduce review 031's two same-count slot substitutions.
+function renamed(lines,slot){
+  let changed=0;
+  const result=lines.map(line=>{
+    const tuple=JSON.parse(line);
+    if(tuple[1]===slot){tuple[1]+='-other';changed++;}
+    return JSON.stringify(tuple);
+  });
+  assert.equal(changed,2,slot);
+  return result;
+}
+assert.notEqual(lineDigest(renamed(gatewayLines,'list/x:MemoryLookupKeyValue/singular')),expected.oracleDigests.gatewayCensus);
+assert.notEqual(lineDigest(renamed(currentLines,'field/x:Poll/slug/patternHint')),expected.oracleDigests.currentCensus);
 const oldMaps=old.map(bySlot),newMaps=next.map(bySlot);
 const stats=newMaps.map((m,i)=>{
   const p=oldMaps[i];let same=0,changed=0,added=0,removed=0,newHints=0;
@@ -80,6 +114,13 @@ for(const slot of [...new Set([...maps[0].keys(),...maps[1].keys()])].sort()){
   if(a&&b&&JSON.stringify(a)===JSON.stringify(b))flat.both[slot]=a;
   else {if(a)flat.ee[slot]=a;if(b)flat.oss[slot]=b;}
 }
+assert.equal(flatDigest(flat),expected.oracleDigests.gatewayFlat,'Gateway effective text/action identity');
+// Removing an action without changing row counts must fail the pinned digest.
+const changedFlat=JSON.parse(JSON.stringify(flat));
+const actionEntry=Object.values(changedFlat.both).find(r=>r.length===3);
+assert.ok(actionEntry);
+actionEntry.pop();
+assert.notEqual(flatDigest(changedFlat),expected.oracleDigests.gatewayFlat);
 function lookup(hash,language,slot,original){
   if(language.split(/[-_]/)[0].toLowerCase()!=='ru')return [original,original];
   const edition=hash===flat.hashes.ee?'ee':hash===flat.hashes.oss?'oss':null;
@@ -104,6 +145,6 @@ for(let i=0;i<2;i++){
 }
 const result={editionCounts:maps.map(m=>m.size),presentationCount:Object.keys(labels).length,flatSections:Object.fromEntries(['both','ee','oss'].map(k=>[k,Object.keys(flat[k]).length])),comparisons,negative,cross,legacyCross};
 assert.deepEqual(result,expected.baseline);
-console.log(JSON.stringify({status:'GATEWAY_ORACLE_AND_CURRENT_CENSUS_PASS',baseline:result,target:stats,union:collectPairs(next).size},null,2));
+console.log(JSON.stringify({status:'GATEWAY_ORACLE_AND_CURRENT_CENSUS_PASS',baseline:result,target:stats,union:collectPairs(next).size,oracleDigests:expected.oracleDigests},null,2));
 // This is a one-time oracle/census; the final current-pair gate must use the
 // merged consumer graph and reviewed ledger, not historical imports.
