@@ -39,7 +39,6 @@ import {
 } from './createWarnings';
 import { BOOKING } from './model';
 import type { ObjectPanelProps } from '@/extensions/types';
-import { useResolvedAccountId } from '@/hooks/useAccountId';
 
 const BOOKING_PAGE = 'x:BookingPage';
 const PAGE_PROPERTIES = ['id', 'name', 'accountId', 'durations', 'isTemplate', 'effectiveTimeZone', 'enable'];
@@ -48,7 +47,7 @@ const SLOT_PROPERTIES = ['id', 'start', 'end', 'seatsLeft'];
 const OTHER_PROPERTIES = ['id', 'start', 'end', 'status'];
 const LOOKBACK_MS = 86_400_000;
 
-function useOtherBookings(slot: Interval | null): OtherBooking[] | null {
+function useOtherBookings(slot: Interval | null, accountId: string | null): OtherBooking[] | null {
   const limit = useAuthStore((s) => s.maxObjectsInGet);
   const query = useJmapList(
     slot ? BOOKING : null,
@@ -62,7 +61,7 @@ function useOtherBookings(slot: Interval | null): OtherBooking[] | null {
       limit,
       properties: OTHER_PROPERTIES,
     },
-    { staleTime: STALE_TIME },
+    { staleTime: STALE_TIME, accountId: accountId ?? '' },
   );
   if (!slot || !query.data) return null;
   return query.data.list.flatMap((item) => {
@@ -83,8 +82,7 @@ interface OfferedDay {
   unchecked: boolean;
 }
 
-function useOfferedDay(pageId: string | null, from: number | null, length: number | null, zone: string): OfferedDay {
-  const accountId = useResolvedAccountId(BOOKING_SLOT);
+function useOfferedDay(pageId: string | null, from: number | null, length: number | null, zone: string, accountId: string | null): OfferedDay {
   const day = from !== null ? wallClock(from, zone).date : null;
   const after = day ? isoUtc(zonedToUtc(day, 0, zone)) : '';
   const before = day ? isoUtc(zonedToUtc(addDays(day, 1), 0, zone)) : '';
@@ -131,7 +129,7 @@ export function BookingWhenRow({ data, errors, readOnly, onFieldChange }: FieldR
   const { t } = useTranslation();
   const ctx = useFormContext();
   const limit = useAuthStore((s) => s.maxObjectsInGet);
-  const pages = useJmapList(BOOKING_PAGE, { limit, properties: PAGE_PROPERTIES }, { staleTime: STALE_TIME });
+  const pages = useJmapList(BOOKING_PAGE, { limit, properties: PAGE_PROPERTIES }, { staleTime: STALE_TIME, accountId: ctx.accountId ?? '' });
   const pageList = (pages.data?.list ?? []).filter((page) => page.isTemplate !== true);
   const pageId = typeof data.pageId === 'string' ? data.pageId : '';
   const page = pageList.find((entry) => entry.id === pageId);
@@ -143,12 +141,13 @@ export function BookingWhenRow({ data, errors, readOnly, onFieldChange }: FieldR
   const end = endOf(start, length) ?? null;
   const now = useNow();
   const slot: Interval | null = start && end ? { start: Date.parse(start), end: Date.parse(end) } : null;
-  const others = useOtherBookings(slot);
+  const others = useOtherBookings(slot, ctx.accountId);
   const offered = useOfferedDay(
     typeof page?.id === 'string' ? page.id : null,
     slot ? slot.start : now,
     length,
     resolved.zone,
+    ctx.accountId,
   );
   const available = slot && offered.times ? offered.times.some((time) => time.start === slot.start) : null;
   const unchecked = offered.unchecked;
