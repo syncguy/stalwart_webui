@@ -4,6 +4,7 @@
  * SPDX-License-Identifier: AGPL-3.0-only OR LicenseRef-SEL
  */
 
+import { useSchemaText } from '@/hooks/useSchemaText';
 import { EmptyValue } from '@/components/values/ScalarValues';
 import { getEnumVariant } from '@/lib/schemaResolver';
 import { cn } from '@/lib/utils';
@@ -12,14 +13,15 @@ import type { Schema } from '@/types/schema';
 import { BOOKING_STATUS_STYLE } from './model';
 
 export function StatusBadge({ schema, status }: { schema: Schema; status: string }) {
+  const display = useSchemaText();
   const variant = getEnumVariant(schema, 'BookingStatus', status);
   return (
     <span
       className={cn('rounded-full px-2.5 py-0.5 text-xs font-semibold', BOOKING_STATUS_STYLE[status] ?? 'bg-muted')}
-      title={variant?.explanation}
+      title={variant?.explanation ? display(`enum/BookingStatus/${status}/explanation`, variant.explanation) : undefined}
       data-status={status}
     >
-      {variant?.label ?? status}
+      {variant?.label ? display(`enum/BookingStatus/${status}/label`, variant.label) : status}
     </span>
   );
 }

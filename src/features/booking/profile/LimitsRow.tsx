@@ -6,6 +6,7 @@
 
 import { useTranslation } from 'react-i18next';
 import type { TFunction } from 'i18next';
+import { useSchemaText } from '@/hooks/useSchemaText';
 import { FieldError } from '@/components/forms/FieldRow';
 import { FieldControl } from '@/components/forms/widgets/FieldControl';
 import { fieldIds, useFormContext } from '@/components/forms/formContext';
@@ -27,6 +28,7 @@ function periodLabel(t: TFunction, name: LimitField): string {
 export function LimitsRow({ data, errors, readOnly, onFieldChange }: FieldRenderProps) {
   const { t } = useTranslation();
   const ctx = useFormContext();
+  const display = useSchemaText();
   const fields = profileFields(ctx.schema, LIMIT_FIELDS);
   const ids = fieldIds(ctx.idPrefix, ['bookingLimits']);
   const error = LIMIT_FIELDS.map((name) => errors[name]).find((message) => !!message);
@@ -65,7 +67,7 @@ export function LimitsRow({ data, errors, readOnly, onFieldChange }: FieldRender
                     readOnly={readOnly}
                     control={{
                       id: inputId,
-                      'aria-label': entry.formField.label,
+                      'aria-label': display(`form/${entry.formKey}/field/${name}`, entry.formField.label),
                       'aria-invalid': errors[name] ? true : undefined,
                     }}
                   />

@@ -297,6 +297,7 @@ export interface FormatMessages {
   localDate: string;
   emailAddress: string;
   pattern: string;
+  patternHint?: (owner: string | null, name: string, original: string) => string;
   reserved: string;
   widget: (validation: WidgetValidation) => string;
 }
@@ -502,7 +503,9 @@ export function validateFormat(
     if (field.update === 'serverSet') continue;
     const rule = fieldRuleIssue(field, data[name]);
     if (rule) {
-      errors[name] = (rule === 'pattern' && field.patternHint) || messages[rule];
+      errors[name] = rule === 'pattern' && field.patternHint
+        ? messages.patternHint?.(container, name, field.patternHint) ?? field.patternHint
+        : messages[rule];
       continue;
     }
     if (nested && !nested.opaque.has(name)) {

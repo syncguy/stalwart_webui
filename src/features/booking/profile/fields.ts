@@ -11,6 +11,8 @@ import { PROFILE_OBJECT } from './model';
 export interface ProfileField {
   field: Field;
   formField: FormField;
+  formKey: string;
+  fieldOwner: string;
 }
 
 export function profileFields(schema: Schema, names: readonly string[]): Map<string, ProfileField> {
@@ -19,10 +21,11 @@ export function profileFields(schema: Schema, names: readonly string[]): Map<str
   if (resolved?.type !== 'single') return found;
   const properties = resolved.fields.properties;
   const form = resolveForm(schema, PROFILE_OBJECT, PROFILE_OBJECT, resolved.schemaName);
+  const formKey = Object.hasOwn(schema.forms, PROFILE_OBJECT) ? PROFILE_OBJECT : resolved.schemaName;
   for (const section of form?.sections ?? []) {
     for (const formField of section.fields) {
       if (names.includes(formField.name) && Object.hasOwn(properties, formField.name)) {
-        found.set(formField.name, { field: properties[formField.name], formField });
+        found.set(formField.name, { field: properties[formField.name], formField, formKey, fieldOwner: resolved.schemaName });
       }
     }
   }

@@ -13,6 +13,7 @@ import { FieldControl } from '@/components/forms/widgets/FieldControl';
 import { fieldIds, useFormContext } from '@/components/forms/formContext';
 import type { FieldRenderProps } from '@/components/forms/useDynamicForm';
 import { useNow } from '@/hooks/useNow';
+import { useSchemaText } from '@/hooks/useSchemaText';
 import { isRecord } from '@/lib/embeddedSchema';
 import { formatDate, formatDateTime, formatList } from '@/lib/format';
 import { imageSource } from '@/lib/imageField';
@@ -85,6 +86,7 @@ function StatusBadge({ id, status, pausedUntil }: { id: string; status: ProfileS
 export function ProfileHeaderRow({ field, formField, data, errors, readOnly, onFieldChange }: FieldRenderProps) {
   const { t } = useTranslation();
   const ctx = useFormContext();
+  const display = useSchemaText();
   const now = useNow();
   const accountName = useAuthStore((s) => {
     const owner = ctx.accountId ?? s.primaryAccountId;
@@ -92,7 +94,11 @@ export function ProfileHeaderRow({ field, formField, data, errors, readOnly, onF
   });
   const ids = fieldIds(ctx.idPrefix, [formField.name]);
   const publishIds = fieldIds(ctx.idPrefix, [ENABLE]);
-  const publishLabel = profileFields(ctx.schema, [ENABLE]).get(ENABLE)?.formField.label ?? ENABLE;
+  const publish = profileFields(ctx.schema, [ENABLE]).get(ENABLE);
+  const publishLabel = publish ? display(`form/${publish.formKey}/field/${ENABLE}`, publish.formField.label) : ENABLE;
+  const slugField = profileFields(ctx.schema, [formField.name]).get(formField.name);
+  const patternHint = field.patternHint && slugField
+    ? display(`field/${slugField.fieldOwner}/${formField.name}/patternHint`, field.patternHint) : field.patternHint;
   const baseline = isRecord(ctx.baseline) ? ctx.baseline : {};
   const status = profileStatus(baseline, now);
   const name = text(data.displayName) ?? accountName ?? '';
@@ -157,7 +163,7 @@ export function ProfileHeaderRow({ field, formField, data, errors, readOnly, onF
           <p id={ids.descriptionId} className="text-[12.5px] leading-relaxed text-muted-foreground">
             {savedSlug === null
               ? [
-                  field.patternHint,
+                  patternHint,
                   t(
                     'booking.slugHelpUnsaved',
                     'Leave it empty and the address of the account is used when the profile is saved.',
@@ -165,7 +171,7 @@ export function ProfileHeaderRow({ field, formField, data, errors, readOnly, onF
                 ]
                   .filter(Boolean)
                   .join(' ')
-              : field.patternHint}
+              : patternHint}
           </p>
         </div>
         <div className="min-w-0 space-y-2">

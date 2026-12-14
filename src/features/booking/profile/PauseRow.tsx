@@ -5,6 +5,7 @@
  */
 
 import { Label } from '@/components/ui/label';
+import { useSchemaText } from '@/hooks/useSchemaText';
 import { Switch } from '@/components/ui/switch';
 import { FieldRow } from '@/components/forms/FieldRow';
 import { fieldIds, useFormContext } from '@/components/forms/formContext';
@@ -15,8 +16,10 @@ const PAUSE_DETAILS = ['pausedUntil', 'pauseMessage'] as const;
 
 export function PauseRow({ field, formField, data, errors, readOnly, onFieldChange }: FieldRenderProps) {
   const ctx = useFormContext();
+  const display = useSchemaText();
   const ids = fieldIds(ctx.idPrefix, [formField.name]);
   const details = profileFields(ctx.schema, PAUSE_DETAILS);
+  const owner = profileFields(ctx.schema, [formField.name]).get(formField.name)?.fieldOwner;
   const paused = data[formField.name] === true;
 
   return (
@@ -35,7 +38,7 @@ export function PauseRow({ field, formField, data, errors, readOnly, onFieldChan
             {formField.label}
           </Label>
           <p id={ids.descriptionId} className="text-[12.5px] leading-relaxed text-muted-foreground">
-            {field.description}
+            {owner ? display(`field/${owner}/${formField.name}/description`, field.description) : field.description}
           </p>
         </div>
       </div>
@@ -48,6 +51,8 @@ export function PauseRow({ field, formField, data, errors, readOnly, onFieldChan
                 key={name}
                 field={detail.field}
                 formField={detail.formField}
+                formKey={detail.formKey}
+                fieldOwner={detail.fieldOwner}
                 value={data[name]}
                 onChange={(next) => onFieldChange(name, next)}
                 error={errors[name]}

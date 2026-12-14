@@ -202,7 +202,7 @@ export function useDynamicForm(
       : ['id'],
     { staleTime: 0, refetchOnMount: 'always', accountId },
   );
-  if (objectQuery.data && objectQuery.data !== state.source && !isDirty && resolved) {
+  if (objectQuery.data && objectQuery.data !== state.source && !isDirty && !pendingInput && resolved) {
     dispatch({
       type: 'load',
       data: { ...objectQuery.data },
@@ -322,6 +322,7 @@ export function useDynamicForm(
     localDate: t('form.invalidLocalDate', 'Enter a valid date as YYYY-MM-DD.'),
     emailAddress: t('form.invalidEmail', 'Enter a valid email address.'),
     pattern: t('form.invalidPattern', 'This value is not in the accepted format.'),
+    patternHint: (owner, name, original) => owner ? display(`field/${owner}/${name}/patternHint`, original) : original,
     reserved: t('form.reservedValue', 'This value is reserved; choose another one.'),
     widget: (validation) => validation.message(t),
   };
@@ -334,7 +335,7 @@ export function useDynamicForm(
     const check = (data: FieldValues) =>
       validate?.(data, t)[name] ??
       (schema && field
-        ? validateFormat(data, { properties: { [name]: field } }, schema, scalarFormatMessages)[name] || undefined
+        ? validateFormat(data, { properties: { [name]: field } }, schema, scalarFormatMessages, undefined, schemaName)[name] || undefined
         : undefined);
     dispatch({ type: 'checkField', name, check });
   };
