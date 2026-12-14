@@ -7,6 +7,8 @@ on:
       - '.github/workflows/webui-ru-coverage.yml'
       - 'scripts/check-webuiRu-current-*.mjs'
       - 'scripts/generate-webuiRu-current-*.mjs'
+      - 'scripts/build-webuiRu-current-*.mjs'
+      - 'scripts/check-locales.mjs'
       - 'scripts/lib/webuiRu-current-*.mjs'
       - 'scripts/data/webuiRu-current-*'
       - 'scripts/generate-locale-coverage.mjs'
@@ -223,6 +225,18 @@ jobs:
           sha256sum .artifacts/webuiRu-current-migration/{catalog.candidate.json,review.candidate.json,summary.json} > /tmp/current-candidate.sha256
           node scripts/generate-webuiRu-current-candidate.mjs --write
           sha256sum -c /tmp/current-candidate.sha256
+      - name: Verify current client catalogue and fork namespace
+        run: node scripts/check-locales.mjs
+      - name: Generate context-aware review queues and verify deterministic output
+        env:
+          NODE_OPTIONS: '--import=./scripts/lib/offline-guard.mjs'
+        shell: bash
+        run: |
+          set -euo pipefail
+          node scripts/build-webuiRu-current-review-queue.mjs
+          sha256sum .artifacts/webuiRu-current-migration/{translation-queue.json,exact-review-queue.json} > /tmp/review-queue.sha256
+          node scripts/build-webuiRu-current-review-queue.mjs > /tmp/review-queue-repeat.log
+          sha256sum -c /tmp/review-queue.sha256
       - name: Upload draft migration evidence only (not a WebUI package)
         uses: actions/upload-artifact@v4
         with:
