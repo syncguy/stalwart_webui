@@ -57,7 +57,7 @@ export function SchedulesRow({ field, formField, data, errors, readOnly, onField
   const pages = useJmapList(
     BOOKING_PAGE,
     { limit, properties: PAGE_PROPERTIES },
-    { enabled: !readOnly && owner !== null && owner === requestAccount, staleTime: PAGE_STALE_TIME },
+    { accountId: requestAccount ?? '', enabled: !readOnly && owner !== null && owner === requestAccount, staleTime: PAGE_STALE_TIME },
   );
   const affected = (name: string, change: ScheduleChange) => {
     if (owner === null) return [];
