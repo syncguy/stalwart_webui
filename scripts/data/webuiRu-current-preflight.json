@@ -1,0 +1,65 @@
+{
+  "status": "PREPARATION_ONLY",
+  "oldSource": "985bff539bd3cafeccb9946eb3727a767edc4de0",
+  "serverSource": "283bbb2ac71ec9c94fc9d784f85f12bb97ba8a3f",
+  "collectorSourceBlob": "442a38cb3f630755f738a1c71de7bb49e4a1200f",
+  "sourceBlobs": {
+    "src/i18n/schema/ru.json": "3a7f77c9fccd3a331111366d6d71a9286ac1c71f",
+    "src/i18n/schema/webuiRu-1.2.json": "e30058b34686583a99b25f9a28257aa9edb0afed",
+    "src/i18n/schema/webuiRu-permission-1.2.json": "4afa2f54c0009c66310f2c6ebe501132f0b363f2",
+    "src/i18n/schema/webuiRu-stage50-effective.json": "1910ab37f24e98105c1f828da59dd170fb15cf19",
+    "src/i18n/schema/webuiRu-1.2.2.json": "3206ba0cc9fe798f612c0c0e47494b55e11fcbff",
+    "src/i18n/schema/webuiRu-1.2.3.json": "95c75180b381c201c1aa454a31743a0874a04e62",
+    "src/i18n/schema/webuiRu-1.2.3-gateway.json": "b043b1a63ca54b36ab128c7b1d22adf81cc191ff",
+    "src/i18n/schemaText.ts": "5ef865e357a94243efd8504518cf1c017b8d0dd2",
+    "src/i18n/webuiRuPresentationText.ts": "3282fed297f1fe9b1fc75197b7b7313cd454fa48",
+    "src/i18n/webuiRuSchemaText.ts": "303eb8193ff6fb0d571b1a9f5a1e4b1edac25e3b"
+  },
+  "baseline": {
+    "editionCounts": [
+      12896,
+      11500
+    ],
+    "presentationCount": 37,
+    "flatSections": {
+      "both": 11498,
+      "ee": 1398,
+      "oss": 2
+    },
+    "comparisons": 121980,
+    "negative": 121980,
+    "cross": 1400,
+    "legacyCross": 1246
+  },
+  "target": {
+    "editionStats": [
+      {
+        "edition": "enterprise",
+        "before": 12859,
+        "after": 14930,
+        "same": 12505,
+        "changed": 330,
+        "added": 2095,
+        "removed": 24,
+        "newHints": 8
+      },
+      {
+        "edition": "oss",
+        "before": 11463,
+        "after": 13079,
+        "same": 11136,
+        "changed": 324,
+        "added": 1619,
+        "removed": 3,
+        "newHints": 8
+      }
+    ],
+    "union": 14937
+  },
+  "limitations": [
+    "Resolver executed via narrowly type-stripped exact pure TS in JS isolate, not Node/React; no component equivalence or historical pair replay beyond Gateway.",
+    "Gzip SHA-256/CRC/ISIZE verified; JSON.parse used here; duplicate key check required in Node script.",
+    "Census only, no semantic owner/consumer or translation acceptance.",
+    "Report counts record independently executed preparation, not output of the candidate Node script."
+  ]
+}

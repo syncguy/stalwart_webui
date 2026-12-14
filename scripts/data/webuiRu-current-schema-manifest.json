@@ -1,0 +1,28 @@
+{
+  "format": 1,
+  "source": "syncguy/stalwart@win2008r2:283bbb2ac71ec9c94fc9d784f85f12bb97ba8a3f",
+  "webuiBaseline": "985bff539bd3cafeccb9946eb3727a767edc4de0",
+  "webuiUpstream": "94e17f1d713829b85e85d8a0660c9a4fb653db3d",
+  "schemas": [
+    {
+      "edition": "enterprise",
+      "file": "schema.json.gz",
+      "fixture": "scripts/data/webuiRu-current-schema-ee.b64",
+      "blobSha": "dd58eb73be2789d2a16aec5b88f1fb63f8679186",
+      "schemaHash": "jWn9m1TW2BTF5c4uOUxIaF99gsiBCCdQoNyt-lZH3RQ",
+      "size": 281327,
+      "jsonSize": 1365647,
+      "sha256Gzip": "8d69fd9b54d6d814c5e5ce2e394c48685f7d82c881082750a0dcadfa5647dd14"
+    },
+    {
+      "edition": "oss",
+      "file": "schema_oss.json.gz",
+      "fixture": "scripts/data/webuiRu-current-schema-oss.b64",
+      "blobSha": "ddfb2938d03ae91ffca7b5e639febd67c81ad409",
+      "schemaHash": "WBNLJ_NJUBD1IJt3JpsIlSx_oyzS-P9i6Dlt-iybGr8",
+      "size": 247399,
+      "jsonSize": 1181396,
+      "sha256Gzip": "58134b27f3495010f5209b77269b08952c7fa32cd2f8ff62e8396dfa2c9b1abf"
+    }
+  ]
+}
