@@ -261,7 +261,8 @@
     "entriesDuplicate_few": "Пропущено {{count}} дубликата: {{list}}",
     "entriesDuplicate_many": "Пропущено {{count}} дубликатов: {{list}}",
     "entriesSample_few": "{{list}} и ещё {{count}}",
-    "entriesSample_many": "{{list}} и ещё {{count}}"
+    "entriesSample_many": "{{list}} и ещё {{count}}",
+    "tableSummary": "Изменено: {{changed}} из {{total}}"
   },
   "filters": {
     "after": "После",
@@ -848,5 +849,46 @@
       "timestamp": "Собрано: {{timestamp}} (UTC)",
       "edition": "Русская редакция · лабораторная версия"
     }
+  },
+  "image": {
+    "wrongType": "Выберите изображение в формате {{types}}.",
+    "tooLarge": "Размер изображения — {{size}}, допустимый максимум — {{limit}}.",
+    "notSquare": "Размер изображения — {{width}} × {{height}}; оно должно быть квадратным.",
+    "tooSmall": "Размер изображения — {{width}} × {{height}}; требуется не менее {{min}} × {{min}}.",
+    "badUrl": "Введите адрес, начинающийся с https://.",
+    "unreadable": "Не удалось прочитать файл как изображение.",
+    "onDark": "На тёмном",
+    "onLight": "На светлом",
+    "squareMin": "квадратное, не менее {{min}} × {{min}}",
+    "upTo": "до {{size}}",
+    "loadFailed": "Не удалось загрузить изображение.",
+    "remote": "Внешнее изображение",
+    "useUrl": "По ссылке",
+    "remove": "Удалить",
+    "drop": "Перетащите изображение сюда",
+    "upload": "Загрузить",
+    "url": "Адрес изображения",
+    "replace": "Заменить",
+    "reading": "Чтение изображения...",
+    "invalid": "Не является изображением"
+  },
+  "brand": {
+    "preview": "Предпросмотр",
+    "poweredBy": "На базе Stalwart",
+    "previewSignIn": "Вход в {{name}}",
+    "previewCredentials": "Для продолжения введите учётные данные",
+    "previewSignInButton": "Войти",
+    "previewInvite": "Приглашение: итоги квартала",
+    "previewInviteWhen": "Четверг, с 10:00 до 11:00 · Организатор: carol@example.com",
+    "previewAccept": "Принять",
+    "previewMaybe": "Возможно",
+    "previewDecline": "Отклонить",
+    "hidePreview": "Скрыть предпросмотр",
+    "previewSignInTab": "Страница входа",
+    "previewEmailTab": "Письмо",
+    "previewScheme": "Цветовая схема",
+    "light": "Светлая",
+    "dark": "Тёмная",
+    "previewNote": "Предпросмотр использует значения этой формы. Для пустых полей применяется стандартное оформление."
   }
 }
