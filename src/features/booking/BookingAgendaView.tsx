@@ -12,7 +12,7 @@ import { Button } from '@/components/ui/button';
 import { ListError, ListMessage, ListSpinner } from '@/components/lists/ListStates';
 import { DelegationRefusal } from '@/components/lists/DelegationRefusal';
 import { isRefusal, useReportRefusal } from '@/components/lists/refusal';
-import { useDelegatedAccountName } from '@/hooks/useAccountId';
+import { useDelegatedAccountName, useResolvedAccountId } from '@/hooks/useAccountId';
 import { useJmapList } from '@/data/objects';
 import { zoneLabel } from '@/hooks/useOwnerTimeZone';
 import { useNow } from '@/hooks/useNow';
@@ -72,10 +72,11 @@ function useBookings(
   { keepPrevious = false, enabled = true, keep }: BookingsTuning = {},
 ) {
   const limit = useAuthStore((s) => s.maxObjectsInGet);
+  const accountId = useResolvedAccountId(BOOKING) ?? '';
   const query = useJmapList(
     BOOKING,
     { filter, sort, limit, calculateTotal: true, properties: BOOKING_PROPERTIES },
-    { keepPrevious, enabled },
+    { keepPrevious, enabled, accountId },
   );
   const fetched = (query.data?.list ?? []).flatMap((raw) => {
     const booking = parseBooking(raw);
@@ -87,10 +88,11 @@ function useBookings(
 }
 
 function useBookingCount(filter: Record<string, unknown>, enabled = true): number {
+  const accountId = useResolvedAccountId(BOOKING) ?? '';
   const query = useJmapList(
     BOOKING,
     { filter, limit: 1, calculateTotal: true, properties: COUNT_PROPERTIES },
-    { enabled },
+    { enabled, accountId },
   );
   return query.data?.total ?? 0;
 }
@@ -113,7 +115,8 @@ function useBookingContext({ viewName, schema, resolved }: ListViewProps) {
   const section = useSchemaStore((s) => s.viewToSection)[viewName];
   const [action, setAction] = useState<BookingAction | null>(null);
   const limit = useAuthStore((s) => s.maxObjectsInGet);
-  const pages = useJmapList(BOOKING_PAGE, { limit, properties: PAGE_PROPERTIES }, { staleTime: PAGE_STALE_TIME });
+  const pageAccountId = useResolvedAccountId(BOOKING_PAGE) ?? '';
+  const pages = useJmapList(BOOKING_PAGE, { limit, properties: PAGE_PROPERTIES }, { staleTime: PAGE_STALE_TIME, accountId: pageAccountId });
   const pageNames = new Map(
     (pages.data?.list ?? []).map((page) => [String(page.id), typeof page.name === 'string' ? page.name : '']),
   );
