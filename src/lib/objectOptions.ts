@@ -11,6 +11,11 @@ import { usePermissionCheckers } from '@/hooks/usePermissions';
 import { useSchemaText } from '@/hooks/useSchemaText';
 import type { Schema } from '@/types/schema';
 
+export function isUserObject(schema: Schema, objectName: string): boolean {
+  const entry = schema.objects[objectName];
+  return entry?.type === 'object' || entry?.type === 'singleton' ? entry.userData === true : false;
+}
+
 export function coerceLabel(value: unknown, fallback: string): string {
   if (value == null) return fallback;
   if (typeof value === 'string') return value;
@@ -32,13 +37,25 @@ export function coerceLabel(value: unknown, fallback: string): string {
 export function useNoPermissionMessage(schema: Schema, viewOrObjectName: string): string | null {
   const { t } = useTranslation();
   const display = useSchemaText();
-  const { hasObjectPermission } = usePermissionCheckers();
+  const { hasObjectPermission, canGet } = usePermissionCheckers();
   const resolved = resolveObject(schema, viewOrObjectName);
   if (!resolved) return null;
   const prefix = resolved.permissionPrefix;
-  if (hasObjectPermission(prefix, 'Get') && hasObjectPermission(prefix, 'Query')) return null;
+  const readable =
+    canGet(prefix) && (isUserObject(schema, resolved.objectName) || hasObjectPermission(prefix, 'Query'));
+  if (readable) return null;
   const list = resolveList(schema, viewOrObjectName, resolved.objectName);
   const listKey = Object.hasOwn(schema.lists, viewOrObjectName) ? viewOrObjectName : resolved.objectName;
   const name = list ? display(`list/${listKey}/plural`, list.pluralName) : resolved.objectName;
   return t('field.noPermissionToView', 'You do not have permission to view {{name}}', { name });
+}
+
+export function useNoOptionsMessage(schema: Schema, viewOrObjectName: string): string {
+  const { t } = useTranslation();
+  const display = useSchemaText();
+  const resolved = resolveObject(schema, viewOrObjectName);
+  const list = resolved ? resolveList(schema, viewOrObjectName, resolved.objectName) : null;
+  const listKey = Object.hasOwn(schema.lists, viewOrObjectName) ? viewOrObjectName : resolved?.objectName;
+  const name = list && listKey ? display(`list/${listKey}/plural`, list.pluralName) : resolved?.objectName ?? viewOrObjectName;
+  return t('field.noOptionsAvailable', 'No {{name}} available', { name });
 }

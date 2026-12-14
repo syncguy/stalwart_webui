@@ -15,7 +15,7 @@ import { FieldScopeProvider } from '@/components/forms/FormProvider';
 import { missingNestedFields } from '@/components/forms/formLogic';
 import { EnclosingSchemaContext, fieldIds, useFieldScope, useFormContext } from '@/components/forms/formContext';
 import { FieldControl } from '@/components/forms/widgets/FieldControl';
-import { embeddedEntries, resolveEmbedded, switchVariantValues } from '@/lib/embeddedSchema';
+import { embeddedEntries, isEditableEntry, resolveEmbedded, switchVariantValues } from '@/lib/embeddedSchema';
 import { webuiRuFormatRuleList } from '@/lib/format';
 import { buildEmbeddedDefaults, buildNewObjectValue } from '@/lib/schemaResolver';
 import {
@@ -72,7 +72,7 @@ function RuleItem({ objectName, itemKey, item, label, onChange, onRemove, readOn
     formKey ? display(`form/${formKey}/field/${name}`, original) : original;
   const variant = resolved.variant?.name ?? '';
   const schemaName = resolved.variant?.schemaName;
-  const entries = embeddedEntries(resolved).filter(({ field }) => field.update !== 'serverSet');
+  const entries = embeddedEntries(resolved, isEditableEntry);
   const inline = entries.filter(({ field }) => isInlineField(field));
   const block = entries.filter(({ field }) => !isInlineField(field));
   const path = [...scope.path, itemKey];

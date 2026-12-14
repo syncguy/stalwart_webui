@@ -45,6 +45,10 @@ export interface FieldValueProps {
   className?: string;
 }
 
+function hasSeconds(value: string | number): boolean {
+  return new Date(value).getTime() % 60_000 !== 0;
+}
+
 export function FieldValue({ schema, type, value, variant = 'full', className }: FieldValueProps) {
   const content = renderValue(schema, type as FieldType, value, variant);
   return className ? <span className={className}>{content}</span> : content;
@@ -63,7 +67,7 @@ function renderValue(schema: Schema, type: FieldType, value: unknown, variant: V
       return (
         <span className="text-sm">
           {typeof value === 'string' || typeof value === 'number'
-            ? formatDateTime(value, variant === 'compact' ? 'medium' : 'short')
+            ? formatDateTime(value, variant === 'compact' && hasSeconds(value) ? 'medium' : 'short')
             : String(value)}
         </span>
       );
@@ -222,23 +226,37 @@ function SummaryText({
   schema,
   objectName,
   typeName,
-  summary: { variantLabel: typeLabel, summary },
+  formKey,
+  summary: { variantLabel: typeLabel, variantExplanation, summary },
 }: {
   schema: Schema;
   objectName: string;
   typeName: unknown;
+  formKey?: string;
   summary: EmbeddedSummary;
 }) {
+  const { t } = useTranslation();
   const display = useSchemaText();
   const localizedType = typeLabel && typeof typeName === 'string'
     ? display(`variant/${objectName}/${typeName}/label`, typeLabel)
     : typeLabel;
+  const explanation = variantExplanation && typeof typeName === 'string'
+    ? display(`variant/${objectName}/${typeName}/explanation`, variantExplanation)
+    : variantExplanation;
+  const summaryLabel = summary?.label && formKey
+    ? display(`form/${formKey}/field/${summary.name}`, summary.label)
+    : summary?.label;
   return (
     <span className="inline-flex min-w-0 items-center gap-1.5">
       {localizedType && (
-        <Badge variant="secondary" className="text-xs">
+        <Badge variant="secondary" className="text-xs" title={explanation}>
           {localizedType}
         </Badge>
+      )}
+      {summaryLabel && summary?.type?.type === 'number' && (
+        <span className="truncate text-muted-foreground" data-slot="summary-label">
+          {t('field.summaryLabel', '{{label}}:', { label: summaryLabel })}
+        </span>
       )}
       {summary &&
         (summary.type ? (
@@ -261,7 +279,7 @@ export function EmbeddedSummaryValue({
 }) {
   const summary = embeddedSummary(schema, objectName, value);
   if (!summary.variantLabel && !summary.summary) return <EmptyValue variant="compact" />;
-  return <SummaryText schema={schema} objectName={objectName} typeName={isRecord(value) ? value['@type'] : undefined} summary={summary} />;
+  return <SummaryText schema={schema} objectName={objectName} typeName={isRecord(value) ? value['@type'] : undefined} formKey={resolveEmbedded(schema, objectName, value)?.schemaName ?? undefined} summary={summary} />;
 }
 
 export function VariantValue({ schema, objectName, value }: { schema: Schema; objectName: string; value: unknown }) {
@@ -337,7 +355,7 @@ export function ObjectValue({
         >
           <ChevronRight className="h-3.5 w-3.5 shrink-0 transition-transform duration-200" aria-hidden="true" />
           {typeLabel || summary.summary ? (
-            <SummaryText schema={schema} objectName={objectName} typeName={value['@type']} summary={summary} />
+            <SummaryText schema={schema} objectName={objectName} typeName={value['@type']} formKey={resolveEmbedded(schema, objectName, value)?.schemaName ?? undefined} summary={summary} />
           ) : (
             <span>{objectName.replace(/^x:/, '')}</span>
           )}

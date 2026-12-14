@@ -96,7 +96,6 @@ function methodErrorSummary(err: JmapMethodError): string | null {
     case 'invalidArguments':
       return i18n.t('jmapErrors.invalidArguments', 'The server rejected the request arguments.');
     case 'accountNotFound':
-    case 'accountNotSupportedByMethod':
       return i18n.t('jmapErrors.accountNotFound', 'The selected account is not available for this operation.');
     case 'accountReadOnly':
       return i18n.t('jmapErrors.accountReadOnly', 'The selected account is read-only.');
@@ -116,6 +115,14 @@ function methodErrorSummary(err: JmapMethodError): string | null {
 }
 
 export function friendlyMethodError(err: JmapMethodError): string {
+  if (err.type === 'accountNotSupportedByMethod') {
+    const summary = i18n.t(
+      'jmapErrors.accountNotSupportedByMethod',
+      'This account does not share this kind of data with you. Switch back to your own account or pick another page.',
+    );
+    const language = (i18n.resolvedLanguage ?? i18n.language ?? 'en').split(/[-_]/)[0].toLowerCase();
+    return language === 'ru' ? withDiagnostic(summary, err.description, summary) : summary;
+  }
   return withDiagnostic(methodErrorSummary(err), err.description, i18n.t('jmapErrors.unexpected', 'Unexpected error ({{type}}).', { type: err.type }));
 }
 

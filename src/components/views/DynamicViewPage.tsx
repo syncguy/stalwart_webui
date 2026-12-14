@@ -14,6 +14,7 @@ import { coerceLabel } from '@/lib/objectOptions';
 import { errorMessage } from '@/lib/jmapErrors';
 import { useJmapObject } from '@/data/objects';
 import { useSchemaText } from '@/hooks/useSchemaText';
+import { resolveFormExtension } from '@/extensions/forms';
 import { DynamicView, type ViewRenderers } from './DynamicView';
 
 interface DynamicViewPageProps {
@@ -78,6 +79,20 @@ export function DynamicViewPage({ viewName, objectId, accountId, renderers }: Dy
     ? `${singularName.charAt(0).toUpperCase() + singularName.slice(1)}: ${displayName}`
     : singularName.charAt(0).toUpperCase() + singularName.slice(1);
 
+  const extension = resolveFormExtension(viewName, resolved.objectName, 'detail');
+  const Before = extension?.before;
+  const After = extension?.after;
+  const panelProps = {
+    viewName,
+    objectName: resolved.objectName,
+    objectId,
+    data,
+    draft: data,
+    dirty: false,
+    readOnly: true,
+    accountId,
+  };
+
   return (
     <div className="mx-auto max-w-5xl space-y-5">
       <div className="flex items-start gap-3.5 px-1 pb-1 pt-3">
@@ -93,6 +108,7 @@ export function DynamicViewPage({ viewName, objectId, accountId, renderers }: Dy
         <h1 className="page-title min-w-0 flex-1 break-words pt-1.5">{title}</h1>
       </div>
 
+      {Before && <Before {...panelProps} />}
       <DynamicView
         schema={schema}
         objectName={resolved.objectName}
@@ -100,6 +116,7 @@ export function DynamicViewPage({ viewName, objectId, accountId, renderers }: Dy
         data={data}
         renderers={renderers}
       />
+      {After && <After {...panelProps} />}
     </div>
   );
 }
