@@ -4,10 +4,10 @@
  * SPDX-License-Identifier: AGPL-3.0-only OR LicenseRef-SEL
  */
 
-import { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { Suspense, useState, type ReactNode } from 'react';
+import { useNavigate, useSearchParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { Loader2, Plus } from 'lucide-react';
+import { Loader2, Plus, Table2 } from 'lucide-react';
 
 import { Button } from '@/components/ui/button';
 import { ConfirmDialog } from '@/components/common/ConfirmDialog';
@@ -22,27 +22,46 @@ import { useSchemaStore } from '@/stores/schemaStore';
 import { useAuthStore } from '@/stores/authStore';
 import { resolveAccountId } from '@/services/jmap/client';
 import { useSchemaText, useSchemaActionName } from '@/hooks/useSchemaText';
+import { itemActionDialog, itemActionPrompt } from '@/extensions/itemActions';
+import { hasSeveralOwners, ownerColumnFor } from '@/extensions/listCells';
+import { DELEGATED_ACCOUNT_PICKER, listViewsFor, TABLE_VIEW } from '@/extensions/listViews';
+import { BOOKING_ACCOUNT_OBJECTS } from '@/features/booking/accountObjects';
+import { cn } from '@/lib/utils';
+import { recordRights } from '@/lib/recordRights';
+import type { ItemActionDialog, ListViewDefinition } from '@/extensions/types';
 import type { List, Schema } from '@/types/schema';
 import type { ResolvedView } from '@/lib/schemaResolver';
 
 import { FilterBar } from './FilterBar';
 import { ListTable } from './ListTable';
 import { ListError, ListMessage, ListSpinner } from './ListStates';
+import { DelegationRefusal } from './DelegationRefusal';
+import { RefusalReporter } from './refusal';
 import { MassActionBar, type RunnableMassAction } from './MassActionBar';
 import { Pagination } from './Pagination';
 import { RowActions } from './RowActions';
 import { SelectionBanner } from './SelectionBanner';
-import { itemActionHref, resolveItemActions, resolveMassActions, type ResolvedItemAction } from './listActions';
-import { getListFields, itemId, itemLabel } from './listQuery';
+import {
+  actionTargets,
+  itemActionHref,
+  resolveItemActions,
+  resolveMassActions,
+  visibleItemActions,
+  type ResolvedItemAction,
+} from './listActions';
+import { getListFields, itemId, itemLabel, sortOptions } from './listQuery';
+import { hasTableState, VIEW_PARAM } from './listUrlState';
 import { useDynamicList } from './useDynamicList';
 import { useListActions } from './useListActions';
 import { useListSelection } from './useListSelection';
+import { useDelegatedAccountName, useFallbackAccountName } from '@/hooks/useAccountId';
 
 interface PendingConfirm {
   scope: string;
   title: string;
   description: string;
   confirmLabel: string;
+  cancelLabel?: string;
   destructive: boolean;
   onConfirm: () => Promise<unknown>;
 }
@@ -55,8 +74,9 @@ export function DynamicList({ viewName }: DynamicListProps) {
   const { t } = useTranslation();
   const schema = useSchemaStore((s) => s.schema);
   const resolved = useResolvedView(viewName);
-  const activeAccountId = useAuthStore((s) => s.activeAccountId);
-  const accountId = useAuthStore((s) => (resolved ? resolveAccountId(resolved.object.objectName, s) : null));
+  const activeAccountId = useAuthStore((state) => state.activeAccountId);
+  const bookingAccountId = useAuthStore((state) => state.bookingAccountId);
+  const accountId = useAuthStore((state) => resolved ? resolveAccountId(resolved.object.objectName, state) : null);
 
   if (!schema) return <ListSpinner />;
   if (!resolved) return <ListMessage>{t('errors.viewNotFound', 'View not found')}</ListMessage>;
@@ -64,19 +84,19 @@ export function DynamicList({ viewName }: DynamicListProps) {
     return <ListMessage>{t('list.noListConfigured', 'This view has no list configured.')}</ListMessage>;
 
   if (!accountId) return <ListSpinner />;
+  return <AccountScopedList key={JSON.stringify([viewName, resolved.object.objectName, activeAccountId, bookingAccountId, accountId])} viewName={viewName} schema={schema} resolved={resolved} list={resolved.list} accountId={accountId} />;
+}
 
-  // A different account/type/view must never inherit row selection or a dialog.
-  return (
-    <DynamicListView
-      key={JSON.stringify([viewName, resolved.object.objectName, activeAccountId, accountId])}
-      viewName={viewName}
-      schema={schema}
-      resolved={resolved}
-      list={resolved.list}
-      accountId={accountId}
-      activeAccountId={activeAccountId}
-    />
-  );
+interface AccountContext {
+  ownAccount: string | null;
+}
+
+function AccountScopedList(props: Omit<DynamicListViewProps, 'account'>) {
+  const ownAccount = useFallbackAccountName(props.resolved.object.objectName);
+  const account = { ownAccount };
+  const views = listViewsFor(props.viewName, props.resolved.object.objectName);
+  if (views.length === 0) return <DynamicListView {...props} account={account} />;
+  return <SwitchableList {...props} account={account} views={views} />;
 }
 
 interface DynamicListViewProps {
@@ -84,48 +104,205 @@ interface DynamicListViewProps {
   schema: Schema;
   resolved: ResolvedView;
   list: List;
+  account: AccountContext;
   accountId: string;
-  activeAccountId: string | null;
+  switcher?: ReactNode;
 }
 
-function DynamicListView({ viewName, schema, resolved, list, accountId, activeAccountId }: DynamicListViewProps) {
+function SwitchableList({ views, ...props }: DynamicListViewProps & { views: ListViewDefinition[] }) {
+  const [params, setParams] = useSearchParams();
+  const [refused, setRefused] = useState(false);
+  const requested = params.get(VIEW_PARAM);
+  const current =
+    requested === TABLE_VIEW || (requested === null && hasTableState(params))
+      ? null
+      : (views.find((view) => view.key === requested) ?? views[0] ?? null);
+  const select = (key: string) =>
+    setParams((prev) => {
+      const next = new URLSearchParams(prev);
+      next.set(VIEW_PARAM, key);
+      return next;
+    });
+  const switcher = <ListViewSwitcher views={views} current={current?.key ?? TABLE_VIEW} onSelect={select} />;
+  if (!current) return <DynamicListView {...props} switcher={switcher} />;
+  const View = current.component;
+  return (
+    <div className="space-y-3.5">
+      <ListHeader
+        viewName={props.viewName}
+        resolved={props.resolved}
+        list={props.list}
+        account={props.account}
+        extra={switcher}
+        createBlocked={refused}
+      />
+      <RefusalReporter value={setRefused}>
+        <Suspense fallback={<ListSpinner />}>
+          <View viewName={props.viewName} schema={props.schema} resolved={props.resolved} list={props.list} />
+        </Suspense>
+      </RefusalReporter>
+    </div>
+  );
+}
+
+function ListViewSwitcher({
+  views,
+  current,
+  onSelect,
+}: {
+  views: ListViewDefinition[];
+  current: string;
+  onSelect: (key: string) => void;
+}) {
   const { t } = useTranslation();
+  const entries = [
+    ...views.map((view) => ({ key: view.key, label: view.label(t), Icon: view.icon })),
+    { key: TABLE_VIEW, label: t('list.viewTable', 'Table'), Icon: Table2 },
+  ];
+  return (
+    <div
+      role="group"
+      aria-label={t('list.viewSwitcher', 'View')}
+      className="inline-flex gap-0.5 rounded-full bg-muted p-1"
+    >
+      {entries.map(({ key, label, Icon }) => (
+        <button
+          key={key}
+          type="button"
+          aria-pressed={current === key}
+          onClick={() => onSelect(key)}
+          className={cn(
+            'inline-flex h-8 items-center gap-1.5 rounded-full px-3 text-[13px] font-medium text-muted-foreground outline-none transition-colors hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring',
+            current === key && 'bg-card text-foreground shadow-tile',
+          )}
+        >
+          <Icon className="h-4 w-4" aria-hidden="true" />
+          {label}
+        </button>
+      ))}
+    </div>
+  );
+}
+
+function fullyManaged(item: Readonly<Record<string, unknown>>): boolean {
+  const rights = recordRights(item);
+  return rights.mayUpdate && rights.mayDestroy;
+}
+
+function OwnAccountNote({ name }: { name: string }) {
+  const { t } = useTranslation();
+  return (
+    <p className="mt-1 text-sm text-muted-foreground" role="note" data-slot="own-account-note">
+      {t(
+        'list.ownAccountNote',
+        'The selected account does not share these settings with you, so this page shows your own account ({{name}}).',
+        { name },
+      )}
+    </p>
+  );
+}
+
+function ListHeader({
+  viewName,
+  resolved,
+  list,
+  account,
+  extra,
+  createBlocked = false,
+}: {
+  viewName: string;
+  resolved: ResolvedView;
+  list: List;
+  account: AccountContext;
+  extra?: ReactNode;
+  createBlocked?: boolean;
+}) {
+  const { t } = useTranslation();
+  const navigate = useNavigate();
+  const viewToSection = useSchemaStore((s) => s.viewToSection);
+  const checkers = usePermissionCheckers();
+  const section = viewToSection[viewName];
+  const obj = resolved.object;
+  const { ownAccount } = account;
+  const schema = useSchemaStore((state) => state.schema);
   const display = useSchemaText();
   const actionNameFor = useSchemaActionName();
-  const navigate = useNavigate();
+  const listKey = schema && Object.hasOwn(schema.lists, viewName) ? viewName : obj.objectName;
+  const title = display(`list/${listKey}/title`, list.title);
+  const subtitle = display(`list/${listKey}/subtitle`, list.subtitle);
+  const actionName = actionNameFor(`list/${listKey}/singular`, list.singularName);
+  const createCaption = display(`webuiRu.createAction.button/${listKey}`, list.singularName);
+  const AccountPicker = BOOKING_ACCOUNT_OBJECTS.has(obj.objectName) ? DELEGATED_ACCOUNT_PICKER : null;
+  const canCreate =
+    !createBlocked && obj.objectType.type === 'object' && checkers.hasObjectPermission(obj.permissionPrefix, 'Create');
+  return (
+    <div className="flex flex-wrap items-end justify-between gap-4 px-1 pb-1 pt-3">
+      <div className="min-w-0">
+        <h1 className="page-title">{title}</h1>
+        {subtitle && <p className="mt-1 text-sm text-muted-foreground">{subtitle}</p>}
+        {ownAccount && <OwnAccountNote name={ownAccount} />}
+      </div>
+      <div className="flex flex-wrap items-center gap-3">
+        {AccountPicker && (
+          <Suspense fallback={null}>
+            <AccountPicker />
+          </Suspense>
+        )}
+        {extra}
+        {canCreate && section && (
+          <Button onClick={() => navigate(`/${section}/${viewName}/new`)}>
+            <Plus aria-hidden />
+            {createCaption !== list.singularName ? createCaption : actionName === null ? t('common.create', 'Create') : t('list.create', 'Create {{name}}', { name: actionName })}
+          </Button>
+        )}
+      </div>
+    </div>
+  );
+}
+
+function DynamicListView({ viewName, schema, resolved, list, account, accountId, switcher }: DynamicListViewProps) {
+  const { t } = useTranslation();
+  const display = useSchemaText();
+  const delegatedName = useDelegatedAccountName(resolved.object.objectName);
   const viewToSection = useSchemaStore((s) => s.viewToSection);
   const checkers = usePermissionCheckers();
   const isCommunity = useIsCommunity();
   const [upsellOpen, setUpsellOpen] = useState(false);
   const [confirm, setConfirm] = useState<PendingConfirm | null>(null);
+  const [actionDialog, setActionDialog] = useState<{
+    scope: string;
+    dialog: ItemActionDialog;
+    row: Readonly<Record<string, unknown>>;
+  } | null>(null);
 
   const obj = resolved.object;
   const objectName = obj.objectName;
-  // A view can have its own list schema (e.g. Account/User vs Account/Group).
-  // This key affects only displayed translations, never JMAP object or list identity.
   const listKey = Object.hasOwn(schema.lists, viewName) ? viewName : objectName;
   const title = display(`list/${listKey}/title`, list.title);
-  const subtitle = display(`list/${listKey}/subtitle`, list.subtitle);
   const singularName = display(`list/${listKey}/singular`, list.singularName);
-  const actionName = actionNameFor(`list/${listKey}/singular`, list.singularName);
-  const createCaption = display(`webuiRu.createAction.button/${listKey}`, list.singularName);
+  const pluralName = display(`list/${listKey}/plural`, list.pluralName);
   const fields = getListFields(resolved.resolvedSchema);
   const labelProperty = getDisplayProperty(schema, viewName);
-  const listState = useDynamicList(objectName, list, accountId, labelProperty in fields ? labelProperty : undefined);
-  const actions = useListActions(objectName, accountId, activeAccountId);
+  const listState = useDynamicList(objectName, list, labelProperty in fields ? labelProperty : undefined, accountId);
+  const actions = useListActions(objectName);
   const { items, total, state } = listState;
   const pageIds = (listState.isPlaceholderData ? [] : items).flatMap((item) => {
     const id = itemId(item);
-    return id ? [id] : [];
+    return id && fullyManaged(item) ? [id] : [];
   });
+  const restricted = items.some((item) => !fullyManaged(item));
   const selection = useListSelection(listState.stateKey, pageIds);
-  // A filter/sort/page change also invalidates an outstanding confirmation.
   if (confirm && confirm.scope !== listState.stateKey) setConfirm(null);
+  if (actionDialog && actionDialog.scope !== listState.stateKey) setActionDialog(null);
+  const owner = ownerColumnFor(schema, objectName);
+  const columns =
+    owner && hasSeveralOwners(owner, items) && !list.columns.some((col) => col.name === owner.property)
+      ? [...list.columns, { name: owner.property, label: owner.label(t) }]
+      : list.columns;
 
   const section = viewToSection[viewName];
 
   const isObject = obj.objectType.type === 'object';
-  const canCreate = isObject && checkers.hasObjectPermission(obj.permissionPrefix, 'Create');
   const massActions = resolveMassActions(
     list.massActions,
     { isObject, permissionPrefix: obj.permissionPrefix },
@@ -140,28 +317,20 @@ function DynamicListView({ viewName, schema, resolved, list, accountId, activeAc
     (f) => f.type !== 'objectId' || canAccessView(schema, f.objectName, 'Get', checkers),
   );
 
-  // Only translate this exact server-provided description for the Logs view.
-  // The hook checks the raw JMAP error; all other diagnostics keep the general formatter.
-  const listError = listKey === 'x:Log' && listState.webuiRuNoLogTracers
-    ? t('webuiRu.logs.noTracersConfigured', 'No log tracers configured on the server')
-    : listState.error;
-
   const busy = listState.isFetching || actions.pending;
   const selectedCount = selection.allMatching ? (total ?? selection.selectedIds.length) : selection.selectedIds.length;
-  const pluralName = display(`list/${listKey}/plural`, list.pluralName);
   const nameFor = (count: number) => (count === 1 ? singularName : pluralName);
+  const listError = listKey === 'x:Log' && listState.webuiRuNoLogTracers
+    ? t('webuiRu.logs.noTracersConfigured', 'No log tracers configured on the server') : listState.error;
 
   const confirmMassAction = (action: RunnableMassAction, actionKey: string) => {
-    if (listState.isPlaceholderData) return;
+    if (listState.isPlaceholderData || !selectedCount || (selection.allMatching && restricted)) return;
     const displayActionLabel = display(`list/${listKey}/massAction/${actionKey}/label`, action.label);
     const count = selectedCount;
     const name = nameFor(count);
     const allMatching = selection.allMatching;
     const target = {
-      ids: [...selection.selectedIds],
-      allMatching,
-      filter: listState.jmapFilter,
-      sort: listState.jmapSort,
+      ids: [...selection.selectedIds], allMatching, filter: listState.jmapFilter, sort: listState.jmapSort,
     };
     const run = async () => {
       const ok = await actions.runMassAction(action, target);
@@ -197,7 +366,7 @@ function DynamicListView({ viewName, schema, resolved, list, accountId, activeAc
       return;
     }
     setConfirm({
-      scope: listState.stateKey,
+        scope: listState.stateKey,
       title: t('list.confirmTitle', 'Confirm Action'),
       description: t('list.confirmMassDescription', 'Apply "{{action}}" to {{count}} {{name}}?', {
         action: displayActionLabel,
@@ -234,16 +403,24 @@ function DynamicListView({ viewName, schema, resolved, list, accountId, activeAc
       });
       return;
     }
+    const prompt = itemActionPrompt(objectName, actionTargets(entry));
     setConfirm({
-      scope: listState.stateKey,
-      title: t('list.confirmTitle', 'Confirm Action'),
-      description: t('list.confirmItemDescription', 'Apply "{{action}}" to {{label}}?', {
-        action: displayActionLabel,
-        label,
-      }),
+        scope: listState.stateKey,
+      title: prompt ? prompt.title(t) : t('list.confirmTitle', 'Confirm Action'),
+      cancelLabel: prompt ? t('list.goBack', 'Go back') : undefined,
+      description: prompt
+        ? prompt.describe(t)
+        : t('list.confirmItemDescription', 'Apply "{{action}}" to {{label}}?', { action: displayActionLabel, label }),
       confirmLabel: displayActionLabel,
       destructive: false,
-      onConfirm: run,
+      onConfirm: async () => {
+        await actions.runItemAction(
+          action,
+          id,
+          prompt ? (updated) => prompt.outcome(updated, t) : undefined,
+          prompt?.notice ? (failure) => prompt.notice?.(failure, t) ?? null : undefined,
+        );
+      },
     });
   };
 
@@ -252,20 +429,21 @@ function DynamicListView({ viewName, schema, resolved, list, accountId, activeAc
 
   return (
     <div className="space-y-3.5">
-      <div className="flex flex-wrap items-end justify-between gap-4 px-1 pb-1 pt-3">
-        <div className="min-w-0">
-          <h1 className="page-title">{title}</h1>
-          {subtitle && <p className="mt-1 text-sm text-muted-foreground">{subtitle}</p>}
-        </div>
-        {canCreate && section && (
-          <Button onClick={() => navigate(`/${section}/${viewName}/new`)}>
-            <Plus aria-hidden />
-            {createCaption !== list.singularName ? createCaption : actionName === null ? t('common.create', 'Create') : t('list.create', 'Create {{name}}', { name: actionName })}
-          </Button>
-        )}
-      </div>
+      <ListHeader
+        viewName={viewName}
+        resolved={resolved}
+        list={list}
+        account={account}
+        extra={switcher}
+        createBlocked={listState.refused}
+      />
 
-      {listError && <ListError message={listError} onRetry={listState.refetch} />}
+      {listError &&
+        (delegatedName && listState.refused ? (
+          <DelegationRefusal name={delegatedName} />
+        ) : (
+          <ListError message={listError} onRetry={listState.refetch} />
+        ))}
       {actions.error && <ListError message={actions.error} onDismiss={actions.clearError} />}
 
       <section className="tile relative overflow-hidden">
@@ -282,12 +460,12 @@ function DynamicListView({ viewName, schema, resolved, list, accountId, activeAc
           />
         )}
 
-        {massActions.length > 0 && selection.pageState === 'all' && (
+        {massActions.length > 0 && selection.pageState === 'all' && !restricted && (
           <SelectionBanner
             allMatching={selection.allMatching}
             pageCount={selection.selectedIds.length}
             total={total}
-            pluralName={display(`list/${listKey}/plural`, list.pluralName)}
+            pluralName={pluralName}
             onSelectAllMatching={selection.selectAllMatching}
             onClear={selection.clear}
           />
@@ -296,30 +474,41 @@ function DynamicListView({ viewName, schema, resolved, list, accountId, activeAc
         <ListTable
           listKey={listKey}
           caption={title}
-          columns={list.columns}
+          columns={columns}
           fields={fields}
           items={items}
           schema={schema}
           objectName={objectName}
           sort={state.sort}
           sortable={new Set(list.sort ?? [])}
+          sortOptions={sortOptions(list.sort ?? [], columns, schema.forms[objectName]).map((option) => ({ ...option, label: columns.some((column) => column.name === option.field) ? display(`list/${listKey}/column/${option.field}`, option.label) : option.label }))}
           onSort={listState.toggleSort}
+          onSortChange={listState.setSort}
           selection={massActions.length > 0 && !listState.isPlaceholderData ? selection : null}
+          rowSelectable={fullyManaged}
           rowHref={(id) => (section ? `/${section}/${viewName}/${id}` : null)}
           rowLabel={(item) => itemLabel(item, labelProperty)}
           renderRowActions={
             itemActions.length > 0 && !listState.isPlaceholderData
-              ? (_item, id, label) => (
-                  <RowActions
-                    listKey={listKey}
-                    actions={itemActions}
-                    label={label}
-                    hrefFor={(action) => itemActionHref(action, id, sectionFor, section, viewFor)}
-                    onMutation={(entry) => confirmItemAction(entry, id, label)}
-                    onLocked={() => setUpsellOpen(true)}
-                    disabled={actions.pending}
-                  />
-                )
+              ? (item, id, label) => {
+                  const rowActions = visibleItemActions(itemActions, objectName, item);
+                  if (rowActions.length === 0) return null;
+                  return (
+                    <RowActions
+                      listKey={listKey}
+                      actions={rowActions}
+                      label={label}
+                      hrefFor={(action) => itemActionHref(action, id, sectionFor, section, viewFor)}
+                      onMutation={(entry) => {
+                        const dialog = itemActionDialog(objectName, actionTargets(entry));
+                        if (dialog) setActionDialog({ scope: listState.stateKey, dialog, row: item });
+                        else confirmItemAction(entry, id, label);
+                      }}
+                      onLocked={() => setUpsellOpen(true)}
+                      disabled={actions.pending}
+                    />
+                  );
+                }
               : null
           }
           loading={listState.isLoading}
@@ -331,7 +520,7 @@ function DynamicListView({ viewName, schema, resolved, list, accountId, activeAc
             range={listState.range}
             total={total}
             count={items.length}
-            pluralName={list.pluralName}
+            pluralName={pluralName}
             disabled={listState.isFetching}
             onPrev={listState.prevPage}
             onNext={listState.nextPage}
@@ -347,8 +536,8 @@ function DynamicListView({ viewName, schema, resolved, list, accountId, activeAc
 
       {massActions.length > 0 && selectedCount > 0 && (
         <MassActionBar
-          actions={massActions}
           listKey={listKey}
+          actions={massActions}
           count={selectedCount}
           disabled={actions.pending}
           onSelect={confirmMassAction}
@@ -357,16 +546,20 @@ function DynamicListView({ viewName, schema, resolved, list, accountId, activeAc
       )}
 
       <ConfirmDialog
-        open={confirm !== null && confirm.scope === listState.stateKey}
+        open={confirm !== null && confirm.scope === listState.stateKey && !listState.isPlaceholderData}
         onOpenChange={(open) => {
           if (!open) setConfirm(null);
         }}
         title={confirm?.title ?? ''}
         description={confirm?.description}
         confirmLabel={confirm?.confirmLabel}
+        cancelLabel={confirm?.cancelLabel}
+        cancelVariant={confirm?.cancelLabel ? 'ghost' : undefined}
         variant={confirm?.destructive ? 'destructive' : 'default'}
-        onConfirm={() => confirm?.onConfirm()}
+        onConfirm={() => confirm?.scope === listState.stateKey && !listState.isPlaceholderData ? confirm.onConfirm() : undefined}
       />
+
+      {actionDialog && actionDialog.scope === listState.stateKey && !listState.isPlaceholderData && <actionDialog.dialog.component row={actionDialog.row} onClose={() => setActionDialog(null)} />}
 
       <EnterpriseUpsell open={upsellOpen} onClose={() => setUpsellOpen(false)} />
     </div>
