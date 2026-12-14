@@ -7,6 +7,7 @@
 import { useTranslation } from 'react-i18next';
 import { ArrowUpDown, ChevronDown, ChevronUp } from 'lucide-react';
 
+import { cn } from '@/lib/utils';
 import type { Column } from '@/types/schema';
 import { useSchemaText } from '@/hooks/useSchemaText';
 import type { ListSort } from './listUrlState';
@@ -20,18 +21,19 @@ interface ColumnHeaderProps {
   sortable: boolean;
   sort: ListSort | null;
   onSort: (field: string) => void;
+  className?: string;
 }
 
-export function ColumnHeader({ column, listKey, sortable, sort, onSort }: ColumnHeaderProps) {
+export function ColumnHeader({ column, listKey, sortable, sort, onSort, className: extra }: ColumnHeaderProps) {
   const { t } = useTranslation();
   const display = useSchemaText();
   const label = listKey ? display(`list/${listKey}/column/${column.name}`, column.label) : column.label;
   const direction = sort?.field === column.name ? (sort.ascending ? 'ascending' : 'descending') : 'none';
-  const className = HEADER_CELL;
+  const className = cn(HEADER_CELL, extra);
 
   if (!sortable) {
     return (
-      <th scope="col" className={className}>
+      <th scope="col" role="columnheader" className={className}>
         {label}
       </th>
     );
@@ -45,7 +47,7 @@ export function ColumnHeader({ column, listKey, sortable, sort, onSort }: Column
         : t('list.sortClear', 'Clear sort');
 
   return (
-    <th scope="col" aria-sort={direction} className={className}>
+    <th scope="col" role="columnheader" aria-sort={direction} className={className}>
       <button
         type="button"
         onClick={() => onSort(column.name)}

@@ -20,12 +20,17 @@ export const jmapKeys = {
   list: (objectName: string, params: ListPageParams, accountId: string) =>
     ['jmap', objectName, 'list', params, accountId] as const,
   allOptions: (objectName: string) => ['jmap', objectName, 'options'] as const,
-  options: (objectName: string, viewName: string, tenantId: string | null = null) =>
-    ['jmap', objectName, 'options', viewName, tenantId] as const,
+  options: (objectName: string, viewName: string, tenantId: string | null = null, accountId: string | null = null) =>
+    ['jmap', objectName, 'options', viewName, tenantId, accountId] as const,
   displayNames: (objectName: string) => ['jmap', objectName, 'displayName'] as const,
   displayName: (objectName: string, displayProperty: string, id: string) =>
     ['jmap', objectName, 'displayName', displayProperty, id] as const,
   blob: (blobId: string) => ['jmap', 'Blob', 'object', blobId] as const,
+};
+
+export const brandingKeys = {
+  all: ['branding'] as const,
+  resolved: (domain: string | null) => ['branding', domain ?? ''] as const,
 };
 
 export const sessionKeys = {

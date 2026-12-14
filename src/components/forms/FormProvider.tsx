@@ -25,6 +25,7 @@ interface FormProviderProps {
   baseline?: unknown;
   webuiRuPendingKeyReview?: boolean;
   tenantId?: string | null;
+  accountId?: string | null;
   children: ReactNode;
 }
 
@@ -37,6 +38,7 @@ export function FormProvider({
   baseline = null,
   webuiRuPendingKeyReview = false,
   tenantId = null,
+  accountId = null,
   children,
 }: FormProviderProps) {
   const isCommunity = useIsCommunity();
@@ -52,6 +54,7 @@ export function FormProvider({
     baseline,
     webuiRuPendingKeyReview,
     tenantId,
+    accountId,
   };
   const scope: FieldScope = { path: [], readOnly };
   return (
