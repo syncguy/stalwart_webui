@@ -32,6 +32,6 @@ export function usePollResponses(pollId: string | null, accountId?: string) {
   return useJmapList(
     pollId ? POLL_RESPONSE : null,
     { filter: { pollId }, limit, calculateTotal: true, properties: POLL_RESPONSE_PROPERTIES },
-    { accountId },
+    { accountId: accountId ?? '' },
   );
 }
