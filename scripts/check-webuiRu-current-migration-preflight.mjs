@@ -148,3 +148,5 @@ assert.deepEqual(result,expected.baseline);
 console.log(JSON.stringify({status:'GATEWAY_ORACLE_AND_CURRENT_CENSUS_PASS',baseline:result,target:stats,union:collectPairs(next).size,oracleDigests:expected.oracleDigests},null,2));
 // This is a one-time oracle/census; the final current-pair gate must use the
 // merged consumer graph and reviewed ledger, not historical imports.
+
+export {oldMaps,newMaps,maps,labels,next,expected};
