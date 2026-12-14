@@ -67,8 +67,8 @@ export interface DynamicListState {
 export function useDynamicList(
   objectName: string | undefined,
   list: List | null | undefined,
-  labelProperty?: string,
-  accountId?: string,
+  labelProperty: string | undefined,
+  accountId: string,
 ): DynamicListState {
   const [searchParams, setSearchParams] = useSearchParams();
   const state = parseListSearch(searchParams);
