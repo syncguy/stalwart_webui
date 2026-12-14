@@ -2,7 +2,7 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import {createHash} from 'node:crypto';
-import {oldMaps,newMaps,maps,labels,next,expected} from './check-webuiRu-current-migration-preflight.mjs';
+import {oldMaps,newMaps,maps,next,expected} from './check-webuiRu-current-migration-preflight.mjs';
 const dir=new URL('../.artifacts/webuiRu-current-migration/',import.meta.url);
 const read=name=>fs.readFileSync(new URL(name,dir),'utf8');
 const digest=s=>createHash('sha256').update(s).digest('hex');
@@ -69,8 +69,9 @@ write('exact-review-queue.json',{status:'REVIEW_REQUIRED',sourceLedgerSha256:sum
 console.log(JSON.stringify(result,null,2));
 // Compact source-only batches for reviewers who read CI logs through a connector.
 // Keep contexts separate; even one suggestion is not proof of equivalent meaning.
-for(let i=0;i<work.length;i+=100){
-  console.log('REVIEW_BATCH '+(i/100+1)+' '+JSON.stringify(work.slice(i,i+100).map(w=>[
+for(let i=0;i<work.length;i++){
+  const w=work[i];
+  console.log('REVIEW_ROW '+(i+1)+' '+JSON.stringify([
     w.slot,w.original,w.bindings.map(b=>[b.edition,b.category,b.previous,b.exactTextSameCategorySuggestions.map(c=>c.tuple)])
-  ])));
+  ]));
 }
