@@ -34,13 +34,13 @@ const source = flatten(en);
 const target = flatten(ru);
 const errors = [];
 // Keep fork-owned client keys in one top-level namespace. The pin is the
-// upstream en.json Git blob at WebUI 2.1.3 (792530ab3c071ca6463159337684a55305d99866); blob unchanged from 2.1.2.
+// upstream en.json Git blob at WebUI 2.3.0 (94e17f1d713829b85e85d8a0660c9a4fb653db3d).
 // Change it only as part of a reviewed upstream upgrade.
 const upstreamEn = { ...en };
 delete upstreamEn.webuiRu;
 const upstreamBytes = Buffer.from(JSON.stringify(upstreamEn, null, 2) + '\n', 'utf8');
 const upstreamBlob = createHash('sha1').update('blob ' + upstreamBytes.length + '\0').update(upstreamBytes).digest('hex');
-if (upstreamBlob !== '4e31894f691b41badf072dae3485bd0d9131c7cb') {
+if (upstreamBlob !== '3ff13f4d7588e3a4985bf7f16b68516bab64e1c6') {
   errors.push('English catalogue outside webuiRu differs from the pinned upstream blob; review the upstream pin or move fork keys under webuiRu.');
 }
 const legacyForkKeys = [
@@ -99,6 +99,8 @@ for (const stem of pluralStems) {
       errors.push(`Missing Russian plural form: ${key}`);
       continue;
     }
+    if (!target[key].trim()) errors.push(`Empty Russian plural form: ${key}`);
+    if (tags(target[key]) !== tags(source[`${stem}_other`])) errors.push(`Plural HTML tag mismatch: ${key}`);
     if (markers(target[key]) !== markers(source[`${stem}_other`])) {
       errors.push(`Plural interpolation mismatch: ${key}`);
     }
