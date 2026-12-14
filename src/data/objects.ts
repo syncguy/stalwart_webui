@@ -50,6 +50,7 @@ export function jmapListQuery(objectName: string, params: ListPageParams, accoun
     queryKey: jmapKeys.list(objectName, params, accountId),
     staleTime: 0,
     queryFn: async ({ signal }): Promise<ListPage> => {
+      if (!accountId) throw new Error('Missing account ID for list query');
       const result = await jmapQueryAndGet(objectName, query, properties, { signal, accountId });
       const byId = new Map(result.list.map((item) => [item.id as string, item]));
       const ordered = result.query.ids.map((id) => byId.get(id)).filter((item): item is JmapObject => !!item);
