@@ -401,7 +401,7 @@ export function DynamicForm({
     draft: state.data,
     dirty: hasChanges,
     readOnly,
-    accountId,
+    accountId: requestAccount ?? undefined,
   };
 
   return (
@@ -456,7 +456,7 @@ export function DynamicForm({
                 <Before {...panelProps} />
               </div>
             )}
-            <Provider data={state.data} objectId={panelProps.objectId} accountId={accountId}>
+            <Provider data={state.data} objectId={panelProps.objectId} accountId={requestAccount ?? undefined}>
               <EnclosingSchemaContext value={model.schemaName}>
                 <FormSections
                   formKey={parentFormKey}
