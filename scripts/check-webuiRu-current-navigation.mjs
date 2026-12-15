@@ -2,7 +2,7 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import {create} from 'zustand';
-import {createElement} from 'react';
+import {createElement,useState,useId} from 'react';
 import {renderToStaticMarkup} from 'react-dom/server';
 import * as jsxRuntime from 'react/jsx-runtime';
 import ts from 'typescript';
@@ -395,6 +395,103 @@ for(const {data,schemaHash,edition} of next){
   saveErrorResult.push({edition,translated,checks});
 }
 
-const report={status:'CURRENT_NAVIGATION_CANDIDATE',result,searchResult,bookingResult,formResult,saveErrorResult,scope:'Actual layout, search store, targeted booking/embedded SSR and form validation engine, exact Save error callback with isolated controls; not mounted Save hook, live ACL, browser or server acceptance'};
+
+// Astra 033: narrowly scoped real consumer checks, with isolated controls.
+const pass=({children})=>children;
+const finalFormContext={...common['@/components/forms/formContext'],useInPanel:()=>false,
+  useFieldScope:()=>({path:[]}),usePlaceholders:()=>({}),PanelContext:pass,
+  EnclosingSchemaContext:pass,EnclosingValueContext:pass,PlaceholderContext:pass};
+const selectStubs={Select:pass,SelectContent:pass,SelectValue:()=>null,
+  SelectTrigger:({children,id,'aria-label':ariaLabel})=>createElement('div',{id,'aria-label':ariaLabel},children),
+  SelectItem:({children,value,title})=>createElement('span',{'data-value':value,title},children)};
+const {VariantSelect}=component('src/components/forms/VariantSelect.tsx',{
+  '@/components/ui/select':selectStubs,'@/components/ui/combobox':{Combobox:()=>null},
+  '@/components/forms/formContext':finalFormContext,'@/components/forms/formLogic':formLogic});
+const {EmbeddedObjectEditor}=component('src/components/forms/widgets/EmbeddedObjectWidget.tsx',{
+  react:{useState},'@/components/forms/formContext':finalFormContext,
+  '@/components/forms/VariantSelect':{VariantSelect},
+  '@/extensions/placeholders':{derivedPlaceholders:()=>null},
+  '@/lib/schemaResolver':schemaResolver,'@/lib/embeddedSchema':embedded});
+const {EnumValue}=component('src/components/values/ScalarValues.tsx',{
+  'lucide-react':{},'@/components/ui/badge':{Badge:({children,title})=>createElement('span',{title},children)},
+  '@/components/common/CopyButton':{},'@/lib/webUrl':{},'@/data/objectOptions':{},
+  '@/lib/format':{},'@/lib/schemaResolver':schemaResolver,'@/lib/jmapUtils':{SECRET_MASK:'fixture-secret-mask'},
+  '@/lib/embeddedSchema':embedded});
+const {EnumMapTableWidget}=component('src/components/forms/widgets/EnumMapTableWidget.tsx',{
+  react:{useState,useId},'lucide-react':{},'@/components/ui/select':selectStubs,
+  '@/components/forms/formContext':finalFormContext,'@/lib/schemaResolver':schemaResolver,
+  '@/lib/embeddedSchema':embedded,'@/lib/enumTable':load('src/lib/enumTable.ts'),
+  '@/lib/format':{formatNumber:String}});
+const headings=readJson(read('scripts/data/webuiRu-current-astra-033.json'),'heading corrections').entries;
+const headingSlots=new Set(headings.map(e=>e.slot));
+const astra033Result=[];
+const unchanged=()=>assert.fail('SSR changed API data');
+for(const {data,schemaHash,edition} of next){
+  const snapshot=JSON.stringify(data);
+  const editors=[];
+  for(const [objectName,entry] of Object.entries(data.schemas)){
+    for(const variant of entry.type==='multiple'?entry.variants:[null]){
+      const value=variant?{'@type':variant.name}:{};
+      const resolved=embedded.resolveEmbedded(data,objectName,value);
+      if(!resolved?.form||!resolved.fields)continue;
+      const owner=resolved.schemaName&&data.forms[resolved.schemaName]?resolved.schemaName:objectName;
+      const sections=resolved.form.sections.flatMap((s,i)=>s.title&&s.fields.some(ff=>{
+        const field=resolved.fields.properties[ff.name];return field&&embedded.isEditableEntry(field);
+      })?[{slot:'form/'+owner+'/section/section-'+i,title:s.title}]:[]);
+      if(sections.length>1&&(sections.some(s=>headingSlots.has(s.slot))||owner.includes('BookingPage'))){
+        editors.push({objectName,value,sections});
+      }
+    }
+  }
+  const bookingKind=Object.entries(data.fields).filter(([owner])=>owner.startsWith('x:BookingPage'))
+    .map(([,fields])=>fields.properties.kind?.type).find(type=>type?.type==='object'&&data.schemas[type.objectName]?.type==='multiple');
+  assert.ok(bookingKind,edition+' booking kind absent');
+  const bookingVariants=data.schemas[bookingKind.objectName].variants;
+  assert.ok(bookingVariants.some(v=>v.explanation),edition+' booking variant explanations absent');
+  let sectionsChecked=0,eventTips=0,variantTips=0,brandRows=0;
+  for(const [language,hash] of [['en',schemaHash],['ru',schemaHash],['ru',null]]){
+    testLanguage=language;testHash=hash;testContext={schema:data,idPrefix:'astra033',mode:'edit',baseline:{}};
+    const seen=new Set();
+    for(const {objectName,value,sections} of editors){
+      const html=render(EmbeddedObjectEditor,{objectName,value,readOnly:true,onChange:unchanged});
+      for(const section of sections){
+        contains(html,display(section.slot,section.title),section.slot);
+        seen.add(section.slot);sectionsChecked++;
+      }
+    }
+    for(const slot of headingSlots)assert.ok(seen.has(slot),edition+' missing heading fixture '+slot);
+    for(const v of data.enums.EventType??[]){
+      if(!v.explanation)continue;
+      const html=render(EnumValue,{schema:data,enumName:'EventType',value:v.name});
+      assert.ok(html.includes('title="'+escaped(display('enum/EventType/'+v.name+'/explanation',v.explanation))+'"'),'EventType '+v.name);
+      eventTips++;
+    }
+    const variantHtml=render(VariantSelect,{variantScope:bookingKind.objectName,variants:bookingVariants,value:bookingVariants[0].name,readOnly:true,onChange:unchanged});
+    for(const v of bookingVariants)if(v.explanation){
+      assert.ok(variantHtml.includes('title="'+escaped(display('variant/'+bookingKind.objectName+'/'+v.name+'/explanation',v.explanation))+'"'),'Booking variant '+v.name);
+      variantTips++;
+    }
+    if(data.enums.BrandField&&data.enums.BrandFieldAccess){
+      const type={type:'map',keyClass:{type:'enum',enumName:'BrandField'},valueClass:{type:'enum',enumName:'BrandFieldAccess'}};
+      const html=render(EnumMapTableWidget,{type,formField:{label:'Access'},value:{},control:{},readOnly:true,onChange:unchanged});
+      for(const v of data.enums.BrandField){
+        const label=display('enum/BrandField/'+v.name+'/label',v.label);
+        assert.ok(html.includes('data-key="'+escaped(v.name)+'"'),'BrandField raw ID');
+        assert.ok(html.includes('aria-label="'+escaped('Access: '+label)+'"'),'BrandField aria '+v.name);
+        contains(html,label,'BrandField '+v.name);brandRows++;
+      }
+      for(const v of data.enums.BrandFieldAccess){
+        assert.ok(html.includes('data-value="'+escaped(v.name)+'"'),'BrandFieldAccess raw ID');
+        contains(html,display('enum/BrandFieldAccess/'+v.name+'/label',v.label),'BrandFieldAccess '+v.name);
+      }
+    }
+  }
+  assert.ok(sectionsChecked&&eventTips&&variantTips);
+  if(edition==='enterprise')assert.ok(brandRows);
+  assert.equal(JSON.stringify(data),snapshot);
+  astra033Result.push({edition,sectionsChecked,eventTips,variantTips,brandRows});
+}
+
+const report={status:'CURRENT_NAVIGATION_CANDIDATE',result,searchResult,bookingResult,formResult,saveErrorResult,astra033Result,scope:'Actual layout, search store, targeted booking/embedded SSR and form validation engine, exact Save error callback with isolated controls; not mounted Save hook, live ACL, browser or server acceptance'};
 fs.writeFileSync(new URL('.artifacts/webuiRu-current-migration/navigation-summary.json',root),JSON.stringify(report,null,2)+'\n');
 console.log(JSON.stringify(report,null,2));
