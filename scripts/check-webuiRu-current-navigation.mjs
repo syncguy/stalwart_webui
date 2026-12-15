@@ -166,7 +166,7 @@ const t=(key,fallback)=>key.split('.').reduce((a,k)=>a?.[k],clientCatalogues[tes
 const display=(slot,original)=>current.schemaText(testHash,testLanguage,slot,original);
 const render=(Component,props)=>renderToStaticMarkup(createElement(Component,props));
 const escaped=text=>render('span',{children:text}).slice(6,-7);
-const contains=(html,text,slot)=>assert.ok(html.includes(escaped(text)),slot+' missing rendered text: '+text);
+const contains=(html,text,slot)=>assert.ok(html.includes(escaped(text)),slot+' missing rendered text: '+text+'; HTML: '+html);
 const fieldIds=(prefix,names)=>{
   const id=prefix+'-'+names.join('-');
   return {inputId:id,labelId:id+'-label',descriptionId:id+'-description',errorId:id+'-error'};
@@ -268,10 +268,13 @@ const formLogic=load('src/components/forms/formLogic.ts',{
   '@/lib/fieldRules':{}, '@/lib/localDateTime':{}, '@/lib/setEntries':{},
   '@/extensions/widgets':{resolveWidget:()=>({}),widgetTraits:()=>({})},
 });
+const interpolate=(template,params)=>Object.entries(params).reduce((out,[key,value])=>out.replaceAll('{{'+key+'}}',String(value??'')),template);
+assert.equal(interpolate('{{label}}:',{label:'Sort Order'}),'Sort Order:');
+assert.equal(interpolate('{{label}}:',{label:'Порядок сортировки'}),'Порядок сортировки:');
 const scalar=({value})=>createElement('span',null,String(value??''));
 const {EmbeddedSummaryValue}=component('src/components/values/FieldValue.tsx',{
   react:{Fragment:jsxRuntime.Fragment},
-  'react-i18next':{useTranslation:()=>({t:(key,fallback,params={})=>t(key,fallback).replace(/\\{\\{(\\w+)\\}\\}/g,(_,name)=>String(params[name]??''))})},
+  'react-i18next':{useTranslation:()=>({t:(key,fallback,params={})=>interpolate(t(key,fallback),params)})},
   'lucide-react':{ChevronRight:()=>null},
   '@/components/ui/badge':{Badge:({children,title})=>createElement('span',{title},children)},
   '@/components/ui/collapsible':{},
