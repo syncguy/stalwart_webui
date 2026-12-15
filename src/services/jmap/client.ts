@@ -10,7 +10,7 @@ import { useSchemaStore } from '@/stores/schemaStore';
 import { managementAccountId, useAuthStore, type AuthState } from '@/stores/authStore';
 import type { Edition } from '@/stores/accountStore';
 import { apiFetch, apiFetchJson, getApiBaseUrl } from '@/services/api';
-import { extractSchemaHash } from '@/i18n/schemaText';
+import { extractSchemaHash } from '@/i18n/schemaIdentity';
 import { JmapMethodError, JmapProtocolError } from '@/services/errors';
 import { logJmapExchange } from '@/lib/debug';
 import type {
