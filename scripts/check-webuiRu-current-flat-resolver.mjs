@@ -18,7 +18,36 @@ assert.equal(digest(catalogText),report.reviewedCatalogSha256);
 assert.equal(report.remainingBindings,0);
 const catalog=readJson(catalogText,'flat catalogue');
 const mod=sourceModule(read('src/i18n/webuiRuFlatResolver.ts'),'webuiRuFlatResolver.ts');
-const resolver=mod.createFlatResolver(catalog);
+const materialized=read('src/i18n/schema/webuiRu-current.json');
+assert.equal(digest(materialized),report.reviewedCatalogSha256,'Committed catalogue must equal independently generated catalogue');
+assert.equal(materialized,catalogText);
+const resolver=sourceModule(read('src/i18n/webuiRuCurrentText.ts'),'webuiRuCurrentText.ts',{
+  './schema/webuiRu-current.json':readJson(materialized,'committed catalogue'),
+  './webuiRuFlatResolver':mod,
+});
+const identity=sourceModule(read('src/i18n/schemaIdentity.ts'),'schemaIdentity.ts');
+for(const h of Object.values(catalog.hashes)){
+  assert.equal(identity.extractSchemaHash('https://mail.example/api/schema/'+h,'https://mail.example'),h);
+  for(const url of ['https://other.example/api/schema/'+h,'https://mail.example/api/schema/'+h+'/extra','https://mail.example/api/schema','invalid'])
+    assert.equal(identity.extractSchemaHash(url,'https://mail.example'),null,url);
+}
+const options=sourceModule(read('src/i18n/schemaOptionLabels.ts'),'historical-options.ts');
+const permission=sourceModule(read('src/i18n/schemaPermissionText.ts'),'historical-permission.ts',{
+  './schema/permission_ru.json':json('src/i18n/schema/permission_ru.json'),
+});
+let postprocessingChecks=0;
+for(const edition of ['ee','oss']){
+  for(const [slot,tuple] of Object.entries({...catalog.both,...catalog[edition]})){
+    const m=/^enum\/(Permission|HeaderProtection|StorageQuota|TenantStorageQuota)\/([^/]+)\/label$/.exec(slot);
+    if(!m)continue;
+    const label=resolver.schemaText(catalog.hashes[edition],'ru',slot,tuple[0]);
+    const previous=m[1]==='Permission'?permission.permissionDisplayLabel(m[2],label)
+      :m[1]==='HeaderProtection'?options.headerProtectionOptionLabel(label):options.quotaOptionLabel(label);
+    assert.equal(label,previous,'Removing legacy postprocessing changes display: '+slot);
+    postprocessingChecks++;
+  }
+}
+
 const editions=['ee','oss'];
 const byEdition=editions.map(()=>new Map());
 for(const file of fs.readdirSync(data).filter(n=>/^webuiRu-current-review-\d+\.json$/.test(n)).sort()){
@@ -107,6 +136,6 @@ for(const row of queue.entries){
     reasons[reason]=(reasons[reason]??0)+1;
   }
 }
-const result={status:'FLAT_RESOLVER_CANDIDATE_NOT_ACTIVE',catalogSha256:digest(catalogText),exact,edited,presentation,positive,negative,crossEdition,removed,exactReview:{status:'PENDING',bindings:queue.entries.length,categoryCounts,reasons}};
+const result={status:'CURRENT_DISPATCHER_CANDIDATE_ACTIVE',postprocessingChecks,catalogSha256:digest(catalogText),exact,edited,presentation,positive,negative,crossEdition,removed,exactReview:{status:'PENDING',bindings:queue.entries.length,categoryCounts,reasons}};
 fs.writeFileSync(new URL('flat-resolver-summary.json',dir),JSON.stringify(result,null,2)+'\n');
 console.log(JSON.stringify(result,null,2));
