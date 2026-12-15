@@ -1,6 +1,7 @@
 // Run the actual navigation adapter against both pinned current server layouts.
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
+import {create} from 'zustand';
 import {sourceModule,readJson} from './lib/locale-source.mjs';
 import {next,labels} from './check-webuiRu-current-migration-preflight.mjs';
 
@@ -80,6 +81,65 @@ for(let i=0;i<next.length;i++){
   negative++;
   result.push({edition,layouts,leaves,presentationLabels,negative,backupRoute:route});
 }
-const report={status:'CURRENT_NAVIGATION_CANDIDATE',result,scope:'Actual layout transformation and raw leaf/route identity; not live ACL, browser or server acceptance'};
+
+// Exercise the production store with real Zustand and the production dispatcher.
+// The unrelated ACL helpers are deliberately unavailable in this search-only test.
+const current=load('src/i18n/webuiRuCurrentText.ts',{
+  './schema/webuiRu-current.json':readJson(read('src/i18n/schema/webuiRu-current.json'),'committed catalogue'),
+  './webuiRuFlatResolver':flat,
+});
+const layoutModule=load('src/lib/layout.ts',{
+  '@/lib/schemaResolver':{}, '@/lib/permissions':{}, '@/extensions/pages':{},
+});
+const {useSchemaStore:store}=load('src/stores/schemaStore.ts',{
+  zustand:{create},
+  '@/i18n/webuiRuCurrentText':current,
+  '@/lib/layout':layoutModule,
+});
+const plain=value=>JSON.parse(JSON.stringify(value));
+const searchResult=[];
+for(const {data,schemaHash,edition} of next){
+  const raw=JSON.stringify(data);
+  store.getState().setDisplayLanguage('en');
+  store.getState().setSchema(data,schemaHash);
+  const en=plain(store.getState().searchIndex);
+  const sectionMap=store.getState().viewToSection;
+  assert.ok(en.length>0);
+  assert.equal(store.getState().schema,data);
+  store.getState().setDisplayLanguage('ru');
+  const ru=plain(store.getState().searchIndex);
+  assert.equal(ru.length,en.length);
+  assert.equal(store.getState().schema,data);
+  assert.equal(store.getState().viewToSection,sectionMap);
+  let translated=0,links=0;
+  for(let i=0;i<en.length;i++){
+    const {text:enText,breadcrumb:enBreadcrumb,...enIdentity}=en[i];
+    const {text:ruText,breadcrumb:ruBreadcrumb,...ruIdentity}=ru[i];
+    assert.deepEqual(ruIdentity,enIdentity,'Search identity or raw keywords changed');
+    assert.ok(typeof ruBreadcrumb==='string'&&typeof enBreadcrumb==='string');
+    if(ruText!==enText)translated++;
+    if(en[i].type==='link'&&en[i].keywords?.[1]===en[i].viewName){
+      const slot='nav/link/'+en[i].section+'/'+en[i].viewName;
+      assert.equal(ruText,resolver.schemaText(schemaHash,'ru',slot,enText),slot);
+      links++;
+    }
+  }
+  assert.ok(translated>0&&links>0);
+  store.getState().setDisplayLanguage('en');
+  assert.deepEqual(plain(store.getState().searchIndex),en,'RU to EN round trip');
+  store.getState().setDisplayLanguage('ru');
+  assert.deepEqual(plain(store.getState().searchIndex),ru,'EN to RU round trip');
+  for(const hash of [null,'unknown']){
+    store.getState().setSchema(data,hash);
+    assert.deepEqual(plain(store.getState().searchIndex),en,'Unsupported schema must use English');
+    assert.equal(store.getState().schema,data);
+  }
+  store.getState().setSchema(data,schemaHash);
+  assert.deepEqual(plain(store.getState().searchIndex),ru,'Restoring supported schema must restore Russian');
+  assert.equal(JSON.stringify(data),raw,'Search mutated the API schema');
+  searchResult.push({edition,entries:en.length,translated,links});
+}
+
+const report={status:'CURRENT_NAVIGATION_CANDIDATE',result,searchResult,scope:'Actual layout transformation, raw leaf/route identity and production search store; not live ACL, browser or server acceptance'};
 fs.writeFileSync(new URL('.artifacts/webuiRu-current-migration/navigation-summary.json',root),JSON.stringify(report,null,2)+'\n');
 console.log(JSON.stringify(report,null,2));
