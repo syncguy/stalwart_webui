@@ -27,6 +27,7 @@ export interface EmbeddedEntry {
   formField: FormField;
   field: Field;
   section?: string;
+  sectionIndex?: number;
 }
 
 export function isRecord(value: unknown): value is Record<string, unknown> {
@@ -102,18 +103,18 @@ export function embeddedEntries(resolved: ResolvedEmbedded, include?: (field: Fi
   const { fields, form } = resolved;
   if (!fields) return [];
   const sections = form?.sections ?? [];
-  const groups = sections.map((section) => {
+  const groups = sections.map((section, sectionIndex) => {
     const items: EmbeddedEntry[] = [];
     for (const formField of section.fields) {
       const field = fields.properties[formField.name];
       if (field && (!include || include(field))) items.push({ formField, field });
     }
-    return { title: section.title, items };
+    return { title: section.title, sectionIndex, items };
   });
   const titled = groups.filter((g) => g.title && g.items.length > 0).length > 1;
   const entries: EmbeddedEntry[] = [];
-  for (const { title, items } of groups) {
-    items.forEach((entry, i) => entries.push(titled && title && i === 0 ? { ...entry, section: title } : entry));
+  for (const { title, sectionIndex, items } of groups) {
+    items.forEach((entry, i) => entries.push(titled && title && i === 0 ? { ...entry, section: title, sectionIndex } : entry));
   }
   if (sections.some((s) => s.fields.length > 0)) return entries;
   for (const [name, field] of Object.entries(fields.properties)) {
