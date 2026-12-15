@@ -1,0 +1,1811 @@
+{
+  "format": 1,
+  "status": "EDITORIAL_CANDIDATE_NOT_ACCEPTED",
+  "source": "13a819689bc2e6d4c75448b9e826c69c3e00b9c3",
+  "run": 49411137953,
+  "job": 152086438588,
+  "censusDigest": "1f84f0e2e9584801afc09b7a48263ef1a76f33c5d199fc2a191b8535a707b29c",
+  "ledgerSha256": "9cd1f2f6d84260e23fb840edd62a544df84ddacbfb4c49da75dcb6f41a884999",
+  "entries": [
+    {
+      "slot": "field/x:PollOptions/options/description",
+      "original": "Times proposed to participants, who answer each one",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Варианты времени, предлагаемые участникам; они отвечают на каждый вариант",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:PollOrganizerChange/accountId/description",
+      "original": "Organizer who made it",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Организатор, внёсший изменение",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:PollOrganizerChange/at/description",
+      "original": "When it was made",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Когда внесено изменение",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:PollOrganizerChange/message/description",
+      "original": "Note sent to the participant",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Заметка, отправленная участнику",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:PollResponse/accountId/description",
+      "original": "Account of the poll organizer",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Учётная запись организатора опроса",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:PollResponse/availability/description",
+      "original": "Painted availability for grid polls: base64 of two bits per grid cell (none, if need be, yes), day by day in the poll time zone",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Отмеченная доступность для опросов с сеткой: base64, по два бита на ячейку (нет ответа, при необходимости, да), по дням в часовом поясе опроса",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:PollResponse/availabilityRevision/description",
+      "original": "Poll option revision the painted availability was given for",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Версия вариантов опроса, для которой отмечена доступность",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:PollResponse/email/description",
+      "original": "Email address, seen only by organizers. Inviting an address past the organizer's daily invitation limit fails with SetError type invitationLimit.",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Адрес электронной почты, видимый только организаторам. Приглашение адреса сверх дневного предела организатора возвращает SetError типа invitationLimit.",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:PollResponse/followVotes/description",
+      "original": "Email the participant when others vote or comment",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Отправлять участнику письма, когда другие голосуют или оставляют комментарии",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:PollResponse/generation/description",
+      "original": "Edit-link generation; increasing it invalidates links sent earlier",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Поколение ссылки редактирования; его увеличение делает ранее отправленные ссылки недействительными",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:PollResponse/heldEvents/description",
+      "original": "Tentative events in the participant's calendar holding the times they answered Yes to",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Предварительные события в календаре участника, резервирующие время, на которое он ответил «Да»",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:PollResponse/holds/description",
+      "original": "The participant turned on tentative holds for Yes answers",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Участник включил предварительное резервирование для ответов «Да»",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:PollResponse/invitedAt/description",
+      "original": "When the invitation was sent",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Когда отправлено приглашение",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:PollResponse/locale/description",
+      "original": "Language of emails to the participant",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Язык писем участнику",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:PollResponse/myRights/description",
+      "original": "What the caller may do with this record. Computed on every get, never stored.",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Действия, разрешённые вызывающей стороне для этой записи. Вычисляется при каждом get, не хранится.",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:PollResponse/name/description",
+      "original": "Name shown to other participants",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Имя, видимое другим участникам",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:PollResponse/openedAt/description",
+      "original": "When the participant first opened the poll",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Когда участник впервые открыл опрос",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:PollResponse/organizerChange/description",
+      "original": "Last change an organizer made to this response",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Последнее изменение этого ответа организатором",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:PollResponse/pendingEmail/description",
+      "original": "New email address waiting for the participant to confirm it with a code",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Новый адрес электронной почты, ожидающий подтверждения участником с помощью кода",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:PollResponse/pollId/description",
+      "original": "Poll the response belongs to",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Опрос, которому принадлежит ответ",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:PollResponse/principalId/description",
+      "original": "Internal account of the participant, when signed in or invited by account",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Внутренняя учётная запись участника, если он вошёл в систему или приглашён по учётной записи",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:PollResponse/remindersSent/description",
+      "original": "Reminders sent to the participant",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Напоминания, отправленные участнику",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:PollResponse/required/description",
+      "original": "The participant must attend; used by automatic finalizing. Participants who join through the open link start as optional.",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Участие обязательно; используется при автоматическом завершении опроса. Участники, присоединившиеся по общедоступной ссылке, изначально необязательные.",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:PollResponse/respondedAt/description",
+      "original": "When the participant first voted",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Когда участник впервые проголосовал",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:PollResponse/source/description",
+      "original": "How the participant joined",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Как присоединился участник",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:PollResponse/status/description",
+      "original": "Where the participant stands",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Текущее состояние участника",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:PollResponse/updatedAt/description",
+      "original": "When the response last changed",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Когда ответ изменён в последний раз",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:PollResponse/url/description",
+      "original": "The participant's personal link",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Персональная ссылка участника",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:PollResponse/verifiedAt/description",
+      "original": "When the participant confirmed the email address",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Когда участник подтвердил адрес электронной почты",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:PollResponse/votes/description",
+      "original": "Answers by option key",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Ответы по ключам вариантов",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:PollResponse/wantsFinal/description",
+      "original": "Email the final time even when not invited",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Отправлять выбранное время по электронной почте даже без приглашения",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:PollResponse/wantsReminders/description",
+      "original": "Email reminders before voting closes",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Отправлять напоминания по электронной почте до закрытия голосования",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:PollVote/answer/description",
+      "original": "Answer given",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Данный ответ",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:PollVote/revision/description",
+      "original": "Option revision the answer was given for; an older revision means the option changed and the answer is asked again",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Версия варианта, на которую дан ответ; более старая версия означает, что вариант изменён и ответ запрашивается повторно",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:PublicLink/kind/description",
+      "original": "What the link points to; decides its default label and where it is shown",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "На что ведёт ссылка; определяет подпись по умолчанию и место её отображения",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:PublicLink/label/description",
+      "original": "Label shown to visitors. When empty, the default label of the kind is used.",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Подпись для посетителей. Если поле пустое, используется подпись по умолчанию для этого типа.",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:PublicLink/text/description",
+      "original": "Text shown on the public about page instead of, or in addition to, the link",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Текст на общедоступной странице сведений вместо ссылки или в дополнение к ней",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:PublicLink/translations/description",
+      "original": "Label, address and text in other languages, chosen like the brand translations; empty fields use the values above",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Подпись, адрес и текст на других языках, выбираемые аналогично переводам оформления; пустые поля используют значения выше",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:PublicLink/url/description",
+      "original": "Address of the page. Use mailto: for contact addresses. A link needs an address, a text or both.",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Адрес страницы. Используйте mailto: для контактных адресов. Для ссылки необходим адрес, текст или оба сразу.",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:PublicLinkText/label/description",
+      "original": "Label shown to visitors",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Подпись для посетителей",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:PublicLinkText/text/description",
+      "original": "Text shown on the public about page",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Текст на общедоступной странице сведений",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:PublicLinkText/url/description",
+      "original": "Address of the page in this language",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Адрес страницы на этом языке",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:PublicOptOut/bookings/description",
+      "original": "No booking reminders. A record with both turned off has no effect; to opt back in to both, delete the record.",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Не отправлять напоминания о бронированиях. Запись с обоими отключёнными параметрами не действует; чтобы снова получать оба вида писем, удалите запись.",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:PublicOptOut/createdAt/description",
+      "original": "When the address opted out",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Когда адрес отказался от рассылки",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:PublicOptOut/email/description",
+      "original": "Address that opted out",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Адрес, отказавшийся от рассылки",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:PublicOptOut/polls/description",
+      "original": "No poll invitations, reminders or updates",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Не отправлять приглашения, напоминания и обновления опросов",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:SchedulingRights/mayDestroy/description",
+      "original": "Whether the caller may delete the record",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Может ли вызывающая сторона удалить запись",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:SchedulingRights/mayReply/description",
+      "original": "Whether the caller may answer the host invitation of a booking page through hostReply, the only change a co-host can make",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Может ли вызывающая сторона ответить на приглашение вести страницу бронирования через hostReply — единственное изменение, доступное соорганизатору",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:SchedulingRights/mayUpdate/description",
+      "original": "Whether the caller may change the record",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Может ли вызывающая сторона изменять запись",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:SystemSettings/tenantTrustedDestinations/description",
+      "original": "IP addresses, networks (CIDR) and host names that objects owned by a tenant (DNS servers, ACME providers, OpenID Connect directories, video providers and branding images) may connect to even when they are private. An object is trusted when the host it is configured with is an IP address covered by a listed address or network, or exactly a listed host name; subdomains and names that resolve into a listed network do not match. Trusted objects may connect to their configured destination, and every further request they make (redirects, discovered endpoints, host name resolution) must reach a listed destination or a public address. Outside this list, tenant-owned objects can only reach public addresses",
+      "editions": [
+        "ee"
+      ],
+      "category": "field-description",
+      "ru": "IP-адреса, сети (CIDR) и имена узлов, к которым объекты арендатора (DNS-серверы, провайдеры ACME, каталоги OpenID Connect, сервисы видеосвязи и изображения оформления) могут подключаться, даже если назначения частные. Объект считается доверенным, если настроенный для него узел — IP-адрес, входящий в указанный адрес или сеть, либо в точности указанное имя узла; поддомены и имена, разрешающиеся в указанную сеть, не совпадают с правилом. Доверенные объекты могут подключаться к настроенному назначению, а каждый последующий запрос (перенаправления, обнаруженные конечные точки, разрешение имён узлов) должен обращаться к указанному назначению или общедоступному адресу. Вне этого списка объекты арендатора могут обращаться только к общедоступным адресам",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:TaskBookingMessage/accountId/description",
+      "original": "Identifier of the account associated with this task",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Идентификатор учётной записи, связанной с этой задачей",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:TaskBookingMessage/documentId/description",
+      "original": "Identifier of the document associated with this task",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Идентификатор документа, связанного с этой задачей",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:TaskBookingMessage/due/description",
+      "original": "Due date and time for the task",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Дата и время выполнения задачи",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:TaskBookingMessage/reminder/description",
+      "original": "Key of the reminder in the booking page's reminders",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Ключ напоминания в списке напоминаний страницы бронирования",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:TaskBookingMessage/start/description",
+      "original": "Start of the meeting the reminder was scheduled for; a moved meeting makes the task obsolete",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Начало встречи, для которой запланировано напоминание; перенос встречи делает задачу устаревшей",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:TaskBookingMessage/status/description",
+      "original": "Current status of the task",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Текущее состояние задачи",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:TaskBookingTimeout/accountId/description",
+      "original": "Identifier of the account associated with this task",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Идентификатор учётной записи, связанной с этой задачей",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:TaskBookingTimeout/documentId/description",
+      "original": "Identifier of the document associated with this task",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Идентификатор документа, связанного с этой задачей",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:TaskBookingTimeout/due/description",
+      "original": "Due date and time for the task",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Дата и время выполнения задачи",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:TaskBookingTimeout/status/description",
+      "original": "Current status of the task",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Текущее состояние задачи",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:TaskBookingTimeout/timeout/description",
+      "original": "What the booking was waiting for",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Чего ожидало бронирование",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:TaskPollMessage/accountId/description",
+      "original": "Identifier of the account associated with this task",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Идентификатор учётной записи, связанной с этой задачей",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:TaskPollMessage/action/description",
+      "original": "What the task does",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Действие задачи",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:TaskPollMessage/documentId/description",
+      "original": "Identifier of the document associated with this task",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Идентификатор документа, связанного с этой задачей",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:TaskPollMessage/due/description",
+      "original": "Due date and time for the task",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Дата и время выполнения задачи",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:TaskPollMessage/status/description",
+      "original": "Current status of the task",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Текущее состояние задачи",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:Tenant/branding/description",
+      "original": "Branding of the tenant's login and public pages and of its emails; empty fields use the server branding",
+      "editions": [
+        "ee"
+      ],
+      "category": "field-description",
+      "ru": "Оформление входа и общедоступных страниц арендатора, а также его писем; пустые поля используют оформление сервера",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:Tenant/defaultVideoProviderId/description",
+      "original": "Video provider used when a booking page or poll of the tenant's accounts asks for the default video room and the account sets no usable one. When empty or disabled, the server's default provider is used.",
+      "editions": [
+        "ee"
+      ],
+      "category": "field-description",
+      "ru": "Сервис видеосвязи, используемый, когда страница бронирования или опрос учётных записей арендатора запрашивает комнату по умолчанию, а учётная запись не задаёт подходящий сервис. Если поле пустое или сервис отключён, используется сервис сервера по умолчанию.",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:TwilioWhatsAppProperties/contentSid/description",
+      "original": "Content SID (HX followed by 32 characters) of an approved WhatsApp template with one variable, such as \"Stalwart alert: {{1}}\". Use the utility category: Meta may recategorize or pause templates that read as promotional.",
+      "editions": [
+        "ee"
+      ],
+      "category": "field-description",
+      "ru": "Content SID (HX и следующие за ним 32 символа) утверждённого шаблона WhatsApp с одной переменной, например «Stalwart alert: {{1}}». Используйте категорию utility: Meta может изменить категорию или приостановить шаблоны, похожие на рекламные.",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:TwilioWhatsAppProperties/sender/description",
+      "original": "WhatsApp sender: a WhatsApp-enabled phone number in E.164 format",
+      "editions": [
+        "ee"
+      ],
+      "category": "field-description",
+      "ru": "Отправитель WhatsApp: номер телефона с поддержкой WhatsApp в формате E.164",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:VideoGalenePrivateKey/keyId/description",
+      "original": "Key ID (kid) of the key in authKeys",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Идентификатор ключа (kid) в authKeys",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:VideoGalenePrivateKey/privateKeyPem/description",
+      "original": "P-256 private key in PKCS#8 PEM format (BEGIN PRIVATE KEY); convert SEC1 keys (BEGIN EC PRIVATE KEY) with openssl pkcs8 -topk8 -nocrypt",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Закрытый ключ P-256 в формате PKCS#8 PEM (BEGIN PRIVATE KEY); ключи SEC1 (BEGIN EC PRIVATE KEY) преобразуйте командой openssl pkcs8 -topk8 -nocrypt",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:VideoGaleneSharedKey/keyId/description",
+      "original": "Key ID (kid) of the key in authKeys",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Идентификатор ключа (kid) в authKeys",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:VideoGaleneSharedKey/secret/description",
+      "original": "The k value of the JWK, base64url encoded, 32 bytes once decoded",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Значение k в JWK в кодировке base64url, 32 байта после декодирования",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:VideoJitsiToken/appId/description",
+      "original": "Application identifier, sent as the token issuer",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Идентификатор приложения, передаваемый как издатель токена",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:VideoJitsiToken/appSecret/description",
+      "original": "Shared secret that signs the token (HS256, at least 32 bytes)",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Общий секрет для подписи токена (HS256, не менее 32 байт)",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:VideoJitsiToken/audience/description",
+      "original": "Audience claim expected by the server",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Утверждение audience, ожидаемое сервером",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:VideoJitsiToken/subject/description",
+      "original": "Subject claim, the Jitsi tenant or * for any",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Утверждение subject: арендатор Jitsi или * для любого",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:VideoJitsiToken/validAfter/description",
+      "original": "How long after the meeting end a token is accepted",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Сколько времени после окончания встречи принимается токен",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:VideoJitsiToken/validBefore/description",
+      "original": "How long before the meeting start a token is accepted",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "За какое время до начала встречи принимается токен",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:VideoMiroTalkHostUser/password/description",
+      "original": "Password of that user",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Пароль этого пользователя",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:VideoMiroTalkHostUser/username/description",
+      "original": "Username listed in HOST_USERS",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Имя пользователя из HOST_USERS",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:VideoProviderBigBlueButton/allowRecording/description",
+      "original": "Let moderators record meetings",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Разрешить модераторам записывать встречи",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:VideoProviderBigBlueButton/apiUrl/description",
+      "original": "Address of the BigBlueButton API, ending in /bigbluebutton/api",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Адрес API BigBlueButton, заканчивающийся на /bigbluebutton/api",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:VideoProviderBigBlueButton/checksumAlgorithm/description",
+      "original": "Hash algorithm the server expects for API checksums",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Алгоритм хеширования, ожидаемый сервером для контрольных сумм API",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:VideoProviderBigBlueButton/description/description",
+      "original": "Short description of the service",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Краткое описание сервиса",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:VideoProviderBigBlueButton/enable/description",
+      "original": "Whether bookings and polls can use this provider",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Могут ли бронирования и опросы использовать этот сервис",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:VideoProviderBigBlueButton/endOnCancel/description",
+      "original": "End a running meeting when the booking or poll meeting is cancelled",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Завершать текущую встречу при отмене встречи по бронированию или опросу",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:VideoProviderBigBlueButton/guestPolicy/description",
+      "original": "Whether guests wait for a moderator to let them in",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Ожидают ли гости допуска модератором",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:VideoProviderBigBlueButton/maxParticipants/description",
+      "original": "Maximum number of participants per meeting",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Максимальное число участников встречи",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:VideoProviderBigBlueButton/memberTenantId/description",
+      "original": "Tenant whose accounts may use this provider. When empty, only accounts without a tenant may use it.",
+      "editions": [
+        "ee"
+      ],
+      "category": "field-description",
+      "ru": "Арендатор, учётные записи которого могут использовать этот сервис. Если поле пустое, его могут использовать только учётные записи без арендатора.",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:VideoProviderBigBlueButton/roomNameLength/description",
+      "original": "Number of random characters in room names",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Число случайных символов в именах комнат",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:VideoProviderBigBlueButton/roomPrefix/description",
+      "original": "Text put before the random room name",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Текст перед случайным именем комнаты",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:VideoProviderBigBlueButton/sharedSecret/description",
+      "original": "Shared secret used to sign API calls",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Общий секрет для подписи вызовов API",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:VideoProviderGalene/allowRecording/description",
+      "original": "Let hosts record meetings",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Разрешить организаторам записывать встречи",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:VideoProviderGalene/baseUrl/description",
+      "original": "Address of the Galène server",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Адрес сервера Galène",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:VideoProviderGalene/description/description",
+      "original": "Short description of the service",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Краткое описание сервиса",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:VideoProviderGalene/enable/description",
+      "original": "Whether bookings and polls can use this provider",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Могут ли бронирования и опросы использовать этот сервис",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:VideoProviderGalene/group/description",
+      "original": "Group with automatic subgroups enabled under which rooms are created",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Группа с включёнными автоматическими подгруппами, в которой создаются комнаты",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:VideoProviderGalene/key/description",
+      "original": "Key listed in the group's authKeys that signs the tokens",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Ключ из authKeys группы, которым подписываются токены",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:VideoProviderGalene/memberTenantId/description",
+      "original": "Tenant whose accounts may use this provider. When empty, only accounts without a tenant may use it.",
+      "editions": [
+        "ee"
+      ],
+      "category": "field-description",
+      "ru": "Арендатор, учётные записи которого могут использовать этот сервис. Если поле пустое, его могут использовать только учётные записи без арендатора.",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:VideoProviderGalene/roomNameLength/description",
+      "original": "Number of random characters in room names",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Число случайных символов в именах комнат",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:VideoProviderGalene/roomPrefix/description",
+      "original": "Text put before the random room name",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Текст перед случайным именем комнаты",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:VideoProviderGalene/validAfter/description",
+      "original": "How long after the meeting end a token is accepted",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Сколько времени после окончания встречи принимается токен",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:VideoProviderGalene/validBefore/description",
+      "original": "How long before the meeting start a token is accepted",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "За какое время до начала встречи принимается токен",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:VideoProviderJitsi/auth/description",
+      "original": "How participants are authorized",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Как авторизуются участники",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:VideoProviderJitsi/baseUrl/description",
+      "original": "Address of the Jitsi Meet server",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Адрес сервера Jitsi Meet",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:VideoProviderJitsi/description/description",
+      "original": "Short description of the service",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Краткое описание сервиса",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:VideoProviderJitsi/enable/description",
+      "original": "Whether bookings and polls can use this provider",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Могут ли бронирования и опросы использовать этот сервис",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:VideoProviderJitsi/memberTenantId/description",
+      "original": "Tenant whose accounts may use this provider. When empty, only accounts without a tenant may use it.",
+      "editions": [
+        "ee"
+      ],
+      "category": "field-description",
+      "ru": "Арендатор, учётные записи которого могут использовать этот сервис. Если поле пустое, его могут использовать только учётные записи без арендатора.",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:VideoProviderJitsi/roomNameLength/description",
+      "original": "Number of random characters in room names",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Число случайных символов в именах комнат",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:VideoProviderJitsi/roomPrefix/description",
+      "original": "Text put before the random room name",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Текст перед случайным именем комнаты",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:VideoProviderMiroTalk/apiKey/description",
+      "original": "API key secret set in API_KEY_SECRET",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Секрет API-ключа, заданный в API_KEY_SECRET",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:VideoProviderMiroTalk/baseUrl/description",
+      "original": "Public address of the MiroTalk SFU server. MiroTalk builds join links from the host name it is reached at, always over HTTPS",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Общедоступный адрес сервера MiroTalk SFU. MiroTalk формирует ссылки подключения из имени узла, по которому к нему обращаются, всегда через HTTPS",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:VideoProviderMiroTalk/description/description",
+      "original": "Short description of the service",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Краткое описание сервиса",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:VideoProviderMiroTalk/enable/description",
+      "original": "Whether bookings and polls can use this provider",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Могут ли бронирования и опросы использовать этот сервис",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:VideoProviderMiroTalk/endOnCancel/description",
+      "original": "End a running meeting when the booking or poll meeting is cancelled (needs API_ALLOW_MEETING_END)",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Завершать текущую встречу при отмене встречи по бронированию или опросу (требуется API_ALLOW_MEETING_END)",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:VideoProviderMiroTalk/memberTenantId/description",
+      "original": "Tenant whose accounts may use this provider. When empty, only accounts without a tenant may use it.",
+      "editions": [
+        "ee"
+      ],
+      "category": "field-description",
+      "ru": "Арендатор, учётные записи которого могут использовать этот сервис. Если поле пустое, его могут использовать только учётные записи без арендатора.",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:VideoProviderMiroTalk/presenter/description",
+      "original": "How hosts become presenters",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Как организаторы становятся ведущими",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:VideoProviderMiroTalk/roomNameLength/description",
+      "original": "Number of random characters in room names",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Число случайных символов в именах комнат",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:VideoProviderMiroTalk/roomPrefix/description",
+      "original": "Text put before the random room name",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Текст перед случайным именем комнаты",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:VideoProviderOpenVidu/allowRecording/description",
+      "original": "Let moderators record meetings",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Разрешить модераторам записывать встречи",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:VideoProviderOpenVidu/apiKey/description",
+      "original": "API key created in the OpenVidu Meet console",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "API-ключ, созданный в консоли OpenVidu Meet",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:VideoProviderOpenVidu/apiUrl/description",
+      "original": "Public address of the OpenVidu Meet deployment, ending in /meet. The join links are returned by OpenVidu Meet, which builds them from its own MEET_BASE_URL setting when set, otherwise from this address",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Общедоступный адрес развёртывания OpenVidu Meet, заканчивающийся на /meet. Ссылки подключения возвращает OpenVidu Meet, формируя их из собственной настройки MEET_BASE_URL, если она задана, иначе из этого адреса",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:VideoProviderOpenVidu/deleteOnCancel/description",
+      "original": "Delete the room, ending a running meeting, when the booking or poll meeting is cancelled or moved",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Удалять комнату с завершением текущей встречи при отмене или переносе встречи по бронированию или опросу",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:VideoProviderOpenVidu/description/description",
+      "original": "Short description of the service",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Краткое описание сервиса",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:VideoProviderOpenVidu/enable/description",
+      "original": "Whether bookings and polls can use this provider",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Могут ли бронирования и опросы использовать этот сервис",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:VideoProviderOpenVidu/lockRoom/description",
+      "original": "Guests wait until a moderator admits them (OpenVidu Meet 3.10 or later)",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Гости ожидают допуска модератором (OpenVidu Meet 3.10 или новее)",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:VideoProviderOpenVidu/maxParticipants/description",
+      "original": "Maximum number of participants per meeting",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Максимальное число участников встречи",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:VideoProviderOpenVidu/memberTenantId/description",
+      "original": "Tenant whose accounts may use this provider. When empty, only accounts without a tenant may use it.",
+      "editions": [
+        "ee"
+      ],
+      "category": "field-description",
+      "ru": "Арендатор, учётные записи которого могут использовать этот сервис. Если поле пустое, его могут использовать только учётные записи без арендатора.",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:VideoProviderOpenVidu/roomNameLength/description",
+      "original": "Number of random characters in room names",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Число случайных символов в именах комнат",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:VideoProviderOpenVidu/roomPrefix/description",
+      "original": "Text put before the random room name",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Текст перед случайным именем комнаты",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:VideoProviderUrlTemplate/description/description",
+      "original": "Short description of the service",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Краткое описание сервиса",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:VideoProviderUrlTemplate/enable/description",
+      "original": "Whether bookings and polls can use this provider",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Могут ли бронирования и опросы использовать этот сервис",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:VideoProviderUrlTemplate/memberTenantId/description",
+      "original": "Tenant whose accounts may use this provider. When empty, only accounts without a tenant may use it.",
+      "editions": [
+        "ee"
+      ],
+      "category": "field-description",
+      "ru": "Арендатор, учётные записи которого могут использовать этот сервис. Если поле пустое, его могут использовать только учётные записи без арендатора.",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:VideoProviderUrlTemplate/roomNameLength/description",
+      "original": "Number of random characters in room names",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Число случайных символов в именах комнат",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:VideoProviderUrlTemplate/roomPrefix/description",
+      "original": "Text put before the random room name",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Текст перед случайным именем комнаты",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:VideoProviderUrlTemplate/template/description",
+      "original": "Link of a room, with {room} replaced by the room name",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Ссылка на комнату, в которой {room} заменяется именем комнаты",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:VideoProviderZoom/apiUrl/description",
+      "original": "Address of the Zoom REST API",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Адрес Zoom REST API",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:VideoProviderZoom/clientId/description",
+      "original": "Client ID of the Server-to-Server OAuth app",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Идентификатор клиента приложения Server-to-Server OAuth",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:VideoProviderZoom/clientSecret/description",
+      "original": "Client secret of the Server-to-Server OAuth app",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Секрет клиента приложения Server-to-Server OAuth",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:VideoProviderZoom/deleteOnCancel/description",
+      "original": "Delete the Zoom meeting when the booking or poll meeting is cancelled or moved",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Удалять встречу Zoom при отмене или переносе встречи по бронированию или опросу",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:VideoProviderZoom/description/description",
+      "original": "Short description of the service",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Краткое описание сервиса",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:VideoProviderZoom/enable/description",
+      "original": "Whether bookings and polls can use this provider",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Могут ли бронирования и опросы использовать этот сервис",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:VideoProviderZoom/guestEntry/description",
+      "original": "How guests enter a meeting the host has not started",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Как гости входят во встречу, которую организатор ещё не начал",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:VideoProviderZoom/hostUser/description",
+      "original": "Zoom user, by email address or user ID, that hosts every meeting. When empty, each meeting is hosted by the Zoom user whose email address is the primary address of the host account.",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Пользователь Zoom (по адресу электронной почты или идентификатору пользователя), организующий каждую встречу. Если поле пустое, каждую встречу организует пользователь Zoom, адрес которого совпадает с основным адресом учётной записи организатора.",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:VideoProviderZoom/memberTenantId/description",
+      "original": "Tenant whose accounts may use this provider. When empty, only accounts without a tenant may use it.",
+      "editions": [
+        "ee"
+      ],
+      "category": "field-description",
+      "ru": "Арендатор, учётные записи которого могут использовать этот сервис. Если поле пустое, его могут использовать только учётные записи без арендатора.",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:VideoProviderZoom/roomNameLength/description",
+      "original": "Number of random characters in room names",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Число случайных символов в именах комнат",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:VideoProviderZoom/roomPrefix/description",
+      "original": "Text put before the random room name",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Текст перед случайным именем комнаты",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:VideoProviderZoom/tokenUrl/description",
+      "original": "Address of the Zoom OAuth token endpoint",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Адрес конечной точки токенов Zoom OAuth",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:VideoProviderZoom/zoomAccountId/description",
+      "original": "Account ID of the Server-to-Server OAuth app",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Идентификатор учётной записи приложения Server-to-Server OAuth",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    }
+  ]
+}
