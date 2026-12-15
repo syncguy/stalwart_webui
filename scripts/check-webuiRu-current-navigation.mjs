@@ -336,6 +336,65 @@ for(const {data,schemaHash,edition} of next){
   formResult.push({edition,validationCases,summaryCases,numberLabels});
 }
 
-const report={status:'CURRENT_NAVIGATION_CANDIDATE',result,searchResult,bookingResult,formResult,scope:'Actual layout, search store, targeted booking/embedded SSR and form validation engine with isolated controls; not mounted Save hook, live ACL, browser or server acceptance'};
+
+// Evaluate the exact propertyLabel expression from applySetError with the
+// real schema resolver and mapSetError, without mounting the form/JMAP hook.
+const hookFile='src/components/forms/useDynamicForm.ts';
+const hookSource=ts.createSourceFile(hookFile,read(hookFile),ts.ScriptTarget.Latest,true);
+const callbacks=[];
+function visitHook(node){
+  if(ts.isPropertyAssignment(node)&&node.name.getText(hookSource)==='propertyLabel')callbacks.push(node.initializer.getText(hookSource));
+  ts.forEachChild(node,visitHook);
+}
+visitHook(hookSource);
+assert.equal(callbacks.length,1,'Expected one actual Save error propertyLabel callback');
+const {propertyLabelFor}=sourceModule('export const propertyLabelFor=(schema,fields,state,display,nestedFieldLabel,resolveEmbedded)=>('+callbacks[0]+');','save-error-property-label.ts');
+const saveErrorResult=[];
+for(const {data,schemaHash,edition} of next){
+  let translated=0,checks=0;
+  for(const [fieldOwner,fields] of Object.entries(data.fields)){
+    for(const [top,field] of Object.entries(fields.properties)){
+      if(field.type.type!=='object')continue;
+      const objectName=field.type.objectName;
+      const entry=data.schemas[objectName];
+      if(!entry)continue;
+      const variants=entry.type==='multiple'?entry.variants:[null];
+      for(const variant of variants){
+        const value=variant?{'@type':variant.name}:{};
+        const resolved=embedded.resolveEmbedded(data,objectName,value);
+        if(!resolved?.form)continue;
+        const owner=resolved.schemaName&&data.forms[resolved.schemaName]?resolved.schemaName:objectName;
+        const ff=embedded.embeddedEntries(resolved).find(e=>e.formField.name!=='@type'&&e.formField.label)?.formField;
+        if(!ff)continue;
+        const property=top+'/'+ff.name;
+        const slot='form/'+owner+'/field/'+ff.name;
+        const raw=ff.label,rawError='Server validation detail';
+        const state={data:{[top]:value}};
+        const before=JSON.stringify(state);
+        for(const [language,hash] of [['en',schemaHash],['ru',schemaHash],['ru',null]]){
+          testLanguage=language;testHash=hash;
+          const expected=display(slot,raw);
+          const label=propertyLabelFor(data,fields,state,display,embedded.nestedFieldLabel,embedded.resolveEmbedded);
+          assert.equal(label(property),expected,edition+' '+fieldOwner+' '+property);
+          const messages={general:'General',invalidValue:'Invalid',validation:()=>assert.fail('Unexpected validation error'),propertyLabel:label};
+          const error={type:'invalidProperties',properties:[property],description:rawError};
+          const fallback=formLogic.mapSetError(error,new Set([top]),messages);
+          assert.equal(fallback.fieldErrors[top],expected+': '+rawError);
+          assert.equal(fallback.general,'General ('+expected+')');
+          const direct=formLogic.mapSetError(error,new Set([top]),{...messages,rendersPath:()=>true});
+          assert.equal(direct.fieldErrors[property],rawError);
+          assert.equal(direct.general,'General');
+          assert.equal(JSON.stringify(state),before);
+          if(language==='ru'&&hash===schemaHash&&expected!==raw)translated++;
+          checks++;
+        }
+      }
+    }
+  }
+  assert.ok(translated>0&&checks>0,edition+' missing translated nested error cases');
+  saveErrorResult.push({edition,translated,checks});
+}
+
+const report={status:'CURRENT_NAVIGATION_CANDIDATE',result,searchResult,bookingResult,formResult,saveErrorResult,scope:'Actual layout, search store, targeted booking/embedded SSR and form validation engine, exact Save error callback with isolated controls; not mounted Save hook, live ACL, browser or server acceptance'};
 fs.writeFileSync(new URL('.artifacts/webuiRu-current-migration/navigation-summary.json',root),JSON.stringify(report,null,2)+'\n');
 console.log(JSON.stringify(report,null,2));
