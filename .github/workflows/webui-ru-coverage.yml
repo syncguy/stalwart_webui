@@ -247,6 +247,16 @@ jobs:
           sha256sum .artifacts/webuiRu-current-migration/{catalog.editorial-candidate.json,editorial-summary.json,editorial-remaining.json} > /tmp/editorial.sha256
           node scripts/check-webuiRu-current-review.mjs > /tmp/editorial-repeat.log
           sha256sum -c /tmp/editorial.sha256
+      - name: Exercise proposed flat resolver against independent edition expectations
+        env:
+          NODE_OPTIONS: '--import=./scripts/lib/offline-guard.mjs'
+        shell: bash
+        run: |
+          set -euo pipefail
+          node scripts/check-webuiRu-current-flat-resolver.mjs
+          sha256sum .artifacts/webuiRu-current-migration/flat-resolver-summary.json > /tmp/flat-resolver.sha256
+          node scripts/check-webuiRu-current-flat-resolver.mjs > /tmp/flat-resolver-repeat.log
+          sha256sum -c /tmp/flat-resolver.sha256
       - name: Upload draft migration evidence only (not a WebUI package)
         uses: actions/upload-artifact@v4
         with:
