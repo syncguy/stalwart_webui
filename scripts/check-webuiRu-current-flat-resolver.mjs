@@ -59,6 +59,16 @@ for(const file of fs.readdirSync(data).filter(n=>/^webuiRu-current-review-\d+\.j
     }
   }
 }
+const corrections=json('webuiRu-current-astra-033.json',data);
+assert.equal(corrections.review,'webui-ru-schema-review-033');
+assert.equal(corrections.entries.length,15);
+const headingCorrections=new Map();
+for(const {slot,before,after} of corrections.entries){
+  assert.ok(/^form\/x:[^/]+\/section\/section-\d+$/.test(slot)&&!headingCorrections.has(slot),slot);
+  assert.equal(before.length,2);assert.equal(after.length,2);
+  assert.equal(before[0],before[1]);assert.equal(after[0],before[0]);assert.notEqual(after[1],before[1]);
+  headingCorrections.set(slot,{before,after});
+}
 let exact=0,edited=0,presentation=0,positive=0,negative=0,crossEdition=0,removed=0;
 const expectedMaps=editions.map((_,i)=>{
   const dest=new Map();
@@ -67,7 +77,9 @@ const expectedMaps=editions.map((_,i)=>{
     const tuple=prior?.original===row.original?maps[i].get(slot):byEdition[i].get(slot);
     assert.ok(tuple&&tuple[0]===row.original,slot);
     if(prior?.original===row.original)exact++;else edited++;
-    dest.set(slot,tuple);
+    const correction=headingCorrections.get(slot);
+    if(correction)assert.deepEqual(tuple,correction.before,slot);
+    dest.set(slot,correction?.after??tuple);
   }
   for(const slot of Object.keys(labels)){assert.ok(!dest.has(slot));dest.set(slot,maps[i].get(slot));presentation++;}
   return dest;
@@ -129,13 +141,14 @@ for(const row of queue.entries){
   assert.ok(i>=0);
   const id=JSON.stringify([row.edition,row.slot,row.original]);
   assert.ok(!unique.has(id),id);unique.add(id);
-  assert.deepEqual(expectedMaps[i].get(row.slot),row.candidate,id);
+  assert.deepEqual(headingCorrections.get(row.slot)?.before??expectedMaps[i].get(row.slot),row.candidate,id);
   const category=row.category??'local-presentation';
   categoryCounts[category]=(categoryCounts[category]??0)+1;
   for(const reason of [row.status,row.pointerChanged?'POINTER_CHANGED':null,row.roleChanged?'ROLE_CHANGED':null].filter(Boolean)){
     reasons[reason]=(reasons[reason]??0)+1;
   }
 }
-const result={status:'CURRENT_DISPATCHER_CANDIDATE_ACTIVE',postprocessingChecks,catalogSha256:digest(catalogText),exact,edited,presentation,positive,negative,crossEdition,removed,exactReview:{status:'PENDING',bindings:queue.entries.length,categoryCounts,reasons}};
+assert.equal(digest(read('exact-review-queue.json',dir)),'c745771b92969eff655bbbcf260b3bbf74e5a9424a49d4bc65b4179320c6eef1','Astra 033 reviewed baseline queue changed');
+const result={status:'CURRENT_DISPATCHER_CANDIDATE_ACTIVE',postprocessingChecks,catalogSha256:digest(catalogText),exact,edited,presentation,positive,negative,crossEdition,removed,astra033HeadingCorrections:headingCorrections.size,exactReview:{status:'BASELINE_REVIEWED_ASTRA_033',bindings:queue.entries.length,categoryCounts,reasons}};
 fs.writeFileSync(new URL('flat-resolver-summary.json',dir),JSON.stringify(result,null,2)+'\n');
 console.log(JSON.stringify(result,null,2));
