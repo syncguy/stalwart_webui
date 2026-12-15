@@ -301,6 +301,38 @@ jobs:
           sha256sum .artifacts/webuiRu-current-migration/{current-handoff-summary.json,consumer-import-inventory.json} > /tmp/current-handoff.sha256
           node scripts/check-webuiRu-current-handoff.mjs > /tmp/current-handoff-repeat.log
           sha256sum -c /tmp/current-handoff.sha256
+      - name: Record dependency audit evidence (separate security gate)
+        shell: bash
+        run: |
+          set -euo pipefail
+          out=.artifacts/webuiRu-current-migration
+          lock_before="$(sha256sum package-lock.json)"
+          for scope in all production; do
+            args=()
+            if [[ "$scope" == production ]]; then args=(--omit=dev); fi
+            status=0
+            npm audit --json --registry=https://registry.npmjs.org "${args[@]}" > "$out/npm-audit-$scope.json" || status=$?
+            # npm audit returns 1 for findings. Do not confuse a failed request
+            # or invalid JSON with a completed security audit.
+            node --input-type=module - "$out/npm-audit-$scope.json" "$scope" "$status" <<'NODE'
+          import fs from 'node:fs';
+          import assert from 'node:assert/strict';
+          const [file,scope,exit]=process.argv.slice(2);
+          const report=JSON.parse(fs.readFileSync(file,'utf8'));
+          assert.ok(!report.error, JSON.stringify(report.error));
+          assert.ok(report.metadata?.vulnerabilities && report.vulnerabilities);
+          assert.ok(Number(exit)===0 || Number(exit)===1,'npm audit execution failed: '+exit);
+          const findings=Object.entries(report.vulnerabilities).map(([name,v])=>({
+            name,severity:v.severity,isDirect:v.isDirect,range:v.range,via:v.via,
+            nodes:v.nodes,effects:v.effects,fixAvailable:v.fixAvailable
+          }));
+          console.log(JSON.stringify({scope,exit:Number(exit),counts:report.metadata.vulnerabilities,findings},null,2));
+          NODE
+          done
+          test "$(sha256sum package-lock.json)" = "$lock_before"
+          git diff --exit-code -- package.json package-lock.json
+          sha256sum "$out"/npm-audit-{all,production}.json
+          echo 'Audit evidence only; findings require separate exposure and remediation review.'
       - name: Upload draft migration evidence only (not a WebUI package)
         uses: actions/upload-artifact@v4
         with:
