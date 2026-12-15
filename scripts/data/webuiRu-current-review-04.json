@@ -1,0 +1,4841 @@
+{
+  "format": 1,
+  "status": "EDITORIAL_CANDIDATE_NOT_ACCEPTED",
+  "source": "13a819689bc2e6d4c75448b9e826c69c3e00b9c3",
+  "run": 49411137953,
+  "job": 152086438588,
+  "censusDigest": "1f84f0e2e9584801afc09b7a48263ef1a76f33c5d199fc2a191b8535a707b29c",
+  "ledgerSha256": "9cd1f2f6d84260e23fb840edd62a544df84ddacbfb4c49da75dcb6f41a884999",
+  "entries": [
+    {
+      "slot": "enum/Locale/aa-DJ/label",
+      "original": "Afar (Djibouti, Cadu/Laaqo Dialects)",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "enum",
+      "ru": "Афарский (Джибути, диалекты Cadu/Laaqo) — aa-DJ",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING",
+      "previousOriginal": "Afar language locale for Djibouti (Cadu/Laaqo Dialects).",
+      "previousRu": "Афарский (Джибути, диалекты Cadu/Laaqo) — aa-DJ",
+      "editorialBasis": "REUSE_REVIEWED_LOCALE_SAME_ID_AND_MEANING"
+    },
+    {
+      "slot": "enum/Locale/aa-ER/label",
+      "original": "Afar (Eritrea, Cadu/Laaqo Dialects)",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "enum",
+      "ru": "Афарский (Эритрея, диалекты Cadu/Laaqo) — aa-ER",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING",
+      "previousOriginal": "Afar language locale for Eritrea (Cadu/Laaqo Dialects).",
+      "previousRu": "Афарский (Эритрея, диалекты Cadu/Laaqo) — aa-ER",
+      "editorialBasis": "REUSE_REVIEWED_LOCALE_SAME_ID_AND_MEANING"
+    },
+    {
+      "slot": "enum/Locale/aa-ET/label",
+      "original": "Afar (Ethiopia, Cadu/Carra Dialects)",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "enum",
+      "ru": "Афарский (Эфиопия, диалекты Cadu/Carra) — aa-ET",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING",
+      "previousOriginal": "Afar language locale for Ethiopia (Cadu/Carra Dialects).",
+      "previousRu": "Афарский (Эфиопия, диалекты Cadu/Carra) — aa-ET",
+      "editorialBasis": "REUSE_REVIEWED_LOCALE_SAME_ID_AND_MEANING"
+    },
+    {
+      "slot": "enum/Locale/af-ZA/label",
+      "original": "Afrikaans (South Africa)",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "enum",
+      "ru": "Африкаанс (ЮАР) — af-ZA",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING",
+      "previousOriginal": "Afrikaans locale for South Africa.",
+      "previousRu": "Африкаанс (ЮАР) — af-ZA",
+      "editorialBasis": "REUSE_REVIEWED_LOCALE_SAME_ID_AND_MEANING"
+    },
+    {
+      "slot": "enum/Locale/agr-PE/label",
+      "original": "Awajún (agr) (Peru)",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "enum",
+      "ru": "Авахун (Перу, agr) — agr-PE",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING",
+      "previousOriginal": "Awajún (agr) locale for Peru.",
+      "previousRu": "Авахун (Перу, agr) — agr-PE",
+      "editorialBasis": "REUSE_REVIEWED_LOCALE_SAME_ID_AND_MEANING"
+    },
+    {
+      "slot": "enum/Locale/ak-GH/label",
+      "original": "Akan (Ghana)",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "enum",
+      "ru": "Акан (Гана) — ak-GH",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING",
+      "previousOriginal": "Akan locale for Ghana.",
+      "previousRu": "Акан (Гана) — ak-GH",
+      "editorialBasis": "REUSE_REVIEWED_LOCALE_SAME_ID_AND_MEANING"
+    },
+    {
+      "slot": "enum/Locale/am-ET/label",
+      "original": "Amharic (Ethiopia)",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "enum",
+      "ru": "Амхарский (Эфиопия) — am-ET",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING",
+      "previousOriginal": "Amharic language locale for Ethiopia.",
+      "previousRu": "Амхарский (Эфиопия) — am-ET",
+      "editorialBasis": "REUSE_REVIEWED_LOCALE_SAME_ID_AND_MEANING"
+    },
+    {
+      "slot": "enum/Locale/an-ES/label",
+      "original": "Aragonese (Spain)",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "enum",
+      "ru": "Арагонский (Испания) — an-ES",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING",
+      "previousOriginal": "Aragonese locale for Spain.",
+      "previousRu": "Арагонский (Испания) — an-ES",
+      "editorialBasis": "REUSE_REVIEWED_LOCALE_SAME_ID_AND_MEANING"
+    },
+    {
+      "slot": "enum/Locale/anp-IN/label",
+      "original": "Angika (India)",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "enum",
+      "ru": "Ангика (Индия) — anp-IN",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING",
+      "previousOriginal": "Angika language locale for India.",
+      "previousRu": "Ангика (Индия) — anp-IN",
+      "editorialBasis": "REUSE_REVIEWED_LOCALE_SAME_ID_AND_MEANING"
+    },
+    {
+      "slot": "enum/Locale/ar-001/label",
+      "original": "Arabic (world)",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "enum",
+      "ru": "Арабский (весь мир) — ar-001",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING",
+      "previousOriginal": "Arabic locale for the world.",
+      "previousRu": "Арабский (весь мир) — ar-001",
+      "editorialBasis": "REUSE_REVIEWED_LOCALE_SAME_ID_AND_MEANING"
+    },
+    {
+      "slot": "enum/Locale/ar-AE/label",
+      "original": "Arabic (United Arab Emirates)",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "enum",
+      "ru": "Арабский (ОАЭ) — ar-AE",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING",
+      "previousOriginal": "Arabic language locale for United Arab Emirates.",
+      "previousRu": "Арабский (ОАЭ) — ar-AE",
+      "editorialBasis": "REUSE_REVIEWED_LOCALE_SAME_ID_AND_MEANING"
+    },
+    {
+      "slot": "enum/Locale/ar-BH/label",
+      "original": "Arabic (Bahrain)",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "enum",
+      "ru": "Арабский (Бахрейн) — ar-BH",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING",
+      "previousOriginal": "Arabic language locale for Bahrain.",
+      "previousRu": "Арабский (Бахрейн) — ar-BH",
+      "editorialBasis": "REUSE_REVIEWED_LOCALE_SAME_ID_AND_MEANING"
+    },
+    {
+      "slot": "enum/Locale/ar-DZ/label",
+      "original": "Arabic (Algeria)",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "enum",
+      "ru": "Арабский (Алжир) — ar-DZ",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING",
+      "previousOriginal": "Arabic language locale for Algeria.",
+      "previousRu": "Арабский (Алжир) — ar-DZ",
+      "editorialBasis": "REUSE_REVIEWED_LOCALE_SAME_ID_AND_MEANING"
+    },
+    {
+      "slot": "enum/Locale/ar-EG/label",
+      "original": "Arabic (Egypt)",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "enum",
+      "ru": "Арабский (Египет) — ar-EG",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING",
+      "previousOriginal": "Arabic language locale for Egypt.",
+      "previousRu": "Арабский (Египет) — ar-EG",
+      "editorialBasis": "REUSE_REVIEWED_LOCALE_SAME_ID_AND_MEANING"
+    },
+    {
+      "slot": "enum/Locale/ar-IN/label",
+      "original": "Arabic (India)",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "enum",
+      "ru": "Арабский (Индия) — ar-IN",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING",
+      "previousOriginal": "Arabic language locale for India.",
+      "previousRu": "Арабский (Индия) — ar-IN",
+      "editorialBasis": "REUSE_REVIEWED_LOCALE_SAME_ID_AND_MEANING"
+    },
+    {
+      "slot": "enum/Locale/ar-IQ/label",
+      "original": "Arabic (Iraq)",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "enum",
+      "ru": "Арабский (Ирак) — ar-IQ",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING",
+      "previousOriginal": "Arabic language locale for Iraq.",
+      "previousRu": "Арабский (Ирак) — ar-IQ",
+      "editorialBasis": "REUSE_REVIEWED_LOCALE_SAME_ID_AND_MEANING"
+    },
+    {
+      "slot": "enum/Locale/ar-JO/label",
+      "original": "Arabic (Jordan)",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "enum",
+      "ru": "Арабский (Иордания) — ar-JO",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING",
+      "previousOriginal": "Arabic language locale for Jordan.",
+      "previousRu": "Арабский (Иордания) — ar-JO",
+      "editorialBasis": "REUSE_REVIEWED_LOCALE_SAME_ID_AND_MEANING"
+    },
+    {
+      "slot": "enum/Locale/ar-KW/label",
+      "original": "Arabic (Kuwait)",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "enum",
+      "ru": "Арабский (Кувейт) — ar-KW",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING",
+      "previousOriginal": "Arabic language locale for Kuwait.",
+      "previousRu": "Арабский (Кувейт) — ar-KW",
+      "editorialBasis": "REUSE_REVIEWED_LOCALE_SAME_ID_AND_MEANING"
+    },
+    {
+      "slot": "enum/Locale/ar-LB/label",
+      "original": "Arabic (Lebanon)",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "enum",
+      "ru": "Арабский (Ливан) — ar-LB",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING",
+      "previousOriginal": "Arabic language locale for Lebanon.",
+      "previousRu": "Арабский (Ливан) — ar-LB",
+      "editorialBasis": "REUSE_REVIEWED_LOCALE_SAME_ID_AND_MEANING"
+    },
+    {
+      "slot": "enum/Locale/ar-LY/label",
+      "original": "Arabic (Libyan Arab Jamahiriya)",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "enum",
+      "ru": "Арабский (Ливийская Арабская Джамахирия) — ar-LY",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING",
+      "previousOriginal": "Arabic language locale for Libyan Arab Jamahiriya.",
+      "previousRu": "Арабский (Ливийская Арабская Джамахирия) — ar-LY",
+      "editorialBasis": "REUSE_REVIEWED_LOCALE_SAME_ID_AND_MEANING"
+    },
+    {
+      "slot": "enum/Locale/ar-MA/label",
+      "original": "Arabic (Morocco)",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "enum",
+      "ru": "Арабский (Марокко) — ar-MA",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING",
+      "previousOriginal": "Arabic language locale for Morocco.",
+      "previousRu": "Арабский (Марокко) — ar-MA",
+      "editorialBasis": "REUSE_REVIEWED_LOCALE_SAME_ID_AND_MEANING"
+    },
+    {
+      "slot": "enum/Locale/ar-OM/label",
+      "original": "Arabic (Oman)",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "enum",
+      "ru": "Арабский (Оман) — ar-OM",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING",
+      "previousOriginal": "Arabic language locale for Oman.",
+      "previousRu": "Арабский (Оман) — ar-OM",
+      "editorialBasis": "REUSE_REVIEWED_LOCALE_SAME_ID_AND_MEANING"
+    },
+    {
+      "slot": "enum/Locale/ar-QA/label",
+      "original": "Arabic (Qatar)",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "enum",
+      "ru": "Арабский (Катар) — ar-QA",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING",
+      "previousOriginal": "Arabic language locale for Qatar.",
+      "previousRu": "Арабский (Катар) — ar-QA",
+      "editorialBasis": "REUSE_REVIEWED_LOCALE_SAME_ID_AND_MEANING"
+    },
+    {
+      "slot": "enum/Locale/ar-SA/label",
+      "original": "Arabic (Saudi Arabia)",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "enum",
+      "ru": "Арабский (Саудовская Аравия) — ar-SA",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING",
+      "previousOriginal": "Arabic locale for Saudi Arabia.",
+      "previousRu": "Арабский (Саудовская Аравия) — ar-SA",
+      "editorialBasis": "REUSE_REVIEWED_LOCALE_SAME_ID_AND_MEANING"
+    },
+    {
+      "slot": "enum/Locale/ar-SD/label",
+      "original": "Arabic (Sudan)",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "enum",
+      "ru": "Арабский (Судан) — ar-SD",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING",
+      "previousOriginal": "Arabic language locale for Sudan.",
+      "previousRu": "Арабский (Судан) — ar-SD",
+      "editorialBasis": "REUSE_REVIEWED_LOCALE_SAME_ID_AND_MEANING"
+    },
+    {
+      "slot": "enum/Locale/ar-SS/label",
+      "original": "Arabic (South Sudan)",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "enum",
+      "ru": "Арабский (Южный Судан) — ar-SS",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING",
+      "previousOriginal": "Arabic language locale for South Sudan.",
+      "previousRu": "Арабский (Южный Судан) — ar-SS",
+      "editorialBasis": "REUSE_REVIEWED_LOCALE_SAME_ID_AND_MEANING"
+    },
+    {
+      "slot": "enum/Locale/ar-SY/label",
+      "original": "Arabic (Syrian Arab Republic)",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "enum",
+      "ru": "Арабский (Сирийская Арабская Республика) — ar-SY",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING",
+      "previousOriginal": "Arabic language locale for Syrian Arab Republic.",
+      "previousRu": "Арабский (Сирийская Арабская Республика) — ar-SY",
+      "editorialBasis": "REUSE_REVIEWED_LOCALE_SAME_ID_AND_MEANING"
+    },
+    {
+      "slot": "enum/Locale/ar-TN/label",
+      "original": "Arabic (Tunisia)",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "enum",
+      "ru": "Арабский (Тунис) — ar-TN",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING",
+      "previousOriginal": "Arabic language locale for Tunisia.",
+      "previousRu": "Арабский (Тунис) — ar-TN",
+      "editorialBasis": "REUSE_REVIEWED_LOCALE_SAME_ID_AND_MEANING"
+    },
+    {
+      "slot": "enum/Locale/ar-YE/label",
+      "original": "Arabic (Yemen)",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "enum",
+      "ru": "Арабский (Йемен) — ar-YE",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING",
+      "previousOriginal": "Arabic language locale for Yemen.",
+      "previousRu": "Арабский (Йемен) — ar-YE",
+      "editorialBasis": "REUSE_REVIEWED_LOCALE_SAME_ID_AND_MEANING"
+    },
+    {
+      "slot": "enum/Locale/as-IN/label",
+      "original": "Assamese (India)",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "enum",
+      "ru": "Ассамский (Индия) — as-IN",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING",
+      "previousOriginal": "Assamese language locale for India.",
+      "previousRu": "Ассамский (Индия) — as-IN",
+      "editorialBasis": "REUSE_REVIEWED_LOCALE_SAME_ID_AND_MEANING"
+    },
+    {
+      "slot": "enum/Locale/ast-ES/label",
+      "original": "Asturian (Spain)",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "enum",
+      "ru": "Астурийский (Испания) — ast-ES",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING",
+      "previousOriginal": "Asturian locale for Spain.",
+      "previousRu": "Астурийский (Испания) — ast-ES",
+      "editorialBasis": "REUSE_REVIEWED_LOCALE_SAME_ID_AND_MEANING"
+    },
+    {
+      "slot": "enum/Locale/ayc-PE/label",
+      "original": "Aymara (ayc) (Peru)",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "enum",
+      "ru": "Аймара (Перу, ayc) — ayc-PE",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING",
+      "previousOriginal": "Aymara (ayc) locale for Peru.",
+      "previousRu": "Аймара (Перу, ayc) — ayc-PE",
+      "editorialBasis": "REUSE_REVIEWED_LOCALE_SAME_ID_AND_MEANING"
+    },
+    {
+      "slot": "enum/Locale/az-AZ/label",
+      "original": "Azeri (Azerbaijan, latin)",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "enum",
+      "ru": "Азербайджанский (Азербайджан, латиница) — az-AZ",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING",
+      "previousOriginal": "Azeri language locale for Azerbaijan (latin).",
+      "previousRu": "Азербайджанский (Азербайджан, латиница) — az-AZ",
+      "editorialBasis": "REUSE_REVIEWED_LOCALE_SAME_ID_AND_MEANING"
+    },
+    {
+      "slot": "enum/Locale/az-IR/label",
+      "original": "South Azerbaijani (Iran)",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "enum",
+      "ru": "Южноазербайджанский (Иран) — az-IR",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING",
+      "previousOriginal": "South Azerbaijani language locale for Iran.",
+      "previousRu": "Южноазербайджанский (Иран) — az-IR",
+      "editorialBasis": "REUSE_REVIEWED_LOCALE_SAME_ID_AND_MEANING"
+    },
+    {
+      "slot": "enum/Locale/az-Latn-AZ/label",
+      "original": "Azerbaijani Latin-script (Azerbaijan)",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "enum",
+      "ru": "Азербайджанский (Азербайджан, латиница) — az-Latn-AZ",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING",
+      "previousOriginal": "Azerbaijani Latin-script locale for Azerbaijan.",
+      "previousRu": "Азербайджанский (Азербайджан, латиница) — az-Latn-AZ",
+      "editorialBasis": "REUSE_REVIEWED_LOCALE_SAME_ID_AND_MEANING"
+    },
+    {
+      "slot": "enum/Locale/be-BY/label",
+      "original": "Belarusian (Belarus)",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "enum",
+      "ru": "Белорусский (Беларусь) — be-BY",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING",
+      "previousOriginal": "Belarusian locale for Belarus.",
+      "previousRu": "Белорусский (Беларусь) — be-BY",
+      "editorialBasis": "REUSE_REVIEWED_LOCALE_SAME_ID_AND_MEANING"
+    },
+    {
+      "slot": "enum/Locale/be-Latn-BY/label",
+      "original": "Belarusian Latin-Script (Belarus)",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "enum",
+      "ru": "Белорусский (Беларусь, латиница) — be-Latn-BY",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING",
+      "previousOriginal": "Belarusian Latin-Script locale for Belarus.",
+      "previousRu": "Белорусский (Беларусь, латиница) — be-Latn-BY",
+      "editorialBasis": "REUSE_REVIEWED_LOCALE_SAME_ID_AND_MEANING"
+    },
+    {
+      "slot": "enum/Locale/bem-ZM/label",
+      "original": "Bemba (Zambia)",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "enum",
+      "ru": "Бемба (Замбия) — bem-ZM",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING",
+      "previousOriginal": "Bemba locale for Zambia.",
+      "previousRu": "Бемба (Замбия) — bem-ZM",
+      "editorialBasis": "REUSE_REVIEWED_LOCALE_SAME_ID_AND_MEANING"
+    },
+    {
+      "slot": "enum/Locale/ber-DZ/label",
+      "original": "Berber (Algeria, latin)",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "enum",
+      "ru": "Берберский (Алжир, латиница) — ber-DZ",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING",
+      "previousOriginal": "Berber language locale for Algeria (latin).",
+      "previousRu": "Берберский (Алжир, латиница) — ber-DZ",
+      "editorialBasis": "REUSE_REVIEWED_LOCALE_SAME_ID_AND_MEANING"
+    },
+    {
+      "slot": "enum/Locale/ber-MA/label",
+      "original": "Berber (Morocco, tifinagh)",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "enum",
+      "ru": "Берберский (Марокко, тифинаг) — ber-MA",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING",
+      "previousOriginal": "Berber language locale for Morocco (tifinagh).",
+      "previousRu": "Берберский (Марокко, тифинаг) — ber-MA",
+      "editorialBasis": "REUSE_REVIEWED_LOCALE_SAME_ID_AND_MEANING"
+    },
+    {
+      "slot": "enum/Locale/bg-BG/label",
+      "original": "Bulgarian (Bulgaria)",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "enum",
+      "ru": "Болгарский (Болгария) — bg-BG",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING",
+      "previousOriginal": "Bulgarian locale for Bulgaria.",
+      "previousRu": "Болгарский (Болгария) — bg-BG",
+      "editorialBasis": "REUSE_REVIEWED_LOCALE_SAME_ID_AND_MEANING"
+    },
+    {
+      "slot": "enum/Locale/bhb-IN/label",
+      "original": "Bhili(devanagari) (India)",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "enum",
+      "ru": "Бхили (Индия, деванагари) — bhb-IN",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING",
+      "previousOriginal": "Bhili(devanagari) language locale for India.",
+      "previousRu": "Бхили (Индия, деванагари) — bhb-IN",
+      "editorialBasis": "REUSE_REVIEWED_LOCALE_SAME_ID_AND_MEANING"
+    },
+    {
+      "slot": "enum/Locale/bho-IN/label",
+      "original": "Bhojpuri (India)",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "enum",
+      "ru": "Бходжпури (Индия) — bho-IN",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING",
+      "previousOriginal": "Bhojpuri language locale for India.",
+      "previousRu": "Бходжпури (Индия) — bho-IN",
+      "editorialBasis": "REUSE_REVIEWED_LOCALE_SAME_ID_AND_MEANING"
+    },
+    {
+      "slot": "enum/Locale/bho-NP/label",
+      "original": "Bhojpuri (Nepal)",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "enum",
+      "ru": "Бходжпури (Непал) — bho-NP",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING",
+      "previousOriginal": "Bhojpuri language locale for Nepal.",
+      "previousRu": "Бходжпури (Непал) — bho-NP",
+      "editorialBasis": "REUSE_REVIEWED_LOCALE_SAME_ID_AND_MEANING"
+    },
+    {
+      "slot": "enum/Locale/bi-VU/label",
+      "original": "Bislama (Vanuatu)",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "enum",
+      "ru": "Бислама (Вануату) — bi-VU",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING",
+      "previousOriginal": "Bislama language locale for Vanuatu.",
+      "previousRu": "Бислама (Вануату) — bi-VU",
+      "editorialBasis": "REUSE_REVIEWED_LOCALE_SAME_ID_AND_MEANING"
+    },
+    {
+      "slot": "enum/Locale/bn-BD/label",
+      "original": "Bangla (Bangladesh)",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "enum",
+      "ru": "Бенгальский (Бангладеш) — bn-BD",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING",
+      "previousOriginal": "Bangla language locale for Bangladesh.",
+      "previousRu": "Бенгальский (Бангладеш) — bn-BD",
+      "editorialBasis": "REUSE_REVIEWED_LOCALE_SAME_ID_AND_MEANING"
+    },
+    {
+      "slot": "enum/Locale/bn-IN/label",
+      "original": "Bangla (India)",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "enum",
+      "ru": "Бенгальский (Индия) — bn-IN",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING",
+      "previousOriginal": "Bangla language locale for India.",
+      "previousRu": "Бенгальский (Индия) — bn-IN",
+      "editorialBasis": "REUSE_REVIEWED_LOCALE_SAME_ID_AND_MEANING"
+    },
+    {
+      "slot": "enum/Locale/bo-CN/label",
+      "original": "Tibetan (P.R. of China)",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "enum",
+      "ru": "Тибетский (КНР) — bo-CN",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING",
+      "previousOriginal": "Tibetan language locale for P.R. of China.",
+      "previousRu": "Тибетский (КНР) — bo-CN",
+      "editorialBasis": "REUSE_REVIEWED_LOCALE_SAME_ID_AND_MEANING"
+    },
+    {
+      "slot": "enum/Locale/bo-IN/label",
+      "original": "Tibetan (India)",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "enum",
+      "ru": "Тибетский (Индия) — bo-IN",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING",
+      "previousOriginal": "Tibetan language locale for India.",
+      "previousRu": "Тибетский (Индия) — bo-IN",
+      "editorialBasis": "REUSE_REVIEWED_LOCALE_SAME_ID_AND_MEANING"
+    },
+    {
+      "slot": "enum/Locale/br-FR/label",
+      "original": "Breton (France)",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "enum",
+      "ru": "Бретонский (Франция) — br-FR",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING",
+      "previousOriginal": "Breton language locale for France.",
+      "previousRu": "Бретонский (Франция) — br-FR",
+      "editorialBasis": "REUSE_REVIEWED_LOCALE_SAME_ID_AND_MEANING"
+    },
+    {
+      "slot": "enum/Locale/brx-IN/label",
+      "original": "Bodo (India)",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "enum",
+      "ru": "Бодо (Индия) — brx-IN",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING",
+      "previousOriginal": "Bodo language locale for India.",
+      "previousRu": "Бодо (Индия) — brx-IN",
+      "editorialBasis": "REUSE_REVIEWED_LOCALE_SAME_ID_AND_MEANING"
+    },
+    {
+      "slot": "enum/Locale/bs-BA/label",
+      "original": "Bosnian (Bosnia and Herzegowina)",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "enum",
+      "ru": "Боснийский (Босния и Герцеговина) — bs-BA",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING",
+      "previousOriginal": "Bosnian language locale for Bosnia and Herzegowina.",
+      "previousRu": "Боснийский (Босния и Герцеговина) — bs-BA",
+      "editorialBasis": "REUSE_REVIEWED_LOCALE_SAME_ID_AND_MEANING"
+    },
+    {
+      "slot": "enum/Locale/byn-ER/label",
+      "original": "Blin (Eritrea)",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "enum",
+      "ru": "Билин (Эритрея) — byn-ER",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING",
+      "previousOriginal": "Blin language locale for Eritrea.",
+      "previousRu": "Билин (Эритрея) — byn-ER",
+      "editorialBasis": "REUSE_REVIEWED_LOCALE_SAME_ID_AND_MEANING"
+    },
+    {
+      "slot": "enum/Locale/ca-AD/label",
+      "original": "Catalan (Andorra)",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "enum",
+      "ru": "Каталанский (Андорра) — ca-AD",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING",
+      "previousOriginal": "Catalan locale for Andorra .",
+      "previousRu": "Каталанский (Андорра) — ca-AD",
+      "editorialBasis": "REUSE_REVIEWED_LOCALE_SAME_ID_AND_MEANING"
+    },
+    {
+      "slot": "enum/Locale/ca-ES-valencia/label",
+      "original": "Valencian (southern Catalan) (Spain with Euro)",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "enum",
+      "ru": "Валенсийский (южнокаталанский, Испания, евро) — ca-ES-valencia",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING",
+      "previousOriginal": "Valencian (southern Catalan) locale for Spain with Euro.",
+      "previousRu": "Валенсийский (южнокаталанский, Испания, евро) — ca-ES-valencia",
+      "editorialBasis": "REUSE_REVIEWED_LOCALE_SAME_ID_AND_MEANING"
+    },
+    {
+      "slot": "enum/Locale/ca-ES/label",
+      "original": "Catalan (Spain)",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "enum",
+      "ru": "Каталанский (Испания) — ca-ES",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING",
+      "previousOriginal": "Catalan locale for Spain.",
+      "previousRu": "Каталанский (Испания) — ca-ES",
+      "editorialBasis": "REUSE_REVIEWED_LOCALE_SAME_ID_AND_MEANING"
+    },
+    {
+      "slot": "enum/Locale/ca-FR/label",
+      "original": "Catalan (France)",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "enum",
+      "ru": "Каталанский (Франция) — ca-FR",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING",
+      "previousOriginal": "Catalan locale for France .",
+      "previousRu": "Каталанский (Франция) — ca-FR",
+      "editorialBasis": "REUSE_REVIEWED_LOCALE_SAME_ID_AND_MEANING"
+    },
+    {
+      "slot": "enum/Locale/ca-IT/label",
+      "original": "Catalan (Italy, L'Alguer)",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "enum",
+      "ru": "Каталанский (Италия, Альгеро) — ca-IT",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING",
+      "previousOriginal": "Catalan locale for Italy (L'Alguer) .",
+      "previousRu": "Каталанский (Италия, Альгеро) — ca-IT",
+      "editorialBasis": "REUSE_REVIEWED_LOCALE_SAME_ID_AND_MEANING"
+    },
+    {
+      "slot": "enum/Locale/ce-RU/label",
+      "original": "Chechen (Russian Federation)",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "enum",
+      "ru": "Чеченский (Российская Федерация) — ce-RU",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING",
+      "previousOriginal": "Chechen locale for RUSSIAN FEDERATION.",
+      "previousRu": "Чеченский (Российская Федерация) — ce-RU",
+      "editorialBasis": "REUSE_REVIEWED_LOCALE_SAME_ID_AND_MEANING"
+    },
+    {
+      "slot": "enum/Locale/chr-US/label",
+      "original": "Cherokee (United States)",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "enum",
+      "ru": "Чероки (США) — chr-US",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING",
+      "previousOriginal": "Cherokee language locale for United States.",
+      "previousRu": "Чероки (США) — chr-US",
+      "editorialBasis": "REUSE_REVIEWED_LOCALE_SAME_ID_AND_MEANING"
+    },
+    {
+      "slot": "enum/Locale/cmn-TW/label",
+      "original": "Mandarin Chinese (Republic of China)",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "enum",
+      "ru": "Китайский мандаринский (Тайвань, Китайская Республика) — cmn-TW",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING",
+      "previousOriginal": "Mandarin Chinese locale for the Republic of China.",
+      "previousRu": "Китайский мандаринский (Тайвань, Китайская Республика) — cmn-TW",
+      "editorialBasis": "REUSE_REVIEWED_LOCALE_SAME_ID_AND_MEANING"
+    },
+    {
+      "slot": "enum/Locale/crh-UA/label",
+      "original": "Crimean Tatar (Crimean Turkish) (Ukraine)",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "enum",
+      "ru": "Крымскотатарский (крымский турецкий, Украина) — crh-UA",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING",
+      "previousOriginal": "Crimean Tatar (Crimean Turkish) language locale for Ukraine.",
+      "previousRu": "Крымскотатарский (крымский турецкий, Украина) — crh-UA",
+      "editorialBasis": "REUSE_REVIEWED_LOCALE_SAME_ID_AND_MEANING"
+    },
+    {
+      "slot": "enum/Locale/cs-CZ/label",
+      "original": "Czech (Czech Republic)",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "enum",
+      "ru": "Чешский (Чехия) — cs-CZ",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING",
+      "previousOriginal": "Czech locale for the Czech Republic.",
+      "previousRu": "Чешский (Чехия) — cs-CZ",
+      "editorialBasis": "REUSE_REVIEWED_LOCALE_SAME_ID_AND_MEANING"
+    },
+    {
+      "slot": "enum/Locale/csb-PL/label",
+      "original": "Kashubian (Poland)",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "enum",
+      "ru": "Кашубский (Польша) — csb-PL",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING",
+      "previousOriginal": "Kashubian locale for Poland.",
+      "previousRu": "Кашубский (Польша) — csb-PL",
+      "editorialBasis": "REUSE_REVIEWED_LOCALE_SAME_ID_AND_MEANING"
+    },
+    {
+      "slot": "enum/Locale/cv-RU/label",
+      "original": "Chuvash (Russia)",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "enum",
+      "ru": "Чувашский (Россия) — cv-RU",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING",
+      "previousOriginal": "Chuvash locale for Russia.",
+      "previousRu": "Чувашский (Россия) — cv-RU",
+      "editorialBasis": "REUSE_REVIEWED_LOCALE_SAME_ID_AND_MEANING"
+    },
+    {
+      "slot": "enum/Locale/cy-GB/label",
+      "original": "Welsh (Great Britain)",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "enum",
+      "ru": "Валлийский (Великобритания) — cy-GB",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING",
+      "previousOriginal": "Welsh language locale for Great Britain.",
+      "previousRu": "Валлийский (Великобритания) — cy-GB",
+      "editorialBasis": "REUSE_REVIEWED_LOCALE_SAME_ID_AND_MEANING"
+    },
+    {
+      "slot": "enum/Locale/da-DK/label",
+      "original": "Danish (Denmark)",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "enum",
+      "ru": "Датский (Дания) — da-DK",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING",
+      "previousOriginal": "Danish locale for Denmark.",
+      "previousRu": "Датский (Дания) — da-DK",
+      "editorialBasis": "REUSE_REVIEWED_LOCALE_SAME_ID_AND_MEANING"
+    },
+    {
+      "slot": "enum/Locale/de-AT/label",
+      "original": "German (Austria)",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "enum",
+      "ru": "Немецкий (Австрия) — de-AT",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING",
+      "previousOriginal": "German locale for Austria.",
+      "previousRu": "Немецкий (Австрия) — de-AT",
+      "editorialBasis": "REUSE_REVIEWED_LOCALE_SAME_ID_AND_MEANING"
+    },
+    {
+      "slot": "enum/Locale/de-BE/label",
+      "original": "German (Belgium)",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "enum",
+      "ru": "Немецкий (Бельгия) — de-BE",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING",
+      "previousOriginal": "German locale for Belgium.",
+      "previousRu": "Немецкий (Бельгия) — de-BE",
+      "editorialBasis": "REUSE_REVIEWED_LOCALE_SAME_ID_AND_MEANING"
+    },
+    {
+      "slot": "enum/Locale/de-CH/label",
+      "original": "German (Switzerland)",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "enum",
+      "ru": "Немецкий (Швейцария) — de-CH",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING",
+      "previousOriginal": "German locale for Switzerland.",
+      "previousRu": "Немецкий (Швейцария) — de-CH",
+      "editorialBasis": "REUSE_REVIEWED_LOCALE_SAME_ID_AND_MEANING"
+    },
+    {
+      "slot": "enum/Locale/de-DE/label",
+      "original": "German (Germany)",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "enum",
+      "ru": "Немецкий (Германия) — de-DE",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING",
+      "previousOriginal": "German locale for Germany.",
+      "previousRu": "Немецкий (Германия) — de-DE",
+      "editorialBasis": "REUSE_REVIEWED_LOCALE_SAME_ID_AND_MEANING"
+    },
+    {
+      "slot": "enum/Locale/de-IT/label",
+      "original": "German (Italy)",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "enum",
+      "ru": "Немецкий (Италия) — de-IT",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING",
+      "previousOriginal": "German language locale for Italy.",
+      "previousRu": "Немецкий (Италия) — de-IT",
+      "editorialBasis": "REUSE_REVIEWED_LOCALE_SAME_ID_AND_MEANING"
+    },
+    {
+      "slot": "enum/Locale/de-LI/label",
+      "original": "German (Liechtenstein)",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "enum",
+      "ru": "Немецкий (Лихтенштейн) — de-LI",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING",
+      "previousOriginal": "German locale for Liechtenstein.",
+      "previousRu": "Немецкий (Лихтенштейн) — de-LI",
+      "editorialBasis": "REUSE_REVIEWED_LOCALE_SAME_ID_AND_MEANING"
+    },
+    {
+      "slot": "enum/Locale/de-LU/label",
+      "original": "German (Luxemburg)",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "enum",
+      "ru": "Немецкий (Люксембург) — de-LU",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING",
+      "previousOriginal": "German locale for Luxemburg.",
+      "previousRu": "Немецкий (Люксембург) — de-LU",
+      "editorialBasis": "REUSE_REVIEWED_LOCALE_SAME_ID_AND_MEANING"
+    },
+    {
+      "slot": "enum/Locale/doi-IN/label",
+      "original": "Dogri (India)",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "enum",
+      "ru": "Догри (Индия) — doi-IN",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING",
+      "previousOriginal": "Dogri language locale for India.",
+      "previousRu": "Догри (Индия) — doi-IN",
+      "editorialBasis": "REUSE_REVIEWED_LOCALE_SAME_ID_AND_MEANING"
+    },
+    {
+      "slot": "enum/Locale/dsb-DE/label",
+      "original": "Lower Sorbian (Germany)",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "enum",
+      "ru": "Нижнелужицкий (Германия) — dsb-DE",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING",
+      "previousOriginal": "Lower Sorbian locale for Germany.",
+      "previousRu": "Нижнелужицкий (Германия) — dsb-DE",
+      "editorialBasis": "REUSE_REVIEWED_LOCALE_SAME_ID_AND_MEANING"
+    },
+    {
+      "slot": "enum/Locale/dv-MV/label",
+      "original": "Dhivehi (Maldives)",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "enum",
+      "ru": "Дивехи (Мальдивы) — dv-MV",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING",
+      "previousOriginal": "Dhivehi Language Locale for Maldives.",
+      "previousRu": "Дивехи (Мальдивы) — dv-MV",
+      "editorialBasis": "REUSE_REVIEWED_LOCALE_SAME_ID_AND_MEANING"
+    },
+    {
+      "slot": "enum/Locale/dz-BT/label",
+      "original": "Dzongkha (Bhutan)",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "enum",
+      "ru": "Дзонг-кэ (Бутан) — dz-BT",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING",
+      "previousOriginal": "Dzongkha language locale for Bhutan.",
+      "previousRu": "Дзонг-кэ (Бутан) — dz-BT",
+      "editorialBasis": "REUSE_REVIEWED_LOCALE_SAME_ID_AND_MEANING"
+    },
+    {
+      "slot": "enum/Locale/el-CY/label",
+      "original": "Greek (Cyprus)",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "enum",
+      "ru": "Греческий (Кипр) — el-CY",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING",
+      "previousOriginal": "Greek locale for Cyprus.",
+      "previousRu": "Греческий (Кипр) — el-CY",
+      "editorialBasis": "REUSE_REVIEWED_LOCALE_SAME_ID_AND_MEANING"
+    },
+    {
+      "slot": "enum/Locale/el-GR/label",
+      "original": "Greek (Greece)",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "enum",
+      "ru": "Греческий (Греция) — el-GR",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING",
+      "previousOriginal": "Greek locale for Greece.",
+      "previousRu": "Греческий (Греция) — el-GR",
+      "editorialBasis": "REUSE_REVIEWED_LOCALE_SAME_ID_AND_MEANING"
+    },
+    {
+      "slot": "enum/Locale/en-001/label",
+      "original": "English (world)",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "enum",
+      "ru": "Английский (весь мир) — en-001",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING",
+      "previousOriginal": "English locale for the world.",
+      "previousRu": "Английский (весь мир) — en-001",
+      "editorialBasis": "REUSE_REVIEWED_LOCALE_SAME_ID_AND_MEANING"
+    },
+    {
+      "slot": "enum/Locale/en-150/label",
+      "original": "English (Europe)",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "enum",
+      "ru": "Английский (Европа) — en-150",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING",
+      "previousOriginal": "English locale for Europe.",
+      "previousRu": "Английский (Европа) — en-150",
+      "editorialBasis": "REUSE_REVIEWED_LOCALE_SAME_ID_AND_MEANING"
+    },
+    {
+      "slot": "enum/Locale/en-AG/label",
+      "original": "English (Antigua and Barbuda)",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "enum",
+      "ru": "Английский (Антигуа и Барбуда) — en-AG",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING",
+      "previousOriginal": "English language locale for Antigua and Barbuda.",
+      "previousRu": "Английский (Антигуа и Барбуда) — en-AG",
+      "editorialBasis": "REUSE_REVIEWED_LOCALE_SAME_ID_AND_MEANING"
+    },
+    {
+      "slot": "enum/Locale/en-AU/label",
+      "original": "English (Australia)",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "enum",
+      "ru": "Английский (Австралия) — en-AU",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING",
+      "previousOriginal": "English locale for Australia.",
+      "previousRu": "Английский (Австралия) — en-AU",
+      "editorialBasis": "REUSE_REVIEWED_LOCALE_SAME_ID_AND_MEANING"
+    },
+    {
+      "slot": "enum/Locale/en-BW/label",
+      "original": "English (Botswana)",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "enum",
+      "ru": "Английский (Ботсвана) — en-BW",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING",
+      "previousOriginal": "English locale for Botswana.",
+      "previousRu": "Английский (Ботсвана) — en-BW",
+      "editorialBasis": "REUSE_REVIEWED_LOCALE_SAME_ID_AND_MEANING"
+    },
+    {
+      "slot": "enum/Locale/en-CA/label",
+      "original": "English (Canada)",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "enum",
+      "ru": "Английский (Канада) — en-CA",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING",
+      "previousOriginal": "English locale for Canada.",
+      "previousRu": "Английский (Канада) — en-CA",
+      "editorialBasis": "REUSE_REVIEWED_LOCALE_SAME_ID_AND_MEANING"
+    },
+    {
+      "slot": "enum/Locale/en-DK/label",
+      "original": "English (Denmark)",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "enum",
+      "ru": "Английский (Дания) — en-DK",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING",
+      "previousOriginal": "English locale for Denmark.",
+      "previousRu": "Английский (Дания) — en-DK",
+      "editorialBasis": "REUSE_REVIEWED_LOCALE_SAME_ID_AND_MEANING"
+    },
+    {
+      "slot": "enum/Locale/en-GB/label",
+      "original": "English (Britain)",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "enum",
+      "ru": "Английский (Великобритания) — en-GB",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING",
+      "previousOriginal": "English locale for Britain.",
+      "previousRu": "Английский (Великобритания) — en-GB",
+      "editorialBasis": "REUSE_REVIEWED_LOCALE_SAME_ID_AND_MEANING"
+    },
+    {
+      "slot": "enum/Locale/en-HK/label",
+      "original": "English (Hong Kong)",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "enum",
+      "ru": "Английский (Гонконг) — en-HK",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING",
+      "previousOriginal": "English locale for Hong Kong.",
+      "previousRu": "Английский (Гонконг) — en-HK",
+      "editorialBasis": "REUSE_REVIEWED_LOCALE_SAME_ID_AND_MEANING"
+    },
+    {
+      "slot": "enum/Locale/en-IE/label",
+      "original": "English (Ireland)",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "enum",
+      "ru": "Английский (Ирландия) — en-IE",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING",
+      "previousOriginal": "English locale for Ireland.",
+      "previousRu": "Английский (Ирландия) — en-IE",
+      "editorialBasis": "REUSE_REVIEWED_LOCALE_SAME_ID_AND_MEANING"
+    },
+    {
+      "slot": "enum/Locale/en-IL/label",
+      "original": "English (Israel)",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "enum",
+      "ru": "Английский (Израиль) — en-IL",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING",
+      "previousOriginal": "English locale for Israel.",
+      "previousRu": "Английский (Израиль) — en-IL",
+      "editorialBasis": "REUSE_REVIEWED_LOCALE_SAME_ID_AND_MEANING"
+    },
+    {
+      "slot": "enum/Locale/en-IN/label",
+      "original": "English (India)",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "enum",
+      "ru": "Английский (Индия) — en-IN",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING",
+      "previousOriginal": "English language locale for India.",
+      "previousRu": "Английский (Индия) — en-IN",
+      "editorialBasis": "REUSE_REVIEWED_LOCALE_SAME_ID_AND_MEANING"
+    },
+    {
+      "slot": "enum/Locale/en-NG/label",
+      "original": "English (Nigeria)",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "enum",
+      "ru": "Английский (Нигерия) — en-NG",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING",
+      "previousOriginal": "English locale for Nigeria.",
+      "previousRu": "Английский (Нигерия) — en-NG",
+      "editorialBasis": "REUSE_REVIEWED_LOCALE_SAME_ID_AND_MEANING"
+    },
+    {
+      "slot": "enum/Locale/en-NZ/label",
+      "original": "English (New Zealand)",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "enum",
+      "ru": "Английский (Новая Зеландия) — en-NZ",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING",
+      "previousOriginal": "English locale for New Zealand.",
+      "previousRu": "Английский (Новая Зеландия) — en-NZ",
+      "editorialBasis": "REUSE_REVIEWED_LOCALE_SAME_ID_AND_MEANING"
+    },
+    {
+      "slot": "enum/Locale/en-PH/label",
+      "original": "English (Philippines)",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "enum",
+      "ru": "Английский (Филиппины) — en-PH",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING",
+      "previousOriginal": "English language locale for Philippines.",
+      "previousRu": "Английский (Филиппины) — en-PH",
+      "editorialBasis": "REUSE_REVIEWED_LOCALE_SAME_ID_AND_MEANING"
+    },
+    {
+      "slot": "enum/Locale/en-SC/label",
+      "original": "English (Seychelles)",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "enum",
+      "ru": "Английский (Сейшельские острова) — en-SC",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING",
+      "previousOriginal": "English locale for the Seychelles.",
+      "previousRu": "Английский (Сейшельские острова) — en-SC",
+      "editorialBasis": "REUSE_REVIEWED_LOCALE_SAME_ID_AND_MEANING"
+    },
+    {
+      "slot": "enum/Locale/en-SG/label",
+      "original": "English (Singapore)",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "enum",
+      "ru": "Английский (Сингапур) — en-SG",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING",
+      "previousOriginal": "English language locale for Singapore.",
+      "previousRu": "Английский (Сингапур) — en-SG",
+      "editorialBasis": "REUSE_REVIEWED_LOCALE_SAME_ID_AND_MEANING"
+    },
+    {
+      "slot": "enum/Locale/en-US/label",
+      "original": "English (USA)",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "enum",
+      "ru": "Английский (США) — en-US",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING",
+      "previousOriginal": "English locale for the USA.",
+      "previousRu": "Английский (США) — en-US",
+      "editorialBasis": "REUSE_REVIEWED_LOCALE_SAME_ID_AND_MEANING"
+    },
+    {
+      "slot": "enum/Locale/en-ZA/label",
+      "original": "English (South Africa)",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "enum",
+      "ru": "Английский (ЮАР) — en-ZA",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING",
+      "previousOriginal": "English locale for South Africa.",
+      "previousRu": "Английский (ЮАР) — en-ZA",
+      "editorialBasis": "REUSE_REVIEWED_LOCALE_SAME_ID_AND_MEANING"
+    },
+    {
+      "slot": "enum/Locale/en-ZM/label",
+      "original": "English (Zambia)",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "enum",
+      "ru": "Английский (Замбия) — en-ZM",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING",
+      "previousOriginal": "English locale for Zambia.",
+      "previousRu": "Английский (Замбия) — en-ZM",
+      "editorialBasis": "REUSE_REVIEWED_LOCALE_SAME_ID_AND_MEANING"
+    },
+    {
+      "slot": "enum/Locale/en-ZW/label",
+      "original": "English (Zimbabwe)",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "enum",
+      "ru": "Английский (Зимбабве) — en-ZW",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING",
+      "previousOriginal": "English locale for Zimbabwe.",
+      "previousRu": "Английский (Зимбабве) — en-ZW",
+      "editorialBasis": "REUSE_REVIEWED_LOCALE_SAME_ID_AND_MEANING"
+    },
+    {
+      "slot": "enum/Locale/eo/label",
+      "original": "Esperanto",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "enum",
+      "ru": "Эсперанто — eo",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING",
+      "previousOriginal": "Esperanto language locale.",
+      "previousRu": "Эсперанто — eo",
+      "editorialBasis": "REUSE_REVIEWED_LOCALE_SAME_ID_AND_MEANING"
+    },
+    {
+      "slot": "enum/Locale/es-419/label",
+      "original": "Spanish (Latin America)",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "enum",
+      "ru": "Испанский (Латинская Америка) — es-419",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING",
+      "previousOriginal": "Spanish locale for Latin America.",
+      "previousRu": "Испанский (Латинская Америка) — es-419",
+      "editorialBasis": "REUSE_REVIEWED_LOCALE_SAME_ID_AND_MEANING"
+    },
+    {
+      "slot": "enum/Locale/es-AR/label",
+      "original": "Spanish (Argentina)",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "enum",
+      "ru": "Испанский (Аргентина) — es-AR",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING",
+      "previousOriginal": "Spanish locale for Argentina.",
+      "previousRu": "Испанский (Аргентина) — es-AR",
+      "editorialBasis": "REUSE_REVIEWED_LOCALE_SAME_ID_AND_MEANING"
+    },
+    {
+      "slot": "enum/Locale/es-BO/label",
+      "original": "Spanish (Bolivia)",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "enum",
+      "ru": "Испанский (Боливия) — es-BO",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING",
+      "previousOriginal": "Spanish locale for Bolivia.",
+      "previousRu": "Испанский (Боливия) — es-BO",
+      "editorialBasis": "REUSE_REVIEWED_LOCALE_SAME_ID_AND_MEANING"
+    },
+    {
+      "slot": "enum/Locale/es-CL/label",
+      "original": "Spanish (Chile)",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "enum",
+      "ru": "Испанский (Чили) — es-CL",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING",
+      "previousOriginal": "Spanish locale for Chile.",
+      "previousRu": "Испанский (Чили) — es-CL",
+      "editorialBasis": "REUSE_REVIEWED_LOCALE_SAME_ID_AND_MEANING"
+    },
+    {
+      "slot": "enum/Locale/es-CO/label",
+      "original": "Spanish (Colombia)",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "enum",
+      "ru": "Испанский (Колумбия) — es-CO",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING",
+      "previousOriginal": "Spanish locale for Colombia.",
+      "previousRu": "Испанский (Колумбия) — es-CO",
+      "editorialBasis": "REUSE_REVIEWED_LOCALE_SAME_ID_AND_MEANING"
+    },
+    {
+      "slot": "enum/Locale/es-CR/label",
+      "original": "Spanish (Costa Rica)",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "enum",
+      "ru": "Испанский (Коста-Рика) — es-CR",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING",
+      "previousOriginal": "Spanish locale for Costa Rica.",
+      "previousRu": "Испанский (Коста-Рика) — es-CR",
+      "editorialBasis": "REUSE_REVIEWED_LOCALE_SAME_ID_AND_MEANING"
+    },
+    {
+      "slot": "enum/Locale/es-CU/label",
+      "original": "Spanish (Cuba)",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "enum",
+      "ru": "Испанский (Куба) — es-CU",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING",
+      "previousOriginal": "Spanish locale for Cuba.",
+      "previousRu": "Испанский (Куба) — es-CU",
+      "editorialBasis": "REUSE_REVIEWED_LOCALE_SAME_ID_AND_MEANING"
+    },
+    {
+      "slot": "enum/Locale/es-DO/label",
+      "original": "Spanish (Dominican Republic)",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "enum",
+      "ru": "Испанский (Доминиканская Республика) — es-DO",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING",
+      "previousOriginal": "Spanish locale for Dominican Republic.",
+      "previousRu": "Испанский (Доминиканская Республика) — es-DO",
+      "editorialBasis": "REUSE_REVIEWED_LOCALE_SAME_ID_AND_MEANING"
+    },
+    {
+      "slot": "enum/Locale/es-EC/label",
+      "original": "Spanish (Ecuador)",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "enum",
+      "ru": "Испанский (Эквадор) — es-EC",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING",
+      "previousOriginal": "Spanish locale for Ecuador.",
+      "previousRu": "Испанский (Эквадор) — es-EC",
+      "editorialBasis": "REUSE_REVIEWED_LOCALE_SAME_ID_AND_MEANING"
+    },
+    {
+      "slot": "enum/Locale/es-ES/label",
+      "original": "Spanish (Spain)",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "enum",
+      "ru": "Испанский (Испания) — es-ES",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING",
+      "previousOriginal": "Spanish locale for Spain.",
+      "previousRu": "Испанский (Испания) — es-ES",
+      "editorialBasis": "REUSE_REVIEWED_LOCALE_SAME_ID_AND_MEANING"
+    },
+    {
+      "slot": "enum/Locale/es-GT/label",
+      "original": "Spanish (Guatemala)",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "enum",
+      "ru": "Испанский (Гватемала) — es-GT",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING",
+      "previousOriginal": "Spanish locale for Guatemala.",
+      "previousRu": "Испанский (Гватемала) — es-GT",
+      "editorialBasis": "REUSE_REVIEWED_LOCALE_SAME_ID_AND_MEANING"
+    },
+    {
+      "slot": "enum/Locale/es-HN/label",
+      "original": "Spanish (Honduras)",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "enum",
+      "ru": "Испанский (Гондурас) — es-HN",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING",
+      "previousOriginal": "Spanish locale for Honduras.",
+      "previousRu": "Испанский (Гондурас) — es-HN",
+      "editorialBasis": "REUSE_REVIEWED_LOCALE_SAME_ID_AND_MEANING"
+    },
+    {
+      "slot": "enum/Locale/es-MX/label",
+      "original": "Spanish (Mexico)",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "enum",
+      "ru": "Испанский (Мексика) — es-MX",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING",
+      "previousOriginal": "Spanish locale for Mexico.",
+      "previousRu": "Испанский (Мексика) — es-MX",
+      "editorialBasis": "REUSE_REVIEWED_LOCALE_SAME_ID_AND_MEANING"
+    },
+    {
+      "slot": "enum/Locale/es-NI/label",
+      "original": "Spanish (Nicaragua)",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "enum",
+      "ru": "Испанский (Никарагуа) — es-NI",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING",
+      "previousOriginal": "Spanish locale for Nicaragua.",
+      "previousRu": "Испанский (Никарагуа) — es-NI",
+      "editorialBasis": "REUSE_REVIEWED_LOCALE_SAME_ID_AND_MEANING"
+    },
+    {
+      "slot": "enum/Locale/es-PA/label",
+      "original": "Spanish (Panama)",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "enum",
+      "ru": "Испанский (Панама) — es-PA",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING",
+      "previousOriginal": "Spanish locale for Panama.",
+      "previousRu": "Испанский (Панама) — es-PA",
+      "editorialBasis": "REUSE_REVIEWED_LOCALE_SAME_ID_AND_MEANING"
+    },
+    {
+      "slot": "enum/Locale/es-PE/label",
+      "original": "Spanish (Peru)",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "enum",
+      "ru": "Испанский (Перу) — es-PE",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING",
+      "previousOriginal": "Spanish locale for Peru.",
+      "previousRu": "Испанский (Перу) — es-PE",
+      "editorialBasis": "REUSE_REVIEWED_LOCALE_SAME_ID_AND_MEANING"
+    },
+    {
+      "slot": "enum/Locale/es-PR/label",
+      "original": "Spanish (Puerto Rico)",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "enum",
+      "ru": "Испанский (Пуэрто-Рико) — es-PR",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING",
+      "previousOriginal": "Spanish locale for Puerto Rico.",
+      "previousRu": "Испанский (Пуэрто-Рико) — es-PR",
+      "editorialBasis": "REUSE_REVIEWED_LOCALE_SAME_ID_AND_MEANING"
+    },
+    {
+      "slot": "enum/Locale/es-PY/label",
+      "original": "Spanish (Paraguay)",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "enum",
+      "ru": "Испанский (Парагвай) — es-PY",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING",
+      "previousOriginal": "Spanish locale for Paraguay.",
+      "previousRu": "Испанский (Парагвай) — es-PY",
+      "editorialBasis": "REUSE_REVIEWED_LOCALE_SAME_ID_AND_MEANING"
+    },
+    {
+      "slot": "enum/Locale/es-SV/label",
+      "original": "Spanish (El Salvador)",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "enum",
+      "ru": "Испанский (Сальвадор) — es-SV",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING",
+      "previousOriginal": "Spanish locale for El Salvador.",
+      "previousRu": "Испанский (Сальвадор) — es-SV",
+      "editorialBasis": "REUSE_REVIEWED_LOCALE_SAME_ID_AND_MEANING"
+    },
+    {
+      "slot": "enum/Locale/es-US/label",
+      "original": "Spanish (USA)",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "enum",
+      "ru": "Испанский (США) — es-US",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING",
+      "previousOriginal": "Spanish locale for the USA.",
+      "previousRu": "Испанский (США) — es-US",
+      "editorialBasis": "REUSE_REVIEWED_LOCALE_SAME_ID_AND_MEANING"
+    },
+    {
+      "slot": "enum/Locale/es-UY/label",
+      "original": "Spanish (Uruguay)",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "enum",
+      "ru": "Испанский (Уругвай) — es-UY",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING",
+      "previousOriginal": "Spanish locale for Uruguay.",
+      "previousRu": "Испанский (Уругвай) — es-UY",
+      "editorialBasis": "REUSE_REVIEWED_LOCALE_SAME_ID_AND_MEANING"
+    },
+    {
+      "slot": "enum/Locale/es-VE/label",
+      "original": "Spanish (Venezuela)",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "enum",
+      "ru": "Испанский (Венесуэла) — es-VE",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING",
+      "previousOriginal": "Spanish locale for Venezuela.",
+      "previousRu": "Испанский (Венесуэла) — es-VE",
+      "editorialBasis": "REUSE_REVIEWED_LOCALE_SAME_ID_AND_MEANING"
+    },
+    {
+      "slot": "enum/Locale/et-EE/label",
+      "original": "Estonian (Estonia)",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "enum",
+      "ru": "Эстонский (Эстония) — et-EE",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING",
+      "previousOriginal": "Estonian locale for Estonia.",
+      "previousRu": "Эстонский (Эстония) — et-EE",
+      "editorialBasis": "REUSE_REVIEWED_LOCALE_SAME_ID_AND_MEANING"
+    },
+    {
+      "slot": "enum/Locale/eu-ES/label",
+      "original": "Basque (Spain)",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "enum",
+      "ru": "Баскский (Испания) — eu-ES",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING",
+      "previousOriginal": "Basque locale for Spain.",
+      "previousRu": "Баскский (Испания) — eu-ES",
+      "editorialBasis": "REUSE_REVIEWED_LOCALE_SAME_ID_AND_MEANING"
+    },
+    {
+      "slot": "enum/Locale/fa-IR/label",
+      "original": "Persian (Iran)",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "enum",
+      "ru": "Персидский (Иран) — fa-IR",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING",
+      "previousOriginal": "Persian locale for Iran.",
+      "previousRu": "Персидский (Иран) — fa-IR",
+      "editorialBasis": "REUSE_REVIEWED_LOCALE_SAME_ID_AND_MEANING"
+    },
+    {
+      "slot": "enum/Locale/ff-SN/label",
+      "original": "Fulah (Senegal)",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "enum",
+      "ru": "Фула (Сенегал) — ff-SN",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING",
+      "previousOriginal": "Fulah locale for Senegal.",
+      "previousRu": "Фула (Сенегал) — ff-SN",
+      "editorialBasis": "REUSE_REVIEWED_LOCALE_SAME_ID_AND_MEANING"
+    },
+    {
+      "slot": "enum/Locale/fi-FI/label",
+      "original": "Finnish (Finland)",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "enum",
+      "ru": "Финский (Финляндия) — fi-FI",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING",
+      "previousOriginal": "Finnish locale for Finland.",
+      "previousRu": "Финский (Финляндия) — fi-FI",
+      "editorialBasis": "REUSE_REVIEWED_LOCALE_SAME_ID_AND_MEANING"
+    },
+    {
+      "slot": "enum/Locale/fil-PH/label",
+      "original": "Filipino (Philippines)",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "enum",
+      "ru": "Филиппинский (Филиппины) — fil-PH",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING",
+      "previousOriginal": "Filipino language locale for Philippines.",
+      "previousRu": "Филиппинский (Филиппины) — fil-PH",
+      "editorialBasis": "REUSE_REVIEWED_LOCALE_SAME_ID_AND_MEANING"
+    },
+    {
+      "slot": "enum/Locale/fo-FO/label",
+      "original": "Faroese (Faroe Islands)",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "enum",
+      "ru": "Фарерский (Фарерские острова) — fo-FO",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING",
+      "previousOriginal": "Faroese locale for Faroe Islands.",
+      "previousRu": "Фарерский (Фарерские острова) — fo-FO",
+      "editorialBasis": "REUSE_REVIEWED_LOCALE_SAME_ID_AND_MEANING"
+    },
+    {
+      "slot": "enum/Locale/fr-BE/label",
+      "original": "French (Belgium)",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "enum",
+      "ru": "Французский (Бельгия) — fr-BE",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING",
+      "previousOriginal": "French locale for Belgium.",
+      "previousRu": "Французский (Бельгия) — fr-BE",
+      "editorialBasis": "REUSE_REVIEWED_LOCALE_SAME_ID_AND_MEANING"
+    },
+    {
+      "slot": "enum/Locale/fr-CA/label",
+      "original": "French (Canada)",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "enum",
+      "ru": "Французский (Канада) — fr-CA",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING",
+      "previousOriginal": "French locale for Canada.",
+      "previousRu": "Французский (Канада) — fr-CA",
+      "editorialBasis": "REUSE_REVIEWED_LOCALE_SAME_ID_AND_MEANING"
+    },
+    {
+      "slot": "enum/Locale/fr-CH/label",
+      "original": "French (Switzerland)",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "enum",
+      "ru": "Французский (Швейцария) — fr-CH",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING",
+      "previousOriginal": "French locale for Switzerland.",
+      "previousRu": "Французский (Швейцария) — fr-CH",
+      "editorialBasis": "REUSE_REVIEWED_LOCALE_SAME_ID_AND_MEANING"
+    },
+    {
+      "slot": "enum/Locale/fr-FR/label",
+      "original": "French (France)",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "enum",
+      "ru": "Французский (Франция) — fr-FR",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING",
+      "previousOriginal": "French locale for France.",
+      "previousRu": "Французский (Франция) — fr-FR",
+      "editorialBasis": "REUSE_REVIEWED_LOCALE_SAME_ID_AND_MEANING"
+    },
+    {
+      "slot": "enum/Locale/fr-LU/label",
+      "original": "French (Luxemburg)",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "enum",
+      "ru": "Французский (Люксембург) — fr-LU",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING",
+      "previousOriginal": "French locale for Luxemburg.",
+      "previousRu": "Французский (Люксембург) — fr-LU",
+      "editorialBasis": "REUSE_REVIEWED_LOCALE_SAME_ID_AND_MEANING"
+    },
+    {
+      "slot": "enum/Locale/fur-IT/label",
+      "original": "Furlan (Italy)",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "enum",
+      "ru": "Фриульский (Италия) — fur-IT",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING",
+      "previousOriginal": "Furlan locale for Italy.",
+      "previousRu": "Фриульский (Италия) — fur-IT",
+      "editorialBasis": "REUSE_REVIEWED_LOCALE_SAME_ID_AND_MEANING"
+    },
+    {
+      "slot": "enum/Locale/fy-DE/label",
+      "original": "Sater Frisian and North Frisian (Germany)",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "enum",
+      "ru": "Затерландский фризский и севернофризский (Германия) — fy-DE",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING",
+      "previousOriginal": "Sater Frisian and North Frisian Locale for Germany.",
+      "previousRu": "Затерландский фризский и севернофризский (Германия) — fy-DE",
+      "editorialBasis": "REUSE_REVIEWED_LOCALE_SAME_ID_AND_MEANING"
+    },
+    {
+      "slot": "enum/Locale/fy-NL/label",
+      "original": "Frisian (Netherlands)",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "enum",
+      "ru": "Фризский (Нидерланды) — fy-NL",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING",
+      "previousOriginal": "Frisian locale for the Netherlands.",
+      "previousRu": "Фризский (Нидерланды) — fy-NL",
+      "editorialBasis": "REUSE_REVIEWED_LOCALE_SAME_ID_AND_MEANING"
+    },
+    {
+      "slot": "enum/Locale/ga-IE/label",
+      "original": "Irish (Ireland)",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "enum",
+      "ru": "Ирландский (Ирландия) — ga-IE",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING",
+      "previousOriginal": "Irish locale for Ireland.",
+      "previousRu": "Ирландский (Ирландия) — ga-IE",
+      "editorialBasis": "REUSE_REVIEWED_LOCALE_SAME_ID_AND_MEANING"
+    },
+    {
+      "slot": "enum/Locale/gd-GB/label",
+      "original": "Scots Gaelic (Great Britain)",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "enum",
+      "ru": "Шотландский гэльский (Великобритания) — gd-GB",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING",
+      "previousOriginal": "Scots Gaelic language locale for Great Britain.",
+      "previousRu": "Шотландский гэльский (Великобритания) — gd-GB",
+      "editorialBasis": "REUSE_REVIEWED_LOCALE_SAME_ID_AND_MEANING"
+    },
+    {
+      "slot": "enum/Locale/gez-ER/label",
+      "original": "Ge'ez (Eritrea)",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "enum",
+      "ru": "Геэз (Эритрея) — gez-ER",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING",
+      "previousOriginal": "Ge'ez language locale for Eritrea.",
+      "previousRu": "Геэз (Эритрея) — gez-ER",
+      "editorialBasis": "REUSE_REVIEWED_LOCALE_SAME_ID_AND_MEANING"
+    },
+    {
+      "slot": "enum/Locale/gez-ET/label",
+      "original": "Ge'ez (Ethiopia)",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "enum",
+      "ru": "Геэз (Эфиопия) — gez-ET",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING",
+      "previousOriginal": "Ge'ez language locale for Ethiopia.",
+      "previousRu": "Геэз (Эфиопия) — gez-ET",
+      "editorialBasis": "REUSE_REVIEWED_LOCALE_SAME_ID_AND_MEANING"
+    },
+    {
+      "slot": "enum/Locale/gl-ES/label",
+      "original": "Galician (Spain)",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "enum",
+      "ru": "Галисийский (Испания) — gl-ES",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING",
+      "previousOriginal": "Galician locale for Spain.",
+      "previousRu": "Галисийский (Испания) — gl-ES",
+      "editorialBasis": "REUSE_REVIEWED_LOCALE_SAME_ID_AND_MEANING"
+    },
+    {
+      "slot": "enum/Locale/gu-IN/label",
+      "original": "Gujarati (India)",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "enum",
+      "ru": "Гуджарати (Индия) — gu-IN",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING",
+      "previousOriginal": "Gujarati Language Locale For India.",
+      "previousRu": "Гуджарати (Индия) — gu-IN",
+      "editorialBasis": "REUSE_REVIEWED_LOCALE_SAME_ID_AND_MEANING"
+    },
+    {
+      "slot": "enum/Locale/gv-GB/label",
+      "original": "Manx Gaelic (Britain)",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "enum",
+      "ru": "Мэнский гэльский (Великобритания) — gv-GB",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING",
+      "previousOriginal": "Manx Gaelic locale for Britain.",
+      "previousRu": "Мэнский гэльский (Великобритания) — gv-GB",
+      "editorialBasis": "REUSE_REVIEWED_LOCALE_SAME_ID_AND_MEANING"
+    },
+    {
+      "slot": "enum/Locale/ha-NG/label",
+      "original": "Hausa (Nigeria)",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "enum",
+      "ru": "Хауса (Нигерия) — ha-NG",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING",
+      "previousOriginal": "Hausa locale for Nigeria.",
+      "previousRu": "Хауса (Нигерия) — ha-NG",
+      "editorialBasis": "REUSE_REVIEWED_LOCALE_SAME_ID_AND_MEANING"
+    },
+    {
+      "slot": "enum/Locale/hak-TW/label",
+      "original": "Hakka Chinese (Republic of China)",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "enum",
+      "ru": "Китайский хакка (Тайвань, Китайская Республика) — hak-TW",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING",
+      "previousOriginal": "Hakka Chinese locale for the Republic of China.",
+      "previousRu": "Китайский хакка (Тайвань, Китайская Республика) — hak-TW",
+      "editorialBasis": "REUSE_REVIEWED_LOCALE_SAME_ID_AND_MEANING"
+    },
+    {
+      "slot": "enum/Locale/he-IL/label",
+      "original": "Hebrew (Israel)",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "enum",
+      "ru": "Иврит (Израиль) — he-IL",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING",
+      "previousOriginal": "Hebrew locale for Israel.",
+      "previousRu": "Иврит (Израиль) — he-IL",
+      "editorialBasis": "REUSE_REVIEWED_LOCALE_SAME_ID_AND_MEANING"
+    },
+    {
+      "slot": "enum/Locale/hi-IN/label",
+      "original": "Hindi (India)",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "enum",
+      "ru": "Хинди (Индия) — hi-IN",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING",
+      "previousOriginal": "Hindi language locale for India.",
+      "previousRu": "Хинди (Индия) — hi-IN",
+      "editorialBasis": "REUSE_REVIEWED_LOCALE_SAME_ID_AND_MEANING"
+    },
+    {
+      "slot": "enum/Locale/hif-FJ/label",
+      "original": "Fiji Hindi (Latin) (Fiji)",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "enum",
+      "ru": "Фиджийский хинди (Фиджи, латиница) — hif-FJ",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING",
+      "previousOriginal": "Fiji Hindi (Latin) language locale for Fiji.",
+      "previousRu": "Фиджийский хинди (Фиджи, латиница) — hif-FJ",
+      "editorialBasis": "REUSE_REVIEWED_LOCALE_SAME_ID_AND_MEANING"
+    },
+    {
+      "slot": "enum/Locale/hne-IN/label",
+      "original": "Chhattisgarhi (India)",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "enum",
+      "ru": "Чхаттисгархи (Индия) — hne-IN",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING",
+      "previousOriginal": "Chhattisgarhi language locale for India.",
+      "previousRu": "Чхаттисгархи (Индия) — hne-IN",
+      "editorialBasis": "REUSE_REVIEWED_LOCALE_SAME_ID_AND_MEANING"
+    },
+    {
+      "slot": "enum/Locale/hr-HR/label",
+      "original": "Croatian (Croatia)",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "enum",
+      "ru": "Хорватский (Хорватия) — hr-HR",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING",
+      "previousOriginal": "Croatian locale for Croatia.",
+      "previousRu": "Хорватский (Хорватия) — hr-HR",
+      "editorialBasis": "REUSE_REVIEWED_LOCALE_SAME_ID_AND_MEANING"
+    },
+    {
+      "slot": "enum/Locale/hsb-DE/label",
+      "original": "Upper Sorbian (Germany)",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "enum",
+      "ru": "Верхнелужицкий (Германия) — hsb-DE",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING",
+      "previousOriginal": "Upper Sorbian locale for Germany.",
+      "previousRu": "Верхнелужицкий (Германия) — hsb-DE",
+      "editorialBasis": "REUSE_REVIEWED_LOCALE_SAME_ID_AND_MEANING"
+    },
+    {
+      "slot": "enum/Locale/ht-HT/label",
+      "original": "Kreyol (Haiti)",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "enum",
+      "ru": "Гаитянский креольский (Гаити) — ht-HT",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING",
+      "previousOriginal": "Kreyol locale for Haiti.",
+      "previousRu": "Гаитянский креольский (Гаити) — ht-HT",
+      "editorialBasis": "REUSE_REVIEWED_LOCALE_SAME_ID_AND_MEANING"
+    },
+    {
+      "slot": "enum/Locale/hu-HU/label",
+      "original": "Hungarian (Hungary)",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "enum",
+      "ru": "Венгерский (Венгрия) — hu-HU",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING",
+      "previousOriginal": "Hungarian locale for Hungary.",
+      "previousRu": "Венгерский (Венгрия) — hu-HU",
+      "editorialBasis": "REUSE_REVIEWED_LOCALE_SAME_ID_AND_MEANING"
+    },
+    {
+      "slot": "enum/Locale/hy-AM/label",
+      "original": "Armenian (Armenia)",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "enum",
+      "ru": "Армянский (Армения) — hy-AM",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING",
+      "previousOriginal": "Armenian language locale for Armenia.",
+      "previousRu": "Армянский (Армения) — hy-AM",
+      "editorialBasis": "REUSE_REVIEWED_LOCALE_SAME_ID_AND_MEANING"
+    },
+    {
+      "slot": "enum/Locale/ia-FR/label",
+      "original": "Interlingua (France)",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "enum",
+      "ru": "Интерлингва (Франция) — ia-FR",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING",
+      "previousOriginal": "Interlingua locale for France.",
+      "previousRu": "Интерлингва (Франция) — ia-FR",
+      "editorialBasis": "REUSE_REVIEWED_LOCALE_SAME_ID_AND_MEANING"
+    },
+    {
+      "slot": "enum/Locale/id-ID/label",
+      "original": "Indonesian (Indonesia)",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "enum",
+      "ru": "Индонезийский (Индонезия) — id-ID",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING",
+      "previousOriginal": "Indonesian locale for Indonesia.",
+      "previousRu": "Индонезийский (Индонезия) — id-ID",
+      "editorialBasis": "REUSE_REVIEWED_LOCALE_SAME_ID_AND_MEANING"
+    },
+    {
+      "slot": "enum/Locale/ig-NG/label",
+      "original": "Igbo (Nigeria)",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "enum",
+      "ru": "Игбо (Нигерия) — ig-NG",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING",
+      "previousOriginal": "Igbo locale for Nigeria.",
+      "previousRu": "Игбо (Нигерия) — ig-NG",
+      "editorialBasis": "REUSE_REVIEWED_LOCALE_SAME_ID_AND_MEANING"
+    },
+    {
+      "slot": "enum/Locale/ik-CA/label",
+      "original": "Inupiaq (Canada)",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "enum",
+      "ru": "Инупиак (Канада) — ik-CA",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING",
+      "previousOriginal": "Inupiaq locale for Canada.",
+      "previousRu": "Инупиак (Канада) — ik-CA",
+      "editorialBasis": "REUSE_REVIEWED_LOCALE_SAME_ID_AND_MEANING"
+    },
+    {
+      "slot": "enum/Locale/is-IS/label",
+      "original": "Icelandic (Iceland)",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "enum",
+      "ru": "Исландский (Исландия) — is-IS",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING",
+      "previousOriginal": "Icelandic locale for Iceland.",
+      "previousRu": "Исландский (Исландия) — is-IS",
+      "editorialBasis": "REUSE_REVIEWED_LOCALE_SAME_ID_AND_MEANING"
+    },
+    {
+      "slot": "enum/Locale/it-CH/label",
+      "original": "Italian (Switzerland)",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "enum",
+      "ru": "Итальянский (Швейцария) — it-CH",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING",
+      "previousOriginal": "Italian locale for Switzerland.",
+      "previousRu": "Итальянский (Швейцария) — it-CH",
+      "editorialBasis": "REUSE_REVIEWED_LOCALE_SAME_ID_AND_MEANING"
+    },
+    {
+      "slot": "enum/Locale/it-IT/label",
+      "original": "Italian (Italy)",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "enum",
+      "ru": "Итальянский (Италия) — it-IT",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING",
+      "previousOriginal": "Italian locale for Italy.",
+      "previousRu": "Итальянский (Италия) — it-IT",
+      "editorialBasis": "REUSE_REVIEWED_LOCALE_SAME_ID_AND_MEANING"
+    },
+    {
+      "slot": "enum/Locale/iu-CA/label",
+      "original": "Inuktitut (Nunavut, Canada)",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "enum",
+      "ru": "Инуктитут (Нунавут, Канада) — iu-CA",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING",
+      "previousOriginal": "Inuktitut language locale for Nunavut, Canada.",
+      "previousRu": "Инуктитут (Нунавут, Канада) — iu-CA",
+      "editorialBasis": "REUSE_REVIEWED_LOCALE_SAME_ID_AND_MEANING"
+    },
+    {
+      "slot": "enum/Locale/ja-JP/label",
+      "original": "Japanese (Japan)",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "enum",
+      "ru": "Японский (Япония) — ja-JP",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING",
+      "previousOriginal": "Japanese language locale for Japan.",
+      "previousRu": "Японский (Япония) — ja-JP",
+      "editorialBasis": "REUSE_REVIEWED_LOCALE_SAME_ID_AND_MEANING"
+    },
+    {
+      "slot": "enum/Locale/ka-GE/label",
+      "original": "Georgian (Georgia)",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "enum",
+      "ru": "Грузинский (Грузия) — ka-GE",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING",
+      "previousOriginal": "Georgian language locale for Georgia.",
+      "previousRu": "Грузинский (Грузия) — ka-GE",
+      "editorialBasis": "REUSE_REVIEWED_LOCALE_SAME_ID_AND_MEANING"
+    },
+    {
+      "slot": "enum/Locale/kab-DZ/label",
+      "original": "Kabyle (Algeria)",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "enum",
+      "ru": "Кабильский (Алжир) — kab-DZ",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING",
+      "previousOriginal": "Kabyle language locale for Algeria.",
+      "previousRu": "Кабильский (Алжир) — kab-DZ",
+      "editorialBasis": "REUSE_REVIEWED_LOCALE_SAME_ID_AND_MEANING"
+    },
+    {
+      "slot": "enum/Locale/kk-KZ/label",
+      "original": "Kazakh (Kazakhstan)",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "enum",
+      "ru": "Казахский (Казахстан) — kk-KZ",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING",
+      "previousOriginal": "Kazakh locale for Kazakhstan.",
+      "previousRu": "Казахский (Казахстан) — kk-KZ",
+      "editorialBasis": "REUSE_REVIEWED_LOCALE_SAME_ID_AND_MEANING"
+    },
+    {
+      "slot": "enum/Locale/kl-GL/label",
+      "original": "Greenlandic (Greenland)",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "enum",
+      "ru": "Гренландский (Гренландия) — kl-GL",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING",
+      "previousOriginal": "Greenlandic locale for Greenland.",
+      "previousRu": "Гренландский (Гренландия) — kl-GL",
+      "editorialBasis": "REUSE_REVIEWED_LOCALE_SAME_ID_AND_MEANING"
+    },
+    {
+      "slot": "enum/Locale/km-KH/label",
+      "original": "Khmer (Cambodia)",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "enum",
+      "ru": "Кхмерский (Камбоджа) — km-KH",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING",
+      "previousOriginal": "Khmer locale for Cambodia.",
+      "previousRu": "Кхмерский (Камбоджа) — km-KH",
+      "editorialBasis": "REUSE_REVIEWED_LOCALE_SAME_ID_AND_MEANING"
+    },
+    {
+      "slot": "enum/Locale/kn-IN/label",
+      "original": "Kannada (India)",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "enum",
+      "ru": "Каннада (Индия) — kn-IN",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING",
+      "previousOriginal": "Kannada language locale for India.",
+      "previousRu": "Каннада (Индия) — kn-IN",
+      "editorialBasis": "REUSE_REVIEWED_LOCALE_SAME_ID_AND_MEANING"
+    },
+    {
+      "slot": "enum/Locale/ko-KR/label",
+      "original": "Korean (Republic of Korea)",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "enum",
+      "ru": "Корейский (Республика Корея) — ko-KR",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING",
+      "previousOriginal": "Korean locale for Republic of Korea.",
+      "previousRu": "Корейский (Республика Корея) — ko-KR",
+      "editorialBasis": "REUSE_REVIEWED_LOCALE_SAME_ID_AND_MEANING"
+    },
+    {
+      "slot": "enum/Locale/kok-IN/label",
+      "original": "Konkani (India)",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "enum",
+      "ru": "Конкани (Индия) — kok-IN",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING",
+      "previousOriginal": "Konkani language locale for India.",
+      "previousRu": "Конкани (Индия) — kok-IN",
+      "editorialBasis": "REUSE_REVIEWED_LOCALE_SAME_ID_AND_MEANING"
+    },
+    {
+      "slot": "enum/Locale/ks-Deva-IN/label",
+      "original": "Kashmiri(devanagari) (India)",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "enum",
+      "ru": "Кашмири (Индия, деванагари) — ks-Deva-IN",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING",
+      "previousOriginal": "Kashmiri(devanagari) language locale for India.",
+      "previousRu": "Кашмири (Индия, деванагари) — ks-Deva-IN",
+      "editorialBasis": "REUSE_REVIEWED_LOCALE_SAME_ID_AND_MEANING"
+    },
+    {
+      "slot": "enum/Locale/ks-IN/label",
+      "original": "Kashmiri (India)",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "enum",
+      "ru": "Кашмири (Индия) — ks-IN",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING",
+      "previousOriginal": "Kashmiri language locale for India.",
+      "previousRu": "Кашмири (Индия) — ks-IN",
+      "editorialBasis": "REUSE_REVIEWED_LOCALE_SAME_ID_AND_MEANING"
+    },
+    {
+      "slot": "enum/Locale/ku-TR/label",
+      "original": "Kurdish (latin) (Turkey)",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "enum",
+      "ru": "Курдский (Турция, латиница) — ku-TR",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING",
+      "previousOriginal": "Kurdish (latin) locale for Turkey.",
+      "previousRu": "Курдский (Турция, латиница) — ku-TR",
+      "editorialBasis": "REUSE_REVIEWED_LOCALE_SAME_ID_AND_MEANING"
+    },
+    {
+      "slot": "enum/Locale/kw-GB/label",
+      "original": "Cornish (Britain)",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "enum",
+      "ru": "Корнский (Великобритания) — kw-GB",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING",
+      "previousOriginal": "Cornish locale for Britain.",
+      "previousRu": "Корнский (Великобритания) — kw-GB",
+      "editorialBasis": "REUSE_REVIEWED_LOCALE_SAME_ID_AND_MEANING"
+    },
+    {
+      "slot": "enum/Locale/ky-KG/label",
+      "original": "Kyrgyz (Kyrgyzstan)",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "enum",
+      "ru": "Киргизский (Киргизия) — ky-KG",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING",
+      "previousOriginal": "Kyrgyz Language Locale for Kyrgyzstan.",
+      "previousRu": "Киргизский (Киргизия) — ky-KG",
+      "editorialBasis": "REUSE_REVIEWED_LOCALE_SAME_ID_AND_MEANING"
+    },
+    {
+      "slot": "enum/Locale/lb-LU/label",
+      "original": "Luxembourgish (Luxembourg)",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "enum",
+      "ru": "Люксембургский (Люксембург) — lb-LU",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING",
+      "previousOriginal": "Luxembourgish locale for Luxembourg.",
+      "previousRu": "Люксембургский (Люксембург) — lb-LU",
+      "editorialBasis": "REUSE_REVIEWED_LOCALE_SAME_ID_AND_MEANING"
+    },
+    {
+      "slot": "enum/Locale/lg-UG/label",
+      "original": "Luganda (Uganda)",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "enum",
+      "ru": "Луганда (Уганда) — lg-UG",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING",
+      "previousOriginal": "Luganda locale for Uganda.",
+      "previousRu": "Луганда (Уганда) — lg-UG",
+      "editorialBasis": "REUSE_REVIEWED_LOCALE_SAME_ID_AND_MEANING"
+    },
+    {
+      "slot": "enum/Locale/li-BE/label",
+      "original": "Limburgish (Belgium)",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "enum",
+      "ru": "Лимбургский (Бельгия) — li-BE",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING",
+      "previousOriginal": "Limburgish Language Locale for Belgium.",
+      "previousRu": "Лимбургский (Бельгия) — li-BE",
+      "editorialBasis": "REUSE_REVIEWED_LOCALE_SAME_ID_AND_MEANING"
+    },
+    {
+      "slot": "enum/Locale/li-NL/label",
+      "original": "Limburgish (Netherlands)",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "enum",
+      "ru": "Лимбургский (Нидерланды) — li-NL",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING",
+      "previousOriginal": "Limburgish Language Locale for the Netherlands.",
+      "previousRu": "Лимбургский (Нидерланды) — li-NL",
+      "editorialBasis": "REUSE_REVIEWED_LOCALE_SAME_ID_AND_MEANING"
+    },
+    {
+      "slot": "enum/Locale/lij-IT/label",
+      "original": "Ligurian (Italy)",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "enum",
+      "ru": "Лигурийский (Италия) — lij-IT",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING",
+      "previousOriginal": "Ligurian locale for Italy.",
+      "previousRu": "Лигурийский (Италия) — lij-IT",
+      "editorialBasis": "REUSE_REVIEWED_LOCALE_SAME_ID_AND_MEANING"
+    },
+    {
+      "slot": "enum/Locale/ln-CD/label",
+      "original": "Lingala (Democratic Republic of the Congo)",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "enum",
+      "ru": "Лингала (Демократическая Республика Конго) — ln-CD",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING",
+      "previousOriginal": "Lingala locale for Democratic Republic of the Congo.",
+      "previousRu": "Лингала (Демократическая Республика Конго) — ln-CD",
+      "editorialBasis": "REUSE_REVIEWED_LOCALE_SAME_ID_AND_MEANING"
+    },
+    {
+      "slot": "enum/Locale/lo-LA/label",
+      "original": "Lao (Laos)",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "enum",
+      "ru": "Лаосский (Лаос) — lo-LA",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING",
+      "previousOriginal": "Lao locale for Laos.",
+      "previousRu": "Лаосский (Лаос) — lo-LA",
+      "editorialBasis": "REUSE_REVIEWED_LOCALE_SAME_ID_AND_MEANING"
+    },
+    {
+      "slot": "enum/Locale/lt-LT/label",
+      "original": "Lithuanian (Lithuania)",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "enum",
+      "ru": "Литовский (Литва) — lt-LT",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING",
+      "previousOriginal": "Lithuanian locale for Lithuania.",
+      "previousRu": "Литовский (Литва) — lt-LT",
+      "editorialBasis": "REUSE_REVIEWED_LOCALE_SAME_ID_AND_MEANING"
+    },
+    {
+      "slot": "enum/Locale/lv-LV/label",
+      "original": "Latvian (Latvia)",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "enum",
+      "ru": "Латышский (Латвия) — lv-LV",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING",
+      "previousOriginal": "Latvian locale for Latvia.",
+      "previousRu": "Латышский (Латвия) — lv-LV",
+      "editorialBasis": "REUSE_REVIEWED_LOCALE_SAME_ID_AND_MEANING"
+    },
+    {
+      "slot": "enum/Locale/lzh-TW/label",
+      "original": "Literary Chinese (Republic of China)",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "enum",
+      "ru": "Классический литературный китайский (Тайвань, Китайская Республика) — lzh-TW",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING",
+      "previousOriginal": "Literary Chinese locale for the Republic of China.",
+      "previousRu": "Классический литературный китайский (Тайвань, Китайская Республика) — lzh-TW",
+      "editorialBasis": "REUSE_REVIEWED_LOCALE_SAME_ID_AND_MEANING"
+    },
+    {
+      "slot": "enum/Locale/mag-IN/label",
+      "original": "Magahi (India)",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "enum",
+      "ru": "Магахи (Индия) — mag-IN",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING",
+      "previousOriginal": "Magahi language locale for India.",
+      "previousRu": "Магахи (Индия) — mag-IN",
+      "editorialBasis": "REUSE_REVIEWED_LOCALE_SAME_ID_AND_MEANING"
+    },
+    {
+      "slot": "enum/Locale/mai-IN/label",
+      "original": "Maithili (India)",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "enum",
+      "ru": "Майтхили (Индия) — mai-IN",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING",
+      "previousOriginal": "Maithili language locale for India.",
+      "previousRu": "Майтхили (Индия) — mai-IN",
+      "editorialBasis": "REUSE_REVIEWED_LOCALE_SAME_ID_AND_MEANING"
+    },
+    {
+      "slot": "enum/Locale/mai-NP/label",
+      "original": "Maithili (Nepal)",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "enum",
+      "ru": "Майтхили (Непал) — mai-NP",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING",
+      "previousOriginal": "Maithili language locale for Nepal.",
+      "previousRu": "Майтхили (Непал) — mai-NP",
+      "editorialBasis": "REUSE_REVIEWED_LOCALE_SAME_ID_AND_MEANING"
+    },
+    {
+      "slot": "enum/Locale/mfe-MU/label",
+      "original": "Morisyen (Mauritius)",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "enum",
+      "ru": "Маврикийский креольский (Маврикий) — mfe-MU",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING",
+      "previousOriginal": "Morisyen locale for Mauritius.",
+      "previousRu": "Маврикийский креольский (Маврикий) — mfe-MU",
+      "editorialBasis": "REUSE_REVIEWED_LOCALE_SAME_ID_AND_MEANING"
+    },
+    {
+      "slot": "enum/Locale/mg-MG/label",
+      "original": "Malagasy (Madagascar)",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "enum",
+      "ru": "Малагасийский (Мадагаскар) — mg-MG",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING",
+      "previousOriginal": "Malagasy locale for Madagascar.",
+      "previousRu": "Малагасийский (Мадагаскар) — mg-MG",
+      "editorialBasis": "REUSE_REVIEWED_LOCALE_SAME_ID_AND_MEANING"
+    },
+    {
+      "slot": "enum/Locale/mhr-RU/label",
+      "original": "Mari (Russia)",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "enum",
+      "ru": "Марийский (Россия) — mhr-RU",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING",
+      "previousOriginal": "Mari locale for Russia.",
+      "previousRu": "Марийский (Россия) — mhr-RU",
+      "editorialBasis": "REUSE_REVIEWED_LOCALE_SAME_ID_AND_MEANING"
+    },
+    {
+      "slot": "enum/Locale/mi-NZ/label",
+      "original": "Maori (New Zealand)",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "enum",
+      "ru": "Маори (Новая Зеландия) — mi-NZ",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING",
+      "previousOriginal": "Maori language locale for New Zealand.",
+      "previousRu": "Маори (Новая Зеландия) — mi-NZ",
+      "editorialBasis": "REUSE_REVIEWED_LOCALE_SAME_ID_AND_MEANING"
+    },
+    {
+      "slot": "enum/Locale/miq-NI/label",
+      "original": "Miskito (Nicaragua)",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "enum",
+      "ru": "Мискито (Никарагуа) — miq-NI",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING",
+      "previousOriginal": "Miskito language locale for Nicaragua.",
+      "previousRu": "Мискито (Никарагуа) — miq-NI",
+      "editorialBasis": "REUSE_REVIEWED_LOCALE_SAME_ID_AND_MEANING"
+    },
+    {
+      "slot": "enum/Locale/mjw-IN/label",
+      "original": "Karbi (India)",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "enum",
+      "ru": "Карби (Индия) — mjw-IN",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING",
+      "previousOriginal": "Karbi language locale for India.",
+      "previousRu": "Карби (Индия) — mjw-IN",
+      "editorialBasis": "REUSE_REVIEWED_LOCALE_SAME_ID_AND_MEANING"
+    },
+    {
+      "slot": "enum/Locale/mk-MK/label",
+      "original": "Macedonian (Macedonia)",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "enum",
+      "ru": "Македонский (Македония) — mk-MK",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING",
+      "previousOriginal": "Macedonian locale for Macedonia.",
+      "previousRu": "Македонский (Македония) — mk-MK",
+      "editorialBasis": "REUSE_REVIEWED_LOCALE_SAME_ID_AND_MEANING"
+    },
+    {
+      "slot": "enum/Locale/ml-IN/label",
+      "original": "Malayalam (India)",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "enum",
+      "ru": "Малаялам (Индия) — ml-IN",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING",
+      "previousOriginal": "Malayalam language locale for India.",
+      "previousRu": "Малаялам (Индия) — ml-IN",
+      "editorialBasis": "REUSE_REVIEWED_LOCALE_SAME_ID_AND_MEANING"
+    },
+    {
+      "slot": "enum/Locale/mn-MN/label",
+      "original": "Mongolian (Mongolia)",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "enum",
+      "ru": "Монгольский (Монголия) — mn-MN",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING",
+      "previousOriginal": "Mongolian locale for Mongolia.",
+      "previousRu": "Монгольский (Монголия) — mn-MN",
+      "editorialBasis": "REUSE_REVIEWED_LOCALE_SAME_ID_AND_MEANING"
+    },
+    {
+      "slot": "enum/Locale/mni-IN/label",
+      "original": "Manipuri (India)",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "enum",
+      "ru": "Манипури (Индия) — mni-IN",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING",
+      "previousOriginal": "Manipuri language locale for India.",
+      "previousRu": "Манипури (Индия) — mni-IN",
+      "editorialBasis": "REUSE_REVIEWED_LOCALE_SAME_ID_AND_MEANING"
+    },
+    {
+      "slot": "enum/Locale/mnw-MM/label",
+      "original": "Mon (Myanmar)",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "enum",
+      "ru": "Монский (Мьянма) — mnw-MM",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING",
+      "previousOriginal": "Mon language locale for Myanmar.",
+      "previousRu": "Монский (Мьянма) — mnw-MM",
+      "editorialBasis": "REUSE_REVIEWED_LOCALE_SAME_ID_AND_MEANING"
+    },
+    {
+      "slot": "enum/Locale/mr-IN/label",
+      "original": "Marathi (India)",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "enum",
+      "ru": "Маратхи (Индия) — mr-IN",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING",
+      "previousOriginal": "Marathi language locale for India.",
+      "previousRu": "Маратхи (Индия) — mr-IN",
+      "editorialBasis": "REUSE_REVIEWED_LOCALE_SAME_ID_AND_MEANING"
+    },
+    {
+      "slot": "enum/Locale/ms-MY/label",
+      "original": "Malay (Malaysia)",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "enum",
+      "ru": "Малайский (Малайзия) — ms-MY",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING",
+      "previousOriginal": "Malay language locale for Malaysia.",
+      "previousRu": "Малайский (Малайзия) — ms-MY",
+      "editorialBasis": "REUSE_REVIEWED_LOCALE_SAME_ID_AND_MEANING"
+    },
+    {
+      "slot": "enum/Locale/mt-MT/label",
+      "original": "Maltese (Malta)",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "enum",
+      "ru": "Мальтийский (Мальта) — mt-MT",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING",
+      "previousOriginal": "Maltese language locale for Malta.",
+      "previousRu": "Мальтийский (Мальта) — mt-MT",
+      "editorialBasis": "REUSE_REVIEWED_LOCALE_SAME_ID_AND_MEANING"
+    },
+    {
+      "slot": "enum/Locale/my-MM/label",
+      "original": "Burmese (Myanmar)",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "enum",
+      "ru": "Бирманский (Мьянма) — my-MM",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING",
+      "previousOriginal": "Burmese language locale for Myanmar.",
+      "previousRu": "Бирманский (Мьянма) — my-MM",
+      "editorialBasis": "REUSE_REVIEWED_LOCALE_SAME_ID_AND_MEANING"
+    },
+    {
+      "slot": "enum/Locale/nan-Latn-TW/label",
+      "original": "Minnan (Taiwan)",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "enum",
+      "ru": "Южноминьский китайский (Тайвань, латиница) — nan-Latn-TW",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING",
+      "previousOriginal": "Minnan language locale for Taiwan.",
+      "previousRu": "Южноминьский китайский (Тайвань, латиница) — nan-Latn-TW",
+      "editorialBasis": "REUSE_REVIEWED_LOCALE_SAME_ID_AND_MEANING"
+    },
+    {
+      "slot": "enum/Locale/nan-TW/label",
+      "original": "Min Nan Chinese (Republic of China)",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "enum",
+      "ru": "Южноминьский китайский (Тайвань, Китайская Республика) — nan-TW",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING",
+      "previousOriginal": "Min Nan Chinese locale for the Republic of China.",
+      "previousRu": "Южноминьский китайский (Тайвань, Китайская Республика) — nan-TW",
+      "editorialBasis": "REUSE_REVIEWED_LOCALE_SAME_ID_AND_MEANING"
+    },
+    {
+      "slot": "enum/Locale/nb-NO/label",
+      "original": "Norwegian (Bokmål) (Norway)",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "enum",
+      "ru": "Норвежский (букмол) (Норвегия) — nb-NO",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING",
+      "previousOriginal": "Norwegian (Bokmål) locale for Norway.",
+      "previousRu": "Норвежский (букмол) (Норвегия) — nb-NO",
+      "editorialBasis": "REUSE_REVIEWED_LOCALE_SAME_ID_AND_MEANING"
+    },
+    {
+      "slot": "enum/Locale/nds-DE/label",
+      "original": "Low(lands) Saxon (Germany)",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "enum",
+      "ru": "Нижнесаксонский (Германия) — nds-DE",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING",
+      "previousOriginal": "Low(lands) Saxon Language Locale for Germany.",
+      "previousRu": "Нижнесаксонский (Германия) — nds-DE",
+      "editorialBasis": "REUSE_REVIEWED_LOCALE_SAME_ID_AND_MEANING"
+    },
+    {
+      "slot": "enum/Locale/nds-NL/label",
+      "original": "Low(lands) Saxon (Netherlands)",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "enum",
+      "ru": "Нижнесаксонский (Нидерланды) — nds-NL",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING",
+      "previousOriginal": "Low(lands) Saxon Language Locale for the Netherlands.",
+      "previousRu": "Нижнесаксонский (Нидерланды) — nds-NL",
+      "editorialBasis": "REUSE_REVIEWED_LOCALE_SAME_ID_AND_MEANING"
+    },
+    {
+      "slot": "enum/Locale/ne-NP/label",
+      "original": "Nepali (Nepal)",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "enum",
+      "ru": "Непальский (Непал) — ne-NP",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING",
+      "previousOriginal": "Nepali language locale for Nepal.",
+      "previousRu": "Непальский (Непал) — ne-NP",
+      "editorialBasis": "REUSE_REVIEWED_LOCALE_SAME_ID_AND_MEANING"
+    },
+    {
+      "slot": "enum/Locale/nhn-MX/label",
+      "original": "Central Nahuatl (Mexico)",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "enum",
+      "ru": "Центральный науатль (Мексика) — nhn-MX",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING",
+      "previousOriginal": "Central Nahuatl for Mexico.",
+      "previousRu": "Центральный науатль (Мексика) — nhn-MX",
+      "editorialBasis": "REUSE_REVIEWED_LOCALE_SAME_ID_AND_MEANING"
+    },
+    {
+      "slot": "enum/Locale/niu-NU/label",
+      "original": "Niuean (Vagahau Niue) (Niue)",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "enum",
+      "ru": "Ниуэ (Vagahau Niue, Ниуэ) — niu-NU",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING",
+      "previousOriginal": "Niuean (Vagahau Niue) locale for Niue.",
+      "previousRu": "Ниуэ (Vagahau Niue, Ниуэ) — niu-NU",
+      "editorialBasis": "REUSE_REVIEWED_LOCALE_SAME_ID_AND_MEANING"
+    },
+    {
+      "slot": "enum/Locale/niu-NZ/label",
+      "original": "Niuean (Vagahau Niue) (New Zealand)",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "enum",
+      "ru": "Ниуэ (Vagahau Niue, Новая Зеландия) — niu-NZ",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING",
+      "previousOriginal": "Niuean (Vagahau Niue) locale for New Zealand.",
+      "previousRu": "Ниуэ (Vagahau Niue, Новая Зеландия) — niu-NZ",
+      "editorialBasis": "REUSE_REVIEWED_LOCALE_SAME_ID_AND_MEANING"
+    },
+    {
+      "slot": "enum/Locale/nl-AW/label",
+      "original": "Dutch (Aruba)",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "enum",
+      "ru": "Нидерландский (Аруба) — nl-AW",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING",
+      "previousOriginal": "Dutch language locale for Aruba.",
+      "previousRu": "Нидерландский (Аруба) — nl-AW",
+      "editorialBasis": "REUSE_REVIEWED_LOCALE_SAME_ID_AND_MEANING"
+    },
+    {
+      "slot": "enum/Locale/nl-BE/label",
+      "original": "Dutch (Belgium)",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "enum",
+      "ru": "Нидерландский (Бельгия) — nl-BE",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING",
+      "previousOriginal": "Dutch locale for Belgium.",
+      "previousRu": "Нидерландский (Бельгия) — nl-BE",
+      "editorialBasis": "REUSE_REVIEWED_LOCALE_SAME_ID_AND_MEANING"
+    },
+    {
+      "slot": "enum/Locale/nl-NL/label",
+      "original": "Dutch (Netherlands)",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "enum",
+      "ru": "Нидерландский (Нидерланды) — nl-NL",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING",
+      "previousOriginal": "Dutch locale for the Netherlands.",
+      "previousRu": "Нидерландский (Нидерланды) — nl-NL",
+      "editorialBasis": "REUSE_REVIEWED_LOCALE_SAME_ID_AND_MEANING"
+    },
+    {
+      "slot": "enum/Locale/nn-NO/label",
+      "original": "Nynorsk (Norway)",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "enum",
+      "ru": "Норвежский (нюношк, Норвегия) — nn-NO",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING",
+      "previousOriginal": "Nynorsk language locale for Norway.",
+      "previousRu": "Норвежский (нюношк, Норвегия) — nn-NO",
+      "editorialBasis": "REUSE_REVIEWED_LOCALE_SAME_ID_AND_MEANING"
+    },
+    {
+      "slot": "enum/Locale/nr-ZA/label",
+      "original": "Southern Ndebele (South Africa)",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "enum",
+      "ru": "Южный ндебеле (ЮАР) — nr-ZA",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING",
+      "previousOriginal": "Southern Ndebele locale for South Africa.",
+      "previousRu": "Южный ндебеле (ЮАР) — nr-ZA",
+      "editorialBasis": "REUSE_REVIEWED_LOCALE_SAME_ID_AND_MEANING"
+    },
+    {
+      "slot": "enum/Locale/nso-ZA/label",
+      "original": "Northern Sotho (South Africa)",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "enum",
+      "ru": "Северный сото (ЮАР) — nso-ZA",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING",
+      "previousOriginal": "Northern Sotho locale for South Africa.",
+      "previousRu": "Северный сото (ЮАР) — nso-ZA",
+      "editorialBasis": "REUSE_REVIEWED_LOCALE_SAME_ID_AND_MEANING"
+    },
+    {
+      "slot": "enum/Locale/oc-FR/label",
+      "original": "Occitan (France)",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "enum",
+      "ru": "Окситанский (Франция) — oc-FR",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING",
+      "previousOriginal": "Occitan Language Locale for France.",
+      "previousRu": "Окситанский (Франция) — oc-FR",
+      "editorialBasis": "REUSE_REVIEWED_LOCALE_SAME_ID_AND_MEANING"
+    },
+    {
+      "slot": "enum/Locale/om-ET/label",
+      "original": "Oromo (Ethiopia)",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "enum",
+      "ru": "Оромо (Эфиопия) — om-ET",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING",
+      "previousOriginal": "Oromo language locale for Ethiopia.",
+      "previousRu": "Оромо (Эфиопия) — om-ET",
+      "editorialBasis": "REUSE_REVIEWED_LOCALE_SAME_ID_AND_MEANING"
+    },
+    {
+      "slot": "enum/Locale/om-KE/label",
+      "original": "Oromo (Kenya)",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "enum",
+      "ru": "Оромо (Кения) — om-KE",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING",
+      "previousOriginal": "Oromo language locale for Kenya.",
+      "previousRu": "Оромо (Кения) — om-KE",
+      "editorialBasis": "REUSE_REVIEWED_LOCALE_SAME_ID_AND_MEANING"
+    },
+    {
+      "slot": "enum/Locale/or-IN/label",
+      "original": "Odia (India)",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "enum",
+      "ru": "Одия (Индия) — or-IN",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING",
+      "previousOriginal": "Odia language locale for India.",
+      "previousRu": "Одия (Индия) — or-IN",
+      "editorialBasis": "REUSE_REVIEWED_LOCALE_SAME_ID_AND_MEANING"
+    },
+    {
+      "slot": "enum/Locale/os-RU/label",
+      "original": "Ossetian (Russia)",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "enum",
+      "ru": "Осетинский (Россия) — os-RU",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING",
+      "previousOriginal": "Ossetian locale for Russia.",
+      "previousRu": "Осетинский (Россия) — os-RU",
+      "editorialBasis": "REUSE_REVIEWED_LOCALE_SAME_ID_AND_MEANING"
+    },
+    {
+      "slot": "enum/Locale/pa-IN/label",
+      "original": "Punjabi (Indian Punjabi, Gurmukhi)",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "enum",
+      "ru": "Панджаби (Индия, гурмукхи) — pa-IN",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING",
+      "previousOriginal": "Punjabi language locale for Indian Punjabi(Gurmukhi).",
+      "previousRu": "Панджаби (Индия, гурмукхи) — pa-IN",
+      "editorialBasis": "REUSE_REVIEWED_LOCALE_SAME_ID_AND_MEANING"
+    },
+    {
+      "slot": "enum/Locale/pa-PK/label",
+      "original": "Punjabi (Shahmukhi) (Pakistan)",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "enum",
+      "ru": "Панджаби (Пакистан, шахмукхи) — pa-PK",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING",
+      "previousOriginal": "Punjabi (Shahmukhi) Language Locale for Pakistan.",
+      "previousRu": "Панджаби (Пакистан, шахмукхи) — pa-PK",
+      "editorialBasis": "REUSE_REVIEWED_LOCALE_SAME_ID_AND_MEANING"
+    },
+    {
+      "slot": "enum/Locale/pap-AW/label",
+      "original": "Papiamento (Aruba)",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "enum",
+      "ru": "Папьяменто (Аруба) — pap-AW",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING",
+      "previousOriginal": "Papiamento Language for Aruba.",
+      "previousRu": "Папьяменто (Аруба) — pap-AW",
+      "editorialBasis": "REUSE_REVIEWED_LOCALE_SAME_ID_AND_MEANING"
+    },
+    {
+      "slot": "enum/Locale/pap-CW/label",
+      "original": "Papiamento (Curaçao)",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "enum",
+      "ru": "Папьяменто (Кюрасао) — pap-CW",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING",
+      "previousOriginal": "Papiamento language for Curaçao.",
+      "previousRu": "Папьяменто (Кюрасао) — pap-CW",
+      "editorialBasis": "REUSE_REVIEWED_LOCALE_SAME_ID_AND_MEANING"
+    },
+    {
+      "slot": "enum/Locale/pl-PL/label",
+      "original": "Polish (Poland)",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "enum",
+      "ru": "Польский (Польша) — pl-PL",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING",
+      "previousOriginal": "Polish locale for Poland.",
+      "previousRu": "Польский (Польша) — pl-PL",
+      "editorialBasis": "REUSE_REVIEWED_LOCALE_SAME_ID_AND_MEANING"
+    },
+    {
+      "slot": "enum/Locale/ps-AF/label",
+      "original": "Pashto (Afghanistan)",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "enum",
+      "ru": "Пушту (Афганистан) — ps-AF",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING",
+      "previousOriginal": "Pashto locale for Afghanistan.",
+      "previousRu": "Пушту (Афганистан) — ps-AF",
+      "editorialBasis": "REUSE_REVIEWED_LOCALE_SAME_ID_AND_MEANING"
+    },
+    {
+      "slot": "enum/Locale/pt-BR/label",
+      "original": "Portuguese (Brasil)",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "enum",
+      "ru": "Португальский (Бразилия) — pt-BR",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING",
+      "previousOriginal": "Portuguese locale for Brasil.",
+      "previousRu": "Португальский (Бразилия) — pt-BR",
+      "editorialBasis": "REUSE_REVIEWED_LOCALE_SAME_ID_AND_MEANING"
+    },
+    {
+      "slot": "enum/Locale/pt-PT/label",
+      "original": "Portuguese (Portugal)",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "enum",
+      "ru": "Португальский (Португалия) — pt-PT",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING",
+      "previousOriginal": "Portuguese locale for Portugal.",
+      "previousRu": "Португальский (Португалия) — pt-PT",
+      "editorialBasis": "REUSE_REVIEWED_LOCALE_SAME_ID_AND_MEANING"
+    },
+    {
+      "slot": "enum/Locale/quz-PE/label",
+      "original": "Cusco Quechua (Peru)",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "enum",
+      "ru": "Кечуа (Куско) (Перу) — quz-PE",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING",
+      "previousOriginal": "Cusco Quechua locale for Peru.",
+      "previousRu": "Кечуа (Куско) (Перу) — quz-PE",
+      "editorialBasis": "REUSE_REVIEWED_LOCALE_SAME_ID_AND_MEANING"
+    },
+    {
+      "slot": "enum/Locale/raj-IN/label",
+      "original": "Rajasthani (India)",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "enum",
+      "ru": "Раджастхани (Индия) — raj-IN",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING",
+      "previousOriginal": "Rajasthani language locale for India.",
+      "previousRu": "Раджастхани (Индия) — raj-IN",
+      "editorialBasis": "REUSE_REVIEWED_LOCALE_SAME_ID_AND_MEANING"
+    },
+    {
+      "slot": "enum/Locale/ro-RO/label",
+      "original": "Romanian (Romania)",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "enum",
+      "ru": "Румынский (Румыния) — ro-RO",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING",
+      "previousOriginal": "Romanian locale for Romania.",
+      "previousRu": "Румынский (Румыния) — ro-RO",
+      "editorialBasis": "REUSE_REVIEWED_LOCALE_SAME_ID_AND_MEANING"
+    },
+    {
+      "slot": "enum/Locale/ru-RU/label",
+      "original": "Russian (Russia)",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "enum",
+      "ru": "Русский (Россия) — ru-RU",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING",
+      "previousOriginal": "Russian locale for Russia.",
+      "previousRu": "Русский (Россия) — ru-RU",
+      "editorialBasis": "REUSE_REVIEWED_LOCALE_SAME_ID_AND_MEANING"
+    },
+    {
+      "slot": "enum/Locale/ru-UA/label",
+      "original": "Russian (Ukraine)",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "enum",
+      "ru": "Русский (Украина) — ru-UA",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING",
+      "previousOriginal": "Russian locale for Ukraine.",
+      "previousRu": "Русский (Украина) — ru-UA",
+      "editorialBasis": "REUSE_REVIEWED_LOCALE_SAME_ID_AND_MEANING"
+    },
+    {
+      "slot": "enum/Locale/rw-RW/label",
+      "original": "Kinyarwanda (Rwanda)",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "enum",
+      "ru": "Киньяруанда (Руанда) — rw-RW",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING",
+      "previousOriginal": "Kinyarwanda language locale for Rwanda.",
+      "previousRu": "Киньяруанда (Руанда) — rw-RW",
+      "editorialBasis": "REUSE_REVIEWED_LOCALE_SAME_ID_AND_MEANING"
+    },
+    {
+      "slot": "enum/Locale/sa-IN/label",
+      "original": "Sanskrit (India)",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "enum",
+      "ru": "Санскрит (Индия) — sa-IN",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING",
+      "previousOriginal": "Sanskrit language locale for India.",
+      "previousRu": "Санскрит (Индия) — sa-IN",
+      "editorialBasis": "REUSE_REVIEWED_LOCALE_SAME_ID_AND_MEANING"
+    },
+    {
+      "slot": "enum/Locale/sah-RU/label",
+      "original": "Sakha (Yakut) (Russian Federation)",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "enum",
+      "ru": "Саха (якутский, Российская Федерация) — sah-RU",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING",
+      "previousOriginal": "Sakha (Yakut) locale for Russian Federation.",
+      "previousRu": "Саха (якутский, Российская Федерация) — sah-RU",
+      "editorialBasis": "REUSE_REVIEWED_LOCALE_SAME_ID_AND_MEANING"
+    },
+    {
+      "slot": "enum/Locale/sat-IN/label",
+      "original": "Santali (India)",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "enum",
+      "ru": "Сантали (Индия) — sat-IN",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING",
+      "previousOriginal": "Santali language locale for India.",
+      "previousRu": "Сантали (Индия) — sat-IN",
+      "editorialBasis": "REUSE_REVIEWED_LOCALE_SAME_ID_AND_MEANING"
+    },
+    {
+      "slot": "enum/Locale/sc-IT/label",
+      "original": "Sardinian (Italy)",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "enum",
+      "ru": "Сардинский (Италия) — sc-IT",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING",
+      "previousOriginal": "Sardinian locale for Italy.",
+      "previousRu": "Сардинский (Италия) — sc-IT",
+      "editorialBasis": "REUSE_REVIEWED_LOCALE_SAME_ID_AND_MEANING"
+    },
+    {
+      "slot": "enum/Locale/sd-Deva-IN/label",
+      "original": "Sindhi (India)",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "enum",
+      "ru": "Синдхи (Индия, деванагари) — sd-Deva-IN",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING",
+      "previousOriginal": "Sindhi language locale for India.",
+      "previousRu": "Синдхи (Индия, деванагари) — sd-Deva-IN",
+      "editorialBasis": "REUSE_REVIEWED_LOCALE_SAME_ID_AND_MEANING"
+    },
+    {
+      "slot": "enum/Locale/sd-IN/label",
+      "original": "Sindhi (India)",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "enum",
+      "ru": "Синдхи (Индия) — sd-IN",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING",
+      "previousOriginal": "Sindhi language locale for India.",
+      "previousRu": "Синдхи (Индия) — sd-IN",
+      "editorialBasis": "REUSE_REVIEWED_LOCALE_SAME_ID_AND_MEANING"
+    },
+    {
+      "slot": "enum/Locale/se-NO/label",
+      "original": "Northern Saami (Norway)",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "enum",
+      "ru": "Северносаамский (Норвегия) — se-NO",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING",
+      "previousOriginal": "Northern Saami language locale for Norway.",
+      "previousRu": "Северносаамский (Норвегия) — se-NO",
+      "editorialBasis": "REUSE_REVIEWED_LOCALE_SAME_ID_AND_MEANING"
+    },
+    {
+      "slot": "enum/Locale/sgs-LT/label",
+      "original": "Samogitian (Lithuania)",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "enum",
+      "ru": "Жемайтский (Литва) — sgs-LT",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING",
+      "previousOriginal": "Samogitian language locale for Lithuania.",
+      "previousRu": "Жемайтский (Литва) — sgs-LT",
+      "editorialBasis": "REUSE_REVIEWED_LOCALE_SAME_ID_AND_MEANING"
+    },
+    {
+      "slot": "enum/Locale/shn-MM/label",
+      "original": "Shan (Myanmar)",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "enum",
+      "ru": "Шанский (Мьянма) — shn-MM",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING",
+      "previousOriginal": "Shan language locale for Myanmar.",
+      "previousRu": "Шанский (Мьянма) — shn-MM",
+      "editorialBasis": "REUSE_REVIEWED_LOCALE_SAME_ID_AND_MEANING"
+    },
+    {
+      "slot": "enum/Locale/shs-CA/label",
+      "original": "Shuswap (Canada)",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "enum",
+      "ru": "Шусвап (Канада) — shs-CA",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING",
+      "previousOriginal": "Shuswap locale for Canada.",
+      "previousRu": "Шусвап (Канада) — shs-CA",
+      "editorialBasis": "REUSE_REVIEWED_LOCALE_SAME_ID_AND_MEANING"
+    },
+    {
+      "slot": "enum/Locale/si-LK/label",
+      "original": "Sinhala (Sri Lanka)",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "enum",
+      "ru": "Сингальский (Шри-Ланка) — si-LK",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING",
+      "previousOriginal": "Sinhala language locale for Sri Lanka.",
+      "previousRu": "Сингальский (Шри-Ланка) — si-LK",
+      "editorialBasis": "REUSE_REVIEWED_LOCALE_SAME_ID_AND_MEANING"
+    },
+    {
+      "slot": "enum/Locale/sid-ET/label",
+      "original": "Sidama (Ethiopia)",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "enum",
+      "ru": "Сидама (Эфиопия) — sid-ET",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING",
+      "previousOriginal": "Sidama language locale for Ethiopia.",
+      "previousRu": "Сидама (Эфиопия) — sid-ET",
+      "editorialBasis": "REUSE_REVIEWED_LOCALE_SAME_ID_AND_MEANING"
+    },
+    {
+      "slot": "enum/Locale/sk-SK/label",
+      "original": "Slovak (Slovak)",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "enum",
+      "ru": "Словацкий (Словакия) — sk-SK",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING",
+      "previousOriginal": "Slovak locale for Slovak.",
+      "previousRu": "Словацкий (Словакия) — sk-SK",
+      "editorialBasis": "REUSE_REVIEWED_LOCALE_SAME_ID_AND_MEANING"
+    },
+    {
+      "slot": "enum/Locale/sl-SI/label",
+      "original": "Slovenian (Slovenia)",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "enum",
+      "ru": "Словенский (Словения) — sl-SI",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING",
+      "previousOriginal": "Slovenian locale for Slovenia.",
+      "previousRu": "Словенский (Словения) — sl-SI",
+      "editorialBasis": "REUSE_REVIEWED_LOCALE_SAME_ID_AND_MEANING"
+    },
+    {
+      "slot": "enum/Locale/sm-WS/label",
+      "original": "Samoan (Samoa)",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "enum",
+      "ru": "Самоанский (Самоа) — sm-WS",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING",
+      "previousOriginal": "Samoan language locale for Samoa.",
+      "previousRu": "Самоанский (Самоа) — sm-WS",
+      "editorialBasis": "REUSE_REVIEWED_LOCALE_SAME_ID_AND_MEANING"
+    },
+    {
+      "slot": "enum/Locale/so-DJ/label",
+      "original": "Somali (Djibouti)",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "enum",
+      "ru": "Сомалийский (Джибути) — so-DJ",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING",
+      "previousOriginal": "Somali language locale for Djibouti.",
+      "previousRu": "Сомалийский (Джибути) — so-DJ",
+      "editorialBasis": "REUSE_REVIEWED_LOCALE_SAME_ID_AND_MEANING"
+    },
+    {
+      "slot": "enum/Locale/so-ET/label",
+      "original": "Somali (Ethiopia)",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "enum",
+      "ru": "Сомалийский (Эфиопия) — so-ET",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING",
+      "previousOriginal": "Somali language locale for Ethiopia.",
+      "previousRu": "Сомалийский (Эфиопия) — so-ET",
+      "editorialBasis": "REUSE_REVIEWED_LOCALE_SAME_ID_AND_MEANING"
+    },
+    {
+      "slot": "enum/Locale/so-KE/label",
+      "original": "Somali (Kenya)",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "enum",
+      "ru": "Сомалийский (Кения) — so-KE",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING",
+      "previousOriginal": "Somali language locale for Kenya.",
+      "previousRu": "Сомалийский (Кения) — so-KE",
+      "editorialBasis": "REUSE_REVIEWED_LOCALE_SAME_ID_AND_MEANING"
+    },
+    {
+      "slot": "enum/Locale/so-SO/label",
+      "original": "Somali (Somalia)",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "enum",
+      "ru": "Сомалийский (Сомали) — so-SO",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING",
+      "previousOriginal": "Somali language locale for Somalia.",
+      "previousRu": "Сомалийский (Сомали) — so-SO",
+      "editorialBasis": "REUSE_REVIEWED_LOCALE_SAME_ID_AND_MEANING"
+    },
+    {
+      "slot": "enum/Locale/sq-AL/label",
+      "original": "Albanian (Albania)",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "enum",
+      "ru": "Албанский (Албания) — sq-AL",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING",
+      "previousOriginal": "Albanian language locale for Albania.",
+      "previousRu": "Албанский (Албания) — sq-AL",
+      "editorialBasis": "REUSE_REVIEWED_LOCALE_SAME_ID_AND_MEANING"
+    },
+    {
+      "slot": "enum/Locale/sq-MK/label",
+      "original": "Albanian (Macedonia)",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "enum",
+      "ru": "Албанский (Македония) — sq-MK",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING",
+      "previousOriginal": "Albanian language locale for Macedonia.",
+      "previousRu": "Албанский (Македония) — sq-MK",
+      "editorialBasis": "REUSE_REVIEWED_LOCALE_SAME_ID_AND_MEANING"
+    },
+    {
+      "slot": "enum/Locale/sr-Latn-BA/label",
+      "original": "Serbian Latin-script (Bosnia and Herzegovina)",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "enum",
+      "ru": "Сербский (Босния и Герцеговина, латиница) — sr-Latn-BA",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING",
+      "previousOriginal": "Serbian Latin-script locale for Bosnia and Herzegovina.",
+      "previousRu": "Сербский (Босния и Герцеговина, латиница) — sr-Latn-BA",
+      "editorialBasis": "REUSE_REVIEWED_LOCALE_SAME_ID_AND_MEANING"
+    },
+    {
+      "slot": "enum/Locale/sr-Latn-ME/label",
+      "original": "Serbian Latin-script (Montenegro)",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "enum",
+      "ru": "Сербский (Черногория, латиница) — sr-Latn-ME",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING",
+      "previousOriginal": "Serbian Latin-script locale for Montenegro.",
+      "previousRu": "Сербский (Черногория, латиница) — sr-Latn-ME",
+      "editorialBasis": "REUSE_REVIEWED_LOCALE_SAME_ID_AND_MEANING"
+    },
+    {
+      "slot": "enum/Locale/sr-Latn-RS/label",
+      "original": "Serbian Latin (Serbia)",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "enum",
+      "ru": "Сербский (Сербия, латиница) — sr-Latn-RS",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING",
+      "previousOriginal": "Serbian Latin locale for Serbia.",
+      "previousRu": "Сербский (Сербия, латиница) — sr-Latn-RS",
+      "editorialBasis": "REUSE_REVIEWED_LOCALE_SAME_ID_AND_MEANING"
+    },
+    {
+      "slot": "enum/Locale/sr-ME/label",
+      "original": "Serbian (Montenegro)",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "enum",
+      "ru": "Сербский (Черногория) — sr-ME",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING",
+      "previousOriginal": "Serbian locale for Montenegro.",
+      "previousRu": "Сербский (Черногория) — sr-ME",
+      "editorialBasis": "REUSE_REVIEWED_LOCALE_SAME_ID_AND_MEANING"
+    },
+    {
+      "slot": "enum/Locale/sr-RS/label",
+      "original": "Serbian (Serbia)",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "enum",
+      "ru": "Сербский (Сербия) — sr-RS",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING",
+      "previousOriginal": "Serbian locale for Serbia.",
+      "previousRu": "Сербский (Сербия) — sr-RS",
+      "editorialBasis": "REUSE_REVIEWED_LOCALE_SAME_ID_AND_MEANING"
+    },
+    {
+      "slot": "enum/Locale/ss-ZA/label",
+      "original": "Swati (South Africa)",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "enum",
+      "ru": "Свати (ЮАР) — ss-ZA",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING",
+      "previousOriginal": "Swati locale for South Africa.",
+      "previousRu": "Свати (ЮАР) — ss-ZA",
+      "editorialBasis": "REUSE_REVIEWED_LOCALE_SAME_ID_AND_MEANING"
+    },
+    {
+      "slot": "enum/Locale/ssy-ER/label",
+      "original": "Afar (Eritrea, Saaho Dialect)",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "enum",
+      "ru": "Афарский (Эритрея, диалект сахо — Saaho) — ssy-ER",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING",
+      "previousOriginal": "Afar language locale for Eritrea (Saaho Dialect).",
+      "previousRu": "Афарский (Эритрея, диалект сахо — Saaho) — ssy-ER",
+      "editorialBasis": "REUSE_REVIEWED_LOCALE_SAME_ID_AND_MEANING"
+    },
+    {
+      "slot": "enum/Locale/st-ZA/label",
+      "original": "Sotho (South Africa)",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "enum",
+      "ru": "Сото (ЮАР) — st-ZA",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING",
+      "previousOriginal": "Sotho locale for South Africa.",
+      "previousRu": "Сото (ЮАР) — st-ZA",
+      "editorialBasis": "REUSE_REVIEWED_LOCALE_SAME_ID_AND_MEANING"
+    },
+    {
+      "slot": "enum/Locale/sv-FI/label",
+      "original": "Swedish (Finland)",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "enum",
+      "ru": "Шведский (Финляндия) — sv-FI",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING",
+      "previousOriginal": "Swedish locale for Finland.",
+      "previousRu": "Шведский (Финляндия) — sv-FI",
+      "editorialBasis": "REUSE_REVIEWED_LOCALE_SAME_ID_AND_MEANING"
+    },
+    {
+      "slot": "enum/Locale/sv-SE/label",
+      "original": "Swedish (Sweden)",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "enum",
+      "ru": "Шведский (Швеция) — sv-SE",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING",
+      "previousOriginal": "Swedish locale for Sweden.",
+      "previousRu": "Шведский (Швеция) — sv-SE",
+      "editorialBasis": "REUSE_REVIEWED_LOCALE_SAME_ID_AND_MEANING"
+    },
+    {
+      "slot": "enum/Locale/sw-KE/label",
+      "original": "Swahili (Kenya)",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "enum",
+      "ru": "Суахили (Кения) — sw-KE",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING",
+      "previousOriginal": "Swahili locale for Kenya.",
+      "previousRu": "Суахили (Кения) — sw-KE",
+      "editorialBasis": "REUSE_REVIEWED_LOCALE_SAME_ID_AND_MEANING"
+    },
+    {
+      "slot": "enum/Locale/sw-TZ/label",
+      "original": "Swahili (Tanzania)",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "enum",
+      "ru": "Суахили (Танзания) — sw-TZ",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING",
+      "previousOriginal": "Swahili locale for Tanzania.",
+      "previousRu": "Суахили (Танзания) — sw-TZ",
+      "editorialBasis": "REUSE_REVIEWED_LOCALE_SAME_ID_AND_MEANING"
+    },
+    {
+      "slot": "enum/Locale/szl-PL/label",
+      "original": "Silesian (Poland)",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "enum",
+      "ru": "Силезский (Польша) — szl-PL",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING",
+      "previousOriginal": "Silesian locale for Poland.",
+      "previousRu": "Силезский (Польша) — szl-PL",
+      "editorialBasis": "REUSE_REVIEWED_LOCALE_SAME_ID_AND_MEANING"
+    },
+    {
+      "slot": "enum/Locale/ta-IN/label",
+      "original": "Tamil (India)",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "enum",
+      "ru": "Тамильский (Индия) — ta-IN",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING",
+      "previousOriginal": "Tamil language locale for India.",
+      "previousRu": "Тамильский (Индия) — ta-IN",
+      "editorialBasis": "REUSE_REVIEWED_LOCALE_SAME_ID_AND_MEANING"
+    },
+    {
+      "slot": "enum/Locale/ta-LK/label",
+      "original": "Tamil (Sri Lanka)",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "enum",
+      "ru": "Тамильский (Шри-Ланка) — ta-LK",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING",
+      "previousOriginal": "Tamil language locale for Sri Lanka.",
+      "previousRu": "Тамильский (Шри-Ланка) — ta-LK",
+      "editorialBasis": "REUSE_REVIEWED_LOCALE_SAME_ID_AND_MEANING"
+    },
+    {
+      "slot": "enum/Locale/tcy-IN/label",
+      "original": "Tulu (India)",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "enum",
+      "ru": "Тулу (Индия) — tcy-IN",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING",
+      "previousOriginal": "Tulu language locale for India.",
+      "previousRu": "Тулу (Индия) — tcy-IN",
+      "editorialBasis": "REUSE_REVIEWED_LOCALE_SAME_ID_AND_MEANING"
+    },
+    {
+      "slot": "enum/Locale/te-IN/label",
+      "original": "Telugu (India)",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "enum",
+      "ru": "Телугу (Индия) — te-IN",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING",
+      "previousOriginal": "Telugu language locale for India.",
+      "previousRu": "Телугу (Индия) — te-IN",
+      "editorialBasis": "REUSE_REVIEWED_LOCALE_SAME_ID_AND_MEANING"
+    },
+    {
+      "slot": "enum/Locale/tg-TJ/label",
+      "original": "Tajik (Tajikistan)",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "enum",
+      "ru": "Таджикский (Таджикистан) — tg-TJ",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING",
+      "previousOriginal": "Tajik language locale for Tajikistan.",
+      "previousRu": "Таджикский (Таджикистан) — tg-TJ",
+      "editorialBasis": "REUSE_REVIEWED_LOCALE_SAME_ID_AND_MEANING"
+    },
+    {
+      "slot": "enum/Locale/th-TH/label",
+      "original": "Thai (Thailand)",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "enum",
+      "ru": "Тайский (Таиланд) — th-TH",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING",
+      "previousOriginal": "Thai locale for Thailand.",
+      "previousRu": "Тайский (Таиланд) — th-TH",
+      "editorialBasis": "REUSE_REVIEWED_LOCALE_SAME_ID_AND_MEANING"
+    },
+    {
+      "slot": "enum/Locale/the-NP/label",
+      "original": "Tharu (Nepal)",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "enum",
+      "ru": "Тхару (Непал) — the-NP",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING",
+      "previousOriginal": "Tharu language locale for Nepal.",
+      "previousRu": "Тхару (Непал) — the-NP",
+      "editorialBasis": "REUSE_REVIEWED_LOCALE_SAME_ID_AND_MEANING"
+    },
+    {
+      "slot": "enum/Locale/ti-ER/label",
+      "original": "Tigrigna (Eritrea)",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "enum",
+      "ru": "Тигринья (Эритрея) — ti-ER",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING",
+      "previousOriginal": "Tigrigna language locale for Eritrea.",
+      "previousRu": "Тигринья (Эритрея) — ti-ER",
+      "editorialBasis": "REUSE_REVIEWED_LOCALE_SAME_ID_AND_MEANING"
+    },
+    {
+      "slot": "enum/Locale/ti-ET/label",
+      "original": "Tigrigna (Ethiopia)",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "enum",
+      "ru": "Тигринья (Эфиопия) — ti-ET",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING",
+      "previousOriginal": "Tigrigna language locale for Ethiopia.",
+      "previousRu": "Тигринья (Эфиопия) — ti-ET",
+      "editorialBasis": "REUSE_REVIEWED_LOCALE_SAME_ID_AND_MEANING"
+    },
+    {
+      "slot": "enum/Locale/tig-ER/label",
+      "original": "Tigre (Eritrea)",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "enum",
+      "ru": "Тигре (Эритрея) — tig-ER",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING",
+      "previousOriginal": "Tigre language locale for Eritrea.",
+      "previousRu": "Тигре (Эритрея) — tig-ER",
+      "editorialBasis": "REUSE_REVIEWED_LOCALE_SAME_ID_AND_MEANING"
+    },
+    {
+      "slot": "enum/Locale/tk-TM/label",
+      "original": "Turkmen (Turkmenistan)",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "enum",
+      "ru": "Туркменский (Туркменистан) — tk-TM",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING",
+      "previousOriginal": "Turkmen locale for Turkmenistan.",
+      "previousRu": "Туркменский (Туркменистан) — tk-TM",
+      "editorialBasis": "REUSE_REVIEWED_LOCALE_SAME_ID_AND_MEANING"
+    },
+    {
+      "slot": "enum/Locale/tl-PH/label",
+      "original": "Tagalog (Philippines)",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "enum",
+      "ru": "Тагальский (Филиппины) — tl-PH",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING",
+      "previousOriginal": "Tagalog language locale for Philippines.",
+      "previousRu": "Тагальский (Филиппины) — tl-PH",
+      "editorialBasis": "REUSE_REVIEWED_LOCALE_SAME_ID_AND_MEANING"
+    },
+    {
+      "slot": "enum/Locale/tn-ZA/label",
+      "original": "Tswana (South Africa)",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "enum",
+      "ru": "Тсвана (ЮАР) — tn-ZA",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING",
+      "previousOriginal": "Tswana locale for South Africa.",
+      "previousRu": "Тсвана (ЮАР) — tn-ZA",
+      "editorialBasis": "REUSE_REVIEWED_LOCALE_SAME_ID_AND_MEANING"
+    },
+    {
+      "slot": "enum/Locale/to-TO/label",
+      "original": "Tongan (Tonga)",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "enum",
+      "ru": "Тонганский (Тонга) — to-TO",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING",
+      "previousOriginal": "Tongan language locale for Tonga.",
+      "previousRu": "Тонганский (Тонга) — to-TO",
+      "editorialBasis": "REUSE_REVIEWED_LOCALE_SAME_ID_AND_MEANING"
+    },
+    {
+      "slot": "enum/Locale/tpi-PG/label",
+      "original": "Tok Pisin (Papua New Guinea)",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "enum",
+      "ru": "Ток-писин (Папуа — Новая Гвинея) — tpi-PG",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING",
+      "previousOriginal": "Tok Pisin language locale for Papua New Guinea.",
+      "previousRu": "Ток-писин (Папуа — Новая Гвинея) — tpi-PG",
+      "editorialBasis": "REUSE_REVIEWED_LOCALE_SAME_ID_AND_MEANING"
+    },
+    {
+      "slot": "enum/Locale/tr-CY/label",
+      "original": "Turkish (Cyprus)",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "enum",
+      "ru": "Турецкий (Кипр) — tr-CY",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING",
+      "previousOriginal": "Turkish language locale for Cyprus.",
+      "previousRu": "Турецкий (Кипр) — tr-CY",
+      "editorialBasis": "REUSE_REVIEWED_LOCALE_SAME_ID_AND_MEANING"
+    },
+    {
+      "slot": "enum/Locale/tr-TR/label",
+      "original": "Turkish (Turkey)",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "enum",
+      "ru": "Турецкий (Турция) — tr-TR",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING",
+      "previousOriginal": "Turkish locale for Turkey.",
+      "previousRu": "Турецкий (Турция) — tr-TR",
+      "editorialBasis": "REUSE_REVIEWED_LOCALE_SAME_ID_AND_MEANING"
+    },
+    {
+      "slot": "enum/Locale/ts-ZA/label",
+      "original": "Tsonga (South Africa)",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "enum",
+      "ru": "Тсонга (ЮАР) — ts-ZA",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING",
+      "previousOriginal": "Tsonga locale for South Africa.",
+      "previousRu": "Тсонга (ЮАР) — ts-ZA",
+      "editorialBasis": "REUSE_REVIEWED_LOCALE_SAME_ID_AND_MEANING"
+    },
+    {
+      "slot": "enum/Locale/tt-Latn-RU/label",
+      "original": "Tatar (Russia, IQTElif)",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "enum",
+      "ru": "Татарский (Россия, алфавит IQTElif) — tt-Latn-RU",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING",
+      "previousOriginal": "Tatar language locale using IQTElif alphabet for Russia.",
+      "previousRu": "Татарский (Россия, алфавит IQTElif) — tt-Latn-RU",
+      "editorialBasis": "REUSE_REVIEWED_LOCALE_SAME_ID_AND_MEANING"
+    },
+    {
+      "slot": "enum/Locale/tt-RU/label",
+      "original": "Tatar (Russia)",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "enum",
+      "ru": "Татарский (Россия) — tt-RU",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING",
+      "previousOriginal": "Tatar language locale for Russia.",
+      "previousRu": "Татарский (Россия) — tt-RU",
+      "editorialBasis": "REUSE_REVIEWED_LOCALE_SAME_ID_AND_MEANING"
+    },
+    {
+      "slot": "enum/Locale/ug-CN/label",
+      "original": "Uyghur (China)",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "enum",
+      "ru": "Уйгурский (Китай) — ug-CN",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING",
+      "previousOriginal": "Uyghur locale for China.",
+      "previousRu": "Уйгурский (Китай) — ug-CN",
+      "editorialBasis": "REUSE_REVIEWED_LOCALE_SAME_ID_AND_MEANING"
+    },
+    {
+      "slot": "enum/Locale/uk-UA/label",
+      "original": "Ukrainian (Ukraine)",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "enum",
+      "ru": "Украинский (Украина) — uk-UA",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING",
+      "previousOriginal": "Ukrainian Language Locale for Ukraine.",
+      "previousRu": "Украинский (Украина) — uk-UA",
+      "editorialBasis": "REUSE_REVIEWED_LOCALE_SAME_ID_AND_MEANING"
+    },
+    {
+      "slot": "enum/Locale/unm-US/label",
+      "original": "Unami Delaware (USA)",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "enum",
+      "ru": "Унами (делаварский) (США) — unm-US",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING",
+      "previousOriginal": "Unami Delaware locale for the USA.",
+      "previousRu": "Унами (делаварский) (США) — unm-US",
+      "editorialBasis": "REUSE_REVIEWED_LOCALE_SAME_ID_AND_MEANING"
+    },
+    {
+      "slot": "enum/Locale/ur-IN/label",
+      "original": "Urdu (India)",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "enum",
+      "ru": "Урду (Индия) — ur-IN",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING",
+      "previousOriginal": "Urdu language locale for India.",
+      "previousRu": "Урду (Индия) — ur-IN",
+      "editorialBasis": "REUSE_REVIEWED_LOCALE_SAME_ID_AND_MEANING"
+    },
+    {
+      "slot": "enum/Locale/ur-PK/label",
+      "original": "Urdu (Pakistan)",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "enum",
+      "ru": "Урду (Пакистан) — ur-PK",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING",
+      "previousOriginal": "Urdu Language Locale for Pakistan.",
+      "previousRu": "Урду (Пакистан) — ur-PK",
+      "editorialBasis": "REUSE_REVIEWED_LOCALE_SAME_ID_AND_MEANING"
+    },
+    {
+      "slot": "enum/Locale/uz-Cyrl-UZ/label",
+      "original": "Uzbek (cyrillic) (Uzbekistan)",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "enum",
+      "ru": "Узбекский (Узбекистан, кириллица) — uz-Cyrl-UZ",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING",
+      "previousOriginal": "Uzbek (cyrillic) locale for Uzbekistan.",
+      "previousRu": "Узбекский (Узбекистан, кириллица) — uz-Cyrl-UZ",
+      "editorialBasis": "REUSE_REVIEWED_LOCALE_SAME_ID_AND_MEANING"
+    },
+    {
+      "slot": "enum/Locale/uz-Latn-UZ/label",
+      "original": "Uzbek Latin-script (Uzbekistan)",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "enum",
+      "ru": "Узбекский (Узбекистан, латиница) — uz-Latn-UZ",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING",
+      "previousOriginal": "Uzbek Latin-script locale for Uzbekistan.",
+      "previousRu": "Узбекский (Узбекистан, латиница) — uz-Latn-UZ",
+      "editorialBasis": "REUSE_REVIEWED_LOCALE_SAME_ID_AND_MEANING"
+    },
+    {
+      "slot": "enum/Locale/uz-UZ/label",
+      "original": "Uzbek (latin) (Uzbekistan)",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "enum",
+      "ru": "Узбекский (Узбекистан, латиница) — uz-UZ",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING",
+      "previousOriginal": "Uzbek (latin) locale for Uzbekistan.",
+      "previousRu": "Узбекский (Узбекистан, латиница) — uz-UZ",
+      "editorialBasis": "REUSE_REVIEWED_LOCALE_SAME_ID_AND_MEANING"
+    },
+    {
+      "slot": "enum/Locale/ve-ZA/label",
+      "original": "Venda (South Africa)",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "enum",
+      "ru": "Венда (ЮАР) — ve-ZA",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING",
+      "previousOriginal": "Venda locale for South Africa.",
+      "previousRu": "Венда (ЮАР) — ve-ZA",
+      "editorialBasis": "REUSE_REVIEWED_LOCALE_SAME_ID_AND_MEANING"
+    },
+    {
+      "slot": "enum/Locale/vi-VN/label",
+      "original": "Vietnamese (Vietnam)",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "enum",
+      "ru": "Вьетнамский (Вьетнам) — vi-VN",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING",
+      "previousOriginal": "Vietnamese language locale for Vietnam.",
+      "previousRu": "Вьетнамский (Вьетнам) — vi-VN",
+      "editorialBasis": "REUSE_REVIEWED_LOCALE_SAME_ID_AND_MEANING"
+    },
+    {
+      "slot": "enum/Locale/wa-BE/label",
+      "original": "Walloon (Belgium)",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "enum",
+      "ru": "Валлонский (Бельгия) — wa-BE",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING",
+      "previousOriginal": "Walloon Language Locale for Belgium.",
+      "previousRu": "Валлонский (Бельгия) — wa-BE",
+      "editorialBasis": "REUSE_REVIEWED_LOCALE_SAME_ID_AND_MEANING"
+    },
+    {
+      "slot": "enum/Locale/wae-CH/label",
+      "original": "Walser (Switzerland)",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "enum",
+      "ru": "Вальзерский (Швейцария) — wae-CH",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING",
+      "previousOriginal": "Walser locale for Switzerland.",
+      "previousRu": "Вальзерский (Швейцария) — wae-CH",
+      "editorialBasis": "REUSE_REVIEWED_LOCALE_SAME_ID_AND_MEANING"
+    },
+    {
+      "slot": "enum/Locale/wal-ET/label",
+      "original": "Walaita (Ethiopia)",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "enum",
+      "ru": "Воламо (Эфиопия) — wal-ET",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING",
+      "previousOriginal": "Walaita language locale for Ethiopia.",
+      "previousRu": "Воламо (Эфиопия) — wal-ET",
+      "editorialBasis": "REUSE_REVIEWED_LOCALE_SAME_ID_AND_MEANING"
+    },
+    {
+      "slot": "enum/Locale/wo-SN/label",
+      "original": "Wolof (Senegal)",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "enum",
+      "ru": "Волоф (Сенегал) — wo-SN",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING",
+      "previousOriginal": "Wolof locale for Senegal.",
+      "previousRu": "Волоф (Сенегал) — wo-SN",
+      "editorialBasis": "REUSE_REVIEWED_LOCALE_SAME_ID_AND_MEANING"
+    },
+    {
+      "slot": "enum/Locale/xh-ZA/label",
+      "original": "Xhosa (South Africa)",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "enum",
+      "ru": "Коса (ЮАР) — xh-ZA",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING",
+      "previousOriginal": "Xhosa locale for South Africa.",
+      "previousRu": "Коса (ЮАР) — xh-ZA",
+      "editorialBasis": "REUSE_REVIEWED_LOCALE_SAME_ID_AND_MEANING"
+    },
+    {
+      "slot": "enum/Locale/yi-US/label",
+      "original": "Yiddish (USA)",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "enum",
+      "ru": "Идиш (США) — yi-US",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING",
+      "previousOriginal": "Yiddish Language locale for the USA.",
+      "previousRu": "Идиш (США) — yi-US",
+      "editorialBasis": "REUSE_REVIEWED_LOCALE_SAME_ID_AND_MEANING"
+    },
+    {
+      "slot": "enum/Locale/yo-NG/label",
+      "original": "Yoruba (Nigeria)",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "enum",
+      "ru": "Йоруба (Нигерия) — yo-NG",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING",
+      "previousOriginal": "Yoruba locale for Nigeria.",
+      "previousRu": "Йоруба (Нигерия) — yo-NG",
+      "editorialBasis": "REUSE_REVIEWED_LOCALE_SAME_ID_AND_MEANING"
+    },
+    {
+      "slot": "enum/Locale/yue-HK/label",
+      "original": "Yue Chinese (Cantonese) (Hong Kong)",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "enum",
+      "ru": "Китайский (кантонский) (Гонконг) — yue-HK",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING",
+      "previousOriginal": "Yue Chinese (Cantonese) language locale for Hong Kong.",
+      "previousRu": "Китайский (кантонский) (Гонконг) — yue-HK",
+      "editorialBasis": "REUSE_REVIEWED_LOCALE_SAME_ID_AND_MEANING"
+    },
+    {
+      "slot": "enum/Locale/yuw-PG/label",
+      "original": "YauNungon (Papua New Guinea)",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "enum",
+      "ru": "Яу-нунгон (Папуа — Новая Гвинея) — yuw-PG",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING",
+      "previousOriginal": "YauNungon locale for Papua New Guinea.",
+      "previousRu": "Яу-нунгон (Папуа — Новая Гвинея) — yuw-PG",
+      "editorialBasis": "REUSE_REVIEWED_LOCALE_SAME_ID_AND_MEANING"
+    },
+    {
+      "slot": "enum/Locale/zh-CN/label",
+      "original": "Chinese (Peoples Republic of China)",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "enum",
+      "ru": "Китайский (КНР) — zh-CN",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING",
+      "previousOriginal": "Chinese locale for Peoples Republic of China.",
+      "previousRu": "Китайский (КНР) — zh-CN",
+      "editorialBasis": "REUSE_REVIEWED_LOCALE_SAME_ID_AND_MEANING"
+    },
+    {
+      "slot": "enum/Locale/zh-HK/label",
+      "original": "Chinese (Hong Kong)",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "enum",
+      "ru": "Китайский (Гонконг) — zh-HK",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING",
+      "previousOriginal": "Chinese language locale for Hong Kong.",
+      "previousRu": "Китайский (Гонконг) — zh-HK",
+      "editorialBasis": "REUSE_REVIEWED_LOCALE_SAME_ID_AND_MEANING"
+    },
+    {
+      "slot": "enum/Locale/zh-Hans/label",
+      "original": "Chinese (Simplified)",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "enum",
+      "ru": "Китайский (упрощённое письмо) — zh-Hans",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING",
+      "previousOriginal": "Chinese locale in Simplified script.",
+      "previousRu": "Китайский (упрощённое письмо) — zh-Hans",
+      "editorialBasis": "REUSE_REVIEWED_LOCALE_SAME_ID_AND_MEANING"
+    },
+    {
+      "slot": "enum/Locale/zh-Hant-HK/label",
+      "original": "Chinese (Hong Kong, Traditional)",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "enum",
+      "ru": "Китайский (Гонконг, традиционное письмо) — zh-Hant-HK",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING",
+      "previousOriginal": "Chinese locale in Traditional script for Hong Kong.",
+      "previousRu": "Китайский (Гонконг, традиционное письмо) — zh-Hant-HK",
+      "editorialBasis": "REUSE_REVIEWED_LOCALE_SAME_ID_AND_MEANING"
+    },
+    {
+      "slot": "enum/Locale/zh-Hant/label",
+      "original": "Chinese (Traditional)",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "enum",
+      "ru": "Китайский (традиционное письмо) — zh-Hant",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING",
+      "previousOriginal": "Chinese locale in Traditional script.",
+      "previousRu": "Китайский (традиционное письмо) — zh-Hant",
+      "editorialBasis": "REUSE_REVIEWED_LOCALE_SAME_ID_AND_MEANING"
+    },
+    {
+      "slot": "enum/Locale/zh-SG/label",
+      "original": "Chinese (Singapore)",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "enum",
+      "ru": "Китайский (Сингапур) — zh-SG",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING",
+      "previousOriginal": "Chinese language locale for Singapore.",
+      "previousRu": "Китайский (Сингапур) — zh-SG",
+      "editorialBasis": "REUSE_REVIEWED_LOCALE_SAME_ID_AND_MEANING"
+    },
+    {
+      "slot": "enum/Locale/zh-TW/label",
+      "original": "Chinese (Taiwan R.O.C)",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "enum",
+      "ru": "Китайский (Тайвань, Китайская Республика) — zh-TW",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING",
+      "previousOriginal": "Chinese locale for Taiwan R.O.C.",
+      "previousRu": "Китайский (Тайвань, Китайская Республика) — zh-TW",
+      "editorialBasis": "REUSE_REVIEWED_LOCALE_SAME_ID_AND_MEANING"
+    },
+    {
+      "slot": "enum/Locale/zu-ZA/label",
+      "original": "Zulu (South Africa)",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "enum",
+      "ru": "Зулу (ЮАР) — zu-ZA",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING",
+      "previousOriginal": "Zulu locale for South Africa.",
+      "previousRu": "Зулу (ЮАР) — zu-ZA",
+      "editorialBasis": "REUSE_REVIEWED_LOCALE_SAME_ID_AND_MEANING"
+    }
+  ]
+}
