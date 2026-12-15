@@ -109,7 +109,9 @@ export function EnumValue({ schema, enumName, value }: { schema: Schema; enumNam
       variant="secondary"
       className={cn('h-auto min-h-6 max-w-56 rounded-xl leading-tight', variant.color && 'text-primary-foreground')}
       style={variant.color ? { backgroundColor: variant.color } : undefined}
-      title={variant.explanation || undefined}
+      title={variant.explanation
+        ? display(`enum/${enumName}/${name}/explanation`, variant.explanation)
+        : undefined}
     >
       {display(`enum/${enumName}/${name}/label`, variant.label)}
     </Badge>
