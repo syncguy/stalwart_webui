@@ -25,6 +25,7 @@ const rows=editions.map(e=>new Map([...Object.entries(catalog.both),...Object.en
 const originalRows=rows.map(m=>new Map(m));
 const decisions=new Map(),reviewedPairs=new Set();
 const markers=s=>[...s.matchAll(/{{\s*[^{}]+\s*}}/g)].map(m=>m[0]).sort();
+const braceMarkers=s=>[...s.matchAll(/\{\{[^{}]+\}\}|%\{[^{}]+\}%|\{[^{}]+\}/g)].map(m=>m[0]).sort();
 const tags=s=>[...s.matchAll(/<\/?[A-Za-z][^>]*>/g)].map(m=>m[0]).sort();
 let keep=0,keepTechnical=0,actionForms=0,localePairs=0,localeBindings=0;
 const macroMarkers=s=>[...s.matchAll(/%\{[^{}]+\}%/g)].map(m=>m[0]).sort();
@@ -40,6 +41,7 @@ for(const name of reviewFiles){
     assert.deepEqual(markers(ru),markers(original),slot);
     assert.deepEqual(tags(ru),tags(original),slot);
     assert.deepEqual(macroMarkers(ru),macroMarkers(original),slot);
+    assert.deepEqual(braceMarkers(ru),braceMarkers(original),slot);
     assert.equal(d.consumerReview,'PENDING',slot);
     assert.ok(Array.isArray(d.editions)&&d.editions.length>0&&new Set(d.editions).size===d.editions.length,slot);
     if(ru===original){
@@ -112,6 +114,10 @@ for(let i=0;i<2;i++){
 }
 const output=JSON.stringify(result)+'\n';
 const remainingPairs=new Set([...unresolved.values()].map(r=>key(r.slot,r.original)));
+assert.equal(reviewedPairs.size,2429,'Every changed/new pair must have an explicit editorial decision');
+assert.equal(decisions.size,4368,'Every changed/new edition binding must have an explicit editorial decision');
+assert.equal(unresolved.size,0,'No unresolved changed/new edition binding may remain');
+assert.equal(remainingPairs.size,0,'No unresolved changed/new pair may remain');
 const report={status:'EDITORIAL_CANDIDATE_NOT_ACCEPTED',reviewFiles,reviewedPairs:reviewedPairs.size,reviewedBindings:decisions.size,
   keepOriginalProductNames:keep,keepOriginalTechnicalLiterals:keepTechnical,actionForms,localePairs,localeBindings,remainingPairs:remainingPairs.size,remainingBindings:unresolved.size,
   checks,baseCatalogSha256:summary.catalogSha256,reviewedCatalogSha256:digest(output)};
