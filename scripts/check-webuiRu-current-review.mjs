@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import {createHash} from 'node:crypto';
 import {readJson} from './lib/locale-source.mjs';
-import {newMaps,next,expected,labels} from './check-webuiRu-current-migration-preflight.mjs';
+import {oldMaps,newMaps,maps,next,expected,labels} from './check-webuiRu-current-migration-preflight.mjs';
 const dir=new URL('../.artifacts/webuiRu-current-migration/',import.meta.url);
 const data=new URL('./data/',import.meta.url);
 const read=(name,base=dir)=>fs.readFileSync(new URL(name,base),'utf8');
@@ -26,7 +26,7 @@ const originalRows=rows.map(m=>new Map(m));
 const decisions=new Map(),reviewedPairs=new Set();
 const markers=s=>[...s.matchAll(/{{\s*[^{}]+\s*}}/g)].map(m=>m[0]).sort();
 const tags=s=>[...s.matchAll(/<\/?[A-Za-z][^>]*>/g)].map(m=>m[0]).sort();
-let keep=0,keepTechnical=0,actionForms=0;
+let keep=0,keepTechnical=0,actionForms=0,localePairs=0,localeBindings=0;
 const macroMarkers=s=>[...s.matchAll(/%\{[^{}]+\}%/g)].map(m=>m[0]).sort();
 for(const name of reviewFiles){
   const batch=readJson(read(name,data),name);
@@ -48,12 +48,27 @@ for(const name of reviewFiles){
       }else{assert.equal(d.decision,'KEEP_ORIGINAL_PRODUCT_NAME',slot);keep++;}
     }else assert.equal(d.decision,'TRANSLATE',slot);
     if(action!==undefined){assert.ok(slot.startsWith('list/')&&slot.endsWith('/singular')&&typeof action==='string'&&action.trim(),slot);actionForms++;}
+    const isLocale=slot.startsWith('enum/Locale/');
+    if(isLocale){
+      const localeId=slot.split('/')[2];
+      assert.equal(category,'enum',slot);
+      assert.equal(d.editorialBasis,'REUSE_REVIEWED_LOCALE_SAME_ID_AND_MEANING',slot);
+      assert.ok(ru.endsWith(' — '+localeId),slot);
+      assert.equal(ru,d.previousRu,slot);
+      assert.equal(d.editions.length,2,slot);
+      localePairs++;
+    }
     for(const edition of d.editions){
       const i=editions.indexOf(edition),id=key(edition,slot,original);
       assert.ok(i>=0&&originalUnresolved.has(id)&&unresolved.has(id),id);
       const row=newMaps[i].get(slot);
       assert.equal(row.original,original,id);
       assert.equal(row.category,category,id);
+      if(isLocale){
+        assert.equal(oldMaps[i].get(slot)?.original,d.previousOriginal,id);
+        assert.deepEqual(maps[i].get(slot),[d.previousOriginal,d.previousRu],id);
+        localeBindings++;
+      }
       assert.ok(!rows[i].has(slot),id);
       rows[i].set(slot,action===undefined?[original,ru]:[original,ru,action]);
       decisions.set(id,{...d,edition});
@@ -98,7 +113,7 @@ for(let i=0;i<2;i++){
 const output=JSON.stringify(result)+'\n';
 const remainingPairs=new Set([...unresolved.values()].map(r=>key(r.slot,r.original)));
 const report={status:'EDITORIAL_CANDIDATE_NOT_ACCEPTED',reviewFiles,reviewedPairs:reviewedPairs.size,reviewedBindings:decisions.size,
-  keepOriginalProductNames:keep,keepOriginalTechnicalLiterals:keepTechnical,actionForms,remainingPairs:remainingPairs.size,remainingBindings:unresolved.size,
+  keepOriginalProductNames:keep,keepOriginalTechnicalLiterals:keepTechnical,actionForms,localePairs,localeBindings,remainingPairs:remainingPairs.size,remainingBindings:unresolved.size,
   checks,baseCatalogSha256:summary.catalogSha256,reviewedCatalogSha256:digest(output)};
 fs.writeFileSync(new URL('catalog.editorial-candidate.json',dir),output);
 fs.writeFileSync(new URL('editorial-summary.json',dir),JSON.stringify(report,null,2)+'\n');
