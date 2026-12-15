@@ -257,6 +257,16 @@ jobs:
           sha256sum .artifacts/webuiRu-current-migration/flat-resolver-summary.json > /tmp/flat-resolver.sha256
           node scripts/check-webuiRu-current-flat-resolver.mjs > /tmp/flat-resolver-repeat.log
           sha256sum -c /tmp/flat-resolver.sha256
+      - name: Verify current EE and OSS navigation and backup grouping
+        env:
+          NODE_OPTIONS: '--import=./scripts/lib/offline-guard.mjs'
+        shell: bash
+        run: |
+          set -euo pipefail
+          node scripts/check-webuiRu-current-navigation.mjs
+          sha256sum .artifacts/webuiRu-current-migration/navigation-summary.json > /tmp/current-nav.sha256
+          node scripts/check-webuiRu-current-navigation.mjs > /tmp/current-nav-repeat.log
+          sha256sum -c /tmp/current-nav.sha256
       - name: Upload draft migration evidence only (not a WebUI package)
         uses: actions/upload-artifact@v4
         with:
