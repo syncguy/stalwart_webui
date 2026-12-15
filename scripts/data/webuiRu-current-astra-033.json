@@ -1,0 +1,171 @@
+{
+  "format": 1,
+  "review": "webui-ru-schema-review-033",
+  "entries": [
+    {
+      "slot": "form/x:DnsManagementProperties/section/section-0",
+      "before": [
+        "DNS Provider",
+        "DNS Provider"
+      ],
+      "after": [
+        "DNS Provider",
+        "Провайдер DNS"
+      ]
+    },
+    {
+      "slot": "form/x:DnsManagementProperties/section/section-1",
+      "before": [
+        "Records to Publish",
+        "Records to Publish"
+      ],
+      "after": [
+        "Records to Publish",
+        "Публикуемые записи"
+      ]
+    },
+    {
+      "slot": "form/x:KeepTlsAuthority/section/section-1",
+      "before": [
+        "Verification",
+        "Verification"
+      ],
+      "after": [
+        "Verification",
+        "Проверка"
+      ]
+    },
+    {
+      "slot": "form/x:InMemorySwap/section/section-1",
+      "before": [
+        "Chunking",
+        "Chunking"
+      ],
+      "after": [
+        "Chunking",
+        "Разбиение на блоки"
+      ]
+    },
+    {
+      "slot": "form/x:InMemorySwap/section/section-2",
+      "before": [
+        "Retention",
+        "Retention"
+      ],
+      "after": [
+        "Retention",
+        "Срок хранения"
+      ]
+    },
+    {
+      "slot": "form/x:InMemorySwap/section/section-3",
+      "before": [
+        "Write Cadence",
+        "Write Cadence"
+      ],
+      "after": [
+        "Write Cadence",
+        "Периодичность записи"
+      ]
+    },
+    {
+      "slot": "form/x:LocalFileSwap/section/section-1",
+      "before": [
+        "Write Cadence",
+        "Write Cadence"
+      ],
+      "after": [
+        "Write Cadence",
+        "Периодичность записи"
+      ]
+    },
+    {
+      "slot": "form/x:BlobStoreSwap/section/section-1",
+      "before": [
+        "Retention",
+        "Retention"
+      ],
+      "after": [
+        "Retention",
+        "Срок хранения"
+      ]
+    },
+    {
+      "slot": "form/x:BlobStoreSwap/section/section-2",
+      "before": [
+        "Write Cadence",
+        "Write Cadence"
+      ],
+      "after": [
+        "Write Cadence",
+        "Периодичность записи"
+      ]
+    },
+    {
+      "slot": "form/x:MetricsOtelHttp/section/section-0",
+      "before": [
+        "OpenTelemetry HTTP metrics",
+        "OpenTelemetry HTTP metrics"
+      ],
+      "after": [
+        "OpenTelemetry HTTP metrics",
+        "Метрики OpenTelemetry по HTTP"
+      ]
+    },
+    {
+      "slot": "form/x:MetricsOtelHttp/section/section-2",
+      "before": [
+        "Headers",
+        "Headers"
+      ],
+      "after": [
+        "Headers",
+        "Заголовки"
+      ]
+    },
+    {
+      "slot": "form/x:MetricsOtelGrpc/section/section-0",
+      "before": [
+        "OpenTelemetry gRPC metrics",
+        "OpenTelemetry gRPC metrics"
+      ],
+      "after": [
+        "OpenTelemetry gRPC metrics",
+        "Метрики OpenTelemetry по gRPC"
+      ]
+    },
+    {
+      "slot": "form/x:MetricsOtelGrpc/section/section-2",
+      "before": [
+        "Headers",
+        "Headers"
+      ],
+      "after": [
+        "Headers",
+        "Заголовки"
+      ]
+    },
+    {
+      "slot": "form/x:SpamClassifierFtrlCcfh/section/section-0",
+      "before": [
+        "Indicator Hyperparameters",
+        "Indicator Hyperparameters"
+      ],
+      "after": [
+        "Indicator Hyperparameters",
+        "Гиперпараметры индикаторов"
+      ]
+    },
+    {
+      "slot": "form/x:SpamClassifierFtrlCcfh/section/section-1",
+      "before": [
+        "Hyperparameters",
+        "Hyperparameters"
+      ],
+      "after": [
+        "Hyperparameters",
+        "Гиперпараметры"
+      ]
+    }
+  ]
+}
