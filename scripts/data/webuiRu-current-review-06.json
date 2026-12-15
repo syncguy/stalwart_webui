@@ -1,0 +1,2496 @@
+{
+  "format": 1,
+  "status": "EDITORIAL_CANDIDATE_NOT_ACCEPTED",
+  "source": "13a819689bc2e6d4c75448b9e826c69c3e00b9c3",
+  "run": 49411137953,
+  "job": 152086438588,
+  "censusDigest": "1f84f0e2e9584801afc09b7a48263ef1a76f33c5d199fc2a191b8535a707b29c",
+  "ledgerSha256": "9cd1f2f6d84260e23fb840edd62a544df84ddacbfb4c49da75dcb6f41a884999",
+  "entries": [
+    {
+      "slot": "field/x:Alert/channel/description",
+      "original": "Where the alert notification is sent. Create several alerts with the same condition to notify more than one channel.",
+      "editions": [
+        "ee"
+      ],
+      "category": "field-description",
+      "ru": "Куда отправляется уведомление об оповещении. Для уведомления нескольких каналов создайте несколько оповещений с одинаковым условием.",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:AlertGotifyProperties/allowInvalidCerts/description",
+      "original": "Whether to allow invalid SSL certificates",
+      "editions": [
+        "ee"
+      ],
+      "category": "field-description",
+      "ru": "Разрешать ли недействительные сертификаты SSL",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:AlertGotifyProperties/appToken/description",
+      "original": "Token of the Gotify application that posts the message",
+      "editions": [
+        "ee"
+      ],
+      "category": "field-description",
+      "ru": "Токен приложения Gotify, отправляющего сообщение",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:AlertGotifyProperties/httpAuth/description",
+      "original": "The type of HTTP authentication to use",
+      "editions": [
+        "ee"
+      ],
+      "category": "field-description",
+      "ru": "Тип используемой HTTP-аутентификации",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:AlertGotifyProperties/httpHeaders/description",
+      "original": "Additional headers to include in HTTP requests",
+      "editions": [
+        "ee"
+      ],
+      "category": "field-description",
+      "ru": "Дополнительные заголовки HTTP-запросов",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:AlertGotifyProperties/message/description",
+      "original": "Text of the notification",
+      "editions": [
+        "ee"
+      ],
+      "category": "field-description",
+      "ru": "Текст уведомления",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:AlertGotifyProperties/severity/description",
+      "original": "Severity, mapped to the Gotify priority",
+      "editions": [
+        "ee"
+      ],
+      "category": "field-description",
+      "ru": "Уровень важности, преобразуемый в приоритет Gotify",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:AlertGotifyProperties/timeout/description",
+      "original": "Timeout for HTTP requests",
+      "editions": [
+        "ee"
+      ],
+      "category": "field-description",
+      "ru": "Тайм-аут HTTP-запросов",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:AlertGotifyProperties/title/description",
+      "original": "Title of the notification",
+      "editions": [
+        "ee"
+      ],
+      "category": "field-description",
+      "ru": "Заголовок уведомления",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:AlertGotifyProperties/url/description",
+      "original": "Address of the Gotify server",
+      "editions": [
+        "ee"
+      ],
+      "category": "field-description",
+      "ru": "Адрес сервера Gotify",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:AlertMatrixProperties/gatewayId/description",
+      "original": "Matrix gateway that sends the message",
+      "editions": [
+        "ee"
+      ],
+      "category": "field-description",
+      "ru": "Шлюз Matrix, отправляющий сообщение",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:AlertMatrixProperties/message/description",
+      "original": "Text of the message",
+      "editions": [
+        "ee"
+      ],
+      "category": "field-description",
+      "ru": "Текст сообщения",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:AlertMatrixProperties/roomIds/description",
+      "original": "Room IDs or aliases the account has joined",
+      "editions": [
+        "ee"
+      ],
+      "category": "field-description",
+      "ru": "Идентификаторы или псевдонимы комнат, к которым присоединилась учётная запись",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:AlertNtfyProperties/allowInvalidCerts/description",
+      "original": "Whether to allow invalid SSL certificates",
+      "editions": [
+        "ee"
+      ],
+      "category": "field-description",
+      "ru": "Разрешать ли недействительные сертификаты SSL",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:AlertNtfyProperties/httpAuth/description",
+      "original": "The type of HTTP authentication to use",
+      "editions": [
+        "ee"
+      ],
+      "category": "field-description",
+      "ru": "Тип используемой HTTP-аутентификации",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:AlertNtfyProperties/httpHeaders/description",
+      "original": "Additional headers to include in HTTP requests",
+      "editions": [
+        "ee"
+      ],
+      "category": "field-description",
+      "ru": "Дополнительные заголовки HTTP-запросов",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:AlertNtfyProperties/message/description",
+      "original": "Text of the notification",
+      "editions": [
+        "ee"
+      ],
+      "category": "field-description",
+      "ru": "Текст уведомления",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:AlertNtfyProperties/severity/description",
+      "original": "Severity, mapped to the ntfy priority",
+      "editions": [
+        "ee"
+      ],
+      "category": "field-description",
+      "ru": "Уровень важности, преобразуемый в приоритет ntfy",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:AlertNtfyProperties/timeout/description",
+      "original": "Timeout for HTTP requests",
+      "editions": [
+        "ee"
+      ],
+      "category": "field-description",
+      "ru": "Тайм-аут HTTP-запросов",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:AlertNtfyProperties/title/description",
+      "original": "Title of the notification",
+      "editions": [
+        "ee"
+      ],
+      "category": "field-description",
+      "ru": "Заголовок уведомления",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:AlertNtfyProperties/topic/description",
+      "original": "Topic the notification is published to",
+      "editions": [
+        "ee"
+      ],
+      "category": "field-description",
+      "ru": "Тема, в которую публикуется уведомление",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:AlertNtfyProperties/url/description",
+      "original": "Address of the ntfy server",
+      "editions": [
+        "ee"
+      ],
+      "category": "field-description",
+      "ru": "Адрес сервера ntfy",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:AlertPagerDutyProperties/message/description",
+      "original": "Summary of the incident",
+      "editions": [
+        "ee"
+      ],
+      "category": "field-description",
+      "ru": "Краткое описание инцидента",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:AlertPagerDutyProperties/region/description",
+      "original": "Region of the PagerDuty account",
+      "editions": [
+        "ee"
+      ],
+      "category": "field-description",
+      "ru": "Регион учётной записи PagerDuty",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:AlertPagerDutyProperties/routingKey/description",
+      "original": "Integration key of an Events API v2 integration",
+      "editions": [
+        "ee"
+      ],
+      "category": "field-description",
+      "ru": "Ключ интеграции Events API v2",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:AlertPagerDutyProperties/severity/description",
+      "original": "Severity of the incident",
+      "editions": [
+        "ee"
+      ],
+      "category": "field-description",
+      "ru": "Уровень важности инцидента",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:AlertSlackProperties/channelIds/description",
+      "original": "IDs of the channels the bot was invited to, such as C0123456789",
+      "editions": [
+        "ee"
+      ],
+      "category": "field-description",
+      "ru": "Идентификаторы каналов, в которые приглашён бот, например C0123456789",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:AlertSlackProperties/gatewayId/description",
+      "original": "Slack app gateway that posts the message",
+      "editions": [
+        "ee"
+      ],
+      "category": "field-description",
+      "ru": "Шлюз приложения Slack, отправляющего сообщение",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:AlertSlackProperties/message/description",
+      "original": "Text of the message",
+      "editions": [
+        "ee"
+      ],
+      "category": "field-description",
+      "ru": "Текст сообщения",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:AlertSmsProperties/gatewayId/description",
+      "original": "Gateway that sends the message; a Twilio gateway with an SMS sender, or an HTTP SMS gateway",
+      "editions": [
+        "ee"
+      ],
+      "category": "field-description",
+      "ru": "Шлюз отправки сообщений: Twilio с настроенным отправителем SMS или шлюз SMS через HTTP",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:AlertSmsProperties/message/description",
+      "original": "Text of the message",
+      "editions": [
+        "ee"
+      ],
+      "category": "field-description",
+      "ru": "Текст сообщения",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:AlertSmsProperties/to/description",
+      "original": "Phone numbers in E.164 format",
+      "editions": [
+        "ee"
+      ],
+      "category": "field-description",
+      "ru": "Номера телефонов в формате E.164",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:AlertTelegramProperties/chatIds/description",
+      "original": "Chat IDs, or @username of public channels, the bot posts to",
+      "editions": [
+        "ee"
+      ],
+      "category": "field-description",
+      "ru": "Идентификаторы чатов или @username общедоступных каналов, в которые бот отправляет сообщения",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:AlertTelegramProperties/gatewayId/description",
+      "original": "Telegram bot gateway that sends the message",
+      "editions": [
+        "ee"
+      ],
+      "category": "field-description",
+      "ru": "Шлюз бота Telegram, отправляющего сообщение",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:AlertTelegramProperties/message/description",
+      "original": "Text of the message",
+      "editions": [
+        "ee"
+      ],
+      "category": "field-description",
+      "ru": "Текст сообщения",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:AlertWebhookProperties/allowInvalidCerts/description",
+      "original": "Whether to allow invalid SSL certificates",
+      "editions": [
+        "ee"
+      ],
+      "category": "field-description",
+      "ru": "Разрешать ли недействительные сертификаты SSL",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:AlertWebhookProperties/format/description",
+      "original": "Payload format expected by the receiving service",
+      "editions": [
+        "ee"
+      ],
+      "category": "field-description",
+      "ru": "Формат полезной нагрузки, ожидаемый принимающим сервисом",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:AlertWebhookProperties/httpAuth/description",
+      "original": "The type of HTTP authentication to use",
+      "editions": [
+        "ee"
+      ],
+      "category": "field-description",
+      "ru": "Тип используемой HTTP-аутентификации",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:AlertWebhookProperties/httpHeaders/description",
+      "original": "Additional headers to include in HTTP requests",
+      "editions": [
+        "ee"
+      ],
+      "category": "field-description",
+      "ru": "Дополнительные заголовки HTTP-запросов",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:AlertWebhookProperties/message/description",
+      "original": "Text of the notification",
+      "editions": [
+        "ee"
+      ],
+      "category": "field-description",
+      "ru": "Текст уведомления",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:AlertWebhookProperties/signatureKey/description",
+      "original": "Key that signs the request body with HMAC-SHA256 in the X-Signature header. When empty, requests are not signed.",
+      "editions": [
+        "ee"
+      ],
+      "category": "field-description",
+      "ru": "Ключ для подписи тела запроса с помощью HMAC-SHA256 в заголовке X-Signature. Если поле пустое, запросы не подписываются.",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:AlertWebhookProperties/timeout/description",
+      "original": "Timeout for HTTP requests",
+      "editions": [
+        "ee"
+      ],
+      "category": "field-description",
+      "ru": "Тайм-аут HTTP-запросов",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:AlertWebhookProperties/title/description",
+      "original": "Title of the notification",
+      "editions": [
+        "ee"
+      ],
+      "category": "field-description",
+      "ru": "Заголовок уведомления",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:AlertWebhookProperties/url/description",
+      "original": "Incoming webhook address",
+      "editions": [
+        "ee"
+      ],
+      "category": "field-description",
+      "ru": "Адрес входящего Webhook",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:AlertWhatsAppProperties/gatewayId/description",
+      "original": "Gateway that sends the message: a Twilio gateway with WhatsApp enabled, or a WhatsApp Cloud API gateway",
+      "editions": [
+        "ee"
+      ],
+      "category": "field-description",
+      "ru": "Шлюз отправки сообщений: Twilio с включённым WhatsApp или шлюз WhatsApp Cloud API",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:AlertWhatsAppProperties/message/description",
+      "original": "Text put into the template parameter. Line breaks, tabs and runs of spaces are replaced by a single space, as WhatsApp rejects them in template parameters.",
+      "editions": [
+        "ee"
+      ],
+      "category": "field-description",
+      "ru": "Текст, подставляемый в параметр шаблона. Переносы строк, табуляция и последовательности пробелов заменяются одним пробелом, поскольку WhatsApp не допускает их в параметрах шаблонов.",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:AlertWhatsAppProperties/to/description",
+      "original": "Phone numbers in E.164 format of recipients who opted in",
+      "editions": [
+        "ee"
+      ],
+      "category": "field-description",
+      "ru": "Номера телефонов в формате E.164 получателей, согласившихся получать сообщения",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:Booking/accountId/description",
+      "original": "Account that owns the booking page",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Учётная запись, которой принадлежит страница бронирования",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:Booking/answers/description",
+      "original": "Answers to the page questions",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Ответы на вопросы страницы",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:Booking/bookerEmail/description",
+      "original": "Booker's email address",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Адрес электронной почты отправителя запроса",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:Booking/bookerName/description",
+      "original": "Booker's name",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Имя отправителя запроса",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:Booking/bookerPhone/description",
+      "original": "Booker's phone number",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Номер телефона отправителя запроса",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:Booking/calendarId/description",
+      "original": "Calendar holding the meeting event",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Календарь, содержащий событие встречи",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:Booking/cancellation/description",
+      "original": "Who cancelled and why",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Кто отменил бронирование и по какой причине",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:Booking/conference/description",
+      "original": "Video meeting room of the booking",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Комната видеовстречи для бронирования",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:Booking/consentAt/description",
+      "original": "When the booker accepted the consent text and terms",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Когда отправитель запроса принял текст согласия и условия",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:Booking/createdAt/description",
+      "original": "When the record was created",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Когда создана запись",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:Booking/effectiveTimeZone/description",
+      "original": "Time zone of the booking page's times, or the owner's time zone when the page is gone",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Часовой пояс времени страницы бронирования или часовой пояс владельца, если страница удалена",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:Booking/emailReminders/description",
+      "original": "The booker wants email reminders",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Отправитель запроса хочет получать напоминания по электронной почте",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:Booking/end/description",
+      "original": "End of the meeting",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Окончание встречи",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:Booking/eventAccountId/description",
+      "original": "Account whose calendar holds the meeting event",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Учётная запись, в календаре которой хранится событие встречи",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:Booking/eventEtag/description",
+      "original": "Version of the meeting event when the booking last matched it",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Версия события встречи на момент последнего соответствия бронированию",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:Booking/eventId/description",
+      "original": "Calendar event created for the meeting",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Событие календаря, созданное для встречи",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:Booking/eventUid/description",
+      "original": "iCalendar UID of the meeting event",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "UID события встречи в формате iCalendar",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:Booking/generation/description",
+      "original": "Manage-link generation; increasing it invalidates links sent earlier",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Поколение ссылки управления; его увеличение делает ранее отправленные ссылки недействительными",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:Booking/guests/description",
+      "original": "Guests invited by the booker",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Гости, приглашённые отправителем запроса",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:Booking/history/description",
+      "original": "What happened to the record, newest last",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "История изменений записи, от старых к новым",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:Booking/hostIds/description",
+      "original": "Hosts assigned to the meeting",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Организаторы, назначенные на встречу",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:Booking/hostMessage/description",
+      "original": "Message from the host when approving, declining or asking for a new time",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Сообщение организатора при подтверждении, отклонении или запросе нового времени",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:Booking/hostNote/description",
+      "original": "Private note of the hosts, never shown to the booker",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Частная заметка организаторов, никогда не показываемая отправителю запроса",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:Booking/locale/description",
+      "original": "Language the booker used; emails are sent in it",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Язык, использованный отправителем запроса; письма отправляются на этом языке",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:Booking/location/description",
+      "original": "Location the booker chose",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Место проведения, выбранное отправителем запроса",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:Booking/myRights/description",
+      "original": "What the caller may do with this record. Computed on every get, never stored.",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Действия, разрешённые вызывающей стороне для этой записи. Вычисляется при каждом get, не хранится.",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:Booking/note/description",
+      "original": "Note from the booker",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Заметка отправителя запроса",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:Booking/notifyBooker/description",
+      "original": "When a host creates the booking, send the booker the confirmation email and the calendar invitation. Read on create only; later changes notify the booker as usual.",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "При создании бронирования организатором отправить отправителю запроса письмо с подтверждением и приглашение календаря. Учитывается только при создании; последующие изменения вызывают обычные уведомления.",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:Booking/pageId/description",
+      "original": "Booking page the record was made on; kept after the page is deleted",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Страница, на которой сделано бронирование; сохраняется после удаления страницы",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:Booking/previousStart/description",
+      "original": "Start before the last reschedule",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Время начала до последнего переноса",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:Booking/privateLink/description",
+      "original": "Private link the booking was made with",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Частная ссылка, по которой сделано бронирование",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:Booking/purgeAt/description",
+      "original": "When retention deletes the record: the end of the last meeting plus the retention period",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Когда запись удаляется по сроку хранения: окончание последней встречи плюс срок хранения",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:Booking/rescheduleReason/description",
+      "original": "Reason given for the last reschedule",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Причина последнего переноса",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:Booking/resourceIds/description",
+      "original": "Rooms or equipment booked for the meeting",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Помещения или оборудование, забронированные для встречи",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:Booking/source/description",
+      "original": "Who made the booking",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Кто создал бронирование",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:Booking/start/description",
+      "original": "Start of the meeting",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Начало встречи",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:Booking/status/description",
+      "original": "Where the booking stands. Hosts approve, decline, ask for a new time or cancel by changing it.",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Текущее состояние бронирования. Организаторы подтверждают, отклоняют, запрашивают новое время или отменяют бронирование, меняя это состояние.",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:Booking/suggestedTimes/description",
+      "original": "New times the host suggested when asking the booker to reschedule",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Новое время, предложенное организатором при запросе переноса",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:Booking/timeZone/description",
+      "original": "Booker's time zone, used in emails",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Часовой пояс отправителя запроса, используемый в письмах",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:Booking/verifiedAt/description",
+      "original": "When the booker confirmed the email address",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Когда отправитель запроса подтвердил адрес электронной почты",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:BookingAvailability/bookOverPatterns/description",
+      "original": "Events whose title contains one of these texts do not block slots",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "События, заголовок которых содержит один из этих текстов, не блокируют интервалы бронирования",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:BookingAvailability/bufferAfter/description",
+      "original": "Free time kept after each meeting. When empty, no buffer is kept.",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Свободное время после каждой встречи. Если поле пустое, интервал не резервируется.",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:BookingAvailability/bufferBefore/description",
+      "original": "Free time kept before each meeting. When empty, no buffer is kept.",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Свободное время перед каждой встречей. Если поле пустое, интервал не резервируется.",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:BookingAvailability/endDate/description",
+      "original": "Last bookable date",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Последняя дата, доступная для бронирования",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:BookingAvailability/horizon/description",
+      "original": "How far into the future visitors can book. When empty, the server maximum applies.",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "На какой срок вперёд посетители могут бронировать. Если поле пустое, применяется максимальное значение сервера.",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:BookingAvailability/lockTimeZone/description",
+      "original": "Show times only in this zone, for in-person meetings",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Показывать время только в этом часовом поясе для очных встреч",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:BookingAvailability/maxPerDay/description",
+      "original": "Maximum bookings of this page per day",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Максимум бронирований этой страницы в день",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:BookingAvailability/maxPerMonth/description",
+      "original": "Maximum bookings of this page per month",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Максимум бронирований этой страницы в месяц",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:BookingAvailability/maxPerWeek/description",
+      "original": "Maximum bookings of this page per week",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Максимум бронирований этой страницы в неделю",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:BookingAvailability/minimumNotice/description",
+      "original": "How far ahead a meeting must be booked. When empty, meetings can be booked up to the current time.",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "За какое время до начала необходимо забронировать встречу. Если поле пустое, встречу можно бронировать вплоть до текущего времени.",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:BookingAvailability/schedule/description",
+      "original": "Schedule of the owner's profile. When empty, the profile default schedule is used.",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Расписание профиля владельца. Если поле пустое, используется расписание профиля по умолчанию.",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:BookingAvailability/showPreferredTimes/description",
+      "original": "Mark free times next to the hosts' existing meetings as preferred, so booked days stay compact",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Помечать свободные интервалы рядом с существующими встречами организаторов как предпочтительные, чтобы встречи в течение дня располагались компактно",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:BookingAvailability/slotInterval/description",
+      "original": "Spacing of start times. When empty, the meeting length is used.",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Шаг между вариантами времени начала. Если поле пустое, используется продолжительность встречи.",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:BookingAvailability/startDate/description",
+      "original": "First bookable date",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Первая дата, доступная для бронирования",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:BookingAvailability/targetCalendarId/description",
+      "original": "Calendar of the page owner the booked event is created in. When empty, the calendar of the booking profile is used. Busy time comes from every calendar included in availability.",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Календарь владельца страницы, в котором создаётся событие бронирования. Если поле пустое, используется календарь профиля бронирования. Занятость определяется по всем календарям, включённым в проверку доступности.",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:BookingCancellation/at/description",
+      "original": "When it was cancelled",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Когда отменено бронирование",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:BookingCancellation/by/description",
+      "original": "Who cancelled",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Кто отменил бронирование",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:BookingCancellation/message/description",
+      "original": "Note added",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Добавленная заметка",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:BookingCancellation/reason/description",
+      "original": "Reason chosen",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Выбранная причина",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:BookingChanges/allowCancel/description",
+      "original": "Let the booker cancel from the manage link",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Разрешить отправителю запроса отменять бронирование по ссылке управления",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:BookingChanges/allowReschedule/description",
+      "original": "Let the booker reschedule from the manage link",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Разрешить отправителю запроса переносить бронирование по ссылке управления",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:BookingChanges/cancelReason/description",
+      "original": "Whether the booker gives a reason when cancelling",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Должен ли отправитель запроса указать причину отмены",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:BookingChanges/changeCutoff/description",
+      "original": "Online changes are no longer possible this long before the start",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "За это время до начала встречи изменение через Интернет становится недоступным",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:BookingConfirmation/approvalWindow/description",
+      "original": "How long hosts have to answer a request before it is released. When empty, the server default applies.",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Сколько времени отводится организаторам на ответ до снятия резерва. Если поле пустое, применяется значение сервера по умолчанию.",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:BookingConfirmation/blockWhilePending/description",
+      "original": "Keep the time unavailable to others while a request waits for approval",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Не предлагать время другим посетителям, пока запрос ожидает подтверждения",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:BookingConfirmation/hideHostEmail/description",
+      "original": "Do not show the host email address on the booking pages or in booking email bodies, and do not use it as the Reply-To of booking emails. Calendar invitations still name the host as organizer so that replies reach them.",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Не показывать адрес электронной почты организатора на страницах бронирования и в теле писем о бронировании, а также не использовать его в Reply-To этих писем. В приглашениях календаря организатор по-прежнему указан, чтобы ответы поступали ему.",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:BookingConfirmation/invitationMode/description",
+      "original": "How the booker receives the meeting",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Как отправитель запроса получает сведения о встрече",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:BookingConfirmation/links/description",
+      "original": "Links shown on the confirmation page and in the confirmation email",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Ссылки, показываемые на странице и в письме подтверждения",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:BookingConfirmation/replyTo/description",
+      "original": "Reply-to address of booking emails. When empty, the host address is used.",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Адрес для ответа на письма о бронировании. Если поле пустое, используется адрес организатора.",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:BookingConfirmation/requireApproval/description",
+      "original": "Hosts confirm each request before it is booked",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Организаторы подтверждают каждый запрос до окончательного бронирования",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:BookingDateOverride/date/description",
+      "original": "Date the override applies to",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Дата, к которой применяется исключение",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:BookingDateOverride/intervals/description",
+      "original": "Open intervals on that date. Leave empty to close the whole day.",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Доступные интервалы в эту дату. Оставьте поле пустым, чтобы закрыть весь день.",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:BookingDuration/length/description",
+      "original": "Length of the meeting",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Продолжительность встречи",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:BookingExtraLink/label/description",
+      "original": "Link text",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Текст ссылки",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:BookingExtraLink/url/description",
+      "original": "Link address",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Адрес ссылки",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:BookingForm/allowGuests/description",
+      "original": "Let the visitor invite guests",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Разрешить посетителю приглашать гостей",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:BookingForm/allowNote/description",
+      "original": "Let the visitor add a free-text note",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Разрешить посетителю добавлять заметку произвольным текстом",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:BookingForm/allowPrefill/description",
+      "original": "Accept name, email and answers from link parameters",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Принимать имя, адрес электронной почты и ответы из параметров ссылки",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:BookingForm/allowedDomains/description",
+      "original": "Only accept bookers from these email domains. When empty, every domain is accepted.",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Принимать запросы только с адресов этих почтовых доменов. Если список пустой, принимаются адреса всех доменов.",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:BookingForm/cancellationPolicy/description",
+      "original": "Cancellation policy shown before booking",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Правила отмены, показываемые до бронирования",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:BookingForm/consentText/description",
+      "original": "Consent statement the visitor must accept, such as how answers are used",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Текст согласия, который посетитель должен принять, например правила использования ответов",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:BookingForm/maxGuests/description",
+      "original": "Maximum number of guests",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Максимальное число гостей",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:BookingForm/questions/description",
+      "original": "Questions asked after name and email; the booking page shows required questions first",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Вопросы после имени и адреса электронной почты; обязательные вопросы показываются первыми",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:BookingForm/requireTerms/description",
+      "original": "Require accepting the terms and the cancellation policy",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Требовать принятия условий и правил отмены",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:BookingForm/verifyEmail/description",
+      "original": "Confirm the booker owns the email address before the booking is made",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Подтвердить владение адресом электронной почты отправителем запроса до создания бронирования",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:BookingHistoryEntry/accountId/description",
+      "original": "Account that acted, for hosts and administrators",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Учётная запись, выполнившая действие (для организаторов и администраторов)",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:BookingHistoryEntry/action/description",
+      "original": "What happened",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Что произошло",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:BookingHistoryEntry/actor/description",
+      "original": "Who did it",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Кто выполнил действие",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:BookingHistoryEntry/at/description",
+      "original": "When it happened",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Когда произошло действие",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:BookingHistoryEntry/note/description",
+      "original": "Details",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Сведения",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:BookingHost/accountId/description",
+      "original": "User account of the host",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Учётная запись пользователя-организатора",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:BookingHost/checkAvailability/description",
+      "original": "Remove times when this host is busy. Turn off for co-hosts who only receive the invitation.",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Исключать время, когда этот организатор занят. Отключите для соорганизаторов, которые только получают приглашение.",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:BookingHost/role/description",
+      "original": "Whether the host must attend",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Обязательно ли участие организатора",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:BookingHost/schedule/description",
+      "original": "Named schedule of the host's profile used for this page. When empty, the host's default schedule, then the host's working hours are used.",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Именованное расписание профиля организатора, используемое этой страницей. Если поле пустое, используется расписание организатора по умолчанию, а затем его рабочие часы.",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:BookingHost/status/description",
+      "original": "Whether the host accepted to take part; the host answers from the WebUI",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Согласился ли организатор участвовать; ответ даётся через WebUI",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:BookingKindGroup/lastSeatsThreshold/description",
+      "original": "Only show the remaining seats once this many or fewer are left",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Показывать число оставшихся мест только тогда, когда оно не превышает это значение",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:BookingKindGroup/maxSeats/description",
+      "original": "Number of bookers per session",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Число бронирующих участников на встречу",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:BookingKindGroup/showAttendees/description",
+      "original": "Show the names of people already coming",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Показывать имена уже записавшихся участников",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:BookingKindGroup/showRemainingSeats/description",
+      "original": "Show how many seats are left",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Показывать число оставшихся мест",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:BookingKindResource/allowResourceChoice/description",
+      "original": "Let the visitor pick one of the page's resources instead of any free one",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Разрешить посетителю выбрать один из ресурсов страницы вместо любого свободного ресурса",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:BookingKindRoundRobin/rescheduleSameHost/description",
+      "original": "Keep the assigned host when the booker reschedules",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Сохранять назначенного организатора при переносе бронирования",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:BookingLocationAddress/address/description",
+      "original": "Address of the meeting",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Адрес встречи",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:BookingLocationAddress/key/description",
+      "original": "Stable name of the location, which bookings refer to",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Постоянное имя места проведения, на которое ссылаются бронирования",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:BookingLocationAddress/label/description",
+      "original": "Label shown to visitors. When empty, a default label is used.",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Подпись для посетителей. Если поле пустое, используется подпись по умолчанию.",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:BookingLocationAddress/showBeforeBooking/description",
+      "original": "Show the address on the page before booking instead of only in the confirmation",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Показывать адрес на странице до бронирования, а не только в подтверждении",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:BookingLocationAttendee/area/description",
+      "original": "Area served, shown to visitors",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Территория обслуживания, показываемая посетителям",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:BookingLocationAttendee/key/description",
+      "original": "Stable name of the location, which bookings refer to",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Постоянное имя места проведения, на которое ссылаются бронирования",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:BookingLocationAttendee/label/description",
+      "original": "Label shown to visitors. When empty, a default label is used.",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Подпись для посетителей. Если поле пустое, используется подпись по умолчанию.",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:BookingLocationChoice/key/description",
+      "original": "Key of the chosen location in the booking page's locations",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Ключ выбранного места проведения в списке мест страницы бронирования",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:BookingLocationChoice/value/description",
+      "original": "Address, phone number or text the booker entered, for location types that ask for one. Other location types show the page's current value.",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Адрес, номер телефона или текст, введённый отправителем запроса для типов места проведения, где требуется ввод. Для остальных типов показывается текущее значение страницы.",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:BookingLocationCustom/key/description",
+      "original": "Stable name of the location, which bookings refer to",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Постоянное имя места проведения, на которое ссылаются бронирования",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:BookingLocationCustom/label/description",
+      "original": "Label shown to visitors. When empty, a default label is used.",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Подпись для посетителей. Если поле пустое, используется подпись по умолчанию.",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:BookingLocationCustom/showBeforeBooking/description",
+      "original": "Show the text on the page before booking instead of only in the confirmation",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Показывать текст на странице до бронирования, а не только в подтверждении",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:BookingLocationCustom/text/description",
+      "original": "Location text",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Текст места проведения",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:BookingLocationLabel/key/description",
+      "original": "Stable name of the location, which bookings refer to",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Постоянное имя места проведения, на которое ссылаются бронирования",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:BookingLocationLabel/label/description",
+      "original": "Label shown to visitors. When empty, a default label is used.",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Подпись для посетителей. Если поле пустое, используется подпись по умолчанию.",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:BookingLocationPhone/key/description",
+      "original": "Stable name of the location, which bookings refer to",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Постоянное имя места проведения, на которое ссылаются бронирования",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:BookingLocationPhone/label/description",
+      "original": "Label shown to visitors. When empty, a default label is used.",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Подпись для посетителей. Если поле пустое, используется подпись по умолчанию.",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:BookingLocationPhone/phone/description",
+      "original": "Number to call",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Номер телефона для звонка",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:BookingLocationVideo/conference/description",
+      "original": "Meeting room created for each booking, or a fixed link",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Комната встречи, создаваемая для каждого бронирования, или постоянная ссылка",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:BookingLocationVideo/key/description",
+      "original": "Stable name of the location, which bookings refer to",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Постоянное имя места проведения, на которое ссылаются бронирования",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:BookingLocationVideo/label/description",
+      "original": "Label shown to visitors. When empty, a default label is used.",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Подпись для посетителей. Если поле пустое, используется подпись по умолчанию.",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:BookingPage/accountId/description",
+      "original": "Account that owns the page: a user or a group (team page). Resources are booked through resourceIds instead.",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Учётная запись владельца страницы: пользователь или группа (страница команды). Ресурсы бронируются отдельно через resourceIds.",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:BookingPage/assignedAccountIds/description",
+      "original": "User and group accounts of the owner's tenant that receive a managed copy of this template. Copies start disabled until the assignee enables them.",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Учётные записи пользователей и групп арендатора владельца, получающие управляемую копию шаблона. Копии изначально отключены, пока получатель не включит их.",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:BookingPage/audience/description",
+      "original": "Who may open and book the page",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Кто может открывать страницу и бронировать встречи",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:BookingPage/availability/description",
+      "original": "When the page can be booked",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Когда доступно бронирование на этой странице",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:BookingPage/category/description",
+      "original": "Group heading on team and profile pages, such as Consultations or Workshops",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Заголовок группы на страницах команды и профиля, например «Консультации» или «Семинары»",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:BookingPage/changes/description",
+      "original": "Self-service rescheduling and cancellation",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Самостоятельный перенос и отмена бронирования",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:BookingPage/confirmation/description",
+      "original": "Approval and what happens after booking",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Подтверждение и действия после бронирования",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:BookingPage/createdAt/description",
+      "original": "When the page was created",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Когда создана страница",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:BookingPage/description/description",
+      "original": "Description shown to visitors",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Описание для посетителей",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:BookingPage/durations/description",
+      "original": "Meeting lengths the visitor can choose from; the first one is preselected",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Варианты продолжительности встречи, из которых посетитель может выбирать; первый вариант выбран заранее",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:BookingPage/effectiveTimeZone/description",
+      "original": "Time zone the server uses to compute the page's times: the schedule or working hours zone of the owner when the owner takes part, else of its first host or resource, or else the owner's",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Часовой пояс, используемый сервером для вычисления времени страницы: пояс расписания или рабочих часов владельца, если он участвует; иначе первого организатора или ресурса, а при их отсутствии — владельца",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:BookingPage/enable/description",
+      "original": "Whether visitors can open the page through its public link. A disabled page answers as not available; its private links keep working.",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Могут ли посетители открывать страницу по общедоступной ссылке. Отключённая страница сообщает о недоступности; её частные ссылки продолжают работать.",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:BookingPage/form/description",
+      "original": "What the visitor is asked",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Что запрашивается у посетителя",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:BookingPage/hostIds/description",
+      "original": "Accounts listed in hosts",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Учётные записи, перечисленные в hosts",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:BookingPage/hostReply/description",
+      "original": "Answer of the signed-in host to the invitation to host this page; never stored",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Ответ вошедшего в систему организатора на приглашение вести эту страницу; не хранится",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:BookingPage/hosts/description",
+      "original": "People taking part, from the owner's tenant. Each host accepts or declines; only accepted hosts are offered. When empty, the owner is the only host.",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Участники из арендатора владельца. Каждый организатор принимает или отклоняет приглашение; предлагаются только согласившиеся организаторы. Если список пустой, единственный организатор — владелец.",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:BookingPage/internalNote/description",
+      "original": "Private note for the hosts, never shown to visitors",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Частная заметка организаторов, никогда не показываемая посетителям",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:BookingPage/isTemplate/description",
+      "original": "Use this page as a managed template copied to the assigned accounts. Needs the manage templates permission. Private links are never copied.",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Использовать эту страницу как управляемый шаблон для копирования в назначенные учётные записи. Требуется разрешение управления шаблонами. Частные ссылки никогда не копируются.",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:BookingPage/kind/description",
+      "original": "How hosts, seats and resources are assigned",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Способ назначения организаторов, мест и ресурсов",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:BookingPage/locations/description",
+      "original": "Where the meeting takes place. With more than one, the visitor chooses.",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Где проводится встреча. Если вариантов несколько, посетитель выбирает один из них.",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:BookingPage/lockedSections/description",
+      "original": "Template sections that managed copies cannot change; they follow the template",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Разделы шаблона, которые нельзя изменять в управляемых копиях; они следуют шаблону",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:BookingPage/myRights/description",
+      "original": "What the caller may do with this record. Computed on every get, never stored.",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Действия, разрешённые вызывающей стороне для этой записи. Вычисляется при каждом get, не хранится.",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:BookingPage/name/description",
+      "original": "Title shown to visitors",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Заголовок для посетителей",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:BookingPage/privateLinks/description",
+      "original": "Single-use and offered-times links, keyed by a short name",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Одноразовые ссылки и ссылки с предложенным временем, определяемые коротким именем",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:BookingPage/reminders/description",
+      "original": "Reminders sent before each meeting",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Напоминания, отправляемые до каждой встречи",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:BookingPage/resourceIds/description",
+      "original": "Rooms or equipment of the owner's tenant. Only Resource pages use them: one of them is booked with each meeting, and times when it is busy are not offered. Other kinds of page ignore them.",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Помещения или оборудование арендатора владельца. Используются только страницами бронирования ресурсов: для каждой встречи бронируется один ресурс, а время его занятости не предлагается. Другие типы страниц их игнорируют.",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:BookingPage/retention/description",
+      "original": "Keep booking records of this page for a shorter time than the server retention period",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Хранить записи бронирований этой страницы меньше установленного сервером срока хранения",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:BookingPage/scheduleNames/description",
+      "original": "Names of the owner's profile schedules this page can use. Returned only when requested.",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Имена расписаний профиля владельца, доступных этой странице. Возвращаются только по запросу.",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:BookingPage/slug/description",
+      "original": "Name used in the page link, unique within the owner's pages",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Имя, используемое в ссылке страницы, уникальное среди страниц владельца",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:BookingPage/sortOrder/description",
+      "original": "Position on the profile page (lower values first)",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Позиция на странице профиля (меньшие значения первыми)",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:BookingPage/templateId/description",
+      "original": "Template this page was copied from; the template may belong to another account",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Шаблон, из которого скопирована страница; он может принадлежать другой учётной записи",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:BookingPage/url/description",
+      "original": "Public link of the page",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Общедоступная ссылка страницы",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:BookingPage/visibility/description",
+      "original": "Whether the page is listed on the profile or reachable only through its link",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Показывается ли страница в профиле или доступна только по своей ссылке",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:BookingPrivateLink/createdAt/description",
+      "original": "When the link was created",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Когда создана ссылка",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:BookingPrivateLink/duration/description",
+      "original": "Meeting length for this link",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Продолжительность встречи для этой ссылки",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:BookingPrivateLink/expiresAt/description",
+      "original": "When the link stops working",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Когда ссылка перестаёт работать",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:BookingPrivateLink/generation/description",
+      "original": "Link generation; increasing it invalidates links sent earlier. Links are also bound to the creation time, so a name reused later never revives old links.",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Поколение ссылки; его увеличение делает ранее отправленные ссылки недействительными. Ссылки также привязаны ко времени создания, поэтому повторное использование имени не восстанавливает старые ссылки.",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:BookingPrivateLink/maxUses/description",
+      "original": "Number of bookings the link can make",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Число бронирований, доступных по ссылке",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:BookingPrivateLink/message/description",
+      "original": "Personal message shown on the page",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Личное сообщение, показываемое на странице",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:BookingPrivateLink/offeredTimes/description",
+      "original": "Hand-picked start times, which may fall outside the normal availability. When empty, the page availability applies.",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Выбранное вручную время начала, в том числе за пределами обычной доступности. Если список пустой, применяется доступность страницы.",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:BookingPrivateLink/prefill/description",
+      "original": "Answers prefilled on the form",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Предварительно заполненные ответы в форме",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:BookingPrivateLink/recipientEmail/description",
+      "original": "Email address prefilled on the form",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Адрес электронной почты, предварительно заполненный в форме",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    }
+  ]
+}
