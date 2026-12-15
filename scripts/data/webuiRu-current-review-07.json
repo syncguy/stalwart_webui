@@ -1,0 +1,1772 @@
+{
+  "format": 1,
+  "status": "EDITORIAL_CANDIDATE_NOT_ACCEPTED",
+  "source": "13a819689bc2e6d4c75448b9e826c69c3e00b9c3",
+  "run": 49411137953,
+  "job": 152086438588,
+  "censusDigest": "1f84f0e2e9584801afc09b7a48263ef1a76f33c5d199fc2a191b8535a707b29c",
+  "ledgerSha256": "9cd1f2f6d84260e23fb840edd62a544df84ddacbfb4c49da75dcb6f41a884999",
+  "entries": [
+    {
+      "slot": "field/x:BookingPrivateLink/recipientName/description",
+      "original": "Name prefilled on the form",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Имя, предварительно заполненное в форме",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:BookingPrivateLink/url/description",
+      "original": "The personal link to send to the recipient",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Персональная ссылка для отправки получателю",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:BookingPrivateLink/uses/description",
+      "original": "Bookings made with the link so far; purging bookings never lowers it",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Число бронирований, уже сделанных по ссылке; удаление бронирований не уменьшает его",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:BookingProfile/avatar/description",
+      "original": "URL or base64-encoded image of the person or team shown to visitors",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "URL или изображение в кодировке base64 человека или команды, показываемое посетителям",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:BookingProfile/calendarDelegation/description",
+      "original": "Let accounts that can add, change and remove events in the booking calendar manage this account's booking pages and bookings. They never see this profile.",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Разрешить учётным записям, которые могут добавлять, изменять и удалять события календаря бронирования, управлять страницами и бронированиями этой учётной записи. Сам профиль им никогда не виден.",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:BookingProfile/calendarId/description",
+      "original": "Calendar of this account where booked events are stored. When empty, the default calendar is used. A booking page can name its own calendar instead.",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Календарь этой учётной записи для хранения забронированных событий. Если поле пустое, используется календарь по умолчанию. Страница бронирования может указать другой календарь.",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:BookingProfile/contactEmail/description",
+      "original": "Address visitors can write to from the profile and error pages. When empty, no contact link is shown.",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Адрес, по которому посетители могут написать со страницы профиля и страниц ошибок. Если поле пустое, ссылка для связи не показывается.",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:BookingProfile/contactPhone/description",
+      "original": "Phone number shown when online changes are no longer possible",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Номер телефона, показываемый, когда изменения через Интернет уже невозможны",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:BookingProfile/defaultSchedule/description",
+      "original": "Schedule used by booking pages that do not name one. When empty, the account working hours are used.",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Расписание для страниц бронирования, которые не указывают собственное. Если поле пустое, используются рабочие часы учётной записи.",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:BookingProfile/displayName/description",
+      "original": "Name shown to visitors. When empty, the account's full name is used.",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Имя для посетителей. Если поле пустое, используется полное имя учётной записи.",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:BookingProfile/domainId/description",
+      "original": "Domain of the account's primary address when the profile was created; it scopes the link name and stays fixed so links do not move.",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Домен основного адреса учётной записи на момент создания профиля; определяет область уникальности имени ссылки и остаётся неизменным, чтобы ссылки не менялись.",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:BookingProfile/enable/description",
+      "original": "Whether the profile page and its booking pages are reachable by visitors. Off until it is turned on, except that creating the account's first booking page publishes a profile that was never saved. Turning it off unpublishes the profile and keeps its link name reserved.",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Доступны ли посетителям профиль и его страницы бронирования. Изначально отключено, пока не включено явно; исключение — создание первой страницы бронирования публикует ещё ни разу не сохранённый профиль. Отключение снимает профиль с публикации, сохраняя зарезервированное имя ссылки.",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:BookingProfile/languages/description",
+      "original": "Languages the host speaks, shown on the booking pages",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Языки, которыми владеет организатор; показываются на страницах бронирования",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:BookingProfile/maxBookingsPerDay/description",
+      "original": "Maximum number of bookings per day across all pages of this profile",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Максимум бронирований в день по всем страницам профиля",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:BookingProfile/maxBookingsPerMonth/description",
+      "original": "Maximum number of bookings per month across all pages of this profile",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Максимум бронирований в месяц по всем страницам профиля",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:BookingProfile/maxBookingsPerWeek/description",
+      "original": "Maximum number of bookings per week across all pages of this profile",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Максимум бронирований в неделю по всем страницам профиля",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:BookingProfile/notifyAddresses/description",
+      "original": "Extra addresses that receive host notifications about new, changed and cancelled bookings. Each host is always notified at their own address.",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Дополнительные адреса для уведомлений организаторов о новых, изменённых и отменённых бронированиях. Каждый организатор всегда получает уведомления на собственный адрес.",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:BookingProfile/pauseMessage/description",
+      "original": "Message shown to visitors while bookings are paused",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Сообщение посетителям во время приостановки бронирований",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:BookingProfile/paused/description",
+      "original": "Stop accepting new bookings on every page of this profile. Existing bookings are not affected.",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Прекратить принимать новые бронирования на всех страницах профиля. Существующие бронирования не затрагиваются.",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:BookingProfile/pausedUntil/description",
+      "original": "When a pause ends automatically",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Когда приостановка автоматически закончится",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:BookingProfile/previousSlugs/description",
+      "original": "Earlier slugs that still redirect to this profile until the grace period after the last change ends",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Прежние имена ссылок, перенаправляющие на этот профиль до истечения переходного периода после последнего изменения",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:BookingProfile/scheduleNames/description",
+      "original": "Names of the profile's schedules. Returned only when requested. A calendar delegate of the account reads only this property, to pick a schedule for a new booking page.",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Имена расписаний профиля. Возвращаются только по запросу. Делегат календаря этой учётной записи может читать только это свойство, чтобы выбрать расписание для новой страницы бронирования.",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:BookingProfile/schedules/description",
+      "original": "Named availability schedules that booking pages of this profile can use",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Именованные расписания доступности, которые могут использовать страницы бронирования этого профиля",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:BookingProfile/slug/description",
+      "original": "Name used in public links, unique within the domain (for example elena in /book/example.com/elena, or /book/elena on the domain's public hostname). Empty until the profile is first saved; when it is saved without one, the local part of the account address is used, followed by a short number if that name is taken. Once set it cannot be cleared, and it stays reserved while the profile is unpublished.",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Имя в общедоступных ссылках, уникальное в пределах домена (например, elena в /book/example.com/elena или /book/elena на общедоступном имени узла домена). До первого сохранения профиля поле пустое; при сохранении без имени используется локальная часть адреса учётной записи с коротким числовым суффиксом, если имя занято. Заданное имя нельзя очистить; оно остаётся зарезервированным, пока профиль не опубликован.",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:BookingProfile/slugChangedAt/description",
+      "original": "When the slug last changed; previous slugs stop redirecting after the grace period",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Когда имя ссылки было изменено в последний раз; прежние имена перестают перенаправлять после переходного периода",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:BookingProfile/slugRedirectsUntil/description",
+      "original": "Until when the previous link names keep redirecting to this profile. Empty when none do.",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "До какого времени прежние имена ссылок перенаправляют на этот профиль. Поле пустое, если таких имён нет.",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:BookingProfile/url/description",
+      "original": "Public link of the profile",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Общедоступная ссылка профиля",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:BookingReminder/extraRecipients/description",
+      "original": "Other addresses that receive it",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Другие адреса получателей",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:BookingReminder/key/description",
+      "original": "Stable name of the reminder, which scheduled sends refer to, so reordering or editing the list never sends the wrong reminder",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Постоянное имя напоминания, на которое ссылаются запланированные отправки, чтобы перестановка или изменение списка не приводили к отправке другого напоминания",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:BookingReminder/message/description",
+      "original": "Text added to the message",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Текст, добавляемый к сообщению",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:BookingReminder/offset/description",
+      "original": "How long before the start the reminder is sent",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "За какое время до начала отправляется напоминание",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:BookingReminder/recipients/description",
+      "original": "Who receives it",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Кто получает напоминание",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:BookingReminder/subject/description",
+      "original": "Subject. When empty, the default reminder subject is used.",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Тема письма. Если поле пустое, используется тема напоминания по умолчанию.",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:BookingSchedule/dateOverrides/description",
+      "original": "Dates whose hours differ from the weekly hours. A date without intervals is closed.",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Даты, часы которых отличаются от еженедельного расписания. Дата без интервалов закрыта.",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:BookingSchedule/timeOff/description",
+      "original": "Periods without any availability, such as holidays",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Периоды полной недоступности, например отпуск",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:BookingSchedule/timeZone/description",
+      "original": "Time zone of the hours below. When empty, the account time zone is used, or UTC when the account has none.",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Часовой пояс указанного ниже расписания. Если поле пустое, используется пояс учётной записи или UTC, если он не задан.",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:BookingSchedule/weeklyHours/description",
+      "original": "Recurring weekly open hours; split days are two entries. When a profile has no schedule, the account working hours are used.",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Повторяющиеся еженедельные часы доступности; для дня с перерывом задаются две записи. Если у профиля нет расписания, используются рабочие часы учётной записи.",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:BookingSlot/duration/description",
+      "original": "Meeting length, in whole minutes: one of the page's lengths, or the excluded booking's own length. Query filter only, never returned.",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Продолжительность встречи в целых минутах: один из вариантов страницы или продолжительность исключённого бронирования. Только фильтр запроса, никогда не возвращается.",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:BookingSlot/end/description",
+      "original": "End of the offered time",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Окончание предлагаемого интервала",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:BookingSlot/excludeBookingId/description",
+      "original": "Booking of the same page left out of the calculation, so that its own time counts as free when approving or moving it. Query filter only, never returned.",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Бронирование той же страницы, исключаемое из расчёта, чтобы его собственное время считалось свободным при подтверждении или переносе. Только фильтр запроса, никогда не возвращается.",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:BookingSlot/pageId/description",
+      "original": "Booking page whose times are listed. Query filter only, never returned.",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Страница бронирования, для которой перечисляются интервалы. Только фильтр запроса, никогда не возвращается.",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:BookingSlot/seatsLeft/description",
+      "original": "Seats still free in this group session when queried; empty for pages that are not group pages",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Число свободных мест на групповой встрече на момент запроса; пусто для страниц иных типов",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:BookingSlot/start/description",
+      "original": "Start of the offered time",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Начало предлагаемого интервала",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:BookingTime/start/description",
+      "original": "Start time",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Время начала",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:BookingTimeInterval/end/description",
+      "original": "End of the interval; 24:00 is the end of the day",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Конец интервала; 24:00 означает конец дня",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:BookingTimeInterval/start/description",
+      "original": "Start of the interval",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Начало интервала",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:BookingTimeOff/end/description",
+      "original": "End of the period",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Конец периода",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:BookingTimeOff/note/description",
+      "original": "Private note for the host",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Частная заметка организатора",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:BookingTimeOff/start/description",
+      "original": "Start of the period",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Начало периода",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:Brand/accentColor/description",
+      "original": "Accent colour of buttons, links and highlights in light mode and in emails. Text on it is black or white, whichever has the higher contrast.",
+      "editions": [
+        "ee"
+      ],
+      "category": "field-description",
+      "ru": "Акцентный цвет кнопок, ссылок и выделений в светлой теме и письмах. Текст на нём чёрный или белый, в зависимости от большей контрастности.",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:Brand/accentColorDark/description",
+      "original": "Accent colour in dark mode. When empty, a lighter shade of the light accent is used.",
+      "editions": [
+        "ee"
+      ],
+      "category": "field-description",
+      "ru": "Акцентный цвет тёмной темы. Если поле пустое, используется более светлый оттенок светлого акцентного цвета.",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:Brand/colorScheme/description",
+      "original": "Colour scheme of the public pages before the visitor picks one",
+      "editions": [
+        "ee"
+      ],
+      "category": "field-description",
+      "ru": "Цветовая схема общедоступных страниц до выбора посетителем",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:Brand/cookieNotice/description",
+      "original": "Cookie notice shown on the first visit to a public page",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Уведомление о cookie при первом посещении общедоступной страницы",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:Brand/corners/description",
+      "original": "Corner style of buttons, inputs and cards",
+      "editions": [
+        "ee"
+      ],
+      "category": "field-description",
+      "ru": "Стиль углов кнопок, полей ввода и карточек",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:Brand/displayName/description",
+      "original": "Name shown in the brand bar, page titles and as the sender name of system emails",
+      "editions": [
+        "ee"
+      ],
+      "category": "field-description",
+      "ru": "Имя в панели оформления, заголовках страниц и имени отправителя системных писем",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:Brand/font/description",
+      "original": "Typeface of the public pages. Emails always use the system typeface.",
+      "editions": [
+        "ee"
+      ],
+      "category": "field-description",
+      "ru": "Шрифт общедоступных страниц. В письмах всегда используется системный шрифт.",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:Brand/footerText/description",
+      "original": "Short text shown in the footer of public pages and emails, such as the company name and registration number",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Краткий текст в нижней части общедоступных страниц и писем, например название и регистрационный номер организации",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:Brand/hidePoweredBy/description",
+      "original": "Hide the Powered by Stalwart footer",
+      "editions": [
+        "ee"
+      ],
+      "category": "field-description",
+      "ru": "Скрыть надпись Powered by Stalwart в нижней части страницы",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:Brand/icon/description",
+      "original": "URL or base64-encoded square PNG used as the favicon and as the logo in emails, at least 128x128 pixels and up to 64 KB. When empty, it is derived from the logo on pages and the built-in icon is used in emails.",
+      "editions": [
+        "ee"
+      ],
+      "category": "field-description",
+      "ru": "URL или квадратное PNG-изображение в кодировке base64 для значка сайта и логотипа в письмах, не менее 128x128 пикселей и до 64 КБ. Если поле пустое, на страницах значок формируется из логотипа, а в письмах используется встроенный значок.",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:Brand/links/description",
+      "original": "Links shown in the footer and about page of public pages and in email footers, such as the privacy notice, imprint, terms or support. When empty, the links of the level above are used.",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Ссылки в нижней части и на странице сведений общедоступных страниц, а также в нижней части писем, например уведомление о конфиденциальности, юридические сведения, условия или поддержка. Если список пустой, используются ссылки вышестоящего уровня.",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:Brand/logo/description",
+      "original": "URL or base64-encoded logo for light backgrounds (PNG, JPEG, WebP or SVG, up to 256 KB)",
+      "editions": [
+        "ee"
+      ],
+      "category": "field-description",
+      "ru": "URL или логотип в кодировке base64 для светлого фона (PNG, JPEG, WebP или SVG, до 256 КБ)",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:Brand/logoDark/description",
+      "original": "URL or base64-encoded logo for dark backgrounds. When empty, the light logo is used.",
+      "editions": [
+        "ee"
+      ],
+      "category": "field-description",
+      "ru": "URL или логотип в кодировке base64 для тёмного фона. Если поле пустое, используется светлый логотип.",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:Brand/translations/description",
+      "original": "Display name, footer text and cookie notice in other languages. Visitors and email recipients get the translation of their language, then of another region of it, then the fields above. Each translated field follows the access of its field.",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Отображаемое имя, текст нижней части страницы и уведомление о cookie на других языках. Посетители и получатели писем получают перевод своего языка, затем другого региона этого языка, затем значения полей выше. Каждое переведённое поле наследует права доступа своего поля.",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:BrandText/cookieNotice/description",
+      "original": "Cookie notice",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Уведомление о cookie",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:BrandText/displayName/description",
+      "original": "Display name",
+      "editions": [
+        "ee"
+      ],
+      "category": "field-description",
+      "ru": "Отображаемое имя",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:BrandText/footerText/description",
+      "original": "Footer text",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Текст нижней части страницы",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:Branding/accentColor/description",
+      "original": "Accent colour of buttons, links and highlights in light mode and in emails. Text on it is black or white, whichever has the higher contrast.",
+      "editions": [
+        "ee"
+      ],
+      "category": "field-description",
+      "ru": "Акцентный цвет кнопок, ссылок и выделений в светлой теме и письмах. Текст на нём чёрный или белый, в зависимости от большей контрастности.",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:Branding/accentColorDark/description",
+      "original": "Accent colour in dark mode. When empty, a lighter shade of the light accent is used.",
+      "editions": [
+        "ee"
+      ],
+      "category": "field-description",
+      "ru": "Акцентный цвет тёмной темы. Если поле пустое, используется более светлый оттенок светлого акцентного цвета.",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:Branding/colorScheme/description",
+      "original": "Colour scheme of the public pages before the visitor picks one",
+      "editions": [
+        "ee"
+      ],
+      "category": "field-description",
+      "ru": "Цветовая схема общедоступных страниц до выбора посетителем",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:Branding/cookieNotice/description",
+      "original": "Cookie notice shown on the first visit to a public page",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Уведомление о cookie при первом посещении общедоступной страницы",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:Branding/corners/description",
+      "original": "Corner style of buttons, inputs and cards",
+      "editions": [
+        "ee"
+      ],
+      "category": "field-description",
+      "ru": "Стиль углов кнопок, полей ввода и карточек",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:Branding/displayName/description",
+      "original": "Name shown in the brand bar, page titles and as the sender name of system emails",
+      "editions": [
+        "ee"
+      ],
+      "category": "field-description",
+      "ru": "Имя в панели оформления, заголовках страниц и имени отправителя системных писем",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:Branding/fieldAccess/description",
+      "original": "Who below this level may change each field. A field without an entry keeps the access set above, or at server level can be changed by tenant and domain administrators. A level cannot change the access of a field locked above it.",
+      "editions": [
+        "ee"
+      ],
+      "category": "field-description",
+      "ru": "Кто на нижестоящих уровнях может изменять каждое поле. Поле без записи сохраняет права доступа вышестоящего уровня, а на уровне сервера может изменяться администраторами арендаторов и доменов. Уровень не может изменять права доступа поля, заблокированного выше.",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:Branding/font/description",
+      "original": "Typeface of the public pages. Emails always use the system typeface.",
+      "editions": [
+        "ee"
+      ],
+      "category": "field-description",
+      "ru": "Шрифт общедоступных страниц. В письмах всегда используется системный шрифт.",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:Branding/footerText/description",
+      "original": "Short text shown in the footer of public pages and emails, such as the company name and registration number",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Краткий текст в нижней части общедоступных страниц и писем, например название и регистрационный номер организации",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:Branding/hidePoweredBy/description",
+      "original": "Hide the Powered by Stalwart footer",
+      "editions": [
+        "ee"
+      ],
+      "category": "field-description",
+      "ru": "Скрыть надпись Powered by Stalwart в нижней части страницы",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:Branding/icon/description",
+      "original": "URL or base64-encoded square PNG used as the favicon and as the logo in emails, at least 128x128 pixels and up to 64 KB. When empty, it is derived from the logo on pages and the built-in icon is used in emails.",
+      "editions": [
+        "ee"
+      ],
+      "category": "field-description",
+      "ru": "URL или квадратное PNG-изображение в кодировке base64 для значка сайта и логотипа в письмах, не менее 128x128 пикселей и до 64 КБ. Если поле пустое, на страницах значок формируется из логотипа, а в письмах используется встроенный значок.",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:Branding/links/description",
+      "original": "Links shown in the footer and about page of public pages and in email footers, such as the privacy notice, imprint, terms or support. When empty, the links of the level above are used.",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Ссылки в нижней части и на странице сведений общедоступных страниц, а также в нижней части писем, например уведомление о конфиденциальности, юридические сведения, условия или поддержка. Если список пустой, используются ссылки вышестоящего уровня.",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:Branding/logo/description",
+      "original": "URL or base64-encoded logo for light backgrounds (PNG, JPEG, WebP or SVG, up to 256 KB)",
+      "editions": [
+        "ee"
+      ],
+      "category": "field-description",
+      "ru": "URL или логотип в кодировке base64 для светлого фона (PNG, JPEG, WebP или SVG, до 256 КБ)",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:Branding/logoDark/description",
+      "original": "URL or base64-encoded logo for dark backgrounds. When empty, the light logo is used.",
+      "editions": [
+        "ee"
+      ],
+      "category": "field-description",
+      "ru": "URL или логотип в кодировке base64 для тёмного фона. Если поле пустое, используется светлый логотип.",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:Branding/translations/description",
+      "original": "Display name, footer text and cookie notice in other languages. Visitors and email recipients get the translation of their language, then of another region of it, then the fields above. Each translated field follows the access of its field.",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Отображаемое имя, текст нижней части страницы и уведомление о cookie на других языках. Посетители и получатели писем получают перевод своего языка, затем другого региона этого языка, затем значения полей выше. Каждое переведённое поле наследует права доступа своего поля.",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:Calendar/maxBookingPages/description",
+      "original": "The default maximum number of booking pages an account can create",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Максимальное число страниц бронирования, которое учётная запись может создать по умолчанию",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:Calendar/maxPolls/description",
+      "original": "The default maximum number of polls an account can own",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Максимальное число опросов, которыми учётная запись может владеть по умолчанию",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:CalendarScheduling/bookingApprovalWindow/description",
+      "original": "Default time hosts have to answer a request that needs approval",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Время по умолчанию для ответа организаторов на запрос, требующий подтверждения",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:CalendarScheduling/bookingCodeAttempts/description",
+      "original": "Wrong verification codes accepted before a new code is needed",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Число неверных кодов проверки, допускаемых до необходимости получить новый код",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:CalendarScheduling/bookingCodeExpiry/description",
+      "original": "How long an email verification code stays valid",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Срок действия кода подтверждения адреса электронной почты",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:CalendarScheduling/bookingEnable/description",
+      "original": "Enables public booking pages",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Включает общедоступные страницы бронирования",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:CalendarScheduling/bookingFromLocalPart/description",
+      "original": "Local part of the sender address of booking emails, combined with the domain of the booking profile",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Локальная часть адреса отправителя писем о бронировании, объединяемая с доменом профиля бронирования",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:CalendarScheduling/bookingFromName/description",
+      "original": "Sender name of booking emails. When empty, the brand display name, then the host name is used.",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Имя отправителя писем о бронировании. Если поле пустое, используется отображаемое имя оформления, затем имя организатора.",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:CalendarScheduling/bookingHoldDuration/description",
+      "original": "How long a chosen time is held while the visitor fills in the form",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Сколько времени выбранный интервал резервируется, пока посетитель заполняет форму",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:CalendarScheduling/bookingLinkExpiry/description",
+      "original": "How long an email confirmation link stays valid. Unconfirmed requests then expire; their record is kept for the retention period, or deleted when the page already keeps many expired records.",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Срок действия ссылки подтверждения в письме. Неподтверждённые запросы затем истекают; записи хранятся в течение срока хранения или удаляются, если страница уже содержит много истёкших записей.",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:CalendarScheduling/bookingMaxGuests/description",
+      "original": "Maximum guests a booker may invite",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Максимум гостей, которых может пригласить отправитель запроса",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:CalendarScheduling/bookingMaxHorizon/description",
+      "original": "How far into the future any booking page can be booked",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "На какой срок вперёд доступно бронирование на любой странице",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:CalendarScheduling/bookingMaxQuestions/description",
+      "original": "Maximum questions on a booking form",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Максимум вопросов в форме бронирования",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:CalendarScheduling/bookingMaxSeats/description",
+      "original": "Maximum seats of a group session",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Максимум мест на групповой встрече",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:CalendarScheduling/bookingMaxSlotRange/description",
+      "original": "Longest period of open times returned by one request",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Максимальный диапазон доступного времени, возвращаемый одним запросом",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:CalendarScheduling/bookingRescheduleRequestExpiry/description",
+      "original": "How long a booker has to pick a new time after the host asks to reschedule, and never past the original start. The booking is then cancelled on the host's behalf.",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Сколько времени отводится отправителю запроса на выбор нового времени по просьбе организатора, но не позднее исходного начала встречи. После этого бронирование отменяется от имени организатора.",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:CalendarScheduling/bookingSlugGracePeriod/description",
+      "original": "How long an old profile link name keeps redirecting after it is changed",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Сколько времени старое имя ссылки профиля перенаправляет после изменения",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:CalendarScheduling/captchaDifficulty/description",
+      "original": "Difficulty of the proof-of-work check, in leading zero bits",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Сложность проверки вычислительной работы (proof-of-work) в начальных нулевых битах",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:CalendarScheduling/captchaMode/description",
+      "original": "When visitors must solve a proof-of-work check",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Когда посетители должны выполнить проверку вычислительной работы (proof-of-work)",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:CalendarScheduling/defaultVideoProviderId/description",
+      "original": "Video provider used when a booking page or poll asks for the default video room and neither the account nor its tenant sets a usable one (enabled and available to the account)",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Сервис видеосвязи, используемый, когда страница бронирования или опрос запрашивает комнату по умолчанию, а учётная запись и её арендатор не задают подходящий сервис (включённый и доступный учётной записи)",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:CalendarScheduling/pageWriteRateLimit/description",
+      "original": "Maximum bookings, votes and comments per booking page or poll",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Максимум бронирований, голосов и комментариев на страницу бронирования или опрос",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:CalendarScheduling/pollCodeAttempts/description",
+      "original": "Wrong verification codes accepted before a new code is needed",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Число неверных кодов проверки, допускаемых до необходимости получить новый код",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:CalendarScheduling/pollCodeExpiry/description",
+      "original": "How long a voter verification code stays valid",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Срок действия кода проверки голосующего",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:CalendarScheduling/pollEnable/description",
+      "original": "Enables group polls. When off, the public poll pages are not available and new polls and invitations are refused; existing polls stay manageable.",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Включает групповые опросы. При отключении общедоступные страницы опросов недоступны, новые опросы и приглашения отклоняются; управление существующими опросами сохраняется.",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:CalendarScheduling/pollFollowInterval/description",
+      "original": "Minimum time between update emails to a participant following a poll, and between vote digests to organizers",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Минимальный интервал между письмами об изменениях для участника, следящего за опросом, и между сводками голосов для организаторов",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:CalendarScheduling/pollFromLocalPart/description",
+      "original": "Local part of the sender address of poll emails, combined with the organizer's domain",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Локальная часть адреса отправителя писем об опросах, объединяемая с доменом организатора",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:CalendarScheduling/pollFromName/description",
+      "original": "Sender name of poll emails. When empty, the brand display name, then the organizer name is used.",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Имя отправителя писем об опросах. Если поле пустое, используется отображаемое имя оформления, затем имя организатора.",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:CalendarScheduling/pollMaxComments/description",
+      "original": "Maximum comments per poll; the oldest are dropped beyond it",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Максимум комментариев на опрос; при превышении удаляются самые старые",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:CalendarScheduling/pollMaxGridRange/description",
+      "original": "Longest date range of an availability grid, at most 62 days",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Максимальный диапазон дат сетки доступности, не более 62 дней",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:CalendarScheduling/pollMaxInvitationsPerDay/description",
+      "original": "Maximum poll invitations an account can send per day",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Максимум приглашений на опросы, которые учётная запись может отправить в день",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:CalendarScheduling/pollMaxInvitationsPerPoll/description",
+      "original": "Maximum invitations per poll",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Максимум приглашений на опрос",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:CalendarScheduling/pollMaxOptions/description",
+      "original": "Maximum options per poll",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Максимум вариантов на опрос",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:CalendarScheduling/pollMaxParticipants/description",
+      "original": "Maximum responses per poll",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Максимум ответов на опрос",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:CalendarScheduling/pollPendingVoteExpiry/description",
+      "original": "How long a vote waiting for email confirmation is kept",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Срок хранения голоса, ожидающего подтверждения адреса электронной почты",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:CalendarScheduling/publicLinkKey/description",
+      "original": "Key that signs and encrypts the links of booking, poll and RSVP pages, generated at first start. Changing it invalidates every link already sent.",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Ключ подписи и шифрования ссылок страниц бронирования, опросов и подтверждения участия, создаваемый при первом запуске. Его изменение делает все ранее отправленные ссылки недействительными.",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:CalendarScheduling/publicUrl/description",
+      "original": "Base URL of the public booking, poll and RSVP pages, and of the links in their emails. When empty, the default hostname is used.",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Базовый URL общедоступных страниц бронирования, опросов и подтверждения участия, а также ссылок в их письмах. Если поле пустое, используется имя узла по умолчанию.",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:CalendarScheduling/readRateLimit/description",
+      "original": "Maximum page and open-time requests per IP address",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Максимум запросов страниц и доступного времени на IP-адрес",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:CalendarScheduling/writeRateLimit/description",
+      "original": "Maximum bookings, votes, comments and reports per IP address",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Максимум бронирований, голосов, комментариев и жалоб на IP-адрес",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:CalendarSettings/defaultVideoProviderId/description",
+      "original": "Video provider used when a booking page or poll asks for the default video room. When empty, disabled or no longer available to the account, the tenant's default provider is used, then the server's.",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Сервис видеосвязи, используемый, когда страница бронирования или опрос запрашивает комнату по умолчанию. Если поле пустое, сервис отключён или больше недоступен учётной записи, используется сервис арендатора по умолчанию, затем сервера.",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:CalendarSettings/pollDefaults/description",
+      "original": "Settings new polls start with; each poll keeps its own copy",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Начальные настройки новых опросов; каждый опрос хранит собственную копию",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:ConferenceLink/url/description",
+      "original": "Meeting link",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Ссылка на встречу",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:ConferenceProvider/providerId/description",
+      "original": "Video provider that creates the room",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Сервис видеосвязи, создающий комнату",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:ConferenceRoom/externalId/description",
+      "original": "Meeting identifier at the provider, used to update or delete the meeting",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Идентификатор встречи у сервиса, используемый для её изменения или удаления",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:ConferenceRoom/hostUrl/description",
+      "original": "Host or moderator link returned by the provider",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Ссылка организатора или модератора, возвращённая сервисом",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:ConferenceRoom/joinUrl/description",
+      "original": "Join link returned by a provider that creates meetings through its API",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Ссылка для подключения, возвращённая сервисом, создающим встречи через свой API",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:ConferenceRoom/passcode/description",
+      "original": "Meeting passcode set by the provider",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Код доступа к встрече, заданный сервисом",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:ConferenceRoom/providerId/description",
+      "original": "Provider that hosts the room. Empty for a fixed link.",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Сервис, предоставляющий комнату. Пусто для постоянной ссылки.",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:ConferenceRoom/roomId/description",
+      "original": "Random room identifier used to build the join links",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Случайный идентификатор комнаты, используемый при формировании ссылок для подключения",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:ConferenceRoom/url/description",
+      "original": "Fixed meeting link",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Постоянная ссылка на встречу",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:DataRetention/holdBookingsFor/description",
+      "original": "How long booking records (booker details, answers, manage links) are kept after the meeting ends. The calendar event stays in the host calendar. When empty, records are kept until deleted.",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Сколько времени после завершения встречи хранятся записи бронирований (сведения об отправителе запроса, ответы, ссылки управления). Событие остаётся в календаре организатора. Если поле пустое, записи хранятся до удаления.",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:DataRetention/holdPollsFor/description",
+      "original": "How long polls and their responses are kept after the poll is closed or cancelled, or after the end of the meeting once a time is chosen. Open polls are kept. When empty, polls are kept until deleted.",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Сколько времени хранятся опросы и ответы после закрытия или отмены опроса либо после окончания встречи, если время выбрано. Открытые опросы сохраняются. Если поле пустое, опросы хранятся до удаления.",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:Domain/branding/description",
+      "original": "Branding of this domain's login and public pages and of the emails of its accounts; empty fields use the tenant and server branding",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Оформление входа и общедоступных страниц этого домена, а также писем его учётных записей; пустые поля используют оформление арендатора и сервера",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:Domain/publicHostname/description",
+      "original": "Host name that serves this domain's public pages, such as booking and poll pages, for example pages.example.com. Links on it omit the domain.",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Имя узла, обслуживающего общедоступные страницы домена, например страницы бронирования и опросов, pages.example.com. Ссылки на нём не содержат имени домена в пути.",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:FormAnswer/key/description",
+      "original": "Key of the question",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Ключ вопроса",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:FormAnswer/values/description",
+      "original": "Answer values; several for multiple-choice questions",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Значения ответа; несколько для вопросов с множественным выбором",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:FormQuestion/help/description",
+      "original": "Help text shown under the question",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Текст подсказки под вопросом",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:FormQuestion/hostsOnly/description",
+      "original": "Show answers only to hosts and organizers",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Показывать ответы только ведущим и организаторам",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:FormQuestion/key/description",
+      "original": "Stable identifier of the question, used in answers and link parameters",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Постоянный идентификатор вопроса, используемый в ответах и параметрах ссылок",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:FormQuestion/kind/description",
+      "original": "Type of answer",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Тип ответа",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:FormQuestion/label/description",
+      "original": "Question text",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Текст вопроса",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:FormQuestion/options/description",
+      "original": "Choices for choice questions",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Варианты для вопросов с выбором",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:FormQuestion/placeholder/description",
+      "original": "Placeholder text",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Текст подсказки в поле",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:FormQuestion/required/description",
+      "original": "Whether an answer is required",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Обязателен ли ответ",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:ManagedBrand/accentColor/description",
+      "original": "Accent colour of buttons, links and highlights in light mode and in emails. Text on it is black or white, whichever has the higher contrast.",
+      "editions": [
+        "ee"
+      ],
+      "category": "field-description",
+      "ru": "Акцентный цвет кнопок, ссылок и выделений в светлой теме и письмах. Текст на нём чёрный или белый, в зависимости от большей контрастности.",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:ManagedBrand/accentColorDark/description",
+      "original": "Accent colour in dark mode. When empty, a lighter shade of the light accent is used.",
+      "editions": [
+        "ee"
+      ],
+      "category": "field-description",
+      "ru": "Акцентный цвет тёмной темы. Если поле пустое, используется более светлый оттенок светлого акцентного цвета.",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:ManagedBrand/colorScheme/description",
+      "original": "Colour scheme of the public pages before the visitor picks one",
+      "editions": [
+        "ee"
+      ],
+      "category": "field-description",
+      "ru": "Цветовая схема общедоступных страниц до выбора посетителем",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:ManagedBrand/cookieNotice/description",
+      "original": "Cookie notice shown on the first visit to a public page",
+      "editions": [
+        "ee"
+      ],
+      "category": "field-description",
+      "ru": "Уведомление о cookie при первом посещении общедоступной страницы",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:ManagedBrand/corners/description",
+      "original": "Corner style of buttons, inputs and cards",
+      "editions": [
+        "ee"
+      ],
+      "category": "field-description",
+      "ru": "Стиль углов кнопок, полей ввода и карточек",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    }
+  ]
+}
