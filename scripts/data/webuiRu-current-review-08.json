@@ -1,0 +1,1748 @@
+{
+  "format": 1,
+  "status": "EDITORIAL_CANDIDATE_NOT_ACCEPTED",
+  "source": "13a819689bc2e6d4c75448b9e826c69c3e00b9c3",
+  "run": 49411137953,
+  "job": 152086438588,
+  "censusDigest": "1f84f0e2e9584801afc09b7a48263ef1a76f33c5d199fc2a191b8535a707b29c",
+  "ledgerSha256": "9cd1f2f6d84260e23fb840edd62a544df84ddacbfb4c49da75dcb6f41a884999",
+  "entries": [
+    {
+      "slot": "field/x:ManagedBrand/displayName/description",
+      "original": "Name shown in the brand bar, page titles and as the sender name of system emails",
+      "editions": [
+        "ee"
+      ],
+      "category": "field-description",
+      "ru": "Имя в панели оформления, заголовках страниц и имени отправителя системных писем",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:ManagedBrand/fieldAccess/description",
+      "original": "Who below this level may change each field. A field without an entry keeps the access set above, or at server level can be changed by tenant and domain administrators. A level cannot change the access of a field locked above it.",
+      "editions": [
+        "ee"
+      ],
+      "category": "field-description",
+      "ru": "Кто на нижестоящих уровнях может изменять каждое поле. Поле без записи сохраняет права доступа вышестоящего уровня, а на уровне сервера может изменяться администраторами арендаторов и доменов. Уровень не может изменять права доступа поля, заблокированного выше.",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:ManagedBrand/font/description",
+      "original": "Typeface of the public pages. Emails always use the system typeface.",
+      "editions": [
+        "ee"
+      ],
+      "category": "field-description",
+      "ru": "Шрифт общедоступных страниц. В письмах всегда используется системный шрифт.",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:ManagedBrand/footerText/description",
+      "original": "Short text shown in the footer of public pages and emails, such as the company name and registration number",
+      "editions": [
+        "ee"
+      ],
+      "category": "field-description",
+      "ru": "Краткий текст в нижней части общедоступных страниц и писем, например название и регистрационный номер организации",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:ManagedBrand/hidePoweredBy/description",
+      "original": "Hide the Powered by Stalwart footer",
+      "editions": [
+        "ee"
+      ],
+      "category": "field-description",
+      "ru": "Скрыть надпись Powered by Stalwart в нижней части страницы",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:ManagedBrand/icon/description",
+      "original": "URL or base64-encoded square PNG used as the favicon and as the logo in emails, at least 128x128 pixels and up to 64 KB. When empty, it is derived from the logo on pages and the built-in icon is used in emails.",
+      "editions": [
+        "ee"
+      ],
+      "category": "field-description",
+      "ru": "URL или квадратное PNG-изображение в кодировке base64 для значка сайта и логотипа в письмах, не менее 128x128 пикселей и до 64 КБ. Если поле пустое, на страницах значок формируется из логотипа, а в письмах используется встроенный значок.",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:ManagedBrand/links/description",
+      "original": "Links shown in the footer and about page of public pages and in email footers, such as the privacy notice, imprint, terms or support. When empty, the links of the level above are used.",
+      "editions": [
+        "ee"
+      ],
+      "category": "field-description",
+      "ru": "Ссылки в нижней части и на странице сведений общедоступных страниц, а также в нижней части писем, например уведомление о конфиденциальности, юридические сведения, условия или поддержка. Если список пустой, используются ссылки вышестоящего уровня.",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:ManagedBrand/logo/description",
+      "original": "URL or base64-encoded logo for light backgrounds (PNG, JPEG, WebP or SVG, up to 256 KB)",
+      "editions": [
+        "ee"
+      ],
+      "category": "field-description",
+      "ru": "URL или логотип в кодировке base64 для светлого фона (PNG, JPEG, WebP или SVG, до 256 КБ)",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:ManagedBrand/logoDark/description",
+      "original": "URL or base64-encoded logo for dark backgrounds. When empty, the light logo is used.",
+      "editions": [
+        "ee"
+      ],
+      "category": "field-description",
+      "ru": "URL или логотип в кодировке base64 для тёмного фона. Если поле пустое, используется светлый логотип.",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:ManagedBrand/translations/description",
+      "original": "Display name, footer text and cookie notice in other languages. Visitors and email recipients get the translation of their language, then of another region of it, then the fields above. Each translated field follows the access of its field.",
+      "editions": [
+        "ee"
+      ],
+      "category": "field-description",
+      "ru": "Отображаемое имя, текст нижней части страницы и уведомление о cookie на других языках. Посетители и получатели писем получают перевод своего языка, затем другого региона этого языка, затем значения полей выше. Каждое переведённое поле наследует права доступа своего поля.",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:MessagingGatewayHttp/allowInvalidCerts/description",
+      "original": "Whether to allow invalid SSL certificates",
+      "editions": [
+        "ee"
+      ],
+      "category": "field-description",
+      "ru": "Разрешать ли недействительные сертификаты SSL",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:MessagingGatewayHttp/bodyTemplate/description",
+      "original": "Request body sent for each message",
+      "editions": [
+        "ee"
+      ],
+      "category": "field-description",
+      "ru": "Тело запроса, отправляемого для каждого сообщения",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:MessagingGatewayHttp/description/description",
+      "original": "Short description of the gateway",
+      "editions": [
+        "ee"
+      ],
+      "category": "field-description",
+      "ru": "Краткое описание шлюза",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:MessagingGatewayHttp/enable/description",
+      "original": "Whether the gateway sends messages",
+      "editions": [
+        "ee"
+      ],
+      "category": "field-description",
+      "ru": "Отправляет ли шлюз сообщения",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:MessagingGatewayHttp/encoding/description",
+      "original": "Encoding of the request body, which sets the Content-Type header and how the values are escaped",
+      "editions": [
+        "ee"
+      ],
+      "category": "field-description",
+      "ru": "Кодировка тела запроса, определяющая заголовок Content-Type и способ экранирования значений",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:MessagingGatewayHttp/httpAuth/description",
+      "original": "The type of HTTP authentication to use",
+      "editions": [
+        "ee"
+      ],
+      "category": "field-description",
+      "ru": "Тип используемой HTTP-аутентификации",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:MessagingGatewayHttp/httpHeaders/description",
+      "original": "Additional headers to include in HTTP requests",
+      "editions": [
+        "ee"
+      ],
+      "category": "field-description",
+      "ru": "Дополнительные заголовки HTTP-запросов",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:MessagingGatewayHttp/rateLimit/description",
+      "original": "Maximum messages sent through the gateway within the rate period",
+      "editions": [
+        "ee"
+      ],
+      "category": "field-description",
+      "ru": "Максимальное число сообщений, отправляемых через шлюз за заданный период",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:MessagingGatewayHttp/sender/description",
+      "original": "Sender name or number passed as {sender}",
+      "editions": [
+        "ee"
+      ],
+      "category": "field-description",
+      "ru": "Имя или номер отправителя, передаваемые как {sender}",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:MessagingGatewayHttp/timeout/description",
+      "original": "Timeout for HTTP requests",
+      "editions": [
+        "ee"
+      ],
+      "category": "field-description",
+      "ru": "Тайм-аут HTTP-запросов",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:MessagingGatewayHttp/url/description",
+      "original": "Endpoint that sends a message",
+      "editions": [
+        "ee"
+      ],
+      "category": "field-description",
+      "ru": "Конечная точка отправки сообщения",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:MessagingGatewayMatrix/accessToken/description",
+      "original": "Access token of the account. It must not expire: use a personal or compatibility token, as homeservers with an OAuth (MAS) login issue short-lived tokens.",
+      "editions": [
+        "ee"
+      ],
+      "category": "field-description",
+      "ru": "Токен доступа учётной записи. Он не должен истекать: используйте персональный токен или токен совместимости, поскольку домашние серверы со входом OAuth (MAS) выдают краткосрочные токены.",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:MessagingGatewayMatrix/description/description",
+      "original": "Short description of the gateway",
+      "editions": [
+        "ee"
+      ],
+      "category": "field-description",
+      "ru": "Краткое описание шлюза",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:MessagingGatewayMatrix/enable/description",
+      "original": "Whether the gateway sends messages",
+      "editions": [
+        "ee"
+      ],
+      "category": "field-description",
+      "ru": "Отправляет ли шлюз сообщения",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:MessagingGatewayMatrix/homeserverUrl/description",
+      "original": "Address of the account's homeserver",
+      "editions": [
+        "ee"
+      ],
+      "category": "field-description",
+      "ru": "Адрес домашнего сервера учётной записи",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:MessagingGatewayMatrix/rateLimit/description",
+      "original": "Maximum messages sent through the gateway within the rate period",
+      "editions": [
+        "ee"
+      ],
+      "category": "field-description",
+      "ru": "Максимальное число сообщений, отправляемых через шлюз за заданный период",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:MessagingGatewaySlack/apiUrl/description",
+      "original": "Address of the Slack Web API",
+      "editions": [
+        "ee"
+      ],
+      "category": "field-description",
+      "ru": "Адрес Slack Web API",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:MessagingGatewaySlack/botToken/description",
+      "original": "Bot user OAuth token (xoxb-) of the app",
+      "editions": [
+        "ee"
+      ],
+      "category": "field-description",
+      "ru": "Токен OAuth пользователя-бота приложения (xoxb-)",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:MessagingGatewaySlack/description/description",
+      "original": "Short description of the gateway",
+      "editions": [
+        "ee"
+      ],
+      "category": "field-description",
+      "ru": "Краткое описание шлюза",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:MessagingGatewaySlack/enable/description",
+      "original": "Whether the gateway sends messages",
+      "editions": [
+        "ee"
+      ],
+      "category": "field-description",
+      "ru": "Отправляет ли шлюз сообщения",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:MessagingGatewaySlack/rateLimit/description",
+      "original": "Maximum messages sent through the gateway within the rate period",
+      "editions": [
+        "ee"
+      ],
+      "category": "field-description",
+      "ru": "Максимальное число сообщений, отправляемых через шлюз за заданный период",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:MessagingGatewayTelegram/apiUrl/description",
+      "original": "Address of the Bot API server",
+      "editions": [
+        "ee"
+      ],
+      "category": "field-description",
+      "ru": "Адрес сервера Bot API",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:MessagingGatewayTelegram/botToken/description",
+      "original": "Bot token issued by @BotFather",
+      "editions": [
+        "ee"
+      ],
+      "category": "field-description",
+      "ru": "Токен бота, выданный @BotFather",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:MessagingGatewayTelegram/description/description",
+      "original": "Short description of the gateway",
+      "editions": [
+        "ee"
+      ],
+      "category": "field-description",
+      "ru": "Краткое описание шлюза",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:MessagingGatewayTelegram/enable/description",
+      "original": "Whether the gateway sends messages",
+      "editions": [
+        "ee"
+      ],
+      "category": "field-description",
+      "ru": "Отправляет ли шлюз сообщения",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:MessagingGatewayTelegram/rateLimit/description",
+      "original": "Maximum messages sent through the gateway within the rate period",
+      "editions": [
+        "ee"
+      ],
+      "category": "field-description",
+      "ru": "Максимальное число сообщений, отправляемых через шлюз за заданный период",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:MessagingGatewayTwilio/accountSid/description",
+      "original": "Account SID",
+      "editions": [
+        "ee"
+      ],
+      "category": "field-description",
+      "ru": "SID учётной записи",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:MessagingGatewayTwilio/authToken/description",
+      "original": "Auth token",
+      "editions": [
+        "ee"
+      ],
+      "category": "field-description",
+      "ru": "Токен аутентификации",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:MessagingGatewayTwilio/description/description",
+      "original": "Short description of the gateway",
+      "editions": [
+        "ee"
+      ],
+      "category": "field-description",
+      "ru": "Краткое описание шлюза",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:MessagingGatewayTwilio/enable/description",
+      "original": "Whether the gateway sends messages",
+      "editions": [
+        "ee"
+      ],
+      "category": "field-description",
+      "ru": "Отправляет ли шлюз сообщения",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:MessagingGatewayTwilio/rateLimit/description",
+      "original": "Maximum messages sent through the gateway within the rate period",
+      "editions": [
+        "ee"
+      ],
+      "category": "field-description",
+      "ru": "Максимальное число сообщений, отправляемых через шлюз за заданный период",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:MessagingGatewayTwilio/sender/description",
+      "original": "SMS sender: a phone number in E.164 format or a messaging service SID. When empty, the gateway does not send SMS.",
+      "editions": [
+        "ee"
+      ],
+      "category": "field-description",
+      "ru": "Отправитель SMS: номер телефона в формате E.164 или SID сервиса сообщений. Если поле пустое, шлюз не отправляет SMS.",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:MessagingGatewayTwilio/whatsApp/description",
+      "original": "WhatsApp sending through Twilio",
+      "editions": [
+        "ee"
+      ],
+      "category": "field-description",
+      "ru": "Отправка сообщений WhatsApp через Twilio",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:MessagingGatewayWhatsApp/accessToken/description",
+      "original": "Permanent access token of a system user with the whatsapp_business_messaging permission",
+      "editions": [
+        "ee"
+      ],
+      "category": "field-description",
+      "ru": "Постоянный токен доступа системного пользователя с разрешением whatsapp_business_messaging",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:MessagingGatewayWhatsApp/apiUrl/description",
+      "original": "Address of the Graph API, without a version; the server adds the Graph API version it was built for",
+      "editions": [
+        "ee"
+      ],
+      "category": "field-description",
+      "ru": "Адрес Graph API без версии; сервер добавляет версию Graph API, для которой он собран",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:MessagingGatewayWhatsApp/description/description",
+      "original": "Short description of the gateway",
+      "editions": [
+        "ee"
+      ],
+      "category": "field-description",
+      "ru": "Краткое описание шлюза",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:MessagingGatewayWhatsApp/enable/description",
+      "original": "Whether the gateway sends messages",
+      "editions": [
+        "ee"
+      ],
+      "category": "field-description",
+      "ru": "Отправляет ли шлюз сообщения",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:MessagingGatewayWhatsApp/phoneNumberId/description",
+      "original": "Phone number ID from the WhatsApp Manager",
+      "editions": [
+        "ee"
+      ],
+      "category": "field-description",
+      "ru": "Идентификатор номера телефона из WhatsApp Manager",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:MessagingGatewayWhatsApp/rateLimit/description",
+      "original": "Maximum messages sent through the gateway within the rate period",
+      "editions": [
+        "ee"
+      ],
+      "category": "field-description",
+      "ru": "Максимальное число сообщений, отправляемых через шлюз за заданный период",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:MessagingGatewayWhatsApp/templateLanguage/description",
+      "original": "Language code the template is approved in, such as en_US or pt_PT",
+      "editions": [
+        "ee"
+      ],
+      "category": "field-description",
+      "ru": "Код языка, на котором утверждён шаблон, например en_US или pt_PT",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:MessagingGatewayWhatsApp/templateName/description",
+      "original": "Name of an approved template, such as stalwart_alert, whose body has one positional parameter, such as \"Stalwart alert: {{1}}\". Use the utility category: Meta may recategorize or pause templates that read as promotional.",
+      "editions": [
+        "ee"
+      ],
+      "category": "field-description",
+      "ru": "Имя утверждённого шаблона, например stalwart_alert, тело которого содержит один позиционный параметр, например «Stalwart alert: {{1}}». Используйте категорию utility: Meta может изменить категорию или приостановить шаблоны, похожие на рекламные.",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:Poll/accountId/description",
+      "original": "Account of the organizer",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Учётная запись организатора",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:Poll/activity/description",
+      "original": "Changes made by organizers, oldest first",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Изменения, выполненные организаторами, от старых к новым",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:Poll/allowComments/description",
+      "original": "Let participants comment",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Разрешить участникам оставлять комментарии",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:Poll/allowIfNeedBe/description",
+      "original": "Let participants answer If need be, besides Yes and No",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Разрешить участникам отвечать «При необходимости» наряду с «Да» и «Нет»",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:Poll/autoClosePast/description",
+      "original": "Close voting once every proposed time has passed",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Закрывать голосование, когда все предложенные варианты времени уже прошли",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:Poll/autoFinalize/description",
+      "original": "When the earliest time every required participant answered Yes to is chosen automatically and the invitations are sent",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Когда автоматически выбирается самое раннее время, на которое все обязательные участники ответили «Да», и отправляются приглашения",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:Poll/blankIsNo/description",
+      "original": "Count unanswered options as No",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Считать варианты без ответа ответом «Нет»",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:Poll/closeReason/description",
+      "original": "Why voting closed",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Причина закрытия голосования",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:Poll/closedAt/description",
+      "original": "When voting closed",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Когда закрыто голосование",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:Poll/coHostIds/description",
+      "original": "Accounts of the organizer's tenant that manage the poll with the organizer",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Учётные записи арендатора организатора, управляющие опросом совместно с ним",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:Poll/comments/description",
+      "original": "Comments, oldest first; the oldest are dropped beyond the limit",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Комментарии от старых к новым; при превышении предела удаляются самые старые",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:Poll/conference/description",
+      "original": "Video room announced to participants and added when the poll is finalized. When empty, there is no video room.",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Комната видеовстречи, о которой сообщается участникам и которая добавляется при завершении опроса. Если поле пустое, комнаты нет.",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:Poll/createdAt/description",
+      "original": "When the poll was created",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Когда создан опрос",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:Poll/deadline/description",
+      "original": "When voting closes",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Когда закрывается голосование",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:Poll/description/description",
+      "original": "Description shown to participants",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Описание для участников",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:Poll/domainId/description",
+      "original": "Domain of the organizer, which scopes the custom link name",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Домен организатора, определяющий область уникальности собственного имени ссылки",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:Poll/editPolicy/description",
+      "original": "Which responses a voter may change",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Какие ответы может изменять голосующий",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:Poll/effectiveTimeZone/description",
+      "original": "Time zone the server uses for the poll times: the poll time zone, or else the organizer's",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Часовой пояс, используемый сервером для времени опроса: пояс опроса, а при его отсутствии — организатора",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:Poll/kind/description",
+      "original": "What participants answer",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "На что отвечают участники",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:Poll/language/description",
+      "original": "Language of poll emails when the recipient's language is unknown",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Язык писем об опросе, когда язык получателя неизвестен",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:Poll/linkId/description",
+      "original": "Random identifier used in the public poll link",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Случайный идентификатор, используемый в общедоступной ссылке опроса",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:Poll/location/description",
+      "original": "Where the meeting takes place",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Где проводится встреча",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:Poll/lockTimeZone/description",
+      "original": "Show times only in the poll time zone, as wall-clock times",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Показывать время только в часовом поясе опроса, как местное время",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:Poll/maxParticipants/description",
+      "original": "Maximum number of responses. When empty, the server limit applies.",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Максимальное число ответов. Если поле пустое, применяется ограничение сервера.",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:Poll/maxVotesPerVoter/description",
+      "original": "Maximum number of Yes answers per voter",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Максимум ответов «Да» на одного голосующего",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:Poll/myRights/description",
+      "original": "What the caller may do with this record. Computed on every get, never stored.",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Действия, разрешённые вызывающей стороне для этой записи. Вычисляется при каждом get, не хранится.",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:Poll/notifyComments/description",
+      "original": "Tell organizers about new comments",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Уведомлять организаторов о новых комментариях",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:Poll/notifyVotes/description",
+      "original": "How organizers are told about new and changed votes",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Как организаторы уведомляются о новых и изменённых голосах",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:Poll/optionRevision/description",
+      "original": "Counter increased on every option or grid change; options carry the value of their last change, so answers given to an older revision are asked again",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Счётчик, увеличиваемый при каждом изменении варианта или сетки; варианты содержат значение на момент последнего изменения, поэтому ответы на прежнюю версию запрашиваются снова",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:Poll/outcome/description",
+      "original": "Chosen option and invitation details. Setting it finalizes the poll and sends the invitations. A refused change fails with SetError type pollChoicePassed (the chosen time has passed), pollFinalizing (invitations are still being sent), pollOutcomeChanged (the outcome would be cleared), pollDeadlinePassed or invitationLimit (the daily invitation limit is reached).",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Выбранный вариант и сведения о приглашениях. Установка завершает опрос и отправляет приглашения. Отклонённое изменение возвращает SetError типа pollChoicePassed (выбранное время прошло), pollFinalizing (приглашения ещё отправляются), pollOutcomeChanged (результат был бы очищен), pollDeadlinePassed или invitationLimit (достигнут дневной предел приглашений).",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:Poll/participation/description",
+      "original": "Who can vote",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Кто может голосовать",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:Poll/purgeAt/description",
+      "original": "When retention deletes the poll and its responses and comments",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Когда по сроку хранения удаляются опрос, его ответы и комментарии",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:Poll/remind/description",
+      "original": "Remind every participant who has not voted; never stored. A refused reminder fails with SetError type pollNotOpen (the poll is not open), pollReminderTooSoon (everyone was invited or reminded less than an hour ago), pollAllAnswered (everyone has voted) or pollMailDisabled (poll emails cannot be sent for the domain).",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Напомнить всем ещё не проголосовавшим участникам; не хранится. Отклонённое напоминание возвращает SetError типа pollNotOpen (опрос не открыт), pollReminderTooSoon (все приглашены или получили напоминание менее часа назад), pollAllAnswered (все проголосовали) или pollMailDisabled (отправка писем об опросах для домена невозможна).",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:Poll/remindedCount/description",
+      "original": "Number of participants reminded by the update that set remind. Returned only in the response to that update, never stored.",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Число участников, получивших напоминание в результате изменения, установившего remind. Возвращается только в ответе на это изменение, не хранится.",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:Poll/reminderBefore/description",
+      "original": "Remind participants who have not voted this long before the deadline. When empty, no automatic reminder is sent.",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "За какое время до завершения напомнить ещё не проголосовавшим участникам. Если поле пустое, автоматическое напоминание не отправляется.",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:Poll/retention/description",
+      "original": "Delete the poll sooner than the server retention period",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Удалить опрос раньше установленного сервером срока хранения",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:Poll/slug/description",
+      "original": "Readable name used in the poll link instead of the random identifier, unique within the domain. Anyone who guesses it can open the poll.",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Читаемое имя в ссылке опроса вместо случайного идентификатора, уникальное в пределах домена. Любой, кто угадает имя, может открыть опрос.",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:Poll/status/description",
+      "original": "Where the poll stands. Organizers close, reopen or cancel the poll by changing it. A refused change fails with SetError type pollFinalizing (invitations are still being sent), pollOutcomeChanged (reopening would clear the outcome), pollDeadlinePassed (the deadline is over) or invitationLimit (the daily invitation limit is reached).",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Текущее состояние опроса. Организаторы закрывают, открывают повторно или отменяют опрос, меняя его состояние. Отклонённое изменение возвращает SetError типа pollFinalizing (приглашения ещё отправляются), pollOutcomeChanged (повторное открытие очистило бы результат), pollDeadlinePassed (срок завершения истёк) или invitationLimit (достигнут дневной предел приглашений).",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:Poll/statusMessage/description",
+      "original": "Message to participants given when closing or cancelling",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Сообщение участникам при закрытии или отмене",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:Poll/tentativeHolds/description",
+      "original": "Let internal voters hold the times they answer Yes to as tentative events in their calendars",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Разрешить внутренним голосующим предварительно резервировать в своих календарях время, на которое они ответили «Да»",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:Poll/timeZone/description",
+      "original": "Time zone the poll times are defined in. When empty, the organizer's time zone is used.",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Часовой пояс, в котором задано время опроса. Если поле пустое, используется пояс организатора.",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:Poll/title/description",
+      "original": "Title shown to participants",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Заголовок для участников",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:Poll/url/description",
+      "original": "Public link of the poll",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Общедоступная ссылка опроса",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:Poll/verifyEmail/description",
+      "original": "Confirm voters' email addresses with a code before their vote counts",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Подтверждать адреса электронной почты голосующих кодом до учёта их голосов",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:Poll/voterEmail/description",
+      "original": "Whether voters give an email address. Turning it off does not make the poll anonymous: voter names are still shown to the organizer and to other voters.",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Указывают ли голосующие адрес электронной почты. Отключение не делает опрос анонимным: имена голосующих по-прежнему видны организатору и другим голосующим.",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:PollActivity/accountId/description",
+      "original": "Organizer who made the change",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Организатор, внёсший изменение",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:PollActivity/action/description",
+      "original": "What changed",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Что изменилось",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:PollActivity/at/description",
+      "original": "When it happened",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Когда произошло изменение",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:PollActivity/note/description",
+      "original": "Details",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Сведения",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:PollComment/author/description",
+      "original": "Name shown with the comment",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Имя, показываемое рядом с комментарием",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:PollComment/authorAccountId/description",
+      "original": "Account of the organizer or internal user who wrote it",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Учётная запись организатора или внутреннего пользователя, написавшего комментарий",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:PollComment/createdAt/description",
+      "original": "When it was written",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Когда написан комментарий",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:PollComment/responseId/description",
+      "original": "Response of the participant who wrote it; deleting the response deletes the comment",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Ответ участника, написавшего комментарий; при удалении ответа удаляется и комментарий",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:PollComment/text/description",
+      "original": "Comment text",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Текст комментария",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:PollDefaults/allowComments/description",
+      "original": "Let participants comment",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Разрешить участникам оставлять комментарии",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:PollDefaults/allowIfNeedBe/description",
+      "original": "Let participants answer If need be, besides Yes and No",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Разрешить участникам отвечать «При необходимости» наряду с «Да» и «Нет»",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:PollDefaults/blankIsNo/description",
+      "original": "Count unanswered options as No",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Считать варианты без ответа ответом «Нет»",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:PollDefaults/calendarId/description",
+      "original": "Calendar where events of finalized polls are stored. When empty, the default calendar is used.",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Календарь для событий завершённых опросов. Если поле пустое, используется календарь по умолчанию.",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:PollDefaults/editPolicy/description",
+      "original": "Whether voters can change their own response, no response at all, or any response (useful on a shared device)",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Могут ли голосующие изменять собственный ответ, никакие ответы или любые ответы (удобно на общем устройстве)",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:PollDefaults/notifyComments/description",
+      "original": "Tell organizers about new comments",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Уведомлять организаторов о новых комментариях",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:PollDefaults/notifyVotes/description",
+      "original": "Whether organizers get an email for every new or changed vote, a digest at most once per follow interval, or nothing",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Получают ли организаторы письмо о каждом новом или изменённом голосе, сводку не чаще одного раза за интервал уведомлений или ничего",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:PollDefaults/participation/description",
+      "original": "Whether anyone with the poll link can vote, or only invited participants",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Могут ли голосовать все, у кого есть ссылка на опрос, или только приглашённые участники",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:PollDefaults/reminderBefore/description",
+      "original": "Remind participants who have not voted this long before the deadline. When empty, no automatic reminder is sent.",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "За какое время до завершения напомнить ещё не проголосовавшим участникам. Если поле пустое, автоматическое напоминание не отправляется.",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:PollDefaults/verifyEmail/description",
+      "original": "Confirm voters' email addresses with a code before their vote counts",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Подтверждать адреса электронной почты голосующих кодом до учёта их голосов",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:PollDefaults/voterEmail/description",
+      "original": "Whether voters must give an email address, may give one, or are not asked",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Обязаны ли голосующие указывать адрес электронной почты, могут ли указать его по желанию или он не запрашивается",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:PollFinal/automatic/description",
+      "original": "The poll was finalized automatically on consensus",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Опрос завершён автоматически по общему согласию",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:PollFinal/calendarId/description",
+      "original": "Calendar the event is created in. When empty, the organizer's default calendar is used.",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Календарь, в котором создаётся событие. Если поле пустое, используется календарь организатора по умолчанию.",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:PollFinal/conference/description",
+      "original": "Video room of the meeting",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Комната видеовстречи",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:PollFinal/duration/description",
+      "original": "Length of the meeting, for grid polls or to override the option length",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Продолжительность встречи для опросов с сеткой или для переопределения продолжительности варианта",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:PollFinal/eventId/description",
+      "original": "Calendar event created for the meeting",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Событие календаря, созданное для встречи",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:PollFinal/eventUid/description",
+      "original": "iCalendar UID of the meeting event",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "UID события встречи в формате iCalendar",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:PollFinal/extraInvitees/description",
+      "original": "Other people invited who did not vote",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Другие приглашённые, не участвовавшие в голосовании",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:PollFinal/finalizedAt/description",
+      "original": "When the poll was finalized",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Когда завершён опрос",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:PollFinal/inviteeIds/description",
+      "original": "Responses of the participants invited to the meeting",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Ответы участников, приглашённых на встречу",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:PollFinal/message/description",
+      "original": "Message to participants",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Сообщение участникам",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:PollFinal/notifyOthers/description",
+      "original": "Tell participants who are not invited that the poll is closed",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Сообщить неприглашённым участникам, что опрос закрыт",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:PollFinal/option/description",
+      "original": "Key of the chosen option; empty for availability grids, where start and duration are required",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Ключ выбранного варианта; пусто для сеток доступности, где необходимы время начала и продолжительность",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:PollFinal/optionalInviteeIds/description",
+      "original": "Responses of the invitees marked as optional",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Ответы приглашённых, отмеченных как необязательные",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:PollFinal/presetRsvp/description",
+      "original": "Set invitees' answers from their votes: Yes becomes Accepted, If need be becomes Tentative",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Установить ответы приглашённых по их голосам: «Да» становится «Принято», «При необходимости» — «Предварительно принято»",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:PollFinal/start/description",
+      "original": "Start of the meeting, for grid polls or to override the option time",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Начало встречи для опросов с сеткой или для переопределения времени варианта",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:PollGrid/cellDuration/description",
+      "original": "Length of each cell participants paint",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Продолжительность каждой ячейки, отмечаемой участниками",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:PollGrid/dayEnd/description",
+      "original": "Last time of each day",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Последнее время каждого дня",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:PollGrid/dayStart/description",
+      "original": "First time of each day",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Первое время каждого дня",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:PollGrid/endDate/description",
+      "original": "Last day of the grid",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Последний день сетки",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:PollGrid/meetingDuration/description",
+      "original": "Length of the meeting, used to suggest the best windows",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Продолжительность встречи, используемая для предложения лучших интервалов",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:PollGrid/startDate/description",
+      "original": "First day of the grid",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Первый день сетки",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:PollHold/calendarId/description",
+      "original": "Calendar of the event",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Календарь события",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:PollHold/duration/description",
+      "original": "Length of the held time",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Продолжительность зарезервированного интервала",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:PollHold/eventId/description",
+      "original": "Calendar event",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Событие календаря",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:PollHold/option/description",
+      "original": "Key of the held option",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Ключ зарезервированного варианта",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:PollHold/start/description",
+      "original": "Start of the held time",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Начало зарезервированного интервала",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:PollOption/description/description",
+      "original": "Details shown under the option",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Сведения под вариантом",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:PollOption/location/description",
+      "original": "Where this option takes place, when it differs from the poll",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Место проведения этого варианта, если отличается от места опроса",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:PollOption/revision/description",
+      "original": "Poll option revision of the last change to the time",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Версия варианта опроса на момент последнего изменения времени",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:PollOption/when/description",
+      "original": "Time of the option",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Время варианта",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:PollOptionDate/date/description",
+      "original": "Date of the option",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Дата варианта",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:PollOptionSlot/duration/description",
+      "original": "Length of the option",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Продолжительность варианта",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:PollOptionSlot/start/description",
+      "original": "Start of the option",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-description",
+      "ru": "Начало варианта",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    }
+  ]
+}
