@@ -23,7 +23,7 @@ import {
 } from '@/lib/schemaResolver';
 import { coerceLabel } from '@/lib/objectOptions';
 import { layoutViewFor } from '@/lib/layout';
-import { nestedFieldLabel, switchVariantValues } from '@/lib/embeddedSchema';
+import { nestedFieldLabel, resolveEmbedded, switchVariantValues } from '@/lib/embeddedSchema';
 import { errorMessage, friendlySetError, validationErrorMessage } from '@/lib/jmapErrors';
 import { logFormChange } from '@/lib/debug';
 import { useJmapObject } from '@/data/objects';
@@ -290,7 +290,21 @@ export function useDynamicForm(
       general: friendlySetError(error),
       invalidValue: t('form.invalidValue', 'Invalid value.'),
       validation: validationErrorMessage,
-      propertyLabel: schema ? (property) => nestedFieldLabel(schema, fields, state.data, property) : undefined,
+      propertyLabel: schema
+        ? (property) => {
+            const label = nestedFieldLabel(schema, fields, state.data, property);
+            if (label === undefined) return undefined;
+            const [top, name] = property.split('/');
+            const type = fields && Object.hasOwn(fields.properties, top) ? fields.properties[top].type : null;
+            if (type?.type !== 'object' || !name) return label;
+            const embedded = resolveEmbedded(schema, type.objectName, state.data[top]);
+            if (!embedded?.form) return label;
+            const owner = embedded.schemaName && schema.forms[embedded.schemaName]
+              ? embedded.schemaName
+              : type.objectName;
+            return display(`form/${owner}/field/${name}`, label);
+          }
+        : undefined,
       rendersPath:
         schema && fields
           ? (path) =>
