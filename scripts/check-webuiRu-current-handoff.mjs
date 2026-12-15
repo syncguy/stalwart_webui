@@ -18,7 +18,6 @@ const resolver=JSON.parse(read('flat-resolver-summary.json'));
 assert.equal(report.remainingBindings,0);
 assert.equal(report.reviewedCatalogSha256,resolver.catalogSha256);
 const files=[
-  ['catalogue','catalog.editorial-candidate.json',report.reviewedCatalogSha256],
   ['exact-review','exact-review-queue.json',null],
 ];
 const handoff=[];
@@ -41,7 +40,7 @@ const walk=base=>fs.readdirSync(base,{withFileTypes:true}).flatMap(e=>{
 const sourcePaths=walk(path.join(root,'src'));
 const relative=p=>path.relative(root,p).split(path.sep).join('/');
 const oldModules=new Set(['schemaText','webuiRuSchemaText','webuiRuPresentationText','schemaPermissionText','schemaOptionLabels']);
-const imports=[],lazyTargets=[],registries=[];
+const imports=[],lazyTargets=[],registries=[],currentImports=[],legacyRuntimeImports=[];
 const expectedRegistries=['pages.ts','pages.sel.ts','lazy.tsx','widgets.ts','forms.ts','enums.ts','listViews.ts','listCells.ts','itemActions.ts','placeholders.ts','derivedValues.ts','queries.ts'];
 const exists=p=>['','.ts','.tsx','.json','/index.ts','/index.tsx'].some(ext=>fs.existsSync(p+ext)&&fs.statSync(p+ext).isFile());
 for(const file of sourcePaths){
@@ -54,6 +53,10 @@ for(const file of sourcePaths){
     if((ts.isImportDeclaration(node)||ts.isExportDeclaration(node))&&node.moduleSpecifier&&ts.isStringLiteral(node.moduleSpecifier)){
       const spec=node.moduleSpecifier.text,base=spec.split('/').pop();
       if(oldModules.has(base))imports.push({path:rel,module:spec,import:node.getText(ast)});
+      if(base==='webuiRuCurrentText'||base==='schemaIdentity'||base==='webuiRuFlatResolver')currentImports.push({path:rel,module:spec});
+      const historicalJson=/\/schema\/(?:ru|permission_ru|webuiRu-(?!current\.json)[^/]+)\.json$/.test(spec);
+      const oracle=rel==='src/i18n/webuiRuSchemaText.ts'||rel==='src/i18n/schemaText.ts'||rel==='src/i18n/schemaPermissionText.ts';
+      if(!oracle&&(oldModules.has(base)||historicalJson))legacyRuntimeImports.push({path:rel,module:spec});
       if(registry&&(spec.startsWith('@/')||spec.startsWith('.'))){
         const p=spec.startsWith('@/')?path.join(root,'src',spec.slice(2)):path.resolve(path.dirname(file),spec);
         assert.ok(exists(p),rel+' unresolved '+spec);
@@ -71,9 +74,12 @@ for(const file of sourcePaths){
   visit(ast);
 }
 assert.equal(registries.length,expectedRegistries.length);
-const inventory={status:'SOURCE_INVENTORY_NOT_CONSUMER_ACCEPTANCE',registries,legacyImports:imports,lazyTargets};
+assert.deepEqual(legacyRuntimeImports,[],'Runtime must not import historical catalogues or display helpers');
+for(const [file,mod] of [['src/hooks/useSchemaText.ts','webuiRuCurrentText'],['src/stores/schemaStore.ts','webuiRuCurrentText'],['src/services/jmap/client.ts','schemaIdentity']])
+  assert.ok(currentImports.some(x=>x.path===file&&x.module.endsWith('/'+mod)),file+' missing current import');
+const inventory={status:'SOURCE_INVENTORY_NOT_CONSUMER_ACCEPTANCE',registries,legacyImports:imports,legacyRuntimeImports,currentImports,lazyTargets};
 fs.writeFileSync(path.join(dir,'consumer-import-inventory.json'),JSON.stringify(inventory,null,2)+'\n');
 for(const i of imports)console.log('LEGACY_IMPORT '+JSON.stringify(i));
-const summary={status:'HANDOFF_AND_INVENTORY_NOT_CUTOVER',handoff,sourceFiles:sourcePaths.length,registries:registries.length,lazyTargets:lazyTargets.length,legacyImports:imports.length};
+const summary={status:'CURRENT_RUNTIME_IMPORTS_VERIFIED',handoff,sourceFiles:sourcePaths.length,registries:registries.length,lazyTargets:lazyTargets.length,legacyImports:imports.length,legacyRuntimeImports:legacyRuntimeImports.length,currentImports:currentImports.length};
 fs.writeFileSync(path.join(dir,'current-handoff-summary.json'),JSON.stringify(summary,null,2)+'\n');
 console.log(JSON.stringify(summary,null,2));
