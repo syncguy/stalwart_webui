@@ -1,7 +1,7 @@
 // UI-50-03: presentation-only regrouping in our edition. Do not change raw
 // layout metadata, permission checks, routes, search or server schema.
 import type { Layout } from '@/types/schema';
-import { canTranslateSchema } from '@/i18n/webuiRuSchemaText';
+import { canTranslateSchema, schemaEdition } from '@/i18n/webuiRuFlatResolver';
 import type { NavNode } from './navTree';
 
 const expected = [
@@ -213,16 +213,12 @@ function accountSenderPresentation(layout: Layout, nodes: NavNode[]): NavNode[] 
   return nodes.map((n, i) => i === index ? { ...original, children: [rules, senders, vacation, scripts] } : n);
 }
 
-// Stage55: the server backs up only DataStore. Move the existing backup link
-// into a presentation-only group; older schemas and unexpected trees stay raw.
-const backupSchemas: Readonly<Record<string, boolean>> = {
-  'oLqEFcJg7RaPAj9d1ZE1xTSXbBw2j9hxPXMmvoLUPyw': true,
-  'EcVM8mQ6kU75IP847jlrU1pKJ9pjMOocOTjbemNR9J4': false,
-};
-
+// Current-pair navigation uses the same schema identity as the flat resolver.
+// The existing backup link is moved only when the exact Storage tree matches.
 function dataStoreBackupPresentation(layout: Layout, nodes: NavNode[], hash: string | null): NavNode[] {
-  if (!hash || !Object.hasOwn(backupSchemas, hash)) return nodes;
-  const ee = backupSchemas[hash];
+  const edition = schemaEdition(hash);
+  if (edition === null) return nodes;
+  const ee = edition === 'ee';
   const storeLinks = [
     ['Data Store', 'x:DataStore'], ['Blob Store', 'x:BlobStore'],
     ['Search Store', 'x:SearchStore'], ['In-Memory Store', 'x:InMemoryStore'],
