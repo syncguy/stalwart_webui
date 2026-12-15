@@ -259,6 +259,80 @@ for(const {data,schemaHash,edition} of next){
 assert.ok(bookingResult.some(r=>r.profileCases>0),'No profile consumers exercised');
 assert.ok(bookingResult.some(r=>r.badgeCases>0),'No booking status consumers exercised');
 
-const report={status:'CURRENT_NAVIGATION_CANDIDATE',result,searchResult,bookingResult,scope:'Actual layout, search store and targeted booking SSR with isolated controls; not live ACL, browser or server acceptance'};
+
+// Remaining targeted checks from review 031: actual validation engine and
+// compact embedded renderer. The hook/JMAP transport is not mounted.
+const formLogic=load('src/components/forms/formLogic.ts',{
+  '@/lib/jmapPatch':{}, '@/lib/schemaResolver':schemaResolver,
+  '@/lib/jmapUtils':{SECRET_MASK:'fixture-secret-mask'}, '@/lib/embeddedSchema':embedded,
+  '@/lib/fieldRules':{}, '@/lib/localDateTime':{}, '@/lib/setEntries':{},
+  '@/extensions/widgets':{resolveWidget:()=>({}),widgetTraits:()=>({})},
+});
+const scalar=({value})=>createElement('span',null,String(value??''));
+const {EmbeddedSummaryValue}=component('src/components/values/FieldValue.tsx',{
+  react:{Fragment:jsxRuntime.Fragment},
+  'react-i18next':{useTranslation:()=>({t:(key,fallback,params={})=>t(key,fallback).replace(/\\{\\{(\\w+)\\}\\}/g,(_,name)=>String(params[name]??''))})},
+  'lucide-react':{ChevronRight:()=>null},
+  '@/components/ui/badge':{Badge:({children,title})=>createElement('span',{title},children)},
+  '@/components/ui/collapsible':{},
+  '@/components/common/HelpTooltip':{},
+  '@/lib/format':{},
+  '@/extensions/widgets':{resolveWidget:()=>({})},
+  '@/lib/schemaResolver':schemaResolver,
+  '@/lib/embeddedSchema':embedded,
+  '@/components/values/ScalarValues':{BooleanValue:scalar,EmptyValue:()=>null,EnumValue:scalar,NumberValue:scalar,ObjectIdValue:scalar,ScalarLabel:scalar,StringValue:scalar},
+});
+const formResult=[];
+for(const {data,schemaHash,edition} of next){
+  const snapshot=JSON.stringify(data);
+  const slug=profileFields.profileFields(data,['slug']).get('slug');
+  assert.ok(slug?.field.patternHint,edition+' missing slug pattern hint');
+  const invalid=['!!!','a b','💥','/','?'].find(value=>formLogic.fieldRuleIssue(slug.field,value)==='pattern');
+  assert.ok(invalid,edition+' no invalid slug fixture');
+  let validationCases=0,summaryCases=0,numberLabels=0;
+  for(const [language,hash] of [['en',schemaHash],['ru',schemaHash],['ru',null]]){
+    testLanguage=language;testHash=hash;
+    const msgs={localTime:'invalid time',localDate:'invalid date',emailAddress:'invalid email',pattern:'invalid pattern',reserved:'reserved',widget:()=>assert.fail('Unexpected widget validation'),
+      patternHint:(owner,name,original)=>owner?display('field/'+owner+'/'+name+'/patternHint',original):original};
+    const fields={properties:{slug:slug.field}},values={slug:invalid};
+    const expected=display('field/'+slug.fieldOwner+'/slug/patternHint',slug.field.patternHint);
+    // Both field-level and Save validation invoke validateFormat with this callback.
+    assert.equal(formLogic.validateFormat(values,fields,data,msgs,undefined,slug.fieldOwner).slug,expected);
+    assert.equal(formLogic.validateFormat(values,fields,data,msgs,new Set(['slug']),slug.fieldOwner,{container:slug.fieldOwner,opaque:new Set()}).slug,expected);
+    assert.equal(formLogic.validateFormat(values,fields,data,msgs,new Set(),slug.fieldOwner).slug,undefined);
+    const rawServerText='Server validation detail';
+    const mapped=formLogic.mapSetError({type:'invalidProperties',properties:['slug'],description:rawServerText},new Set(['slug']),{general:'general',invalidValue:'invalid',validation:()=>expected});
+    assert.equal(mapped.fieldErrors.slug,rawServerText,'Raw server error was changed');
+    validationCases+=4;
+    for(const [objectName,entry] of Object.entries(data.schemas)){
+      const variants=entry.type==='multiple'?entry.variants:[null];
+      for(const variant of variants){
+        const value=variant?{'@type':variant.name}:{};
+        const resolved=embedded.resolveEmbedded(data,objectName,value);
+        const numeric=resolved?.form?.sections.flatMap(s=>s.fields).find(ff=>ff.name!=='@type'&&resolved.fields?.properties[ff.name]?.type.type==='number'&&ff.label);
+        if(numeric)value[numeric.name]=123;
+        if(!variant?.label&&!numeric)continue;
+        const html=render(EmbeddedSummaryValue,{schema:data,objectName,value});
+        if(variant?.label){
+          contains(html,display('variant/'+objectName+'/'+variant.name+'/label',variant.label),'embedded variant '+objectName);
+          if(variant.explanation)assert.ok(html.includes('title="'+escaped(display('variant/'+objectName+'/'+variant.name+'/explanation',variant.explanation))+'"'),'Embedded variant explanation '+objectName);
+          summaryCases++;
+        }
+        if(numeric){
+          const owner=resolved.schemaName&&data.forms[resolved.schemaName]?resolved.schemaName:objectName;
+          const label=display('form/'+owner+'/field/'+numeric.name,numeric.label);
+          contains(html,label,'embedded numeric field '+owner+'/'+numeric.name);
+          contains(html,'123','raw numeric value');
+          numberLabels++;
+        }
+      }
+    }
+  }
+  assert.equal(JSON.stringify(data),snapshot,'Form/summary changed schema');
+  assert.ok(summaryCases>0&&numberLabels>0);
+  formResult.push({edition,validationCases,summaryCases,numberLabels});
+}
+
+const report={status:'CURRENT_NAVIGATION_CANDIDATE',result,searchResult,bookingResult,formResult,scope:'Actual layout, search store, targeted booking/embedded SSR and form validation engine with isolated controls; not mounted Save hook, live ACL, browser or server acceptance'};
 fs.writeFileSync(new URL('.artifacts/webuiRu-current-migration/navigation-summary.json',root),JSON.stringify(report,null,2)+'\n');
 console.log(JSON.stringify(report,null,2));
