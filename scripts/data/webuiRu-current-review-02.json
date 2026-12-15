@@ -1,0 +1,4349 @@
+{
+  "format": 1,
+  "status": "EDITORIAL_CANDIDATE_NOT_ACCEPTED",
+  "source": "13a819689bc2e6d4c75448b9e826c69c3e00b9c3",
+  "run": 49411137953,
+  "job": 152086438588,
+  "censusDigest": "1f84f0e2e9584801afc09b7a48263ef1a76f33c5d199fc2a191b8535a707b29c",
+  "ledgerSha256": "9cd1f2f6d84260e23fb840edd62a544df84ddacbfb4c49da75dcb6f41a884999",
+  "entries": [
+    {
+      "slot": "enum/BookingStatus/awaitingApproval/explanation",
+      "original": "Waiting for host approval",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "enum-explanation",
+      "ru": "Ожидается подтверждение организатором",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "enum/BookingStatus/awaitingVerification/explanation",
+      "original": "Waiting for the booker to confirm the email address",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "enum-explanation",
+      "ru": "Ожидается подтверждение адреса электронной почты отправителем запроса",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "enum/BookingStatus/cancelled/explanation",
+      "original": "Cancelled by the booker or the host",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "enum-explanation",
+      "ru": "Отменено отправителем запроса или организатором",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "enum/BookingStatus/confirmed/explanation",
+      "original": "The booking is confirmed",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "enum-explanation",
+      "ru": "Бронирование подтверждено",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "enum/BookingStatus/declined/explanation",
+      "original": "Declined by the host",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "enum-explanation",
+      "ru": "Отклонено организатором",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "enum/BookingStatus/expired/explanation",
+      "original": "Released without completing",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "enum-explanation",
+      "ru": "Резерв снят без завершения бронирования",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "enum/BookingStatus/rescheduleRequested/explanation",
+      "original": "Waiting for the booker to pick a new time the host asked for",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "enum-explanation",
+      "ru": "Ожидается выбор отправителем запроса нового времени по просьбе организатора",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "enum/EventType/scheduling.booking-changed/explanation",
+      "original": "A booking was rescheduled, reassigned, declined or cancelled, or the host asked for a new time; updated invitations were sent.",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "enum-explanation",
+      "ru": "Бронирование перенесено, переназначено, отклонено или отменено либо организатор запросил новое время; обновлённые приглашения отправлены.",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "enum/EventType/scheduling.booking-confirmed/explanation",
+      "original": "A booking was confirmed and its calendar event and invitation were created.",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "enum-explanation",
+      "ru": "Бронирование подтверждено, созданы событие календаря и приглашение.",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "enum/EventType/scheduling.booking-created/explanation",
+      "original": "A visitor or host created a booking; it may still wait for email confirmation or approval.",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "enum-explanation",
+      "ru": "Посетитель или организатор создал бронирование; оно может ещё ожидать подтверждения адреса электронной почты или одобрения.",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "enum/EventType/scheduling.booking-expired/explanation",
+      "original": "A booking was released because it was not verified, approved or rescheduled in time.",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "enum-explanation",
+      "ru": "Резерв бронирования снят, поскольку оно не было проверено, подтверждено или перенесено в срок.",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "enum/EventType/scheduling.message-failed/explanation",
+      "original": "A booking or poll email (invitation, reminder, follow-up) could not be queued.",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "enum-explanation",
+      "ru": "Не удалось поставить в очередь письмо о бронировании или опросе (приглашение, напоминание или последующее сообщение).",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "enum/EventType/scheduling.poll-changed/explanation",
+      "original": "A poll was closed, reopened, cancelled, archived or deleted.",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "enum-explanation",
+      "ru": "Опрос закрыт, открыт повторно, отменён, архивирован или удалён.",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "enum/EventType/scheduling.poll-created/explanation",
+      "original": "An organizer created a group scheduling poll.",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "enum-explanation",
+      "ru": "Организатор создал групповой опрос для согласования времени.",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "enum/EventType/scheduling.poll-finalized/explanation",
+      "original": "A poll time was chosen, manually or on consensus, and invitations were sent.",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "enum-explanation",
+      "ru": "Время по опросу выбрано вручную или по общему согласию; приглашения отправлены.",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "enum/EventType/scheduling.poll-response/explanation",
+      "original": "A participant voted, changed a vote or declined.",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "enum-explanation",
+      "ru": "Участник проголосовал, изменил голос или отказался от участия.",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "enum/EventType/scheduling.request-refused/explanation",
+      "original": "A public page request was refused by a rate limit, a failed proof-of-work or verification check, an email rule, a block list or a per-booker limit; the visitor saw a generic message.",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "enum-explanation",
+      "ru": "Запрос к общедоступной странице отклонён из-за ограничения частоты запросов, неудачной проверки вычислительной работы (proof-of-work) или подтверждения, правила электронной почты, списка блокировки или ограничения для отдельного отправителя запроса; посетителю показано общее сообщение.",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "enum/EventType/scheduling.video-provider-error/explanation",
+      "original": "A video provider API call failed; meeting links of new bookings or polls may not work. Check the provider URL and secret.",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "enum-explanation",
+      "ru": "Вызов API сервиса видеосвязи завершился ошибкой; ссылки на встречи в новых бронированиях или опросах могут не работать. Проверьте URL и секрет сервиса.",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "enum/EventType/telemetry.alert-error/explanation",
+      "original": "An alert notification could not be delivered to its channel (messaging gateway, webhook, ntfy, Gotify or PagerDuty) or was held back by the gateway rate limit; check the channel settings and credentials. The details hold the reason.",
+      "editions": [
+        "ee"
+      ],
+      "category": "enum-explanation",
+      "ru": "Не удалось доставить уведомление в канал (шлюз сообщений, Webhook, ntfy, Gotify или PagerDuty), либо его задержало ограничение частоты отправки шлюза; проверьте настройки и учётные данные канала. Причина указана в подробностях.",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "enum/EventType/telemetry.alert-message/explanation",
+      "original": "An alert notification was sent to the configured channel for a triggered metric alert.",
+      "editions": [
+        "ee"
+      ],
+      "category": "enum-explanation",
+      "ru": "Уведомление о сработавшем оповещении по метрике отправлено в настроенный канал.",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "enum/PollEmailMode/off/explanation",
+      "original": "Voters are not asked for an email address, but their names are still shown to the organizer and to other voters",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "enum-explanation",
+      "ru": "У голосующих не запрашивается адрес электронной почты, но их имена по-прежнему видны организатору и другим голосующим",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "enum/PollStatus/archived/explanation",
+      "original": "Meeting took place, read-only until deletion",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "enum-explanation",
+      "ru": "Встреча состоялась; только чтение до удаления",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "enum/PollStatus/closed/explanation",
+      "original": "Voting closed, no time chosen",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "enum-explanation",
+      "ru": "Голосование закрыто, время не выбрано",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "enum/PollStatus/open/explanation",
+      "original": "Open for voting",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "enum-explanation",
+      "ru": "Открыт для голосования",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "enum/PollStatus/scheduled/explanation",
+      "original": "Time chosen and invitations sent",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "enum-explanation",
+      "ru": "Время выбрано, приглашения отправлены",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "form/x:AlertGotifyProperties/field/httpHeaders/keyLabel",
+      "original": "Header Name",
+      "editions": [
+        "ee"
+      ],
+      "category": "form-field-keyLabel",
+      "ru": "Имя заголовка",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "form/x:AlertGotifyProperties/field/httpHeaders/valueLabel",
+      "original": "Header Value",
+      "editions": [
+        "ee"
+      ],
+      "category": "form-field-valueLabel",
+      "ru": "Значение заголовка",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "form/x:AlertGotifyProperties/field/message/placeholder",
+      "original": "Warning: metric has a value of %{metric_name}%",
+      "editions": [
+        "ee"
+      ],
+      "category": "form-field-placeholder",
+      "ru": "Предупреждение: значение метрики %{metric_name}%",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "form/x:AlertGotifyProperties/field/title/placeholder",
+      "original": "Stalwart alert",
+      "editions": [
+        "ee"
+      ],
+      "category": "form-field-placeholder",
+      "ru": "Оповещение Stalwart",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "form/x:AlertGotifyProperties/section/section-0",
+      "original": "Gotify notification",
+      "editions": [
+        "ee"
+      ],
+      "category": "form-section",
+      "ru": "Уведомление Gotify",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "form/x:AlertGotifyProperties/section/section-1",
+      "original": "Connection",
+      "editions": [
+        "ee"
+      ],
+      "category": "form-section",
+      "ru": "Подключение",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "form/x:AlertGotifyProperties/section/section-2",
+      "original": "Authentication",
+      "editions": [
+        "ee"
+      ],
+      "category": "form-section",
+      "ru": "Аутентификация",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "form/x:AlertGotifyProperties/section/section-3",
+      "original": "Headers",
+      "editions": [
+        "ee"
+      ],
+      "category": "form-section",
+      "ru": "Заголовки",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "form/x:AlertMatrixProperties/field/message/placeholder",
+      "original": "Warning: metric has a value of %{metric_name}%",
+      "editions": [
+        "ee"
+      ],
+      "category": "form-field-placeholder",
+      "ru": "Предупреждение: значение метрики %{metric_name}%",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "form/x:AlertMatrixProperties/field/roomIds/placeholder",
+      "original": "#alerts:example.org",
+      "editions": [
+        "ee"
+      ],
+      "category": "form-field-placeholder",
+      "ru": "#alerts:example.org",
+      "decision": "KEEP_ORIGINAL_TECHNICAL_LITERAL",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "form/x:AlertMatrixProperties/section/section-0",
+      "original": "Matrix notification",
+      "editions": [
+        "ee"
+      ],
+      "category": "form-section",
+      "ru": "Уведомление Matrix",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "form/x:AlertNtfyProperties/field/httpHeaders/keyLabel",
+      "original": "Header Name",
+      "editions": [
+        "ee"
+      ],
+      "category": "form-field-keyLabel",
+      "ru": "Имя заголовка",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "form/x:AlertNtfyProperties/field/httpHeaders/valueLabel",
+      "original": "Header Value",
+      "editions": [
+        "ee"
+      ],
+      "category": "form-field-valueLabel",
+      "ru": "Значение заголовка",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "form/x:AlertNtfyProperties/field/message/placeholder",
+      "original": "Warning: metric has a value of %{metric_name}%",
+      "editions": [
+        "ee"
+      ],
+      "category": "form-field-placeholder",
+      "ru": "Предупреждение: значение метрики %{metric_name}%",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "form/x:AlertNtfyProperties/field/title/placeholder",
+      "original": "Stalwart alert",
+      "editions": [
+        "ee"
+      ],
+      "category": "form-field-placeholder",
+      "ru": "Оповещение Stalwart",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "form/x:AlertNtfyProperties/section/section-0",
+      "original": "ntfy notification",
+      "editions": [
+        "ee"
+      ],
+      "category": "form-section",
+      "ru": "Уведомление ntfy",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "form/x:AlertNtfyProperties/section/section-1",
+      "original": "Connection",
+      "editions": [
+        "ee"
+      ],
+      "category": "form-section",
+      "ru": "Подключение",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "form/x:AlertNtfyProperties/section/section-2",
+      "original": "Authentication",
+      "editions": [
+        "ee"
+      ],
+      "category": "form-section",
+      "ru": "Аутентификация",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "form/x:AlertNtfyProperties/section/section-3",
+      "original": "Headers",
+      "editions": [
+        "ee"
+      ],
+      "category": "form-section",
+      "ru": "Заголовки",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "form/x:AlertPagerDutyProperties/field/message/placeholder",
+      "original": "Warning: metric has a value of %{metric_name}%",
+      "editions": [
+        "ee"
+      ],
+      "category": "form-field-placeholder",
+      "ru": "Предупреждение: значение метрики %{metric_name}%",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "form/x:AlertPagerDutyProperties/section/section-0",
+      "original": "PagerDuty notification",
+      "editions": [
+        "ee"
+      ],
+      "category": "form-section",
+      "ru": "Уведомление PagerDuty",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "form/x:AlertSlackProperties/field/channelIds/placeholder",
+      "original": "C0123456789",
+      "editions": [
+        "ee"
+      ],
+      "category": "form-field-placeholder",
+      "ru": "C0123456789",
+      "decision": "KEEP_ORIGINAL_TECHNICAL_LITERAL",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "form/x:AlertSlackProperties/field/message/placeholder",
+      "original": "Warning: metric has a value of %{metric_name}%",
+      "editions": [
+        "ee"
+      ],
+      "category": "form-field-placeholder",
+      "ru": "Предупреждение: значение метрики %{metric_name}%",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "form/x:AlertSlackProperties/section/section-0",
+      "original": "Slack notification",
+      "editions": [
+        "ee"
+      ],
+      "category": "form-section",
+      "ru": "Уведомление Slack",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "form/x:AlertSmsProperties/field/message/placeholder",
+      "original": "Warning: metric has a value of %{metric_name}%",
+      "editions": [
+        "ee"
+      ],
+      "category": "form-field-placeholder",
+      "ru": "Предупреждение: значение метрики %{metric_name}%",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "form/x:AlertSmsProperties/field/to/placeholder",
+      "original": "+15551234567",
+      "editions": [
+        "ee"
+      ],
+      "category": "form-field-placeholder",
+      "ru": "+15551234567",
+      "decision": "KEEP_ORIGINAL_TECHNICAL_LITERAL",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "form/x:AlertSmsProperties/section/section-0",
+      "original": "Text message notification",
+      "editions": [
+        "ee"
+      ],
+      "category": "form-section",
+      "ru": "Уведомление по SMS",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "form/x:AlertTelegramProperties/field/chatIds/placeholder",
+      "original": "-1001234567890",
+      "editions": [
+        "ee"
+      ],
+      "category": "form-field-placeholder",
+      "ru": "-1001234567890",
+      "decision": "KEEP_ORIGINAL_TECHNICAL_LITERAL",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "form/x:AlertTelegramProperties/field/message/placeholder",
+      "original": "Warning: metric has a value of %{metric_name}%",
+      "editions": [
+        "ee"
+      ],
+      "category": "form-field-placeholder",
+      "ru": "Предупреждение: значение метрики %{metric_name}%",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "form/x:AlertTelegramProperties/section/section-0",
+      "original": "Telegram notification",
+      "editions": [
+        "ee"
+      ],
+      "category": "form-section",
+      "ru": "Уведомление Telegram",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "form/x:AlertWebhookProperties/field/httpHeaders/keyLabel",
+      "original": "Header Name",
+      "editions": [
+        "ee"
+      ],
+      "category": "form-field-keyLabel",
+      "ru": "Имя заголовка",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "form/x:AlertWebhookProperties/field/httpHeaders/valueLabel",
+      "original": "Header Value",
+      "editions": [
+        "ee"
+      ],
+      "category": "form-field-valueLabel",
+      "ru": "Значение заголовка",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "form/x:AlertWebhookProperties/field/message/placeholder",
+      "original": "Warning: metric has a value of %{metric_name}%",
+      "editions": [
+        "ee"
+      ],
+      "category": "form-field-placeholder",
+      "ru": "Предупреждение: значение метрики %{metric_name}%",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "form/x:AlertWebhookProperties/field/title/placeholder",
+      "original": "Stalwart alert",
+      "editions": [
+        "ee"
+      ],
+      "category": "form-field-placeholder",
+      "ru": "Оповещение Stalwart",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "form/x:AlertWebhookProperties/section/section-0",
+      "original": "Webhook notification",
+      "editions": [
+        "ee"
+      ],
+      "category": "form-section",
+      "ru": "Уведомление через Webhook",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "form/x:AlertWebhookProperties/section/section-1",
+      "original": "Connection",
+      "editions": [
+        "ee"
+      ],
+      "category": "form-section",
+      "ru": "Подключение",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "form/x:AlertWebhookProperties/section/section-2",
+      "original": "Authentication",
+      "editions": [
+        "ee"
+      ],
+      "category": "form-section",
+      "ru": "Аутентификация",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "form/x:AlertWebhookProperties/section/section-3",
+      "original": "Headers",
+      "editions": [
+        "ee"
+      ],
+      "category": "form-section",
+      "ru": "Заголовки",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "form/x:AlertWhatsAppProperties/field/message/placeholder",
+      "original": "Warning: metric has a value of %{metric_name}%",
+      "editions": [
+        "ee"
+      ],
+      "category": "form-field-placeholder",
+      "ru": "Предупреждение: значение метрики %{metric_name}%",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "form/x:AlertWhatsAppProperties/field/to/placeholder",
+      "original": "+15551234567",
+      "editions": [
+        "ee"
+      ],
+      "category": "form-field-placeholder",
+      "ru": "+15551234567",
+      "decision": "KEEP_ORIGINAL_TECHNICAL_LITERAL",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "form/x:AlertWhatsAppProperties/section/section-0",
+      "original": "WhatsApp notification",
+      "editions": [
+        "ee"
+      ],
+      "category": "form-section",
+      "ru": "Уведомление WhatsApp",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "form/x:Booking/field/calendarId/placeholder",
+      "original": "Not created yet",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "form-field-placeholder",
+      "ru": "Ещё не создан",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "form/x:Booking/section/section-0",
+      "original": "Booking",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "form-section",
+      "ru": "Бронирование",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "form/x:Booking/section/section-1",
+      "original": "Booker",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "form-section",
+      "ru": "Отправитель запроса",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "form/x:Booking/section/section-2",
+      "original": "Meeting",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "form-section",
+      "ru": "Встреча",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "form/x:Booking/section/section-3",
+      "original": "Answers",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "form-section",
+      "ru": "Ответы",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "form/x:Booking/section/section-4",
+      "original": "Changes",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "form-section",
+      "ru": "Изменения",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "form/x:Booking/section/section-5",
+      "original": "Messages",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "form-section",
+      "ru": "Сообщения",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "form/x:Booking/section/section-6",
+      "original": "Record",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "form-section",
+      "ru": "Запись",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "form/x:Booking/section/section-7",
+      "original": "History",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "form-section",
+      "ru": "История",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "form/x:BookingAvailability/field/targetCalendarId/placeholder",
+      "original": "Booking profile calendar",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "form-field-placeholder",
+      "ru": "Календарь профиля бронирования",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "form/x:BookingAvailability/section/section-0",
+      "original": "Schedule",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "form-section",
+      "ru": "Расписание",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "form/x:BookingAvailability/section/section-1",
+      "original": "Calendars",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "form-section",
+      "ru": "Календари",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "form/x:BookingAvailability/section/section-2",
+      "original": "Spacing",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "form-section",
+      "ru": "Интервалы между встречами",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "form/x:BookingAvailability/section/section-3",
+      "original": "Limits",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "form-section",
+      "ru": "Ограничения",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "form/x:BookingCancellation/section/section-0",
+      "original": "Cancellation",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "form-section",
+      "ru": "Отмена",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "form/x:BookingChanges/section/section-0",
+      "original": "Changes",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "form-section",
+      "ru": "Изменения",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "form/x:BookingConfirmation/section/section-0",
+      "original": "Approval",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "form-section",
+      "ru": "Подтверждение",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "form/x:BookingConfirmation/section/section-1",
+      "original": "Emails",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "form-section",
+      "ru": "Письма",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "form/x:BookingConfirmation/section/section-2",
+      "original": "Confirmation Page",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "form-section",
+      "ru": "Страница подтверждения",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "form/x:BookingDateOverride/section/section-0",
+      "original": "Override",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "form-section",
+      "ru": "Исключение",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "form/x:BookingDuration/section/section-0",
+      "original": "Duration",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "form-section",
+      "ru": "Продолжительность",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "form/x:BookingExtraLink/section/section-0",
+      "original": "Link",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "form-section",
+      "ru": "Ссылка",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "form/x:BookingForm/section/section-0",
+      "original": "Questions",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "form-section",
+      "ru": "Вопросы",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "form/x:BookingForm/section/section-1",
+      "original": "Email Checks",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "form-section",
+      "ru": "Проверки электронной почты",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "form/x:BookingForm/section/section-2",
+      "original": "Consent",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "form-section",
+      "ru": "Согласие",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "form/x:BookingForm/section/section-3",
+      "original": "Link Parameters",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "form-section",
+      "ru": "Параметры ссылки",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "form/x:BookingHistoryEntry/section/section-0",
+      "original": "Entry",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "form-section",
+      "ru": "Запись",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "form/x:BookingHost/section/section-0",
+      "original": "Host",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "form-section",
+      "ru": "Организатор",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "form/x:BookingKindGroup/section/section-0",
+      "original": "Seats",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "form-section",
+      "ru": "Места",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "form/x:BookingKindResource/section/section-0",
+      "original": "Resources",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "form-section",
+      "ru": "Ресурсы",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "form/x:BookingKindRoundRobin/section/section-0",
+      "original": "Round Robin",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "form-section",
+      "ru": "Циклическое распределение",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "form/x:BookingLocationChoice/section/section-0",
+      "original": "Location",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "form-section",
+      "ru": "Место проведения",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "form/x:BookingPage/field/privateLinks/keyLabel",
+      "original": "Name",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "form-field-keyLabel",
+      "ru": "Имя",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "form/x:BookingPage/field/slug/placeholder",
+      "original": "intro-call",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "form-field-placeholder",
+      "ru": "intro-call",
+      "decision": "KEEP_ORIGINAL_TECHNICAL_LITERAL",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "form/x:BookingPage/section/section-0",
+      "original": "Page",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "form-section",
+      "ru": "Страница",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "form/x:BookingPage/section/section-1",
+      "original": "Hosts",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "form-section",
+      "ru": "Организаторы",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "form/x:BookingPage/section/section-2",
+      "original": "Duration and Availability",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "form-section",
+      "ru": "Продолжительность и доступность",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "form/x:BookingPage/section/section-3",
+      "original": "Location",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "form-section",
+      "ru": "Место проведения",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "form/x:BookingPage/section/section-4",
+      "original": "Booking Form",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "form-section",
+      "ru": "Форма бронирования",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "form/x:BookingPage/section/section-5",
+      "original": "After Booking",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "form-section",
+      "ru": "После бронирования",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "form/x:BookingPage/section/section-6",
+      "original": "Links",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "form-section",
+      "ru": "Ссылки",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "form/x:BookingPage/section/section-7",
+      "original": "Data",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "form-section",
+      "ru": "Данные",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "form/x:BookingPage/section/section-8",
+      "original": "Template",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "form-section",
+      "ru": "Шаблон",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "form/x:BookingPrivateLink/section/section-0",
+      "original": "Recipient",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "form-section",
+      "ru": "Получатель",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "form/x:BookingPrivateLink/section/section-1",
+      "original": "Link",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "form-section",
+      "ru": "Ссылка",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "form/x:BookingPrivateLink/section/section-2",
+      "original": "Offered Times",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "form-section",
+      "ru": "Предлагаемое время",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "form/x:BookingPrivateLink/section/section-3",
+      "original": "Usage",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "form-section",
+      "ru": "Использование",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "form/x:BookingProfile/field/calendarId/placeholder",
+      "original": "Default calendar",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "form-field-placeholder",
+      "ru": "Календарь по умолчанию",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "form/x:BookingProfile/field/schedules/keyLabel",
+      "original": "Name",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "form-field-keyLabel",
+      "ru": "Название",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "form/x:BookingProfile/section/section-0",
+      "original": "Profile",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "form-section",
+      "ru": "Профиль",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "form/x:BookingProfile/section/section-1",
+      "original": "Contact",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "form-section",
+      "ru": "Контактные данные",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "form/x:BookingProfile/section/section-2",
+      "original": "Availability",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "form-section",
+      "ru": "Доступность",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "form/x:BookingProfile/section/section-3",
+      "original": "Limits",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "form-section",
+      "ru": "Ограничения",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "form/x:BookingProfile/section/section-4",
+      "original": "Calendar",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "form-section",
+      "ru": "Календарь",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "form/x:BookingProfile/subtitle",
+      "original": "Configure your public booking profile: its link, contact details, availability schedules and limits",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "form",
+      "ru": "Настройте общедоступный профиль бронирования: ссылку, контактные данные, расписания доступности и ограничения",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "form/x:BookingProfile/title",
+      "original": "Booking Profile",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "form",
+      "ru": "Профиль бронирования",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "form/x:BookingReminder/section/section-0",
+      "original": "Reminder",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "form-section",
+      "ru": "Напоминание",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "form/x:BookingSchedule/section/section-0",
+      "original": "Hours",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "form-section",
+      "ru": "Часы доступности",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "form/x:BookingSlot/section/section-0",
+      "original": "Offered Time",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "form-section",
+      "ru": "Предлагаемое время",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "form/x:BookingTime/section/section-0",
+      "original": "Time",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "form-section",
+      "ru": "Время",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "form/x:BookingTimeInterval/section/section-0",
+      "original": "Interval",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "form-section",
+      "ru": "Интервал",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "form/x:BookingTimeOff/section/section-0",
+      "original": "Time Off",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "form-section",
+      "ru": "Отсутствие",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "form/x:Brand/field/translations/keyLabel",
+      "original": "Language",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "form-field-keyLabel",
+      "ru": "Язык",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "form/x:Brand/section/section-0",
+      "original": "Footer",
+      "editions": [
+        "oss"
+      ],
+      "category": "form-section",
+      "ru": "Нижняя часть страницы",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "form/x:Brand/section/section-0",
+      "original": "Identity",
+      "editions": [
+        "ee"
+      ],
+      "category": "form-section",
+      "ru": "Идентификация",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "form/x:Brand/section/section-1",
+      "original": "Style",
+      "editions": [
+        "ee"
+      ],
+      "category": "form-section",
+      "ru": "Стиль",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "form/x:Brand/section/section-1",
+      "original": "Translations",
+      "editions": [
+        "oss"
+      ],
+      "category": "form-section",
+      "ru": "Переводы",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "form/x:Brand/section/section-2",
+      "original": "Footer",
+      "editions": [
+        "ee"
+      ],
+      "category": "form-section",
+      "ru": "Нижняя часть страницы",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "form/x:Brand/section/section-3",
+      "original": "Translations",
+      "editions": [
+        "ee"
+      ],
+      "category": "form-section",
+      "ru": "Переводы",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "form/x:BrandText/section/section-0",
+      "original": "Translation",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "form-section",
+      "ru": "Перевод",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "form/x:Branding/field/displayName/placeholder",
+      "original": "Foobar, Inc.",
+      "editions": [
+        "ee"
+      ],
+      "category": "form-field-placeholder",
+      "ru": "Foobar, Inc.",
+      "decision": "KEEP_ORIGINAL_TECHNICAL_LITERAL",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "form/x:Branding/field/fieldAccess/keyLabel",
+      "original": "Field",
+      "editions": [
+        "ee"
+      ],
+      "category": "form-field-keyLabel",
+      "ru": "Поле",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "form/x:Branding/field/fieldAccess/valueLabel",
+      "original": "Editable by",
+      "editions": [
+        "ee"
+      ],
+      "category": "form-field-valueLabel",
+      "ru": "Кто может изменять",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "form/x:Branding/field/translations/keyLabel",
+      "original": "Language",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "form-field-keyLabel",
+      "ru": "Язык",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "form/x:Branding/section/section-0",
+      "original": "Footer",
+      "editions": [
+        "oss"
+      ],
+      "category": "form-section",
+      "ru": "Нижняя часть страницы",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "form/x:Branding/section/section-0",
+      "original": "Identity",
+      "editions": [
+        "ee"
+      ],
+      "category": "form-section",
+      "ru": "Идентификация",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "form/x:Branding/section/section-1",
+      "original": "Style",
+      "editions": [
+        "ee"
+      ],
+      "category": "form-section",
+      "ru": "Стиль",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "form/x:Branding/section/section-1",
+      "original": "Translations",
+      "editions": [
+        "oss"
+      ],
+      "category": "form-section",
+      "ru": "Переводы",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "form/x:Branding/section/section-2",
+      "original": "Footer",
+      "editions": [
+        "ee"
+      ],
+      "category": "form-section",
+      "ru": "Нижняя часть страницы",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "form/x:Branding/section/section-3",
+      "original": "Translations",
+      "editions": [
+        "ee"
+      ],
+      "category": "form-section",
+      "ru": "Переводы",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "form/x:Branding/section/section-4",
+      "original": "Overrides",
+      "editions": [
+        "ee"
+      ],
+      "category": "form-section",
+      "ru": "Переопределения",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "form/x:Branding/subtitle",
+      "original": "Configure the logos, colours, style, links and texts of the public pages and system emails, and which of them tenants and domains can change",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "form",
+      "ru": "Настройте логотипы, цвета, стиль, ссылки и тексты общедоступных страниц и системных писем, а также определите, что могут изменять арендаторы и домены",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "form/x:Branding/title",
+      "original": "Branding",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "form",
+      "ru": "Оформление",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "form/x:CalendarAlarm/subtitle",
+      "original": "Configure email notifications for calendar event alarms, including the sender identity and minimum trigger interval",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "form",
+      "ru": "Настройка почтовых уведомлений о событиях календаря: отправитель и минимальный интервал срабатывания",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "form/x:CalendarScheduling/BookingSettings/section/section-0",
+      "original": "Booking Pages",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "form-section",
+      "ru": "Страницы бронирования",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "form/x:CalendarScheduling/BookingSettings/section/section-1",
+      "original": "Holds and Verification",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "form-section",
+      "ru": "Временное резервирование и проверка",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "form/x:CalendarScheduling/BookingSettings/section/section-2",
+      "original": "Defaults",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "form-section",
+      "ru": "По умолчанию",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "form/x:CalendarScheduling/BookingSettings/section/section-3",
+      "original": "Limits",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "form-section",
+      "ru": "Ограничения",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "form/x:CalendarScheduling/BookingSettings/section/section-4",
+      "original": "Emails",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "form-section",
+      "ru": "Письма",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "form/x:CalendarScheduling/BookingSettings/subtitle",
+      "original": "Configure public booking pages: slot holds, email verification, approval defaults, limits, and the sender of booking emails",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "form",
+      "ru": "Настройте общедоступные страницы бронирования: временное резервирование интервалов, подтверждение адресов электронной почты, параметры одобрения по умолчанию, ограничения и отправителя писем о бронировании",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "form/x:CalendarScheduling/BookingSettings/title",
+      "original": "Booking Pages",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "form",
+      "ru": "Страницы бронирования",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "form/x:CalendarScheduling/PollSettings/section/section-0",
+      "original": "Group Polls",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "form-section",
+      "ru": "Групповые опросы",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "form/x:CalendarScheduling/PollSettings/section/section-1",
+      "original": "Limits",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "form-section",
+      "ru": "Ограничения",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "form/x:CalendarScheduling/PollSettings/section/section-2",
+      "original": "Verification",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "form-section",
+      "ru": "Проверка",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "form/x:CalendarScheduling/PollSettings/section/section-3",
+      "original": "Emails",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "form-section",
+      "ru": "Письма",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "form/x:CalendarScheduling/PollSettings/subtitle",
+      "original": "Configure group polls: limits on options, participants and invitations, voter verification, and the sender of poll emails",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "form",
+      "ru": "Настройте групповые опросы: ограничения числа вариантов, участников и приглашений, проверку голосующих и отправителя писем об опросах",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "form/x:CalendarScheduling/PollSettings/title",
+      "original": "Group Polls",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "form",
+      "ru": "Групповые опросы",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "form/x:CalendarScheduling/PublicPageSettings/section/section-0",
+      "original": "Address",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "form-section",
+      "ru": "Адрес",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "form/x:CalendarScheduling/PublicPageSettings/section/section-1",
+      "original": "Bot Protection",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "form-section",
+      "ru": "Защита от ботов",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "form/x:CalendarScheduling/PublicPageSettings/section/section-2",
+      "original": "Rate Limits",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "form-section",
+      "ru": "Ограничения частоты запросов",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "form/x:CalendarScheduling/PublicPageSettings/section/section-3",
+      "original": "Video Meetings",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "form-section",
+      "ru": "Видеовстречи",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "form/x:CalendarScheduling/PublicPageSettings/section/section-4",
+      "original": "Link Security",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "form-section",
+      "ru": "Безопасность ссылок",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "form/x:CalendarScheduling/PublicPageSettings/subtitle",
+      "original": "Configure the public booking, poll and RSVP pages: their address, bot protection and rate limits",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "form",
+      "ru": "Настройте общедоступные страницы бронирования, опросов и подтверждения участия: адрес, защиту от ботов и ограничения частоты запросов",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "form/x:CalendarScheduling/PublicPageSettings/title",
+      "original": "Public Pages",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "form",
+      "ru": "Общедоступные страницы",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "form/x:CalendarSettings/CalendarPollDefaults/title",
+      "original": "Poll Settings",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "form",
+      "ru": "Настройки опросов",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "form/x:CalendarSettings/CalendarVideoMeetings/section/section-0",
+      "original": "Video Meetings",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "form-section",
+      "ru": "Видеовстречи",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "form/x:CalendarSettings/CalendarVideoMeetings/subtitle",
+      "original": "Choose the video provider used when a booking page or poll asks for the default video room",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "form",
+      "ru": "Выберите сервис видеосвязи, используемый, когда страница бронирования или опрос запрашивает комнату по умолчанию",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "form/x:CalendarSettings/CalendarVideoMeetings/title",
+      "original": "Video Meetings",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "form",
+      "ru": "Видеовстречи",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "form/x:CalendarSettings/CalendarWorkingHours/subtitle",
+      "original": "Set the days and hours you are normally available",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "form",
+      "ru": "Укажите дни и часы, в которые вы обычно доступны",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "form/x:CalendarSettings/CalendarWorkingHours/title",
+      "original": "Working Hours",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "form",
+      "ru": "Рабочие часы",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "form/x:CalendarSettings/section/section-1",
+      "original": "Video Meetings",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "form-section",
+      "ru": "Видеовстречи",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "form/x:CalendarSettings/section/section-2",
+      "original": "New Polls",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "form-section",
+      "ru": "Новые опросы",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "form/x:ConferenceLink/section/section-0",
+      "original": "Link",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "form-section",
+      "ru": "Ссылка",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "form/x:ConferenceProvider/section/section-0",
+      "original": "Provider",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "form-section",
+      "ru": "Сервис видеосвязи",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "form/x:ConferenceRoom/section/section-0",
+      "original": "Video Room",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "form-section",
+      "ru": "Комната видеовстречи",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "form/x:Domain/section/section-6",
+      "original": "Public Pages",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "form-section",
+      "ru": "Общедоступные страницы",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "form/x:Domain/section/section-7",
+      "original": "Details",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "form-section",
+      "ru": "Сведения",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "form/x:Domain/section/section-8",
+      "original": "Branding",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "form-section",
+      "ru": "Оформление",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "form/x:Enterprise/subtitle",
+      "original": "Manage your Stalwart Enterprise license key and the API key for automatic license renewals",
+      "editions": [
+        "ee"
+      ],
+      "category": "form",
+      "ru": "Управление ключом лицензии Stalwart Enterprise и ключом API для автоматического продления лицензии",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "form/x:FormAnswer/section/section-0",
+      "original": "Answer",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "form-section",
+      "ru": "Ответ",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "form/x:FormQuestion/section/section-0",
+      "original": "Question",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "form-section",
+      "ru": "Вопрос",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "form/x:ManagedBrand/field/fieldAccess/keyLabel",
+      "original": "Field",
+      "editions": [
+        "ee"
+      ],
+      "category": "form-field-keyLabel",
+      "ru": "Поле",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "form/x:ManagedBrand/field/fieldAccess/valueLabel",
+      "original": "Editable by",
+      "editions": [
+        "ee"
+      ],
+      "category": "form-field-valueLabel",
+      "ru": "Кто может изменять",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "form/x:ManagedBrand/field/translations/keyLabel",
+      "original": "Language",
+      "editions": [
+        "ee"
+      ],
+      "category": "form-field-keyLabel",
+      "ru": "Язык",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "form/x:ManagedBrand/section/section-0",
+      "original": "Identity",
+      "editions": [
+        "ee"
+      ],
+      "category": "form-section",
+      "ru": "Идентификация",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "form/x:ManagedBrand/section/section-1",
+      "original": "Style",
+      "editions": [
+        "ee"
+      ],
+      "category": "form-section",
+      "ru": "Стиль",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "form/x:ManagedBrand/section/section-2",
+      "original": "Footer",
+      "editions": [
+        "ee"
+      ],
+      "category": "form-section",
+      "ru": "Нижняя часть страницы",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "form/x:ManagedBrand/section/section-3",
+      "original": "Translations",
+      "editions": [
+        "ee"
+      ],
+      "category": "form-section",
+      "ru": "Переводы",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "form/x:ManagedBrand/section/section-4",
+      "original": "Overrides",
+      "editions": [
+        "ee"
+      ],
+      "category": "form-section",
+      "ru": "Переопределения",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "form/x:MessagingGatewayHttp/field/httpHeaders/keyLabel",
+      "original": "Header Name",
+      "editions": [
+        "ee"
+      ],
+      "category": "form-field-keyLabel",
+      "ru": "Имя заголовка",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "form/x:MessagingGatewayHttp/field/httpHeaders/valueLabel",
+      "original": "Header Value",
+      "editions": [
+        "ee"
+      ],
+      "category": "form-field-valueLabel",
+      "ru": "Значение заголовка",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "form/x:MessagingGatewayHttp/section/section-0",
+      "original": "Gateway",
+      "editions": [
+        "ee"
+      ],
+      "category": "form-section",
+      "ru": "Шлюз",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "form/x:MessagingGatewayHttp/section/section-1",
+      "original": "Request",
+      "editions": [
+        "ee"
+      ],
+      "category": "form-section",
+      "ru": "Запрос",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "form/x:MessagingGatewayHttp/section/section-2",
+      "original": "Connection",
+      "editions": [
+        "ee"
+      ],
+      "category": "form-section",
+      "ru": "Подключение",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "form/x:MessagingGatewayHttp/section/section-3",
+      "original": "Authentication",
+      "editions": [
+        "ee"
+      ],
+      "category": "form-section",
+      "ru": "Аутентификация",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "form/x:MessagingGatewayHttp/section/section-4",
+      "original": "Headers",
+      "editions": [
+        "ee"
+      ],
+      "category": "form-section",
+      "ru": "Заголовки",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "form/x:MessagingGatewayHttp/section/section-5",
+      "original": "Limits",
+      "editions": [
+        "ee"
+      ],
+      "category": "form-section",
+      "ru": "Ограничения",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "form/x:MessagingGatewayMatrix/section/section-0",
+      "original": "Gateway",
+      "editions": [
+        "ee"
+      ],
+      "category": "form-section",
+      "ru": "Шлюз",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "form/x:MessagingGatewayMatrix/section/section-1",
+      "original": "Account",
+      "editions": [
+        "ee"
+      ],
+      "category": "form-section",
+      "ru": "Учётная запись",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "form/x:MessagingGatewayMatrix/section/section-2",
+      "original": "Limits",
+      "editions": [
+        "ee"
+      ],
+      "category": "form-section",
+      "ru": "Ограничения",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "form/x:MessagingGatewaySlack/section/section-0",
+      "original": "Gateway",
+      "editions": [
+        "ee"
+      ],
+      "category": "form-section",
+      "ru": "Шлюз",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "form/x:MessagingGatewaySlack/section/section-1",
+      "original": "Slack App",
+      "editions": [
+        "ee"
+      ],
+      "category": "form-section",
+      "ru": "Приложение Slack",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "form/x:MessagingGatewaySlack/section/section-2",
+      "original": "Limits",
+      "editions": [
+        "ee"
+      ],
+      "category": "form-section",
+      "ru": "Ограничения",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "form/x:MessagingGatewayTelegram/section/section-0",
+      "original": "Gateway",
+      "editions": [
+        "ee"
+      ],
+      "category": "form-section",
+      "ru": "Шлюз",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "form/x:MessagingGatewayTelegram/section/section-1",
+      "original": "Bot",
+      "editions": [
+        "ee"
+      ],
+      "category": "form-section",
+      "ru": "Бот",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "form/x:MessagingGatewayTelegram/section/section-2",
+      "original": "Limits",
+      "editions": [
+        "ee"
+      ],
+      "category": "form-section",
+      "ru": "Ограничения",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "form/x:MessagingGatewayTwilio/section/section-0",
+      "original": "Gateway",
+      "editions": [
+        "ee"
+      ],
+      "category": "form-section",
+      "ru": "Шлюз",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "form/x:MessagingGatewayTwilio/section/section-1",
+      "original": "Twilio Account",
+      "editions": [
+        "ee"
+      ],
+      "category": "form-section",
+      "ru": "Учётная запись Twilio",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "form/x:MessagingGatewayTwilio/section/section-2",
+      "original": "SMS",
+      "editions": [
+        "ee"
+      ],
+      "category": "form-section",
+      "ru": "SMS",
+      "decision": "KEEP_ORIGINAL_PRODUCT_NAME",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "form/x:MessagingGatewayTwilio/section/section-3",
+      "original": "WhatsApp",
+      "editions": [
+        "ee"
+      ],
+      "category": "form-section",
+      "ru": "WhatsApp",
+      "decision": "KEEP_ORIGINAL_PRODUCT_NAME",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "form/x:MessagingGatewayTwilio/section/section-4",
+      "original": "Limits",
+      "editions": [
+        "ee"
+      ],
+      "category": "form-section",
+      "ru": "Ограничения",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "form/x:MessagingGatewayWhatsApp/section/section-0",
+      "original": "Gateway",
+      "editions": [
+        "ee"
+      ],
+      "category": "form-section",
+      "ru": "Шлюз",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "form/x:MessagingGatewayWhatsApp/section/section-1",
+      "original": "WhatsApp Account",
+      "editions": [
+        "ee"
+      ],
+      "category": "form-section",
+      "ru": "Учётная запись WhatsApp",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "form/x:MessagingGatewayWhatsApp/section/section-2",
+      "original": "Template",
+      "editions": [
+        "ee"
+      ],
+      "category": "form-section",
+      "ru": "Шаблон",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "form/x:MessagingGatewayWhatsApp/section/section-3",
+      "original": "Limits",
+      "editions": [
+        "ee"
+      ],
+      "category": "form-section",
+      "ru": "Ограничения",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "form/x:Poll/section/section-0",
+      "original": "Poll",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "form-section",
+      "ru": "Опрос",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "form/x:Poll/section/section-1",
+      "original": "Options",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "form-section",
+      "ru": "Варианты",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "form/x:Poll/section/section-10",
+      "original": "Data",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "form-section",
+      "ru": "Данные",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "form/x:Poll/section/section-2",
+      "original": "Participation",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "form-section",
+      "ru": "Участие",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "form/x:Poll/section/section-3",
+      "original": "Voting Rules",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "form-section",
+      "ru": "Правила голосования",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "form/x:Poll/section/section-4",
+      "original": "Time",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "form-section",
+      "ru": "Время",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "form/x:Poll/section/section-5",
+      "original": "Extras",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "form-section",
+      "ru": "Дополнительные параметры",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "form/x:Poll/section/section-6",
+      "original": "Notifications",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "form-section",
+      "ru": "Уведомления",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "form/x:Poll/section/section-7",
+      "original": "Status",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "form-section",
+      "ru": "Состояние",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "form/x:Poll/section/section-8",
+      "original": "Discussion",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "form-section",
+      "ru": "Обсуждение",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "form/x:Poll/section/section-9",
+      "original": "Activity",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "form-section",
+      "ru": "Активность",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "form/x:PollActivity/section/section-0",
+      "original": "Activity",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "form-section",
+      "ru": "Активность",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "form/x:PollComment/section/section-0",
+      "original": "Comment",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "form-section",
+      "ru": "Комментарий",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "form/x:PollDefaults/field/calendarId/placeholder",
+      "original": "Default calendar",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "form-field-placeholder",
+      "ru": "Календарь по умолчанию",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "form/x:PollDefaults/section/section-0",
+      "original": "Participation",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "form-section",
+      "ru": "Участие",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "form/x:PollDefaults/section/section-1",
+      "original": "Voting",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "form-section",
+      "ru": "Голосование",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "form/x:PollDefaults/section/section-2",
+      "original": "Notifications",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "form-section",
+      "ru": "Уведомления",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "form/x:PollDefaults/section/section-3",
+      "original": "Calendar",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "form-section",
+      "ru": "Календарь",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "form/x:PollFinal/field/calendarId/placeholder",
+      "original": "Default calendar",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "form-field-placeholder",
+      "ru": "Календарь по умолчанию",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "form/x:PollFinal/section/section-0",
+      "original": "Time",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "form-section",
+      "ru": "Время",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "form/x:PollFinal/section/section-1",
+      "original": "Invitations",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "form-section",
+      "ru": "Приглашения",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "form/x:PollFinal/section/section-2",
+      "original": "Event",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "form-section",
+      "ru": "Событие",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "form/x:PollGrid/section/section-0",
+      "original": "Grid",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "form-section",
+      "ru": "Сетка",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "form/x:PollHold/section/section-0",
+      "original": "Hold",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "form-section",
+      "ru": "Временное резервирование",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "form/x:PollOption/section/section-0",
+      "original": "Option",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "form-section",
+      "ru": "Вариант",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "form/x:PollOptionDate/section/section-0",
+      "original": "Date",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "form-section",
+      "ru": "Дата",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "form/x:PollOptionSlot/section/section-0",
+      "original": "Time",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "form-section",
+      "ru": "Время",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "form/x:PollOptions/field/options/keyLabel",
+      "original": "Identifier",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "form-field-keyLabel",
+      "ru": "Идентификатор",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "form/x:PollOptions/section/section-0",
+      "original": "Options",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "form-section",
+      "ru": "Варианты",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "form/x:PollOrganizerChange/section/section-0",
+      "original": "Change",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "form-section",
+      "ru": "Изменение",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "form/x:PollResponse/field/votes/keyLabel",
+      "original": "Option",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "form-field-keyLabel",
+      "ru": "Вариант",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "form/x:PollResponse/section/section-0",
+      "original": "Participant",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "form-section",
+      "ru": "Участник",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "form/x:PollResponse/section/section-1",
+      "original": "Answers",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "form-section",
+      "ru": "Ответы",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "form/x:PollResponse/section/section-2",
+      "original": "Email",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "form-section",
+      "ru": "Электронная почта",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "form/x:PollResponse/section/section-3",
+      "original": "Activity",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "form-section",
+      "ru": "Активность",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "form/x:PollVote/section/section-0",
+      "original": "Vote",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "form-section",
+      "ru": "Голос",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "form/x:PublicLink/field/translations/keyLabel",
+      "original": "Language",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "form-field-keyLabel",
+      "ru": "Язык",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "form/x:PublicLink/section/section-0",
+      "original": "Link",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "form-section",
+      "ru": "Ссылка",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "form/x:PublicLink/section/section-1",
+      "original": "Translations",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "form-section",
+      "ru": "Переводы",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "form/x:PublicLinkText/section/section-0",
+      "original": "Translation",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "form-section",
+      "ru": "Перевод",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "form/x:PublicOptOut/section/section-0",
+      "original": "Opt-out",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "form-section",
+      "ru": "Отказ от рассылки",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "form/x:SchedulingRights/section/section-0",
+      "original": "Rights",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "form-section",
+      "ru": "Права доступа",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "form/x:SystemSettings/NetworkSettings/field/tenantTrustedDestinations/placeholder",
+      "original": "10.0.0.0/8, dns.example.internal",
+      "editions": [
+        "ee"
+      ],
+      "category": "form-field-placeholder",
+      "ru": "10.0.0.0/8, dns.example.internal",
+      "decision": "KEEP_ORIGINAL_TECHNICAL_LITERAL",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "form/x:SystemSettings/NetworkSettings/section/section-3",
+      "original": "Tenants",
+      "editions": [
+        "ee"
+      ],
+      "category": "form-section",
+      "ru": "Арендаторы",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "form/x:SystemSettings/NetworkSettings/section/section-4",
+      "original": "Management API",
+      "editions": [
+        "ee"
+      ],
+      "category": "form-section",
+      "ru": "API управления",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "form/x:TaskBookingMessage/section/section-0",
+      "original": "Booking Reminder",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "form-section",
+      "ru": "Напоминание о бронировании",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "form/x:TaskBookingMessage/section/section-1",
+      "original": "Account Task",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "form-section",
+      "ru": "Задача учётной записи",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "form/x:TaskBookingMessage/section/section-2",
+      "original": "Status",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "form-section",
+      "ru": "Состояние",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "form/x:TaskBookingTimeout/section/section-0",
+      "original": "Booking Timeout",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "form-section",
+      "ru": "Истечение срока бронирования",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "form/x:TaskBookingTimeout/section/section-1",
+      "original": "Account Task",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "form-section",
+      "ru": "Задача учётной записи",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "form/x:TaskBookingTimeout/section/section-2",
+      "original": "Status",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "form-section",
+      "ru": "Состояние",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "form/x:TaskPollMessage/section/section-0",
+      "original": "Poll Task",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "form-section",
+      "ru": "Задача опроса",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "form/x:TaskPollMessage/section/section-1",
+      "original": "Account Task",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "form-section",
+      "ru": "Задача учётной записи",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "form/x:TaskPollMessage/section/section-2",
+      "original": "Status",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "form-section",
+      "ru": "Состояние",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "form/x:Tenant/section/section-1",
+      "original": "Branding",
+      "editions": [
+        "ee"
+      ],
+      "category": "form-section",
+      "ru": "Оформление",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "form/x:Tenant/section/section-2",
+      "original": "Video Meetings",
+      "editions": [
+        "ee"
+      ],
+      "category": "form-section",
+      "ru": "Видеовстречи",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "form/x:Tenant/section/section-3",
+      "original": "Permissions",
+      "editions": [
+        "ee"
+      ],
+      "category": "form-section",
+      "ru": "Разрешения",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "form/x:Tenant/section/section-4",
+      "original": "Quotas",
+      "editions": [
+        "ee"
+      ],
+      "category": "form-section",
+      "ru": "Квоты",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "form/x:TwilioWhatsAppProperties/field/contentSid/placeholder",
+      "original": "HXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX",
+      "editions": [
+        "ee"
+      ],
+      "category": "form-field-placeholder",
+      "ru": "HXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX",
+      "decision": "KEEP_ORIGINAL_TECHNICAL_LITERAL",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "form/x:TwilioWhatsAppProperties/field/sender/placeholder",
+      "original": "+15551234567",
+      "editions": [
+        "ee"
+      ],
+      "category": "form-field-placeholder",
+      "ru": "+15551234567",
+      "decision": "KEEP_ORIGINAL_TECHNICAL_LITERAL",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "form/x:TwilioWhatsAppProperties/section/section-0",
+      "original": "WhatsApp",
+      "editions": [
+        "ee"
+      ],
+      "category": "form-section",
+      "ru": "WhatsApp",
+      "decision": "KEEP_ORIGINAL_PRODUCT_NAME",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "form/x:VideoGalenePrivateKey/section/section-0",
+      "original": "Key",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "form-section",
+      "ru": "Ключ",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "form/x:VideoGaleneSharedKey/section/section-0",
+      "original": "Key",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "form-section",
+      "ru": "Ключ",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "form/x:VideoJitsiToken/section/section-0",
+      "original": "Token",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "form-section",
+      "ru": "Токен",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "form/x:VideoMiroTalkHostUser/section/section-0",
+      "original": "Host User",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "form-section",
+      "ru": "Учётная запись организатора",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "form/x:VideoProviderBigBlueButton/section/section-0",
+      "original": "Provider",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "form-section",
+      "ru": "Сервис видеосвязи",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "form/x:VideoProviderBigBlueButton/section/section-1",
+      "original": "Server",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "form-section",
+      "ru": "Сервер",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "form/x:VideoProviderBigBlueButton/section/section-2",
+      "original": "Meetings",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "form-section",
+      "ru": "Встречи",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "form/x:VideoProviderBigBlueButton/section/section-3",
+      "original": "Rooms",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "form-section",
+      "ru": "Комнаты",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "form/x:VideoProviderGalene/section/section-0",
+      "original": "Provider",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "form-section",
+      "ru": "Сервис видеосвязи",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "form/x:VideoProviderGalene/section/section-1",
+      "original": "Server",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "form-section",
+      "ru": "Сервер",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "form/x:VideoProviderGalene/section/section-2",
+      "original": "Meetings",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "form-section",
+      "ru": "Встречи",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "form/x:VideoProviderGalene/section/section-3",
+      "original": "Rooms",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "form-section",
+      "ru": "Комнаты",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "form/x:VideoProviderJitsi/section/section-0",
+      "original": "Provider",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "form-section",
+      "ru": "Сервис видеосвязи",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "form/x:VideoProviderJitsi/section/section-1",
+      "original": "Server",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "form-section",
+      "ru": "Сервер",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "form/x:VideoProviderJitsi/section/section-2",
+      "original": "Rooms",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "form-section",
+      "ru": "Комнаты",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "form/x:VideoProviderMiroTalk/section/section-0",
+      "original": "Provider",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "form-section",
+      "ru": "Сервис видеосвязи",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "form/x:VideoProviderMiroTalk/section/section-1",
+      "original": "Server",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "form-section",
+      "ru": "Сервер",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "form/x:VideoProviderMiroTalk/section/section-2",
+      "original": "Meetings",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "form-section",
+      "ru": "Встречи",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "form/x:VideoProviderMiroTalk/section/section-3",
+      "original": "Rooms",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "form-section",
+      "ru": "Комнаты",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "form/x:VideoProviderOpenVidu/section/section-0",
+      "original": "Provider",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "form-section",
+      "ru": "Сервис видеосвязи",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "form/x:VideoProviderOpenVidu/section/section-1",
+      "original": "Server",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "form-section",
+      "ru": "Сервер",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "form/x:VideoProviderOpenVidu/section/section-2",
+      "original": "Meetings",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "form-section",
+      "ru": "Встречи",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "form/x:VideoProviderOpenVidu/section/section-3",
+      "original": "Rooms",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "form-section",
+      "ru": "Комнаты",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "form/x:VideoProviderUrlTemplate/section/section-0",
+      "original": "Provider",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "form-section",
+      "ru": "Сервис видеосвязи",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "form/x:VideoProviderUrlTemplate/section/section-1",
+      "original": "Link",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "form-section",
+      "ru": "Ссылка",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "form/x:VideoProviderUrlTemplate/section/section-2",
+      "original": "Rooms",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "form-section",
+      "ru": "Комнаты",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "form/x:VideoProviderZoom/section/section-0",
+      "original": "Provider",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "form-section",
+      "ru": "Сервис видеосвязи",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "form/x:VideoProviderZoom/section/section-1",
+      "original": "Server-to-Server OAuth",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "form-section",
+      "ru": "OAuth между серверами",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "form/x:VideoProviderZoom/section/section-2",
+      "original": "Meetings",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "form-section",
+      "ru": "Встречи",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "form/x:VideoProviderZoom/section/section-3",
+      "original": "Endpoints",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "form-section",
+      "ru": "Конечные точки",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "form/x:VideoProviderZoom/section/section-4",
+      "original": "Rooms",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "form-section",
+      "ru": "Комнаты",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "list/x:Booking/column/bookerEmail",
+      "original": "Email",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "list-column",
+      "ru": "Почта",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "list/x:Booking/column/bookerName",
+      "original": "Booker",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "list-column",
+      "ru": "Отправитель запроса",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "list/x:Booking/column/pageId",
+      "original": "Booking Page",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "list-column",
+      "ru": "Страница бронирования",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "list/x:Booking/column/start",
+      "original": "Start",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "list-column",
+      "ru": "Начало",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "list/x:Booking/column/status",
+      "original": "Status",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "list-column",
+      "ru": "Состояние",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "list/x:Booking/filter/accountId",
+      "original": "Owner",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "list-filter",
+      "ru": "Владелец",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "list/x:Booking/filter/bookerEmail",
+      "original": "Booker Email",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "list-filter",
+      "ru": "Почта отправителя запроса",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "list/x:Booking/filter/pageId",
+      "original": "Booking Page",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "list-filter",
+      "ru": "Страница бронирования",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "list/x:Booking/filter/text",
+      "original": "Text",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "list-filter",
+      "ru": "Текст",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "list/x:BookingPage/column/enable",
+      "original": "Accepting Bookings",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "list-column",
+      "ru": "Приём бронирований",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "list/x:BookingPage/column/kind",
+      "original": "Booking Type",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "list-column",
+      "ru": "Тип бронирования",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "list/x:BookingPage/column/name",
+      "original": "Name",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "list-column",
+      "ru": "Название",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "list/x:BookingPage/column/slug",
+      "original": "Link Name",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "list-column",
+      "ru": "Имя ссылки",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "list/x:BookingPage/filter/accountId",
+      "original": "Owner",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "list-filter",
+      "ru": "Владелец",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "list/x:BookingPage/filter/templateId",
+      "original": "Template",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "list-filter",
+      "ru": "Шаблон",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "list/x:BookingPage/filter/text",
+      "original": "Text",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "list-filter",
+      "ru": "Текст",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "list/x:BookingSlot/column/end",
+      "original": "End",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "list-column",
+      "ru": "Окончание",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "list/x:BookingSlot/column/seatsLeft",
+      "original": "Seats Left",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "list-column",
+      "ru": "Осталось мест",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "list/x:BookingSlot/column/start",
+      "original": "Start",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "list-column",
+      "ru": "Начало",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "list/x:MessagingGateway/Matrix/column/description",
+      "original": "Description",
+      "editions": [
+        "ee"
+      ],
+      "category": "list-column",
+      "ru": "Описание",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "list/x:MessagingGateway/Matrix/column/enable",
+      "original": "Enabled",
+      "editions": [
+        "ee"
+      ],
+      "category": "list-column",
+      "ru": "Включён",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "list/x:MessagingGateway/Slack/column/description",
+      "original": "Description",
+      "editions": [
+        "ee"
+      ],
+      "category": "list-column",
+      "ru": "Описание",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "list/x:MessagingGateway/Slack/column/enable",
+      "original": "Enabled",
+      "editions": [
+        "ee"
+      ],
+      "category": "list-column",
+      "ru": "Включён",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "list/x:MessagingGateway/Telegram/column/description",
+      "original": "Description",
+      "editions": [
+        "ee"
+      ],
+      "category": "list-column",
+      "ru": "Описание",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "list/x:MessagingGateway/Telegram/column/enable",
+      "original": "Enabled",
+      "editions": [
+        "ee"
+      ],
+      "category": "list-column",
+      "ru": "Включён",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "list/x:MessagingGateway/column/@type",
+      "original": "Gateway",
+      "editions": [
+        "ee"
+      ],
+      "category": "list-column",
+      "ru": "Шлюз",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "list/x:MessagingGateway/column/description",
+      "original": "Description",
+      "editions": [
+        "ee"
+      ],
+      "category": "list-column",
+      "ru": "Описание",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "list/x:MessagingGateway/column/enable",
+      "original": "Enabled",
+      "editions": [
+        "ee"
+      ],
+      "category": "list-column",
+      "ru": "Включён",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "list/x:Poll/column/deadline",
+      "original": "Deadline",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "list-column",
+      "ru": "Срок завершения",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "list/x:Poll/column/status",
+      "original": "Status",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "list-column",
+      "ru": "Состояние",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "list/x:Poll/column/title",
+      "original": "Title",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "list-column",
+      "ru": "Заголовок",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "list/x:Poll/column/url",
+      "original": "Public Link",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "list-column",
+      "ru": "Общедоступная ссылка",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "list/x:Poll/filter/accountId",
+      "original": "Organizer",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "list-filter",
+      "ru": "Организатор",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "list/x:Poll/filter/status",
+      "original": "Status",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "list-filter",
+      "ru": "Состояние",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "list/x:Poll/filter/text",
+      "original": "Text",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "list-filter",
+      "ru": "Текст",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "list/x:PollResponse/column/email",
+      "original": "Email",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "list-column",
+      "ru": "Почта",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "list/x:PollResponse/column/name",
+      "original": "Name",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "list-column",
+      "ru": "Имя",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "list/x:PollResponse/column/pollId",
+      "original": "Poll",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "list-column",
+      "ru": "Опрос",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "list/x:PollResponse/column/respondedAt",
+      "original": "Responded At",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "list-column",
+      "ru": "Дата ответа",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "list/x:PollResponse/column/status",
+      "original": "Status",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "list-column",
+      "ru": "Состояние",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "list/x:PollResponse/filter/accountId",
+      "original": "Organizer",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "list-filter",
+      "ru": "Организатор",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "list/x:PollResponse/filter/pollId",
+      "original": "Poll",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "list-filter",
+      "ru": "Опрос",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "list/x:PollResponse/filter/status",
+      "original": "Status",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "list-filter",
+      "ru": "Состояние",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "list/x:PollResponse/filter/text",
+      "original": "Text",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "list-filter",
+      "ru": "Текст",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "list/x:PublicOptOut/column/bookings",
+      "original": "Booking Email",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "list-column",
+      "ru": "Письма о бронированиях",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "list/x:PublicOptOut/column/createdAt",
+      "original": "Created At",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "list-column",
+      "ru": "Дата создания",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "list/x:PublicOptOut/column/email",
+      "original": "Email",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "list-column",
+      "ru": "Почта",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "list/x:PublicOptOut/column/polls",
+      "original": "Poll Email",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "list-column",
+      "ru": "Письма об опросах",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "list/x:PublicOptOut/filter/text",
+      "original": "Text",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "list-filter",
+      "ru": "Текст",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "list/x:VideoProvider/column/@type",
+      "original": "Provider",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "list-column",
+      "ru": "Сервис видеосвязи",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "list/x:VideoProvider/column/description",
+      "original": "Description",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "list-column",
+      "ru": "Описание",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "list/x:VideoProvider/column/enable",
+      "original": "Enabled",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "list-column",
+      "ru": "Включён",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "list/x:VideoProvider/filter/memberTenantId",
+      "original": "Tenant",
+      "editions": [
+        "ee"
+      ],
+      "category": "list-filter",
+      "ru": "Арендатор",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "variant/x:BookingKind/Collective/explanation",
+      "original": "Every host attends; only times when all are free",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "variant-explanation",
+      "ru": "Участвуют все организаторы; доступны только интервалы, когда все свободны",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "variant/x:BookingKind/Group/explanation",
+      "original": "Several bookers share a session",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "variant-explanation",
+      "ru": "Несколько участников бронируют места на одной встрече",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "variant/x:BookingKind/OneOnOne/explanation",
+      "original": "One booker per time; every host attends",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "variant-explanation",
+      "ru": "Один участник бронирует интервал; участвуют все организаторы",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "variant/x:BookingKind/Resource/explanation",
+      "original": "One of the page's rooms or pieces of equipment is booked",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "variant-explanation",
+      "ru": "Бронируется одно из помещений или единиц оборудования, указанных на странице",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "variant/x:BookingKind/RoundRobin/explanation",
+      "original": "One of the hosts is assigned",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "variant-explanation",
+      "ru": "Назначается один из организаторов",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    }
+  ]
+}
