@@ -214,6 +214,30 @@ jobs:
           test "$(git -C .migration-baseline rev-parse HEAD)" = 7d350b44637deaae99d68f8026187543b5649954
           npm ci --prefix .migration-baseline
           (cd .migration-baseline && NODE_OPTIONS='--import=./scripts/lib/offline-guard.mjs' node scripts/check-webuiRu-current-migration-preflight.mjs)
+          # The oracle is immutable historical input, not a current product dependency.
+          # Populate a missing legacy file only for the offline migration checks.
+          for file in \
+            src/i18n/schema/permission_ru.json \
+            src/i18n/schema/ru.json \
+            src/i18n/schema/webuiRu-1.2.2.json \
+            src/i18n/schema/webuiRu-1.2.3-gateway.json \
+            src/i18n/schema/webuiRu-1.2.3.json \
+            src/i18n/schema/webuiRu-1.2.json \
+            src/i18n/schema/webuiRu-permission-1.2.json \
+            src/i18n/schema/webuiRu-stage50-effective.json \
+            src/i18n/schemaOptionLabels.ts \
+            src/i18n/schemaPermissionText.ts \
+            src/i18n/schemaText.ts \
+            src/i18n/webuiRuPresentationText.ts \
+            src/i18n/webuiRuSchemaText.ts; do
+            test -f ".migration-baseline/$file"
+            if test -e "$file"; then
+              cmp "$file" ".migration-baseline/$file"
+            else
+              mkdir -p "$(dirname "$file")"
+              cp ".migration-baseline/$file" "$file"
+            fi
+          done
           rm -rf .migration-baseline
       - name: Generate draft catalogue and ledger twice
         env:
@@ -284,6 +308,32 @@ jobs:
           path: .artifacts/webuiRu-current-migration/
           if-no-files-found: error
           retention-days: 7
+      - name: Isolate historical runtime files before current source checks
+        shell: bash
+        run: |
+          set -euo pipefail
+          # CI workspace only. No repository writes or package publication.
+          for file in \
+            src/i18n/schema/permission_ru.json \
+            src/i18n/schema/ru.json \
+            src/i18n/schema/webuiRu-1.2.2.json \
+            src/i18n/schema/webuiRu-1.2.3-gateway.json \
+            src/i18n/schema/webuiRu-1.2.3.json \
+            src/i18n/schema/webuiRu-1.2.json \
+            src/i18n/schema/webuiRu-permission-1.2.json \
+            src/i18n/schema/webuiRu-stage50-effective.json \
+            src/i18n/schemaOptionLabels.ts \
+            src/i18n/schemaPermissionText.ts \
+            src/i18n/schemaText.ts \
+            src/i18n/webuiRuPresentationText.ts \
+            src/i18n/webuiRuSchemaText.ts; do
+            test -f "$file"
+            rm -- "$file"
+            test ! -e "$file"
+          done
+          test -f src/i18n/schema/webuiRu-current.json
+          test "$(sha256sum src/i18n/schema/webuiRu-current.json | cut -d ' ' -f 1)" = 774ed41b199f715f70ca1afafb8a73eb4899b5e1838b4f8701402196e5cd6871
+          echo '13 historical runtime files absent from candidate workspace'
       - name: TypeScript check (candidate, no build)
         run: npm run typecheck
       - name: ESLint check (candidate, no build)
