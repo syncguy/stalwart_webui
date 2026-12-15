@@ -112,19 +112,23 @@ for(const {data,schemaHash,edition} of next){
   assert.equal(store.getState().schema,data);
   assert.equal(store.getState().viewToSection,sectionMap);
   let translated=0,links=0;
+  const navigationCount=data.layouts.reduce((n,l)=>n+leafList(tree.layoutNavNodes(l)).length,0);
   for(let i=0;i<en.length;i++){
     const {text:enText,breadcrumb:enBreadcrumb,...enIdentity}=en[i];
     const {text:ruText,breadcrumb:ruBreadcrumb,...ruIdentity}=ru[i];
     assert.deepEqual(ruIdentity,enIdentity,'Search identity or raw keywords changed');
     assert.ok(typeof ruBreadcrumb==='string'&&typeof enBreadcrumb==='string');
     if(ruText!==enText)translated++;
-    if(en[i].type==='link'&&en[i].keywords?.[1]===en[i].viewName){
+    if(i<navigationCount){
+      assert.equal(en[i].type,'link');
+      assert.equal(en[i].keywords?.[1],en[i].viewName);
       const slot='nav/link/'+en[i].section+'/'+en[i].viewName;
       assert.equal(ruText,resolver.schemaText(schemaHash,'ru',slot,enText),slot);
       links++;
     }
   }
   assert.ok(translated>0&&links>0);
+  assert.equal(links,navigationCount);
   store.getState().setDisplayLanguage('en');
   assert.deepEqual(plain(store.getState().searchIndex),en,'RU to EN round trip');
   store.getState().setDisplayLanguage('ru');
