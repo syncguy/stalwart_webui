@@ -1,0 +1,1604 @@
+{
+  "format": 1,
+  "status": "EDITORIAL_CANDIDATE_NOT_ACCEPTED",
+  "source": "13a819689bc2e6d4c75448b9e826c69c3e00b9c3",
+  "run": 49411137953,
+  "job": 152086438588,
+  "censusDigest": "1f84f0e2e9584801afc09b7a48263ef1a76f33c5d199fc2a191b8535a707b29c",
+  "ledgerSha256": "9cd1f2f6d84260e23fb840edd62a544df84ddacbfb4c49da75dcb6f41a884999",
+  "entries": [
+    {
+      "slot": "field/x:BookingPage/slug/patternHint",
+      "original": "Lowercase letters, digits and dashes, without a dash at the start or end.",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-pattern-hint",
+      "ru": "Строчные буквы, цифры и дефисы; дефис не допускается в начале или конце.",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:BookingProfile/slug/patternHint",
+      "original": "Lowercase letters, digits and dashes, without a dash at the start or end.",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-pattern-hint",
+      "ru": "Строчные буквы, цифры и дефисы; дефис не допускается в начале или конце.",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "field/x:Poll/slug/patternHint",
+      "original": "Lowercase letters, digits and dashes, without a dash at the start or end. A name of exactly 16 letters and digits with no dash is reserved for generated links.",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "field-pattern-hint",
+      "ru": "Строчные буквы, цифры и дефисы; дефис не допускается в начале или конце. Имя ровно из 16 букв и цифр без дефисов зарезервировано для автоматически создаваемых ссылок.",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "list/x:Booking/itemAction/setProperty:Approve/label",
+      "original": "Approve",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "list-action",
+      "ru": "Подтвердить",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "list/x:Booking/itemAction/setProperty:Cancel Booking/label",
+      "original": "Cancel Booking",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "list-action",
+      "ru": "Отменить бронирование",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "list/x:Booking/itemAction/setProperty:Decline/label",
+      "original": "Decline",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "list-action",
+      "ru": "Отклонить",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "list/x:Booking/plural",
+      "original": "bookings",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "list",
+      "ru": "бронирования",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "list/x:Booking/singular",
+      "original": "booking",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "list",
+      "ru": "бронирование",
+      "action": "бронирование",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "list/x:Booking/subtitle",
+      "original": "Appointments and group seats made on booking pages",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "list",
+      "ru": "Встречи и места на групповых встречах, забронированные на страницах бронирования",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "list/x:Booking/title",
+      "original": "Bookings",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "list",
+      "ru": "Бронирования",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "list/x:BookingPage/action/x:Booking",
+      "original": "Bookings",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "list-action",
+      "ru": "Бронирования",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "list/x:BookingPage/itemAction/setProperty:Accept Hosting/label",
+      "original": "Accept Hosting",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "list-action",
+      "ru": "Принять роль организатора",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "list/x:BookingPage/itemAction/setProperty:Decline Hosting/label",
+      "original": "Decline Hosting",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "list-action",
+      "ru": "Отказаться от роли организатора",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "list/x:BookingPage/plural",
+      "original": "booking pages",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "list",
+      "ru": "страницы бронирования",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "list/x:BookingPage/singular",
+      "original": "booking page",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "list",
+      "ru": "страница бронирования",
+      "action": "страницу бронирования",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "list/x:BookingPage/subtitle",
+      "original": "Meeting types visitors can book",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "list",
+      "ru": "Типы встреч, которые могут забронировать посетители",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "list/x:BookingPage/title",
+      "original": "Booking Pages",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "list",
+      "ru": "Страницы бронирования",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "list/x:BookingSlot/plural",
+      "original": "booking slots",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "list",
+      "ru": "интервалы бронирования",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "list/x:BookingSlot/singular",
+      "original": "booking slot",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "list",
+      "ru": "интервал бронирования",
+      "action": "интервал бронирования",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "list/x:BookingSlot/subtitle",
+      "original": "Times a booking page offers",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "list",
+      "ru": "Время, предлагаемое на странице бронирования",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "list/x:BookingSlot/title",
+      "original": "Booking Slots",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "list",
+      "ru": "Интервалы бронирования",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "list/x:MessagingGateway/Matrix/plural",
+      "original": "Matrix accounts",
+      "editions": [
+        "ee"
+      ],
+      "category": "list",
+      "ru": "учётные записи Matrix",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "list/x:MessagingGateway/Matrix/singular",
+      "original": "Matrix account",
+      "editions": [
+        "ee"
+      ],
+      "category": "list",
+      "ru": "учётная запись Matrix",
+      "action": "учётную запись Matrix",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "list/x:MessagingGateway/Matrix/subtitle",
+      "original": "Gateways that post Matrix messages",
+      "editions": [
+        "ee"
+      ],
+      "category": "list",
+      "ru": "Шлюзы для отправки сообщений Matrix",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "list/x:MessagingGateway/Matrix/title",
+      "original": "Matrix Accounts",
+      "editions": [
+        "ee"
+      ],
+      "category": "list",
+      "ru": "Учётные записи Matrix",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "list/x:MessagingGateway/Slack/plural",
+      "original": "Slack apps",
+      "editions": [
+        "ee"
+      ],
+      "category": "list",
+      "ru": "приложения Slack",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "list/x:MessagingGateway/Slack/singular",
+      "original": "Slack app",
+      "editions": [
+        "ee"
+      ],
+      "category": "list",
+      "ru": "приложение Slack",
+      "action": "приложение Slack",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "list/x:MessagingGateway/Slack/subtitle",
+      "original": "Gateways that post Slack messages",
+      "editions": [
+        "ee"
+      ],
+      "category": "list",
+      "ru": "Шлюзы для отправки сообщений Slack",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "list/x:MessagingGateway/Slack/title",
+      "original": "Slack Apps",
+      "editions": [
+        "ee"
+      ],
+      "category": "list",
+      "ru": "Приложения Slack",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "list/x:MessagingGateway/Telegram/plural",
+      "original": "Telegram bots",
+      "editions": [
+        "ee"
+      ],
+      "category": "list",
+      "ru": "боты Telegram",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "list/x:MessagingGateway/Telegram/singular",
+      "original": "Telegram bot",
+      "editions": [
+        "ee"
+      ],
+      "category": "list",
+      "ru": "бот Telegram",
+      "action": "бота Telegram",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "list/x:MessagingGateway/Telegram/subtitle",
+      "original": "Gateways that post Telegram messages",
+      "editions": [
+        "ee"
+      ],
+      "category": "list",
+      "ru": "Шлюзы для отправки сообщений Telegram",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "list/x:MessagingGateway/Telegram/title",
+      "original": "Telegram Bots",
+      "editions": [
+        "ee"
+      ],
+      "category": "list",
+      "ru": "Боты Telegram",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "list/x:MessagingGateway/plural",
+      "original": "messaging gateways",
+      "editions": [
+        "ee"
+      ],
+      "category": "list",
+      "ru": "шлюзы сообщений",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "list/x:MessagingGateway/singular",
+      "original": "messaging gateway",
+      "editions": [
+        "ee"
+      ],
+      "category": "list",
+      "ru": "шлюз сообщений",
+      "action": "шлюз сообщений",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "list/x:MessagingGateway/subtitle",
+      "original": "Manage the accounts that send SMS, WhatsApp, Telegram, Matrix and Slack messages",
+      "editions": [
+        "ee"
+      ],
+      "category": "list",
+      "ru": "Управление учётными записями для отправки SMS и сообщений WhatsApp, Telegram, Matrix и Slack",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "list/x:MessagingGateway/title",
+      "original": "Messaging Gateways",
+      "editions": [
+        "ee"
+      ],
+      "category": "list",
+      "ru": "Шлюзы сообщений",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "list/x:Poll/action/x:PollResponse",
+      "original": "Responses",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "list-action",
+      "ru": "Ответы",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "list/x:Poll/itemAction/setProperty:Remind Participants/label",
+      "original": "Remind Participants",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "list-action",
+      "ru": "Напомнить участникам",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "list/x:Poll/plural",
+      "original": "polls",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "list",
+      "ru": "опросы",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "list/x:Poll/singular",
+      "original": "poll",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "list",
+      "ru": "опрос",
+      "action": "опрос",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "list/x:Poll/subtitle",
+      "original": "Group polls organized from this server",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "list",
+      "ru": "Групповые опросы, организованные на этом сервере",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "list/x:Poll/title",
+      "original": "Polls",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "list",
+      "ru": "Опросы",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "list/x:PollResponse/plural",
+      "original": "poll responses",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "list",
+      "ru": "ответы на опросы",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "list/x:PollResponse/singular",
+      "original": "poll response",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "list",
+      "ru": "ответ на опрос",
+      "action": "ответ на опрос",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "list/x:PollResponse/subtitle",
+      "original": "Participants and their answers",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "list",
+      "ru": "Участники и их ответы",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "list/x:PollResponse/title",
+      "original": "Poll Responses",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "list",
+      "ru": "Ответы на опросы",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "list/x:PublicOptOut/plural",
+      "original": "email opt-outs",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "list",
+      "ru": "отказы от рассылки",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "list/x:PublicOptOut/singular",
+      "original": "email opt-out",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "list",
+      "ru": "отказ от рассылки",
+      "action": "отказ от рассылки",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "list/x:PublicOptOut/subtitle",
+      "original": "Addresses that stopped poll or booking email from this server",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "list",
+      "ru": "Адреса, отказавшиеся от писем этого сервера об опросах или бронированиях",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "list/x:PublicOptOut/title",
+      "original": "Email Opt-outs",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "list",
+      "ru": "Отказы от рассылки",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "list/x:VideoProvider/plural",
+      "original": "video providers",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "list",
+      "ru": "сервисы видеосвязи",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "list/x:VideoProvider/singular",
+      "original": "video provider",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "list",
+      "ru": "сервис видеосвязи",
+      "action": "сервис видеосвязи",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "list/x:VideoProvider/subtitle",
+      "original": "Manage the video conferencing services used by bookings and polls",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "list",
+      "ru": "Управление сервисами видеоконференций, используемыми для бронирований и опросов",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "list/x:VideoProvider/title",
+      "original": "Video Providers",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "list",
+      "ru": "Сервисы видеосвязи",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "nav/container/Account/Scheduling",
+      "original": "Scheduling",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "navigation",
+      "ru": "Планирование",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "nav/link/Account/x:Booking",
+      "original": "Bookings",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "navigation",
+      "ru": "Бронирования",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "nav/link/Account/x:BookingPage",
+      "original": "Booking Pages",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "navigation",
+      "ru": "Страницы бронирования",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "nav/link/Account/x:BookingProfile",
+      "original": "Booking Profile",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "navigation",
+      "ru": "Профиль бронирования",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "nav/link/Account/x:CalendarSettings/CalendarPollDefaults",
+      "original": "Poll Settings",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "navigation",
+      "ru": "Настройки опросов",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "nav/link/Account/x:CalendarSettings/CalendarVideoMeetings",
+      "original": "Video Meetings",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "navigation",
+      "ru": "Видеовстречи",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "nav/link/Account/x:CalendarSettings/CalendarWorkingHours",
+      "original": "Working Hours",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "navigation",
+      "ru": "Рабочие часы",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "nav/link/Account/x:Poll",
+      "original": "Polls",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "navigation",
+      "ru": "Опросы",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "nav/link/Account/x:PollResponse",
+      "original": "Poll Responses",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "navigation",
+      "ru": "Ответы на опросы",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "nav/link/Management/x:PublicOptOut",
+      "original": "Email Opt-outs",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "navigation",
+      "ru": "Отказы от рассылки",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "nav/link/Settings/x:Branding",
+      "original": "Branding",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "navigation",
+      "ru": "Оформление",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "nav/link/Settings/x:CalendarScheduling/BookingSettings",
+      "original": "Booking Pages",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "navigation",
+      "ru": "Страницы бронирования",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "nav/link/Settings/x:CalendarScheduling/PollSettings",
+      "original": "Group Polls",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "navigation",
+      "ru": "Групповые опросы",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "nav/link/Settings/x:CalendarScheduling/PublicPageSettings",
+      "original": "Public Pages",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "navigation",
+      "ru": "Общедоступные страницы",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "nav/link/Settings/x:MessagingGateway",
+      "original": "Messaging Gateways",
+      "editions": [
+        "ee"
+      ],
+      "category": "navigation",
+      "ru": "Шлюзы сообщений",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "nav/link/Settings/x:VideoProvider",
+      "original": "Video Providers",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "navigation",
+      "ru": "Сервисы видеосвязи",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "object/x:Booking/description",
+      "original": "A booking made on a booking page: an appointment or a group seat.",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "object",
+      "ru": "Бронирование на странице бронирования: встреча или место на групповой встрече.",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "object/x:BookingPage/description",
+      "original": "A bookable meeting type: what visitors can book, when, where, with whom and under which rules.",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "object",
+      "ru": "Тип встречи, доступный для бронирования: что посетители могут забронировать, когда, где, с кем и по каким правилам.",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "object/x:BookingProfile/description",
+      "original": "Public booking profile of a user or group account: the landing page that lists its booking pages, plus the availability schedules its pages use. Every user and group account has exactly one profile; resource accounts have none. Until it is first saved, it reads as unpublished with no link name; creating the account's first booking page publishes it with a link name taken from the account address.",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "object",
+      "ru": "Общедоступный профиль бронирования пользователя или группы: страница со списком страниц бронирования и расписания доступности, которые они используют. У каждой учётной записи пользователя или группы ровно один профиль; у учётных записей ресурсов профилей нет. До первого сохранения профиль отображается неопубликованным, без имени ссылки. Создание первой страницы бронирования учётной записи публикует профиль с именем ссылки, полученным из адреса учётной записи.",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "object/x:BookingSlot/description",
+      "original": "A time a booking page offers for one meeting length, computed on every query and never stored. Query with pageId, duration and a start range no wider than the booking slot range setting, optionally leaving one booking of the page out of the calculation. The id carries the start, the length and the seats left when queried; get returns them without checking again.",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "object",
+      "ru": "Время, предлагаемое на странице бронирования для одной продолжительности встречи. Вычисляется при каждом запросе и не хранится. Запрос включает pageId, duration и диапазон времени начала не шире заданного предела диапазона интервалов бронирования; при необходимости из расчёта можно исключить одно бронирование этой страницы. Идентификатор содержит время начала, продолжительность и количество оставшихся мест на момент запроса; get возвращает их без повторной проверки.",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "object/x:Branding/description",
+      "original": "Server-wide branding of the login, RSVP and other public pages and of the emails the server sends. Tenants and domains can override each field unless it is locked.",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "object",
+      "ru": "Общесерверное оформление страницы входа, страниц подтверждения участия и других общедоступных страниц, а также писем сервера. Тенанты и домены могут переопределять отдельные поля, если они не заблокированы.",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "object/x:Enterprise/description",
+      "original": "Configures enterprise licensing.",
+      "editions": [
+        "ee"
+      ],
+      "category": "object",
+      "ru": "Настройка корпоративной лицензии.",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "object/x:MessagingGateway/description",
+      "original": "Defines an account that sends text and chat messages, used by alert channels.",
+      "editions": [
+        "ee"
+      ],
+      "category": "object",
+      "ru": "Определяет учётную запись для отправки текстовых сообщений и сообщений чатов, используемую каналами оповещений.",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "object/x:Poll/description",
+      "original": "A group poll: proposed times or an availability grid, voted on through a public link or by invited participants.",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "object",
+      "ru": "Групповой опрос: предложенные варианты времени или сетка доступности, в которых голосуют по общедоступной ссылке или по приглашению.",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "object/x:PollResponse/description",
+      "original": "One participant of a poll: an invitee, a voter, or both.",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "object",
+      "ru": "Один участник опроса: приглашённый участник, голосующий или оба сразу.",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "object/x:PublicOptOut/description",
+      "original": "An email address that stopped poll or booking email from this server, outside invitations and changes to meetings it is part of.",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "object",
+      "ru": "Адрес электронной почты, отказавшийся от писем этого сервера об опросах или бронированиях, за исключением приглашений и изменений встреч, в которых он участвует.",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "object/x:VideoProvider/description",
+      "original": "Defines a video conferencing service that creates meeting rooms for bookings and finalized polls. Invitations carry a stable server link that sends hosts and guests to the room with their own role.",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "object",
+      "ru": "Определяет сервис видеоконференций, создающий комнаты для бронирований и завершённых опросов. Приглашения содержат постоянную ссылку сервера, направляющую организаторов и гостей в комнату с соответствующей ролью.",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "variant/x:AlertChannel/Disabled/label",
+      "original": "Disabled",
+      "editions": [
+        "ee"
+      ],
+      "category": "variant",
+      "ru": "Отключён",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "variant/x:AlertChannel/Email/label",
+      "original": "Email",
+      "editions": [
+        "ee"
+      ],
+      "category": "variant",
+      "ru": "Электронная почта",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "variant/x:AlertChannel/Gotify/label",
+      "original": "Gotify",
+      "editions": [
+        "ee"
+      ],
+      "category": "variant",
+      "ru": "Gotify",
+      "decision": "KEEP_ORIGINAL_PRODUCT_NAME",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "variant/x:AlertChannel/Matrix/label",
+      "original": "Matrix",
+      "editions": [
+        "ee"
+      ],
+      "category": "variant",
+      "ru": "Matrix",
+      "decision": "KEEP_ORIGINAL_PRODUCT_NAME",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "variant/x:AlertChannel/Ntfy/label",
+      "original": "ntfy",
+      "editions": [
+        "ee"
+      ],
+      "category": "variant",
+      "ru": "ntfy",
+      "decision": "KEEP_ORIGINAL_PRODUCT_NAME",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "variant/x:AlertChannel/PagerDuty/label",
+      "original": "PagerDuty",
+      "editions": [
+        "ee"
+      ],
+      "category": "variant",
+      "ru": "PagerDuty",
+      "decision": "KEEP_ORIGINAL_PRODUCT_NAME",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "variant/x:AlertChannel/Slack/label",
+      "original": "Slack app",
+      "editions": [
+        "ee"
+      ],
+      "category": "variant",
+      "ru": "Приложение Slack",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "variant/x:AlertChannel/Sms/label",
+      "original": "Text message",
+      "editions": [
+        "ee"
+      ],
+      "category": "variant",
+      "ru": "SMS",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "variant/x:AlertChannel/Telegram/label",
+      "original": "Telegram",
+      "editions": [
+        "ee"
+      ],
+      "category": "variant",
+      "ru": "Telegram",
+      "decision": "KEEP_ORIGINAL_PRODUCT_NAME",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "variant/x:AlertChannel/Webhook/label",
+      "original": "Webhook (Slack, Discord, Teams and others)",
+      "editions": [
+        "ee"
+      ],
+      "category": "variant",
+      "ru": "Webhook (Slack, Discord, Teams и другие)",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "variant/x:AlertChannel/WhatsApp/label",
+      "original": "WhatsApp",
+      "editions": [
+        "ee"
+      ],
+      "category": "variant",
+      "ru": "WhatsApp",
+      "decision": "KEEP_ORIGINAL_PRODUCT_NAME",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "variant/x:BookingKind/Collective/label",
+      "original": "Collective",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "variant",
+      "ru": "Совместная встреча",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "variant/x:BookingKind/Group/label",
+      "original": "Group",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "variant",
+      "ru": "Групповая встреча",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "variant/x:BookingKind/OneOnOne/label",
+      "original": "One-on-one",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "variant",
+      "ru": "Индивидуальная встреча",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "variant/x:BookingKind/Resource/label",
+      "original": "Room or equipment",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "variant",
+      "ru": "Помещение или оборудование",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "variant/x:BookingKind/RoundRobin/label",
+      "original": "Round robin",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "variant",
+      "ru": "Циклическое распределение",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "variant/x:BookingLocation/AttendeeAddress/label",
+      "original": "At the visitor's address",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "variant",
+      "ru": "По адресу посетителя",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "variant/x:BookingLocation/Custom/label",
+      "original": "Other",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "variant",
+      "ru": "Другое",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "variant/x:BookingLocation/InPerson/label",
+      "original": "At an address",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "variant",
+      "ru": "По указанному адресу",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "variant/x:BookingLocation/PhoneBookerCalls/label",
+      "original": "Phone, visitor calls the host",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "variant",
+      "ru": "Телефон: посетитель звонит организатору",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "variant/x:BookingLocation/PhoneHostCalls/label",
+      "original": "Phone, host calls the visitor",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "variant",
+      "ru": "Телефон: организатор звонит посетителю",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "variant/x:BookingLocation/Video/label",
+      "original": "Video call",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "variant",
+      "ru": "Видеозвонок",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "variant/x:ConferenceSetting/Default/label",
+      "original": "Use the default video provider",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "variant",
+      "ru": "Использовать сервис видеосвязи по умолчанию",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "variant/x:ConferenceSetting/Link/label",
+      "original": "Fixed link",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "variant",
+      "ru": "Постоянная ссылка",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "variant/x:ConferenceSetting/Provider/label",
+      "original": "Video provider",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "variant",
+      "ru": "Сервис видеосвязи",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "variant/x:MessagingGateway/Http/label",
+      "original": "SMS over HTTP API",
+      "editions": [
+        "ee"
+      ],
+      "category": "variant",
+      "ru": "SMS через HTTP API",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "variant/x:MessagingGateway/Matrix/label",
+      "original": "Matrix account",
+      "editions": [
+        "ee"
+      ],
+      "category": "variant",
+      "ru": "Учётная запись Matrix",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "variant/x:MessagingGateway/Slack/label",
+      "original": "Slack app",
+      "editions": [
+        "ee"
+      ],
+      "category": "variant",
+      "ru": "Приложение Slack",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "variant/x:MessagingGateway/Telegram/label",
+      "original": "Telegram bot",
+      "editions": [
+        "ee"
+      ],
+      "category": "variant",
+      "ru": "Бот Telegram",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "variant/x:MessagingGateway/Twilio/label",
+      "original": "Twilio (SMS and WhatsApp)",
+      "editions": [
+        "ee"
+      ],
+      "category": "variant",
+      "ru": "Twilio (SMS и WhatsApp)",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "variant/x:MessagingGateway/WhatsApp/label",
+      "original": "WhatsApp Cloud API",
+      "editions": [
+        "ee"
+      ],
+      "category": "variant",
+      "ru": "WhatsApp Cloud API",
+      "decision": "KEEP_ORIGINAL_PRODUCT_NAME",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "variant/x:PollKind/Grid/label",
+      "original": "Availability grid",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "variant",
+      "ru": "Сетка доступности",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "variant/x:PollKind/Times/label",
+      "original": "Proposed times",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "variant",
+      "ru": "Предложенные варианты времени",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "variant/x:PollOptionTime/AllDay/label",
+      "original": "All day",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "variant",
+      "ru": "Весь день",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "variant/x:PollOptionTime/Slot/label",
+      "original": "Start and duration",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "variant",
+      "ru": "Начало и продолжительность",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "variant/x:Task/BookingMessage/label",
+      "original": "Send a booking reminder",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "variant",
+      "ru": "Отправить напоминание о бронировании",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "variant/x:Task/BookingTimeout/label",
+      "original": "Release a booking that was not verified, approved or rescheduled in time",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "variant",
+      "ru": "Освободить бронирование, которое не было проверено, подтверждено или перенесено в срок",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "variant/x:Task/PollMessage/label",
+      "original": "Send poll reminders and digests, close polls at their deadline and clean up votes and holds",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "variant",
+      "ru": "Отправить напоминания и сводки по опросам, закрыть опросы по истечении срока и очистить голоса и временные резервы",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "variant/x:TwilioWhatsApp/Disabled/label",
+      "original": "Disabled",
+      "editions": [
+        "ee"
+      ],
+      "category": "variant",
+      "ru": "Отключено",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "variant/x:TwilioWhatsApp/Enabled/label",
+      "original": "Enabled",
+      "editions": [
+        "ee"
+      ],
+      "category": "variant",
+      "ru": "Включено",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "variant/x:VideoGaleneKey/Es256/label",
+      "original": "Private key (ES256)",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "variant",
+      "ru": "Закрытый ключ (ES256)",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "variant/x:VideoGaleneKey/Hs256/label",
+      "original": "Shared secret (HS256)",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "variant",
+      "ru": "Общий секрет (HS256)",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "variant/x:VideoJitsiAuth/None/label",
+      "original": "Anyone with the link",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "variant",
+      "ru": "Любой, у кого есть ссылка",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "variant/x:VideoJitsiAuth/Token/label",
+      "original": "Signed JWT",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "variant",
+      "ru": "Подписанный JWT",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "variant/x:VideoMiroTalkPresenter/FirstToJoin/label",
+      "original": "First participant to join",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "variant",
+      "ru": "Первый присоединившийся участник",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "variant/x:VideoMiroTalkPresenter/HostUser/label",
+      "original": "Host user token",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "variant",
+      "ru": "Токен учётной записи организатора",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "variant/x:VideoProvider/BigBlueButton/label",
+      "original": "BigBlueButton",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "variant",
+      "ru": "BigBlueButton",
+      "decision": "KEEP_ORIGINAL_PRODUCT_NAME",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "variant/x:VideoProvider/Galene/label",
+      "original": "Galène",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "variant",
+      "ru": "Galène",
+      "decision": "KEEP_ORIGINAL_PRODUCT_NAME",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "variant/x:VideoProvider/Jitsi/label",
+      "original": "Jitsi Meet",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "variant",
+      "ru": "Jitsi Meet",
+      "decision": "KEEP_ORIGINAL_PRODUCT_NAME",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "variant/x:VideoProvider/MiroTalk/label",
+      "original": "MiroTalk SFU",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "variant",
+      "ru": "MiroTalk SFU",
+      "decision": "KEEP_ORIGINAL_PRODUCT_NAME",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "variant/x:VideoProvider/OpenVidu/label",
+      "original": "OpenVidu Meet",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "variant",
+      "ru": "OpenVidu Meet",
+      "decision": "KEEP_ORIGINAL_PRODUCT_NAME",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "variant/x:VideoProvider/UrlTemplate/label",
+      "original": "Link template",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "variant",
+      "ru": "Шаблон ссылки",
+      "decision": "TRANSLATE",
+      "consumerReview": "PENDING"
+    },
+    {
+      "slot": "variant/x:VideoProvider/Zoom/label",
+      "original": "Zoom",
+      "editions": [
+        "ee",
+        "oss"
+      ],
+      "category": "variant",
+      "ru": "Zoom",
+      "decision": "KEEP_ORIGINAL_PRODUCT_NAME",
+      "consumerReview": "PENDING"
+    }
+  ]
+}
