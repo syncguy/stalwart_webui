@@ -164,7 +164,13 @@ export function VariantSelect({
   const external = !!labelledBy || !!ariaLabel;
   // Only visible labels change. Variant names remain the original schema IDs.
   const localizedVariants = variantScope
-    ? variants.map((v) => ({ ...v, label: display(`variant/${variantScope}/${v.name}/label`, v.label) }))
+    ? variants.map((v) => ({
+        ...v,
+        label: display(`variant/${variantScope}/${v.name}/label`, v.label),
+        explanation: v.explanation
+          ? display(`variant/${variantScope}/${v.name}/explanation`, v.explanation)
+          : v.explanation,
+      }))
     : variants;
   // Keep the UI control type stable while switching languages in a dirty form.
   // Translating labels must not change whether the selector is segmented.
