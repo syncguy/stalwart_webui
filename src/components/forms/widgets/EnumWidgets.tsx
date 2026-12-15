@@ -19,9 +19,7 @@ import { enumVariantFilter } from '@/extensions/enums';
 import { getEnum } from '@/lib/schemaResolver';
 import { useFormContext } from '@/components/forms/formContext';
 import { useCanTranslateSchema, useSchemaText } from '@/hooks/useSchemaText';
-import { permissionDisplayLabel } from '@/i18n/schemaPermissionText';
 import { filterComboboxOptions } from '@/components/ui/comboboxSearch';
-import { headerProtectionOptionLabel } from '@/i18n/schemaOptionLabels';
 import { RemovablePill } from '@/components/forms/widgets/RemovablePill';
 import type { ControlProps, WidgetProps } from '@/components/forms/widgets/types';
 import type { EnumVariant, FieldTypeEnum } from '@/types/schema';
@@ -60,9 +58,6 @@ export function EnumWidget({ type, formField, value, onChange, readOnly, control
           : v.name === 'disabled' ? display('webuiRu.pendingKey.status.disabled', v.label)
             : v.name === 'pendingApproval' ? display('webuiRu.pendingKey.status.pendingApproval', v.label) : v.label;
       if (contextual !== v.label) label = contextual;
-    }
-    if (canTranslate && formField.name === 'headerProtection') {
-      label = headerProtectionOptionLabel(translated);
     }
     return {
       value: v.name,
@@ -104,11 +99,7 @@ const GRID_THRESHOLD = 3;
 export function EnumMultiSelect({ enumName, items, onChange, readOnly, minItems, control }: EnumMultiSelectProps) {
   const { t } = useTranslation();
   const display = useSchemaText();
-  const canTranslate = useCanTranslateSchema();
-  const labelFor = (v: EnumVariant) => {
-    const localized = display(`enum/${enumName}/${v.name}/label`, v.label);
-    return enumName === 'Permission' && canTranslate ? permissionDisplayLabel(v.name, localized) : localized;
-  };
+  const labelFor = (v: EnumVariant) => display(`enum/${enumName}/${v.name}/label`, v.label);
   const explanationFor = (v: EnumVariant) => v.explanation
     ? display(`enum/${enumName}/${v.name}/explanation`, v.explanation)
     : undefined;
