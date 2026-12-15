@@ -237,6 +237,16 @@ jobs:
           sha256sum .artifacts/webuiRu-current-migration/{translation-queue.json,exact-review-queue.json} > /tmp/review-queue.sha256
           node scripts/build-webuiRu-current-review-queue.mjs > /tmp/review-queue-repeat.log
           sha256sum -c /tmp/review-queue.sha256
+      - name: Validate explicit editorial decisions and preserve existing translations
+        env:
+          NODE_OPTIONS: '--import=./scripts/lib/offline-guard.mjs'
+        shell: bash
+        run: |
+          set -euo pipefail
+          node scripts/check-webuiRu-current-review.mjs
+          sha256sum .artifacts/webuiRu-current-migration/{catalog.editorial-candidate.json,editorial-summary.json,editorial-remaining.json} > /tmp/editorial.sha256
+          node scripts/check-webuiRu-current-review.mjs > /tmp/editorial-repeat.log
+          sha256sum -c /tmp/editorial.sha256
       - name: Upload draft migration evidence only (not a WebUI package)
         uses: actions/upload-artifact@v4
         with:
