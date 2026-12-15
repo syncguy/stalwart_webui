@@ -79,6 +79,22 @@ for(const name of reviewFiles){
     reviewedPairs.add(key(slot,original));
   }
 }
+// Astra 033: bounded display corrections to previously retained originals.
+const finalReview=readJson(read('webuiRu-current-astra-033.json',data),'Astra 033 headings');
+assert.equal(finalReview.review,'webui-ru-schema-review-033');
+assert.equal(finalReview.entries.length,15);
+const corrected=new Map();
+for(const {slot,before,after} of finalReview.entries){
+  assert.ok(/^form\/x:[^/]+\/section\/section-\d+$/.test(slot)&&!corrected.has(slot),slot);
+  assert.equal(before.length,2);assert.equal(after.length,2);
+  assert.equal(before[0],before[1]);assert.equal(after[0],before[0]);assert.notEqual(after[1],before[1]);
+  for(let i=0;i<2;i++){
+    assert.equal(newMaps[i].get(slot)?.original,before[0],slot);
+    assert.deepEqual(rows[i].get(slot),before,slot);
+    rows[i].set(slot,after);
+  }
+  corrected.set(slot,after);
+}
 const role=r=>JSON.stringify([r.category,r.renderer,r.rendererEvidence,r.view,r.mode,r.availability]);
 const roles=(i,slot)=>newMaps[i].has(slot)?role(newMaps[i].get(slot)):Object.hasOwn(labels,slot)?'local-presentation':null;
 const result={format:1,hashes:catalog.hashes,both:Object.create(null),ee:Object.create(null),oss:Object.create(null)};
@@ -96,7 +112,7 @@ function lookup(hash,language,slot,original){
 for(const slot of Object.keys(result.both))assert.ok(!Object.hasOwn(result.ee,slot)&&!Object.hasOwn(result.oss,slot));
 let checks=0;
 for(let i=0;i<2;i++){
-  for(const [slot,t] of originalRows[i])assert.deepEqual(rows[i].get(slot),t,'Prior tuple changed: '+slot);
+  for(const [slot,t] of originalRows[i])assert.deepEqual(rows[i].get(slot),corrected.get(slot)??t,'Prior tuple changed: '+slot);
   const all=new Map([...newMaps[i],...Object.entries(labels)]);
   for(const [slot,r] of all){
     const original=r.original,t=rows[i].get(slot);
@@ -120,7 +136,7 @@ assert.equal(unresolved.size,0,'No unresolved changed/new edition binding may re
 assert.equal(remainingPairs.size,0,'No unresolved changed/new pair may remain');
 const report={status:'EDITORIAL_CANDIDATE_NOT_ACCEPTED',reviewFiles,reviewedPairs:reviewedPairs.size,reviewedBindings:decisions.size,
   keepOriginalProductNames:keep,keepOriginalTechnicalLiterals:keepTechnical,actionForms,localePairs,localeBindings,remainingPairs:remainingPairs.size,remainingBindings:unresolved.size,
-  checks,baseCatalogSha256:summary.catalogSha256,reviewedCatalogSha256:digest(output)};
+  checks,astra033HeadingCorrections:corrected.size,baseCatalogSha256:summary.catalogSha256,reviewedCatalogSha256:digest(output)};
 fs.writeFileSync(new URL('catalog.editorial-candidate.json',dir),output);
 fs.writeFileSync(new URL('editorial-summary.json',dir),JSON.stringify(report,null,2)+'\n');
 fs.writeFileSync(new URL('editorial-remaining.json',dir),JSON.stringify([...unresolved.values()],null,2)+'\n');
