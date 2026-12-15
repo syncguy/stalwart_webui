@@ -1,7 +1,7 @@
 name: WebUI RU laboratory ZIP (no release)
 
 on:
-  # Candidate-only. Trigger this workflow only after operator authorizes the ZIP.
+  # Финальная лабораторная сборка ru-2.3.0 — разрешена Павлом после CI №158 PASS (6699fcf).
   push:
     branches:
       - ru-2.3.0
