@@ -5,6 +5,7 @@
  */
 
 import { useId, useState } from 'react';
+import { useSchemaText } from '@/hooks/useSchemaText';
 import { useTranslation } from 'react-i18next';
 import { ChevronRight } from 'lucide-react';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
@@ -19,6 +20,7 @@ import type { FieldTypeMap } from '@/types/schema';
 
 export function EnumMapTableWidget({ type, formField, value, onChange, readOnly, control }: WidgetProps<FieldTypeMap>) {
   const { t } = useTranslation();
+  const display = useSchemaText();
   const { schema, baseline } = useFormContext();
   const inPanel = useInPanel();
   const bodyId = useId();
@@ -26,8 +28,12 @@ export function EnumMapTableWidget({ type, formField, value, onChange, readOnly,
   const [initial, setInitial] = useState({ baseline, map });
   if (initial.baseline !== baseline) setInitial({ baseline, map });
   const [open, setOpen] = useState(!inPanel);
-  const keys = type.keyClass.type === 'enum' ? getEnum(schema, type.keyClass.enumName) : [];
-  const values = type.valueClass.type === 'enum' ? getEnum(schema, type.valueClass.enumName) : [];
+  const keyEnum = type.keyClass.type === 'enum' ? type.keyClass.enumName : undefined;
+  const valueEnum = type.valueClass.type === 'enum' ? type.valueClass.enumName : undefined;
+  const keys = keyEnum ? getEnum(schema, keyEnum) : [];
+  const values = valueEnum ? getEnum(schema, valueEnum) : [];
+  const enumLabel = (scope: string | undefined, name: string, label: string) =>
+    scope ? display(`enum/${scope}/${name}/label`, label) : label;
   const implicit = values[0]?.name;
   const effective = (key: string) => {
     const v = map[key];
@@ -57,6 +63,7 @@ export function EnumMapTableWidget({ type, formField, value, onChange, readOnly,
       <tbody>
         {keys.map((k) => {
           const current = effective(k.name);
+          const rowLabel = enumLabel(keyEnum, k.name, k.label);
           return (
             <tr key={k.name} data-key={k.name}>
               <th
@@ -64,7 +71,7 @@ export function EnumMapTableWidget({ type, formField, value, onChange, readOnly,
                 className="w-[45%] border-t border-border py-1.5 pl-3 pr-3 text-left text-[13.5px] font-medium"
               >
                 <span className="inline-flex items-center gap-2">
-                  {k.label}
+                  {rowLabel}
                   {current !== implicit && <span className="h-1.5 w-1.5 rounded-full bg-primary" aria-hidden="true" />}
                 </span>
               </th>
@@ -74,13 +81,13 @@ export function EnumMapTableWidget({ type, formField, value, onChange, readOnly,
                   onValueChange={(next) => onChange(enumTableChange(map, initial.map, k.name, next, implicit))}
                   disabled={readOnly}
                 >
-                  <SelectTrigger className="w-full min-w-0 max-w-sm" aria-label={`${valueLabel}: ${k.label}`}>
+                  <SelectTrigger className="w-full min-w-0 max-w-sm" aria-label={`${valueLabel}: ${rowLabel}`}>
                     <SelectValue />
                   </SelectTrigger>
                   <SelectContent>
                     {values.map((v) => (
                       <SelectItem key={v.name} value={v.name}>
-                        {v.label}
+                        {enumLabel(valueEnum, v.name, v.label)}
                       </SelectItem>
                     ))}
                   </SelectContent>
