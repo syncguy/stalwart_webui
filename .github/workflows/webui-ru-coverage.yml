@@ -333,6 +333,64 @@ jobs:
           git diff --exit-code -- package.json package-lock.json
           sha256sum "$out"/npm-audit-{all,production}.json
           echo 'Audit evidence only; findings require separate exposure and remediation review.'
+      - name: Propose compatible security lockfile remediation (no repository writes)
+        shell: bash
+        run: |
+          set -euo pipefail
+          out="$PWD/.artifacts/webuiRu-current-migration"
+          temp="$(mktemp -d)"
+          trap 'rm -rf "$temp"' EXIT
+          cp package.json package-lock.json "$temp/"
+          (
+            cd "$temp"
+            status=0
+            npm audit fix --package-lock-only --ignore-scripts --json --registry=https://registry.npmjs.org > "$out/npm-remediation-result.json" || status=$?
+            node --input-type=module - "$out/npm-remediation-result.json" "$status" <<'NODE'
+          import fs from 'node:fs';
+          import assert from 'node:assert/strict';
+          const [file,exit]=process.argv.slice(2);
+          const result=JSON.parse(fs.readFileSync(file,'utf8'));
+          assert.ok(!result.error,JSON.stringify(result.error));
+          assert.ok(Number(exit)===0||Number(exit)===1,'npm remediation execution failed: '+exit);
+          console.log(JSON.stringify({exit:Number(exit),result},null,2));
+          NODE
+            for scope in all production; do
+              args=()
+              if [[ "$scope" == production ]]; then args=(--omit=dev); fi
+              status=0
+              npm audit --package-lock-only --json --registry=https://registry.npmjs.org "${args[@]}" > "$out/npm-proposed-audit-$scope.json" || status=$?
+              node --input-type=module - "$out/npm-proposed-audit-$scope.json" "$scope" "$status" <<'NODE'
+          import fs from 'node:fs';
+          import assert from 'node:assert/strict';
+          const [file,scope,exit]=process.argv.slice(2);
+          const report=JSON.parse(fs.readFileSync(file,'utf8'));
+          assert.ok(!report.error,JSON.stringify(report.error));
+          assert.ok(report.metadata?.vulnerabilities && report.vulnerabilities);
+          assert.ok(Number(exit)===0||Number(exit)===1);
+          console.log(JSON.stringify({scope,counts:report.metadata.vulnerabilities,remaining:Object.keys(report.vulnerabilities)},null,2));
+          NODE
+            done
+          )
+          cmp package.json "$temp/package.json"
+          cp "$temp/package-lock.json" "$out/npm-proposed-package-lock.json"
+          node --input-type=module - package-lock.json "$temp/package-lock.json" <<'NODE'
+          import fs from 'node:fs';
+          import assert from 'node:assert/strict';
+          const [a,b]=process.argv.slice(2).map(p=>JSON.parse(fs.readFileSync(p,'utf8')));
+          assert.deepEqual(a.packages[''],b.packages[''],'root dependency manifest changed');
+          const changes=[];
+          for(const key of [...new Set([...Object.keys(a.packages),...Object.keys(b.packages)])].sort()){
+            if(JSON.stringify(a.packages[key])!==JSON.stringify(b.packages[key])){
+              changes.push({key,before:a.packages[key]?.version??null,after:b.packages[key]??null});
+            }
+          }
+          console.log('REMEDIATION_CHANGES_BEGIN');
+          for(const change of changes)console.log(JSON.stringify(change));
+          console.log('REMEDIATION_CHANGES_END');
+          NODE
+          sha256sum package-lock.json "$out/npm-proposed-package-lock.json"
+          git diff --exit-code -- package.json package-lock.json
+          echo 'Proposal only; review the lockfile diff before any source commit.'
       - name: Upload draft migration evidence only (not a WebUI package)
         uses: actions/upload-artifact@v4
         with:
