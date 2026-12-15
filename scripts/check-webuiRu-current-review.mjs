@@ -26,7 +26,8 @@ const originalRows=rows.map(m=>new Map(m));
 const decisions=new Map(),reviewedPairs=new Set();
 const markers=s=>[...s.matchAll(/{{\s*[^{}]+\s*}}/g)].map(m=>m[0]).sort();
 const tags=s=>[...s.matchAll(/<\/?[A-Za-z][^>]*>/g)].map(m=>m[0]).sort();
-let keep=0,actionForms=0;
+let keep=0,keepTechnical=0,actionForms=0;
+const macroMarkers=s=>[...s.matchAll(/%\{[^{}]+\}%/g)].map(m=>m[0]).sort();
 for(const name of reviewFiles){
   const batch=readJson(read(name,data),name);
   assert.equal(batch.format,1,name);
@@ -38,10 +39,14 @@ for(const name of reviewFiles){
     assert.ok(typeof slot==='string'&&typeof original==='string'&&typeof ru==='string'&&ru.trim(),slot);
     assert.deepEqual(markers(ru),markers(original),slot);
     assert.deepEqual(tags(ru),tags(original),slot);
+    assert.deepEqual(macroMarkers(ru),macroMarkers(original),slot);
     assert.equal(d.consumerReview,'PENDING',slot);
     assert.ok(Array.isArray(d.editions)&&d.editions.length>0&&new Set(d.editions).size===d.editions.length,slot);
-    assert.equal(d.decision,ru===original?'KEEP_ORIGINAL_PRODUCT_NAME':'TRANSLATE',slot);
-    if(ru===original)keep++;
+    if(ru===original){
+      if(d.decision==='KEEP_ORIGINAL_TECHNICAL_LITERAL'){
+        assert.equal(category,'form-field-placeholder',slot);keepTechnical++;
+      }else{assert.equal(d.decision,'KEEP_ORIGINAL_PRODUCT_NAME',slot);keep++;}
+    }else assert.equal(d.decision,'TRANSLATE',slot);
     if(action!==undefined){assert.ok(slot.startsWith('list/')&&slot.endsWith('/singular')&&typeof action==='string'&&action.trim(),slot);actionForms++;}
     for(const edition of d.editions){
       const i=editions.indexOf(edition),id=key(edition,slot,original);
@@ -93,7 +98,7 @@ for(let i=0;i<2;i++){
 const output=JSON.stringify(result)+'\n';
 const remainingPairs=new Set([...unresolved.values()].map(r=>key(r.slot,r.original)));
 const report={status:'EDITORIAL_CANDIDATE_NOT_ACCEPTED',reviewFiles,reviewedPairs:reviewedPairs.size,reviewedBindings:decisions.size,
-  keepOriginalProductNames:keep,actionForms,remainingPairs:remainingPairs.size,remainingBindings:unresolved.size,
+  keepOriginalProductNames:keep,keepOriginalTechnicalLiterals:keepTechnical,actionForms,remainingPairs:remainingPairs.size,remainingBindings:unresolved.size,
   checks,baseCatalogSha256:summary.catalogSha256,reviewedCatalogSha256:digest(output)};
 fs.writeFileSync(new URL('catalog.editorial-candidate.json',dir),output);
 fs.writeFileSync(new URL('editorial-summary.json',dir),JSON.stringify(report,null,2)+'\n');
