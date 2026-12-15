@@ -2,6 +2,10 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import {create} from 'zustand';
+import {createElement} from 'react';
+import {renderToStaticMarkup} from 'react-dom/server';
+import * as jsxRuntime from 'react/jsx-runtime';
+import ts from 'typescript';
 import {sourceModule,readJson} from './lib/locale-source.mjs';
 import {next,labels} from './check-webuiRu-current-migration-preflight.mjs';
 
@@ -144,6 +148,117 @@ for(const {data,schemaHash,edition} of next){
   searchResult.push({edition,entries:en.length,translated,links});
 }
 
-const report={status:'CURRENT_NAVIGATION_CANDIDATE',result,searchResult,scope:'Actual layout transformation, raw leaf/route identity and production search store; not live ACL, browser or server acceptance'};
+
+/* Targeted synthetic SSR of Astra 031's booking display consumers.
+ * Real schema resolver, catalogue, profile model and React renderers;
+ * form context, translation hook and low-level controls are isolated fixtures.
+ * This is not a browser, save/validation or live permission test.
+ */
+const schemaResolver=load('src/lib/schemaResolver.ts');
+const embedded=load('src/lib/embeddedSchema.ts',{'@/lib/jmapUtils':{SECRET_MASK:'fixture-secret-mask'}});
+const profileModel=load('src/features/booking/profile/model.ts',{'@/lib/embeddedSchema':embedded});
+const profileFields=load('src/features/booking/profile/fields.ts',{
+  '@/lib/schemaResolver':schemaResolver,'./model':profileModel,
+});
+const clientCatalogues=Object.fromEntries(['en','ru'].map(lang=>[lang,readJson(read('src/i18n/'+lang+'.json'),lang)]));
+let testLanguage='en',testHash=null,testContext={};
+const t=(key,fallback)=>key.split('.').reduce((a,k)=>a?.[k],clientCatalogues[testLanguage])??fallback;
+const display=(slot,original)=>current.schemaText(testHash,testLanguage,slot,original);
+const render=(Component,props)=>renderToStaticMarkup(createElement(Component,props));
+const escaped=text=>render('span',{children:text}).slice(6,-7);
+const contains=(html,text,slot)=>assert.ok(html.includes(escaped(text)),slot+' missing rendered text: '+text);
+const fieldIds=(prefix,names)=>{
+  const id=prefix+'-'+names.join('-');
+  return {inputId:id,labelId:id+'-label',descriptionId:id+'-description',errorId:id+'-error'};
+};
+const controls={
+  FieldLabel:({label})=>createElement('span',null,label),
+  FieldError:({error})=>error?createElement('span',null,error):null,
+  FieldRow:()=>null,
+};
+const common={
+  'react/jsx-runtime':jsxRuntime,
+  'react-i18next':{useTranslation:()=>({t})},
+  '@/hooks/useSchemaText':{useSchemaText:()=>display},
+  '@/components/ui/label':{Label:({children,htmlFor})=>createElement('label',{htmlFor},children)},
+  '@/components/ui/switch':{Switch:({id,checked,disabled})=>createElement('input',{type:'checkbox',id,checked,disabled,readOnly:true})},
+  '@/components/forms/FieldRow':controls,
+  '@/components/forms/widgets/FieldControl':{FieldControl:({control})=>createElement('input',control)},
+  '@/components/forms/formContext':{fieldIds,useFormContext:()=>testContext},
+  '@/lib/utils':{cn:(...args)=>args.filter(Boolean).join(' ')},
+  './fields':profileFields,
+  './model':profileModel,
+};
+const component=(file,imports={})=>sourceModule(ts.transpileModule(read(file),{
+  compilerOptions:{jsx:ts.JsxEmit.ReactJSX,module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2022}
+}).outputText,file+'.js',{...common,...imports});
+const {ProfileHeaderRow}=component('src/features/booking/profile/ProfileHeaderRow.tsx',{
+  'lucide-react':{Globe:()=>null},
+  '@/hooks/useNow':{useNow:()=>0},
+  '@/lib/embeddedSchema':embedded,
+  '@/lib/format':{formatDate:()=>'',formatDateTime:()=>'',formatList:()=>''},
+  '@/lib/imageField':{imageSource:()=>null},
+  '../BookingLinksPanel':{LinkRow:()=>null},
+  '@/stores/authStore':{useAuthStore:select=>select({primaryAccountId:'fixture',accounts:{fixture:{name:'Fixture'}}})},
+});
+const {PauseRow}=component('src/features/booking/profile/PauseRow.tsx');
+const {LimitsRow}=component('src/features/booking/profile/LimitsRow.tsx');
+const {StatusBadge}=component('src/features/booking/BookingStatusBadge.tsx',{
+  '@/lib/schemaResolver':schemaResolver,
+  '@/components/values/ScalarValues':{EmptyValue:()=>null},
+  './model':{BOOKING_STATUS_STYLE:{}},
+});
+const bookingResult=[];
+for(const {data,schemaHash,edition} of next){
+  const snapshot=JSON.stringify(data);
+  let profileCases=0,badgeCases=0;
+  const fields=profileFields.profileFields(data,['slug','paused','enable',...profileModel.LIMIT_FIELDS]);
+  const variants=data.enums.BookingStatus??[];
+  if(data.schemas[profileModel.PROFILE_OBJECT]){
+    assert.ok(fields.has('slug')&&fields.has('paused')&&fields.has('enable'),'Missing booking fields: '+edition);
+    for(const name of profileModel.LIMIT_FIELDS)assert.ok(fields.has(name),name);
+  }
+  for(const [language,hash] of [['en',schemaHash],['ru',schemaHash],['ru',null]]){
+    testLanguage=language;testHash=hash;
+    if(fields.has('slug')){
+      const slug=fields.get('slug'),pause=fields.get('paused'),enable=fields.get('enable');
+      assert.ok(slug.field.patternHint,'Booking slug hint missing');
+      const propsFor=entry=>({field:entry.field,formField:{...entry.formField,label:display('form/'+entry.formKey+'/field/'+entry.formField.name,entry.formField.label)},data:{},errors:{},readOnly:true,onFieldChange:()=>assert.fail('SSR mutated field')});
+      testContext={schema:data,idPrefix:'fixture',baseline:{}};
+      const hint=display('field/'+slug.fieldOwner+'/slug/patternHint',slug.field.patternHint);
+      const help=t('booking.slugHelpUnsaved','Leave it empty and the address of the account is used when the profile is saved.');
+      const header=render(ProfileHeaderRow,propsFor(slug));
+      contains(header,hint,'unsaved slug hint');
+      contains(header,help,'unsaved slug client help');
+      contains(header,display('form/'+enable.formKey+'/field/enable',enable.formField.label),'publish label');
+      testContext={...testContext,baseline:{slug:'fixture'}};
+      const saved=render(ProfileHeaderRow,{...propsFor(slug),data:{slug:'fixture'}});
+      contains(saved,hint,'saved slug hint');
+      assert.ok(!saved.includes(escaped(help)),'Unsaved help shown after save');
+      const pauseHtml=render(PauseRow,propsFor(pause));
+      contains(pauseHtml,display('field/'+pause.fieldOwner+'/paused/description',pause.field.description),'pause description');
+      const limitHtml=render(LimitsRow,propsFor(slug));
+      for(const name of profileModel.LIMIT_FIELDS){
+        const field=fields.get(name);
+        const label=display('form/'+field.formKey+'/field/'+name,field.formField.label);
+        assert.ok(limitHtml.includes('aria-label="'+escaped(label)+'"'),'Limit aria-label '+name);
+      }
+      profileCases+=4;
+    }
+    for(const variant of variants){
+      const html=render(StatusBadge,{schema:data,status:variant.name});
+      contains(html,display('enum/BookingStatus/'+variant.name+'/label',variant.label),'booking status label');
+      if(variant.explanation)assert.ok(html.includes('title="'+escaped(display('enum/BookingStatus/'+variant.name+'/explanation',variant.explanation))+'"'),'Booking status explanation');
+      assert.ok(html.includes('data-status="'+escaped(variant.name)+'"'),'Raw status ID changed');
+      badgeCases++;
+    }
+  }
+  assert.equal(JSON.stringify(data),snapshot,'Booking SSR mutated the API schema');
+  bookingResult.push({edition,profileCases,badgeCases});
+}
+assert.ok(bookingResult.some(r=>r.profileCases>0),'No profile consumers exercised');
+assert.ok(bookingResult.some(r=>r.badgeCases>0),'No booking status consumers exercised');
+
+const report={status:'CURRENT_NAVIGATION_CANDIDATE',result,searchResult,bookingResult,scope:'Actual layout, search store and targeted booking SSR with isolated controls; not live ACL, browser or server acceptance'};
 fs.writeFileSync(new URL('.artifacts/webuiRu-current-migration/navigation-summary.json',root),JSON.stringify(report,null,2)+'\n');
 console.log(JSON.stringify(report,null,2));
