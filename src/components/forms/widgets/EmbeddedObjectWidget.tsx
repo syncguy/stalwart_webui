@@ -5,6 +5,7 @@
  */
 
 import { useState } from 'react';
+import { useSchemaText } from '@/hooks/useSchemaText';
 import { useTranslation } from 'react-i18next';
 import { FieldRow } from '@/components/forms/FieldRow';
 import { VariantSelect } from '@/components/forms/VariantSelect';
@@ -42,6 +43,7 @@ export function EmbeddedObjectEditor({
   bare = false,
 }: EmbeddedObjectEditorProps) {
   const { t } = useTranslation();
+  const display = useSchemaText();
   const { schema, mode, baseline } = useFormContext();
   const inPanel = useInPanel();
   const inherited = usePlaceholders();
@@ -65,6 +67,9 @@ export function EmbeddedObjectEditor({
     onChange(switchVariantValues(resolved.fields, target?.fields, value, defaults, original));
   };
   const entries = embeddedEntries(resolved, isEditableEntry);
+  const formKey = resolved.form
+    ? (resolved.schemaName && schema.forms[resolved.schemaName] ? resolved.schemaName : objectName)
+    : undefined;
   const derived = derivedPlaceholders(schema, resolved.schemaName, obj);
   const placeholders = derived ? { ...inherited, ...derived } : inherited;
 
@@ -104,21 +109,23 @@ export function EmbeddedObjectEditor({
             <EnclosingSchemaContext value={resolved.schemaName}>
               <EnclosingValueContext value={obj}>
                 <PlaceholderContext value={placeholders}>
-                  {entries.map(({ formField, field, section }) => [
+                  {entries.map(({ formField, field, section, sectionIndex }) => [
                     section && (
                       <h3
                         key={`section:${formField.name}`}
                         data-slot="embedded-section"
                         className="pb-0 pt-5 font-display text-[11px] font-semibold uppercase tracking-wider text-dim first:pt-3"
                       >
-                        {section}
+                        {formKey && sectionIndex !== undefined
+                          ? display(`form/${formKey}/section/section-${sectionIndex}`, section)
+                          : section}
                       </h3>
                     ),
                     <FieldRow
                       key={formField.name}
                       field={field}
                       formField={formField}
-                      formKey={resolved.schemaName ?? undefined}
+                      formKey={formKey}
                       fieldOwner={resolved.schemaName ?? undefined}
                       value={obj[formField.name]}
                       onChange={(v) => onChange({ ...obj, [formField.name]: v })}
