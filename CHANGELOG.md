@@ -2,6 +2,12 @@
 
 All notable changes to this project will be documented in this file. This project adheres to [Semantic Versioning](http://semver.org/).
 
+## [2.3.1] - 2026-12-16
+
+### Fixed
+- Branding: the sign-in preview uses the same localized title as the sign-in page.
+- Forms: Save commits the active field's pending value before submitting, including on touch devices.
+
 ## [2.3.0] - 2026-12-14
 
 ### Added
