@@ -910,7 +910,7 @@
   "brand": {
     "preview": "Предпросмотр",
     "poweredBy": "На базе Stalwart",
-    "previewSignIn": "Вход в {{name}}",
+    "previewSignIn": "Вход",
     "previewCredentials": "Для продолжения введите учётные данные",
     "previewSignInButton": "Войти",
     "previewInvite": "Приглашение: итоги квартала",
