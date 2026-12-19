@@ -1,7 +1,7 @@
 name: WebUI RU laboratory ZIP (no release)
 
 on:
-  # Финальная лабораторная сборка ru-2.3.0 — разрешена Павлом после CI №158 PASS (6699fcf).
+  # Лабораторная сборка WebUI RU 2.3.1 по запросу оператора после текущего source CI PASS; без релиза.
   push:
     branches:
       - ru-2.3.0
@@ -18,7 +18,7 @@ concurrency:
 
 jobs:
   build:
-    name: Check and package Stalwart 1.3.0 / WebUI RU 2.3.0
+    name: Check and package Stalwart 1.3.1 / WebUI RU 2.3.1
     if: github.ref == 'refs/heads/ru-2.3.0'
     runs-on: ubuntu-latest
     timeout-minutes: 25
@@ -31,6 +31,7 @@ jobs:
         uses: actions/checkout@v6
         with:
           persist-credentials: false
+          fetch-depth: 64
       - name: Node.js 22
         uses: actions/setup-node@v6
         with:
@@ -76,6 +77,17 @@ jobs:
             fi
           done
           rm -rf .migration-baseline
+      - name: Stage frozen WebUI 2.3.0 catalogue for historical migration gates
+        shell: bash
+        run: |
+          set -euo pipefail
+          saved=.artifacts/webuiRu-131-active
+          mkdir -p "$saved"
+          cp src/i18n/schema/webuiRu-current.json "$saved/catalog.json"
+          cp src/i18n/webuiRuFlatResolver.ts "$saved/resolver.ts"
+          git cat-file -e 2d32110aee6895c3e96675cc0555f71b77ab6a82^{commit}
+          git show 2d32110aee6895c3e96675cc0555f71b77ab6a82:src/i18n/schema/webuiRu-current.json > src/i18n/schema/webuiRu-current.json
+          git show 2d32110aee6895c3e96675cc0555f71b77ab6a82:src/i18n/webuiRuFlatResolver.ts > src/i18n/webuiRuFlatResolver.ts
       - name: Generate draft catalogue and ledger twice
         env:
           NODE_OPTIONS: '--import=./scripts/lib/offline-guard.mjs'
@@ -139,6 +151,20 @@ jobs:
           node scripts/check-webuiRu-current-handoff.mjs > /tmp/current-handoff-repeat.log
           sha256sum -c /tmp/current-handoff.sha256
 
+      - name: Restore exact 1.3.1 current pair and verify both new server schemas
+        shell: bash
+        env:
+          NODE_OPTIONS: '--import=./scripts/lib/offline-guard.mjs'
+        run: |
+          set -euo pipefail
+          saved=.artifacts/webuiRu-131-active
+          cp "$saved/catalog.json" src/i18n/schema/webuiRu-current.json
+          cp "$saved/resolver.ts" src/i18n/webuiRuFlatResolver.ts
+          cmp src/i18n/schema/webuiRu-current.json <(git show "${GITHUB_SHA}:src/i18n/schema/webuiRu-current.json")
+          cmp src/i18n/webuiRuFlatResolver.ts <(git show "${GITHUB_SHA}:src/i18n/webuiRuFlatResolver.ts")
+          node scripts/check-webuiRu-current-131.mjs
+          rm -rf "$saved"
+
       - name: Audit exact candidate dependencies and verify build identity
         run: |
           npm audit --audit-level=low --registry=https://registry.npmjs.org
@@ -170,7 +196,7 @@ jobs:
             test ! -e "$file"
           done
           test -f src/i18n/schema/webuiRu-current.json
-          test "$(sha256sum src/i18n/schema/webuiRu-current.json | cut -d ' ' -f 1)" = 9512ce6a73c2606ca4f5a091305ed301ebc244b51b34c24f28d87bdd806a89c0
+          test "$(sha256sum src/i18n/schema/webuiRu-current.json | cut -d ' ' -f 1)" = af846be96fc22db210ba488863a3a61283526083ff19d57cd5cc10ae0be4b362
           echo '13 historical runtime files absent from candidate workspace'
       - name: TypeScript check
         run: npm run typecheck
@@ -219,7 +245,7 @@ jobs:
       - name: Upload laboratory artifact (7 days)
         uses: actions/upload-artifact@v4
         with:
-          name: webui-ru-${{ github.sha }}
+          name: webui-ru-2.3.1-${{ github.sha }}
           path: |
             webui.zip
             webui.sha256
