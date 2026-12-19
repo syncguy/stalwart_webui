@@ -25,7 +25,7 @@ function pin(meta){
   const raw=Buffer.from(str,'base64');
   assert.equal(raw.toString('base64'),str,meta.fixture);
   assert.equal(raw.length,meta.size,meta.fixture);
-  const git=Buffer.concat([Buffer.from('blob '+raw.length+'\\0'.replace('\\0','\\u0000')),raw]);
+  const git=Buffer.concat([Buffer.from('blob '+raw.length+String.fromCharCode(0)),raw]);
   assert.equal(createHash('sha1').update(git).digest('hex'),meta.blobSha,meta.fixture);
   assert.equal(digest(raw,'base64url'),meta.schemaHash,meta.fixture);
   if(meta.sha256Gzip) assert.equal(digest(raw),meta.sha256Gzip,meta.fixture);
@@ -111,13 +111,13 @@ assert.equal(en.brand.previewSignIn,'Sign in');
 assert.equal(ru.brand.previewSignIn,'Вход');
 assert.ok(!en.brand.previewSignIn.includes('{{')&&!ru.brand.previewSignIn.includes('{{'));
 const form=read('src/components/forms/DynamicForm.tsx');
-assert.match(form,/flushSync\\(\\(\\) => active\\.blur\\(\\)\\)/);
-assert.match(form,/onClick=\\{save\\}/);
+assert.ok(form.includes('flushSync(() => active.blur())'),'Active field blur must flush before Save');
+assert.ok(form.includes('onClick={save}'),'Save button must use the active-field handler');
 const result={status:'STALWART_1_3_1_WEBUI_RU_2_3_1_SOURCE_CHECK',source:manifest.source,
   oldHashes,newHashes,expectedChange,sizes,positive,negative,translated,
   catalogueHistoricalSha256:digest(historicalCatalog),catalogueNewSha256:digest(catalogText),
   limitations:'Offline exact schema semantic-delta and preserved catalogue checks; no actual mounted Save, browser, JMAP, Windows or deployment acceptance'};
 const target=path.join(root,'.artifacts/webuiRu-current-migration');
 fs.mkdirSync(target,{recursive:true});
-fs.writeFileSync(path.join(target,'current-pair-131-summary.json'),JSON.stringify(result,null,2)+'\\n'.replace('\\n','\n'));
+fs.writeFileSync(path.join(target,'current-pair-131-summary.json'),JSON.stringify(result,null,2)+String.fromCharCode(10));
 console.log(JSON.stringify(result,null,2));
