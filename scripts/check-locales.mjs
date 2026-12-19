@@ -34,13 +34,13 @@ const source = flatten(en);
 const target = flatten(ru);
 const errors = [];
 // Keep fork-owned client keys in one top-level namespace. The pin is the
-// upstream en.json Git blob at WebUI 2.3.0 (94e17f1d713829b85e85d8a0660c9a4fb653db3d).
+// upstream en.json Git blob at WebUI 2.3.1 (82f2907ffdc7f05d88d7fd7ae1d9418f7ab694a4).
 // Change it only as part of a reviewed upstream upgrade.
 const upstreamEn = { ...en };
 delete upstreamEn.webuiRu;
 const upstreamBytes = Buffer.from(JSON.stringify(upstreamEn, null, 2) + '\n', 'utf8');
 const upstreamBlob = createHash('sha1').update('blob ' + upstreamBytes.length + '\0').update(upstreamBytes).digest('hex');
-if (upstreamBlob !== '3ff13f4d7588e3a4985bf7f16b68516bab64e1c6') {
+if (upstreamBlob !== 'f143dbf37bda508914230e0d8281f55446f6a9f0') {
   errors.push('English catalogue outside webuiRu differs from the pinned upstream blob; review the upstream pin or move fork keys under webuiRu.');
 }
 const legacyForkKeys = [
