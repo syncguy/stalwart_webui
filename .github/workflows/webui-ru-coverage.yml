@@ -349,54 +349,21 @@ jobs:
           git diff --exit-code -- package.json package-lock.json
           sha256sum "$out"/npm-audit-{all,production}.json
           echo 'Audit evidence only; findings require separate exposure and remediation review.'
-      - name: Probe safe dependency-only remediation without committing a lockfile
+      - name: Enforce zero full and production dependency advisories
         shell: bash
         run: |
           set -euo pipefail
-          out=.artifacts/webuiRu-current-migration
-          cp package-lock.json /tmp/webui231-lock-before.json
-          fix_exit=0
-          npm audit fix --package-lock-only --ignore-scripts --json --registry=https://registry.npmjs.org > "$out/npm-audit-fix-proposal.json" || fix_exit=$?
-          cp package-lock.json "$out/npm-audit-proposed-lock.json"
-          for scope in all production; do
-            opts=()
-            if [[ "$scope" == production ]]; then opts=(--omit=dev); fi
-            npm audit --json --registry=https://registry.npmjs.org "${opts[@]}" > "$out/npm-audit-proposed-$scope.json" || true
-          done
-          WEBUI231_FIX_EXIT="$fix_exit" node --input-type=module <<'NODE'
+          node --input-type=module <<'NODE'
           import fs from 'node:fs';
           import assert from 'node:assert/strict';
-          import {createHash} from 'node:crypto';
-          const out='.artifacts/webuiRu-current-migration/';
-          const beforeText=fs.readFileSync('/tmp/webui231-lock-before.json','utf8');
-          const afterText=fs.readFileSync('package-lock.json','utf8');
-          const before=JSON.parse(beforeText),after=JSON.parse(afterText);
-          const sha=s=>createHash('sha256').update(s).digest('hex');
-          const manifest=JSON.parse(fs.readFileSync('package.json','utf8'));
-          assert.equal(before.version,'2.3.1');
-          assert.equal(after.version,'2.3.1');
-          assert.deepEqual(before.packages[''],after.packages[''],'Root dependency spec must not change');
-          assert.equal(manifest.version,'2.3.1');
-          const summary={exit:Number(process.env.WEBUI231_FIX_EXIT),originalSha256:sha(beforeText),proposedSha256:sha(afterText),changes:0};
-          for(const p of [...new Set([...Object.keys(before.packages),...Object.keys(after.packages)])].sort()){
-            const was=before.packages[p]??null,now=after.packages[p]??null;
-            if(JSON.stringify(was)===JSON.stringify(now))continue;
-            summary.changes++;
-            console.log('WEBUI231_LOCK_CHANGE '+JSON.stringify({path:p,before:was,after:now}));
-          }
+          const base='.artifacts/webuiRu-current-migration/';
           for(const scope of ['all','production']){
-            const report=JSON.parse(fs.readFileSync(out+'npm-audit-proposed-'+scope+'.json','utf8'));
-            assert.ok(!report.error,'Proposed audit request failed: '+scope);
-            assert.ok(report.metadata?.vulnerabilities,'Missing proposed audit counts: '+scope);
-            summary[scope]=report.metadata.vulnerabilities;
+            const report=JSON.parse(fs.readFileSync(base+'npm-audit-'+scope+'.json','utf8'));
+            assert.ok(!report.error && report.metadata?.vulnerabilities,'Invalid audit evidence: '+scope);
+            assert.equal(report.metadata.vulnerabilities.total,0,'Unresolved '+scope+' npm advisories');
+            console.log('NPM_AUDIT_ENFORCED '+scope+' = 0');
           }
-          console.log('WEBUI231_LOCK_SUMMARY '+JSON.stringify(summary));
-          assert.ok(summary.changes>0,'No compatible security remediation proposed');
           NODE
-          cp /tmp/webui231-lock-before.json package-lock.json
-          cmp package-lock.json /tmp/webui231-lock-before.json
-          git diff --exit-code -- package.json package-lock.json
-          echo 'Proposal only, actual product lock and runtime files restored.'
       - name: Restore the real 1.3.1 RU catalogue and check both editions
         env:
           NODE_OPTIONS: '--import=./scripts/lib/offline-guard.mjs'
