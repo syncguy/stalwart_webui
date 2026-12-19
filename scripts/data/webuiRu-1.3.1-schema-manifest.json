@@ -1,0 +1,32 @@
+{
+  "format": 1,
+  "source": "syncguy/stalwart@win2008r2:74d6ae8beaea245d2c4b431fd35b61fd35963903",
+  "webuiUpstream": "82f2907ffdc7f05d88d7fd7ae1d9418f7ab694a4",
+  "previousPair": {
+    "source": "syncguy/stalwart@win2008r2:283bbb2ac71ec9c94fc9d784f85f12bb97ba8a3f",
+    "manifest": "scripts/data/webuiRu-current-schema-manifest.json"
+  },
+  "expectedDelta": {
+    "path": "/fields/x:Calendar/defaults/maxAttendees",
+    "from": 20,
+    "to": 100
+  },
+  "schemas": [
+    {
+      "edition": "enterprise",
+      "file": "schema.json.gz",
+      "fixture": "scripts/data/webuiRu-1.3.1-schema-ee.b64",
+      "blobSha": "6f7604f0dc1459c02028d75e5b9ca0d3fa317499",
+      "schemaHash": "NY6XhHdEGAgchjfj53ufS092EOLu8bD0u0FKADN6bfs",
+      "size": 231568
+    },
+    {
+      "edition": "oss",
+      "file": "schema_oss.json.gz",
+      "fixture": "scripts/data/webuiRu-1.3.1-schema-oss.b64",
+      "blobSha": "bdad77dd88656ca3eb0fc0d76a00c2fa192aadc2",
+      "schemaHash": "SbCE6rdvFjPZlhloVAk-0nQ8Ba_Y40G1MbBcO9adsNI",
+      "size": 203909
+    }
+  ]
+}
