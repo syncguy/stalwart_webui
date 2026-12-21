@@ -1,0 +1,41 @@
+{
+  "format": 1,
+  "source": "syncguy/stalwart@win2008r2:d71a6bbd7dbea4a8ab19a5946b61cf6f19ef3c1b",
+  "webuiUpstream": "82f2907ffdc7f05d88d7fd7ae1d9418f7ab694a4",
+  "previousPair": {
+    "source": "syncguy/stalwart@win2008r2:74d6ae8beaea245d2c4b431fd35b61fd35963903",
+    "manifest": "scripts/data/webuiRu-1.3.1-schema-manifest.json"
+  },
+  "expectedDelta": [
+    {
+      "path": "/fields/x:Email/properties/maxHeaderSize/description",
+      "to": "Maximum size in bytes of the header section of a message. Values above 1 MiB count as 1 MiB",
+      "from": "Maximum size in bytes of the header section of a message"
+    },
+    {
+      "path": "/fields/x:Exchange/defaults/maxRequestSize",
+      "to": 67108864,
+      "from": 52428800
+    }
+  ],
+  "schemas": [
+    {
+      "edition": "enterprise",
+      "file": "schema.json.gz",
+      "fixture": "scripts/data/webuiRu-1.3.2-schema-ee.b64",
+      "blobSha": "54ea2eeda31aa9f89c0088a4f57c2c814476c431",
+      "schemaHash": "6GUPQm8aqiqnSpNUSwpbIPJF5b3rypFlHFi59OD4uc0",
+      "sha256Gzip": "e8650f426f1aaa2aa74a93544b0a5b20f245e5bdebca91651c58b9f4e0f8b9cd",
+      "size": 231609
+    },
+    {
+      "edition": "oss",
+      "file": "schema_oss.json.gz",
+      "fixture": "scripts/data/webuiRu-1.3.2-schema-oss.b64",
+      "blobSha": "616c773c95b18c86222adac81b59ab77165a577b",
+      "schemaHash": "_FfHPIOVAwW9avvBnfv8L44yUqjdX2Q9E8iPYZgI42k",
+      "sha256Gzip": "fc57c73c83950305bd6afbc19dfbfc2f8e3252a8dd5f643d13c88f619808e369",
+      "size": 203948
+    }
+  ]
+}
