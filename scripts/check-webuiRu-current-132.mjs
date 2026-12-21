@@ -120,6 +120,22 @@ for(let i=0;i<2;i++){
   sizes.push({edition:next[i].edition,slots:newRows.size});
   assert.notEqual(other,hash);
 }
+// Regression guards retained from the 1.3.1 acceptance (#40 / Astra #036).
+// These reject the two confirmed silent failures found by Astra #041 in 1.3.2.
+// They are SOURCE guards: browser/JMAP request and readback remain separate.
+const clientEn=JSON.parse(read('src/i18n/en.json'));
+const clientRu=JSON.parse(read('src/i18n/ru.json'));
+assert.equal(clientEn.brand.previewSignIn,'Sign in','English sign-in preview title');
+assert.equal(clientRu.brand.previewSignIn,'Вход','Russian sign-in preview title');
+assert.ok(!clientEn.brand.previewSignIn.includes('{{')&&!clientRu.brand.previewSignIn.includes('{{'),
+  'sign-in preview title must not contain interpolation markers');
+const dynamicForm=read('src/components/forms/DynamicForm.tsx');
+assert.ok(dynamicForm.includes('flushSync(() => active.blur())'),
+  'Save must flush the focused field before writing');
+assert.ok(dynamicForm.includes('onClick={save}'),
+  'Save button must invoke the field-flushing handler');
+assert.ok(dynamicForm.includes('void saveRef.current()'),
+  'Save handler must invoke the current form model save');
 const result={status:'STALWART_1_3_2_WEBUI_RU_2_3_1_SOURCE_CHECK',source:manifest.source,
   oldHashes,newHashes,expectedChange,sizes,positive,negative,translated,
   catalogueHistoricalSha256:digest(historicalCatalog),catalogueNewSha256:digest(catalogText),
