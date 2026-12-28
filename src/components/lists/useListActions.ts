@@ -39,6 +39,7 @@ export interface ListActions {
   runItemAction: (
     action: MutationItemAction,
     id: string,
+    displayActionLabel: string,
     outcome?: (updated: Readonly<Record<string, unknown>> | null) => string,
     notice?: (failure: JmapSetError) => string | null,
   ) => Promise<boolean>;
@@ -68,6 +69,7 @@ export function useListActions(objectName: string | undefined): ListActions {
   const runItemAction = async (
     action: MutationItemAction,
     id: string,
+    displayActionLabel: string,
     outcome?: (updated: Readonly<Record<string, unknown>> | null) => string,
     notice?: (failure: JmapSetError) => string | null,
   ): Promise<boolean> => {
@@ -90,7 +92,7 @@ export function useListActions(objectName: string | undefined): ListActions {
       }
       const response = await setMutation.mutateAsync({ update: { [id]: action.properties }, accountId });
       const result = updatedOutcome(response);
-      const failure = result.failed[id];
+      const failure = Object.hasOwn(result.failed, id) ? result.failed[id] : undefined;
       const info = failure ? notice?.(failure) : null;
       if (info) {
         toast({ title: info, variant: 'destructive' });
@@ -99,17 +101,27 @@ export function useListActions(objectName: string | undefined): ListActions {
       if (failure) {
         setError(
           t('list.actionFailed', '{{action}} failed: {{reason}}', {
-            action: action.label,
+            action: displayActionLabel,
             reason: friendlySetError(failure),
           }),
         );
         return false;
       }
-      if (outcome && result.succeeded.includes(id)) {
+      // A single-item update is successful only when this exact item was confirmed.
+      // An ambiguous reply must not prompt an automatic repeat (e.g. regenerate).
+      if (Object.hasOwn(result.failed, id) || !result.succeeded.includes(id)) {
+        setError(t(
+          'webuiRu.actions.updateNotConfirmed',
+          'The server did not confirm "{{action}}" for this item. Refresh the list before trying again.',
+          { action: displayActionLabel },
+        ));
+        return false;
+      }
+      if (outcome) {
         toast({ title: outcome(response.updated?.[id] ?? null), variant: 'success' });
         return true;
       }
-      reportOutcome(result, 'update');
+      reportOutcome({ succeeded: [id], failed: {} }, 'update');
       return true;
     } catch (err) {
       setError(errorMessage(err));

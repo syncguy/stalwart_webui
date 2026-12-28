@@ -1,8 +1,8 @@
 // Current-pair display-only resolver. No historical or language-derived fallback.
 // This module is intentionally not wired into the UI until the migration gates pass.
 export const currentSchemaHashes = {
-  ee: '6GUPQm8aqiqnSpNUSwpbIPJF5b3rypFlHFi59OD4uc0',
-  oss: '_FfHPIOVAwW9avvBnfv8L44yUqjdX2Q9E8iPYZgI42k',
+  ee: '5SkLsgWjKPqO8BDAUPGmd_Js20SswgwKrtHten8BJsM',
+  oss: 'eTuYUAiZ8MoX6mKEK4croawaVN5EU6zc1ria5clJnrc',
 } as const;
 
 export type SchemaEdition = keyof typeof currentSchemaHashes;

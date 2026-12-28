@@ -384,7 +384,7 @@ function DynamicListView({ viewName, schema, resolved, list, account, accountId,
     const { action } = entry;
     const displayActionLabel = display(`list/${listKey}/itemAction/${entry.key}/label`, action.label);
     const run = async () => {
-      const ok = await actions.runItemAction(action, id);
+      const ok = await actions.runItemAction(action, id, displayActionLabel);
       if (ok && action.type === 'delete') selection.deselect(id);
     };
     if (action.type === 'delete') {
@@ -410,13 +410,20 @@ function DynamicListView({ viewName, schema, resolved, list, account, accountId,
       cancelLabel: prompt ? t('list.goBack', 'Go back') : undefined,
       description: prompt
         ? prompt.describe(t)
-        : t('list.confirmItemDescription', 'Apply "{{action}}" to {{label}}?', { action: displayActionLabel, label }),
+        : t('list.confirmItemDescription', 'Apply "{{action}}" to {{label}}?', { action: displayActionLabel, label }) +
+          (objectName === 'x:CalendarLink' && action.properties.regenerate === true
+            ? ' ' + t(
+              'webuiRu.actions.replaceCalendarAddressWarning',
+              'The old calendar address will stop working. Anyone using it must use the new address.',
+            )
+            : ''),
       confirmLabel: displayActionLabel,
       destructive: false,
       onConfirm: async () => {
         await actions.runItemAction(
           action,
           id,
+          displayActionLabel,
           prompt ? (updated) => prompt.outcome(updated, t) : undefined,
           prompt?.notice ? (failure) => prompt.notice?.(failure, t) ?? null : undefined,
         );

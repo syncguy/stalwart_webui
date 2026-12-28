@@ -1238,7 +1238,9 @@
     },
     "actions": {
       "updateAppsScopeWarning": "Updates all configured web applications, not only this interface. Check every application's resource URL and external download policy before continuing.",
-      "negativeCacheExplanation": "Clears cached unsuccessful lookup results so the next requests check again. Stored data is not deleted."
+      "negativeCacheExplanation": "Clears cached unsuccessful lookup results so the next requests check again. Stored data is not deleted.",
+      "updateNotConfirmed": "The server did not confirm \"{{action}}\" for this item. Refresh the list before trying again.",
+      "replaceCalendarAddressWarning": "The old calendar address will stop working. Anyone using it must use the new address."
     },
     "field": {
       "selectPermissions": "Select permissions..."

@@ -14,6 +14,7 @@ on:
       - 'scripts/data/webuiRu-current-*'
       - 'scripts/data/webuiRu-1.3.1-*'
       - 'scripts/data/webuiRu-1.3.2-*'
+      - 'scripts/data/webuiRu-1.4.0-*'
       - 'scripts/generate-locale-coverage.mjs'
       - 'scripts/check-coverage-inventory.mjs'
       - 'scripts/check-webuiRu-stage49*.mjs'
@@ -185,7 +186,7 @@ jobs:
           retention-days: 7
 
   current-pair:
-    name: Verify Stalwart 1.3.2 / WebUI RU 2.3.1 and frozen 1.3.0 regressions
+    name: Verify Stalwart 1.4.0 / WebUI RU 2.3.1 and frozen 1.3.0 regressions
     if: github.ref == 'refs/heads/ru-2.3.0'
     runs-on: ubuntu-latest
     timeout-minutes: 15
@@ -249,7 +250,7 @@ jobs:
           set -euo pipefail
           # Historical tests retain independently reviewed 1.3.0 corpus/oracles.
           # Real source-under-test remains 2.3.1 and is restored before typecheck.
-          saved=.artifacts/webuiRu-132-active
+          saved=.artifacts/webuiRu-140-active
           mkdir -p "$saved"
           cp src/i18n/schema/webuiRu-current.json "$saved/catalog.json"
           cp src/i18n/webuiRuFlatResolver.ts "$saved/resolver.ts"
@@ -366,19 +367,23 @@ jobs:
             console.log('NPM_AUDIT_ENFORCED '+scope+' = 0');
           }
           NODE
-      - name: Restore the real 1.3.2 RU catalogue and check both editions
+      - name: Restore the real 1.4.0 RU catalogue and check both editions
         env:
           NODE_OPTIONS: '--import=./scripts/lib/offline-guard.mjs'
         shell: bash
         run: |
           set -euo pipefail
-          saved=.artifacts/webuiRu-132-active
+          saved=.artifacts/webuiRu-140-active
           cp "$saved/catalog.json" src/i18n/schema/webuiRu-current.json
           cp "$saved/resolver.ts" src/i18n/webuiRuFlatResolver.ts
           cmp src/i18n/schema/webuiRu-current.json <(git show "${GITHUB_SHA}:src/i18n/schema/webuiRu-current.json")
           cmp src/i18n/webuiRuFlatResolver.ts <(git show "${GITHUB_SHA}:src/i18n/webuiRuFlatResolver.ts")
-          node --experimental-strip-types scripts/check-webuiRu-current-132.mjs
+          node --experimental-strip-types scripts/check-webuiRu-current-140.mjs
           rm -rf "$saved"
+      - name: Verify calendar address replacement and localized JMAP errors
+        env:
+          NODE_OPTIONS: '--import=./scripts/lib/offline-guard.mjs'
+        run: node scripts/check-webuiRu-current-calendar-link.mjs
       - name: Upload draft migration evidence only (not a WebUI package)
         uses: actions/upload-artifact@v4
         with:
@@ -410,7 +415,7 @@ jobs:
             test ! -e "$file"
           done
           test -f src/i18n/schema/webuiRu-current.json
-          test "$(sha256sum src/i18n/schema/webuiRu-current.json | cut -d ' ' -f 1)" = "$(node -p "require('./.artifacts/webuiRu-current-migration/current-pair-132-summary.json').catalogueNewSha256")"
+          test "$(sha256sum src/i18n/schema/webuiRu-current.json | cut -d ' ' -f 1)" = "$(node -p "require('./.artifacts/webuiRu-current-migration/current-pair-140-summary.json').catalogueNewSha256")"
           echo '13 historical runtime files absent from candidate workspace'
       - name: TypeScript check (candidate, no build)
         run: npm run typecheck

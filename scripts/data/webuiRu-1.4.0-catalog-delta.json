@@ -1,0 +1,1312 @@
+{
+  "format": 1,
+  "source": "syncguy/stalwart@win2008r2:d831ce9e1f1357786f35139679bb006476c3ea60",
+  "previousSource": "syncguy/stalwart@win2008r2:d71a6bbd7dbea4a8ab19a5946b61cf6f19ef3c1b",
+  "records": [
+    {
+      "slot": "nav/link/Account/x:CalendarLink",
+      "previous": null,
+      "current": [
+        "Calendar Links",
+        "Ссылки на календари"
+      ],
+      "pointers": {
+        "ee": [
+          "/layouts/2/items/6/container/items/4/name"
+        ],
+        "oss": [
+          "/layouts/2/items/6/container/items/4/name"
+        ]
+      }
+    },
+    {
+      "slot": "object/x:CalendarLink/description",
+      "previous": null,
+      "current": [
+        "Read-only link to a calendar for people without an account. Calendar applications subscribe to it as an internet calendar (ICS).",
+        "Ссылка для чтения календаря без учётной записи. По ней можно подписаться на календарь в формате ICS."
+      ],
+      "pointers": {
+        "ee": [
+          "/objects/x:CalendarLink/description"
+        ],
+        "oss": [
+          "/objects/x:CalendarLink/description"
+        ]
+      }
+    },
+    {
+      "slot": "field/x:Calendar/maxCalendarLinks/description",
+      "previous": null,
+      "current": [
+        "The default maximum number of calendar links an account can create",
+        "Сколько ссылок на календари по умолчанию может создать владелец одной учётной записи."
+      ],
+      "pointers": {
+        "ee": [
+          "/fields/x:Calendar/properties/maxCalendarLinks/description"
+        ],
+        "oss": [
+          "/fields/x:Calendar/properties/maxCalendarLinks/description"
+        ]
+      }
+    },
+    {
+      "slot": "field/x:Calendar/publishEnable/description",
+      "previous": null,
+      "current": [
+        "Lets accounts publish calendars as read-only links that anyone holding the link can subscribe to. When off, every existing link stops working; turning it on again restores them.",
+        "Разрешает публиковать календари для чтения по ссылке. Подписаться может любой, у кого есть ссылка. Если отключить публикацию, все существующие ссылки перестанут работать. При повторном включении они снова заработают."
+      ],
+      "pointers": {
+        "ee": [
+          "/fields/x:Calendar/properties/publishEnable/description"
+        ],
+        "oss": [
+          "/fields/x:Calendar/properties/publishEnable/description"
+        ]
+      }
+    },
+    {
+      "slot": "field/x:Calendar/publishHistory/description",
+      "previous": null,
+      "current": [
+        "How far back calendar links go: events that ended earlier are left out. When empty, links contain every past event.",
+        "За какой период показывать прошедшие события. События, которые завершились раньше, в календарь по ссылке не попадут. Оставьте поле пустым, чтобы показать все прошедшие события."
+      ],
+      "pointers": {
+        "ee": [
+          "/fields/x:Calendar/properties/publishHistory/description"
+        ],
+        "oss": [
+          "/fields/x:Calendar/properties/publishHistory/description"
+        ]
+      }
+    },
+    {
+      "slot": "field/x:Calendar/publishRateLimit/description",
+      "previous": null,
+      "current": [
+        "Maximum rate at which the contents of one calendar link can be downloaded. Checks that find nothing new do not count.",
+        "Как часто можно скачивать календарь по одной ссылке. Проверки, при которых изменений нет, не учитываются."
+      ],
+      "pointers": {
+        "ee": [
+          "/fields/x:Calendar/properties/publishRateLimit/description"
+        ],
+        "oss": [
+          "/fields/x:Calendar/properties/publishRateLimit/description"
+        ]
+      }
+    },
+    {
+      "slot": "field/x:CalendarLink/accountId/description",
+      "previous": null,
+      "current": [
+        "User or group account that owns the calendar",
+        "Учётная запись пользователя или группы, которой принадлежит календарь."
+      ],
+      "pointers": {
+        "ee": [
+          "/fields/x:CalendarLink/properties/accountId/description"
+        ],
+        "oss": [
+          "/fields/x:CalendarLink/properties/accountId/description"
+        ]
+      }
+    },
+    {
+      "slot": "field/x:CalendarLink/calendarId/description",
+      "previous": null,
+      "current": [
+        "Calendar the link publishes",
+        "Календарь, доступный по этой ссылке."
+      ],
+      "pointers": {
+        "ee": [
+          "/fields/x:CalendarLink/properties/calendarId/description"
+        ],
+        "oss": [
+          "/fields/x:CalendarLink/properties/calendarId/description"
+        ]
+      }
+    },
+    {
+      "slot": "field/x:CalendarLink/createdAt/description",
+      "previous": null,
+      "current": [
+        "When the link was created",
+        "Когда создана ссылка."
+      ],
+      "pointers": {
+        "ee": [
+          "/fields/x:CalendarLink/properties/createdAt/description"
+        ],
+        "oss": [
+          "/fields/x:CalendarLink/properties/createdAt/description"
+        ]
+      }
+    },
+    {
+      "slot": "field/x:CalendarLink/detail/description",
+      "previous": null,
+      "current": [
+        "What people who open the link can see. Guests are never shown. Private events and all bookings except group sessions show only their time, and secret events are left out.",
+        "Какие сведения видны по ссылке. Список приглашённых всегда скрыт. Для частных событий и всех бронирований, кроме групповых сеансов, видно только время. Секретные события не отображаются."
+      ],
+      "pointers": {
+        "ee": [
+          "/fields/x:CalendarLink/properties/detail/description"
+        ],
+        "oss": [
+          "/fields/x:CalendarLink/properties/detail/description"
+        ]
+      }
+    },
+    {
+      "slot": "field/x:CalendarLink/enable/description",
+      "previous": null,
+      "current": [
+        "Whether the link works. A disabled link answers as not found and can be turned on again.",
+        "Если отключить ссылку, сервер вернёт ошибку «Не найдено». Ссылку можно включить снова."
+      ],
+      "pointers": {
+        "ee": [
+          "/fields/x:CalendarLink/properties/enable/description"
+        ],
+        "oss": [
+          "/fields/x:CalendarLink/properties/enable/description"
+        ]
+      }
+    },
+    {
+      "slot": "field/x:CalendarLink/expiresAt/description",
+      "previous": null,
+      "current": [
+        "When the link stops working",
+        "Когда ссылка перестанет действовать."
+      ],
+      "pointers": {
+        "ee": [
+          "/fields/x:CalendarLink/properties/expiresAt/description"
+        ],
+        "oss": [
+          "/fields/x:CalendarLink/properties/expiresAt/description"
+        ]
+      }
+    },
+    {
+      "slot": "field/x:CalendarLink/label/description",
+      "previous": null,
+      "current": [
+        "Private note that tells the links of a calendar apart, such as who received it. Never shown to people who open the link.",
+        "Личная пометка, по которой можно отличить ссылки на один календарь, например имя получателя. Подписчики её не видят."
+      ],
+      "pointers": {
+        "ee": [
+          "/fields/x:CalendarLink/properties/label/description"
+        ],
+        "oss": [
+          "/fields/x:CalendarLink/properties/label/description"
+        ]
+      }
+    },
+    {
+      "slot": "field/x:CalendarLink/lastUsedAt/description",
+      "previous": null,
+      "current": [
+        "When the link was last opened, accurate to about one hour",
+        "Когда ссылку открывали в последний раз, с точностью примерно до часа."
+      ],
+      "pointers": {
+        "ee": [
+          "/fields/x:CalendarLink/properties/lastUsedAt/description"
+        ],
+        "oss": [
+          "/fields/x:CalendarLink/properties/lastUsedAt/description"
+        ]
+      }
+    },
+    {
+      "slot": "field/x:CalendarLink/regenerate/description",
+      "previous": null,
+      "current": [
+        "Set to true to replace the address of the link. The previous address stops working at once. Never returned.",
+        "При значении true сервер заменит адрес ссылки. Старый адрес сразу перестанет работать. Сервер не возвращает это поле в ответе."
+      ],
+      "pointers": {
+        "ee": [
+          "/fields/x:CalendarLink/properties/regenerate/description"
+        ],
+        "oss": [
+          "/fields/x:CalendarLink/properties/regenerate/description"
+        ]
+      }
+    },
+    {
+      "slot": "field/x:CalendarLink/secret/description",
+      "previous": null,
+      "current": [
+        "Random part of the address of the link",
+        "Случайная часть адреса ссылки."
+      ],
+      "pointers": {
+        "ee": [
+          "/fields/x:CalendarLink/properties/secret/description"
+        ],
+        "oss": [
+          "/fields/x:CalendarLink/properties/secret/description"
+        ]
+      }
+    },
+    {
+      "slot": "field/x:CalendarLink/url/description",
+      "previous": null,
+      "current": [
+        "Address to give to subscribers. Anyone who has it can read the calendar.",
+        "Адрес для подписки. Любой, у кого есть этот адрес, может читать календарь."
+      ],
+      "pointers": {
+        "ee": [
+          "/fields/x:CalendarLink/properties/url/description"
+        ],
+        "oss": [
+          "/fields/x:CalendarLink/properties/url/description"
+        ]
+      }
+    },
+    {
+      "slot": "field/x:Domain/webKeyDirectory/description",
+      "previous": null,
+      "current": [
+        "Whether to serve the published OpenPGP keys of this domain's accounts through a Web Key Directory. Requires an openpgpkey subdomain that points to this server and is covered by its TLS certificate",
+        "Предоставлять ли доступ к опубликованным открытым ключам OpenPGP пользователей домена через веб-каталог ключей. Поддомен openpgpkey должен указывать на этот сервер и входить в его сертификат TLS."
+      ],
+      "pointers": {
+        "ee": [
+          "/fields/x:Domain/properties/webKeyDirectory/description"
+        ],
+        "oss": [
+          "/fields/x:Domain/properties/webKeyDirectory/description"
+        ]
+      }
+    },
+    {
+      "slot": "field/x:NetworkListener/tlsDisableGroups/description",
+      "previous": null,
+      "current": [
+        "Which key exchange groups to disable",
+        "Какие группы обмена ключами отключить."
+      ],
+      "pointers": {
+        "ee": [
+          "/fields/x:NetworkListener/properties/tlsDisableGroups/description"
+        ],
+        "oss": [
+          "/fields/x:NetworkListener/properties/tlsDisableGroups/description"
+        ]
+      }
+    },
+    {
+      "slot": "field/x:PublicKey/publish/description",
+      "previous": null,
+      "current": [
+        "Whether anyone may download this OpenPGP key from the Web Key Directory of the domain. Only the addresses of this account are published, and only when the domain has its directory enabled",
+        "Разрешить всем скачивать этот открытый ключ OpenPGP из веб-каталога ключей домена. Публикуются только адреса этой учётной записи и только при включённом каталоге домена."
+      ],
+      "pointers": {
+        "ee": [
+          "/fields/x:PublicKey/properties/publish/description"
+        ],
+        "oss": [
+          "/fields/x:PublicKey/properties/publish/description"
+        ]
+      }
+    },
+    {
+      "slot": "form/x:Calendar/field/publishEnable",
+      "previous": null,
+      "current": [
+        "Allow Calendar Links",
+        "Разрешить ссылки на календари"
+      ],
+      "pointers": {
+        "ee": [
+          "/forms/x:Calendar/sections/1/fields/0/label"
+        ],
+        "oss": [
+          "/forms/x:Calendar/sections/1/fields/0/label"
+        ]
+      }
+    },
+    {
+      "slot": "form/x:Calendar/field/publishHistory",
+      "previous": null,
+      "current": [
+        "Past Events",
+        "Период показа прошедших событий"
+      ],
+      "pointers": {
+        "ee": [
+          "/forms/x:Calendar/sections/1/fields/1/label"
+        ],
+        "oss": [
+          "/forms/x:Calendar/sections/1/fields/1/label"
+        ]
+      }
+    },
+    {
+      "slot": "form/x:Calendar/field/maxCalendarLinks",
+      "previous": null,
+      "current": [
+        "Calendar Links",
+        "Ссылки на календари"
+      ],
+      "pointers": {
+        "ee": [
+          "/forms/x:Calendar/sections/3/fields/6/label"
+        ],
+        "oss": [
+          "/forms/x:Calendar/sections/3/fields/6/label"
+        ]
+      }
+    },
+    {
+      "slot": "form/x:Calendar/section/section-4",
+      "previous": null,
+      "current": [
+        "Rate Limiting",
+        "Ограничение частоты запросов"
+      ],
+      "pointers": {
+        "ee": [
+          "/forms/x:Calendar/sections/4/title"
+        ],
+        "oss": [
+          "/forms/x:Calendar/sections/4/title"
+        ]
+      }
+    },
+    {
+      "slot": "form/x:Calendar/field/publishRateLimit",
+      "previous": null,
+      "current": [
+        "Calendar Link Downloads",
+        "Загрузка календаря по ссылке"
+      ],
+      "pointers": {
+        "ee": [
+          "/forms/x:Calendar/sections/4/fields/0/label"
+        ],
+        "oss": [
+          "/forms/x:Calendar/sections/4/fields/0/label"
+        ]
+      }
+    },
+    {
+      "slot": "form/x:CalendarLink/section/section-0",
+      "previous": null,
+      "current": [
+        "Link",
+        "Ссылка"
+      ],
+      "pointers": {
+        "ee": [
+          "/forms/x:CalendarLink/sections/0/title"
+        ],
+        "oss": [
+          "/forms/x:CalendarLink/sections/0/title"
+        ]
+      }
+    },
+    {
+      "slot": "form/x:CalendarLink/field/calendarId",
+      "previous": null,
+      "current": [
+        "Calendar",
+        "Календарь"
+      ],
+      "pointers": {
+        "ee": [
+          "/forms/x:CalendarLink/sections/0/fields/0/label"
+        ],
+        "oss": [
+          "/forms/x:CalendarLink/sections/0/fields/0/label"
+        ]
+      }
+    },
+    {
+      "slot": "form/x:CalendarLink/field/label",
+      "previous": null,
+      "current": [
+        "Label",
+        "Пометка"
+      ],
+      "pointers": {
+        "ee": [
+          "/forms/x:CalendarLink/sections/0/fields/1/label"
+        ],
+        "oss": [
+          "/forms/x:CalendarLink/sections/0/fields/1/label"
+        ]
+      }
+    },
+    {
+      "slot": "form/x:CalendarLink/field/detail",
+      "previous": null,
+      "current": [
+        "Visible Details",
+        "Доступные сведения"
+      ],
+      "pointers": {
+        "ee": [
+          "/forms/x:CalendarLink/sections/0/fields/2/label"
+        ],
+        "oss": [
+          "/forms/x:CalendarLink/sections/0/fields/2/label"
+        ]
+      }
+    },
+    {
+      "slot": "form/x:CalendarLink/field/url",
+      "previous": null,
+      "current": [
+        "Address",
+        "Адрес"
+      ],
+      "pointers": {
+        "ee": [
+          "/forms/x:CalendarLink/sections/0/fields/3/label"
+        ],
+        "oss": [
+          "/forms/x:CalendarLink/sections/0/fields/3/label"
+        ]
+      }
+    },
+    {
+      "slot": "form/x:CalendarLink/field/enable",
+      "previous": null,
+      "current": [
+        "Enabled",
+        "Ссылка включена"
+      ],
+      "pointers": {
+        "ee": [
+          "/forms/x:CalendarLink/sections/0/fields/4/label"
+        ],
+        "oss": [
+          "/forms/x:CalendarLink/sections/0/fields/4/label"
+        ]
+      }
+    },
+    {
+      "slot": "form/x:CalendarLink/field/expiresAt",
+      "previous": null,
+      "current": [
+        "Expires At",
+        "Действует до"
+      ],
+      "pointers": {
+        "ee": [
+          "/forms/x:CalendarLink/sections/0/fields/5/label"
+        ],
+        "oss": [
+          "/forms/x:CalendarLink/sections/0/fields/5/label"
+        ]
+      }
+    },
+    {
+      "slot": "form/x:CalendarLink/section/section-1",
+      "previous": null,
+      "current": [
+        "Usage",
+        "Использование"
+      ],
+      "pointers": {
+        "ee": [
+          "/forms/x:CalendarLink/sections/1/title"
+        ],
+        "oss": [
+          "/forms/x:CalendarLink/sections/1/title"
+        ]
+      }
+    },
+    {
+      "slot": "form/x:CalendarLink/field/accountId",
+      "previous": null,
+      "current": [
+        "Owner",
+        "Владелец"
+      ],
+      "pointers": {
+        "ee": [
+          "/forms/x:CalendarLink/sections/1/fields/0/label"
+        ],
+        "oss": [
+          "/forms/x:CalendarLink/sections/1/fields/0/label"
+        ]
+      }
+    },
+    {
+      "slot": "form/x:CalendarLink/field/createdAt",
+      "previous": null,
+      "current": [
+        "Created At",
+        "Дата создания"
+      ],
+      "pointers": {
+        "ee": [
+          "/forms/x:CalendarLink/sections/1/fields/1/label"
+        ],
+        "oss": [
+          "/forms/x:CalendarLink/sections/1/fields/1/label"
+        ]
+      }
+    },
+    {
+      "slot": "form/x:CalendarLink/field/lastUsedAt",
+      "previous": null,
+      "current": [
+        "Last Used At",
+        "Последнее обращение"
+      ],
+      "pointers": {
+        "ee": [
+          "/forms/x:CalendarLink/sections/1/fields/2/label"
+        ],
+        "oss": [
+          "/forms/x:CalendarLink/sections/1/fields/2/label"
+        ]
+      }
+    },
+    {
+      "slot": "form/x:Domain/field/webKeyDirectory",
+      "previous": null,
+      "current": [
+        "Web Key Directory",
+        "Веб-каталог ключей (WKD)"
+      ],
+      "pointers": {
+        "ee": [
+          "/forms/x:Domain/sections/7/fields/0/label"
+        ],
+        "oss": [
+          "/forms/x:Domain/sections/7/fields/0/label"
+        ]
+      }
+    },
+    {
+      "slot": "form/x:Domain/section/section-9",
+      "previous": null,
+      "current": [
+        "Branding",
+        "Оформление"
+      ],
+      "pointers": {
+        "ee": [
+          "/forms/x:Domain/sections/9/title"
+        ],
+        "oss": [
+          "/forms/x:Domain/sections/9/title"
+        ]
+      }
+    },
+    {
+      "slot": "form/x:NetworkListener/field/tlsDisableGroups",
+      "previous": null,
+      "current": [
+        "Disabled Key Exchange Groups",
+        "Отключённые группы обмена ключами"
+      ],
+      "pointers": {
+        "ee": [
+          "/forms/x:NetworkListener/sections/1/fields/4/label"
+        ],
+        "oss": [
+          "/forms/x:NetworkListener/sections/1/fields/4/label"
+        ]
+      }
+    },
+    {
+      "slot": "form/x:PublicKey/field/publish",
+      "previous": null,
+      "current": [
+        "Publish in Web Key Directory",
+        "Опубликовать в веб-каталоге ключей (WKD)"
+      ],
+      "pointers": {
+        "ee": [
+          "/forms/x:PublicKey/sections/2/fields/0/label"
+        ],
+        "oss": [
+          "/forms/x:PublicKey/sections/2/fields/0/label"
+        ]
+      }
+    },
+    {
+      "slot": "form/x:PublicKey/section/section-3",
+      "previous": null,
+      "current": [
+        "Compatibility",
+        "Совместимость"
+      ],
+      "pointers": {
+        "ee": [
+          "/forms/x:PublicKey/sections/3/title"
+        ],
+        "oss": [
+          "/forms/x:PublicKey/sections/3/title"
+        ]
+      }
+    },
+    {
+      "slot": "list/x:CalendarLink/title",
+      "previous": null,
+      "current": [
+        "Calendar Links",
+        "Ссылки на календари"
+      ],
+      "pointers": {
+        "ee": [
+          "/lists/x:CalendarLink/title"
+        ],
+        "oss": [
+          "/lists/x:CalendarLink/title"
+        ]
+      }
+    },
+    {
+      "slot": "list/x:CalendarLink/subtitle",
+      "previous": null,
+      "current": [
+        "Read-only calendar links for people without an account",
+        "По ссылке календарь можно просматривать без учётной записи."
+      ],
+      "pointers": {
+        "ee": [
+          "/lists/x:CalendarLink/subtitle"
+        ],
+        "oss": [
+          "/lists/x:CalendarLink/subtitle"
+        ]
+      }
+    },
+    {
+      "slot": "list/x:CalendarLink/singular",
+      "previous": null,
+      "current": [
+        "calendar link",
+        "ссылка на календарь",
+        "ссылку на календарь"
+      ],
+      "pointers": {
+        "ee": [
+          "/lists/x:CalendarLink/singularName"
+        ],
+        "oss": [
+          "/lists/x:CalendarLink/singularName"
+        ]
+      }
+    },
+    {
+      "slot": "list/x:CalendarLink/plural",
+      "previous": null,
+      "current": [
+        "calendar links",
+        "ссылки на календари"
+      ],
+      "pointers": {
+        "ee": [
+          "/lists/x:CalendarLink/pluralName"
+        ],
+        "oss": [
+          "/lists/x:CalendarLink/pluralName"
+        ]
+      }
+    },
+    {
+      "slot": "list/x:CalendarLink/column/label",
+      "previous": null,
+      "current": [
+        "Label",
+        "Пометка"
+      ],
+      "pointers": {
+        "ee": [
+          "/lists/x:CalendarLink/columns/0/label"
+        ],
+        "oss": [
+          "/lists/x:CalendarLink/columns/0/label"
+        ]
+      }
+    },
+    {
+      "slot": "list/x:CalendarLink/column/detail",
+      "previous": null,
+      "current": [
+        "Visible Details",
+        "Доступные сведения"
+      ],
+      "pointers": {
+        "ee": [
+          "/lists/x:CalendarLink/columns/1/label"
+        ],
+        "oss": [
+          "/lists/x:CalendarLink/columns/1/label"
+        ]
+      }
+    },
+    {
+      "slot": "list/x:CalendarLink/column/lastUsedAt",
+      "previous": null,
+      "current": [
+        "Last Used At",
+        "Последнее обращение"
+      ],
+      "pointers": {
+        "ee": [
+          "/lists/x:CalendarLink/columns/2/label"
+        ],
+        "oss": [
+          "/lists/x:CalendarLink/columns/2/label"
+        ]
+      }
+    },
+    {
+      "slot": "list/x:CalendarLink/column/expiresAt",
+      "previous": null,
+      "current": [
+        "Expires At",
+        "Действует до"
+      ],
+      "pointers": {
+        "ee": [
+          "/lists/x:CalendarLink/columns/3/label"
+        ],
+        "oss": [
+          "/lists/x:CalendarLink/columns/3/label"
+        ]
+      }
+    },
+    {
+      "slot": "list/x:CalendarLink/filter/accountId",
+      "previous": null,
+      "current": [
+        "Owner",
+        "Владелец"
+      ],
+      "pointers": {
+        "ee": [
+          "/lists/x:CalendarLink/filters/0/label"
+        ],
+        "oss": [
+          "/lists/x:CalendarLink/filters/0/label"
+        ]
+      }
+    },
+    {
+      "slot": "list/x:CalendarLink/itemAction/setProperty:Replace Address/label",
+      "previous": null,
+      "current": [
+        "Replace Address",
+        "Заменить адрес"
+      ],
+      "pointers": {
+        "ee": [
+          "/lists/x:CalendarLink/itemActions/0/label"
+        ],
+        "oss": [
+          "/lists/x:CalendarLink/itemActions/0/label"
+        ]
+      }
+    },
+    {
+      "slot": "enum/CalendarLinkDetail/busy/label",
+      "previous": null,
+      "current": [
+        "Only when the owner is busy",
+        "Только время занятости"
+      ],
+      "pointers": {
+        "ee": [
+          "/enums/CalendarLinkDetail/0/label"
+        ],
+        "oss": [
+          "/enums/CalendarLinkDetail/0/label"
+        ]
+      }
+    },
+    {
+      "slot": "enum/CalendarLinkDetail/full/label",
+      "previous": null,
+      "current": [
+        "Event details",
+        "Сведения о событиях"
+      ],
+      "pointers": {
+        "ee": [
+          "/enums/CalendarLinkDetail/1/label"
+        ],
+        "oss": [
+          "/enums/CalendarLinkDetail/1/label"
+        ]
+      }
+    },
+    {
+      "slot": "enum/DnsRecordType/openPgpKey/label",
+      "previous": null,
+      "current": [
+        "OpenPGP Web Key Directory record, when the directory is enabled for the domain",
+        "Запись веб-каталога ключей OpenPGP, если он включён для домена"
+      ],
+      "pointers": {
+        "ee": [
+          "/enums/DnsRecordType/13/label"
+        ],
+        "oss": [
+          "/enums/DnsRecordType/13/label"
+        ]
+      }
+    },
+    {
+      "slot": "enum/EventType/auth.credentials-required/label",
+      "previous": null,
+      "current": [
+        "Credentials required",
+        "Требуются учётные данные"
+      ],
+      "pointers": {
+        "ee": [
+          "/enums/EventType/39/label"
+        ],
+        "oss": [
+          "/enums/EventType/33/label"
+        ]
+      }
+    },
+    {
+      "slot": "enum/EventType/auth.credentials-required/explanation",
+      "previous": null,
+      "current": [
+        "An HTTP request without credentials reached a resource that requires authentication, and was answered with a 401 challenge. Many clients send their first request this way; it is not a failed login and does not count towards an authentication ban.",
+        "К защищённому ресурсу поступил HTTP-запрос без учётных данных. Сервер запросил их, вернув код 401. Многие клиенты так отправляют первый запрос. Он не считается ошибкой входа и не учитывается при блокировке."
+      ],
+      "pointers": {
+        "ee": [
+          "/enums/EventType/39/explanation"
+        ],
+        "oss": [
+          "/enums/EventType/33/explanation"
+        ]
+      }
+    },
+    {
+      "slot": "enum/EventType/cluster.in-memory-store-not-shared/label",
+      "previous": null,
+      "current": [
+        "In-memory store is not shared between nodes",
+        "Узлы используют разные хранилища в памяти"
+      ],
+      "pointers": {
+        "ee": [
+          "/enums/EventType/73/label"
+        ],
+        "oss": [
+          "/enums/EventType/67/label"
+        ]
+      }
+    },
+    {
+      "slot": "enum/EventType/cluster.in-memory-store-not-shared/explanation",
+      "previous": null,
+      "current": [
+        "Other nodes are running on the same database while this node keeps its locks, rate limits and counters in its own memory, so several nodes can do the same work at the same time and overwrite each other's results. Configure Stalwart Keep or Redis as the in-memory store on all nodes, and a coordinator.",
+        "Другие узлы работают с той же базой данных, но этот узел хранит блокировки, ограничения частоты и счётчики в собственной памяти. Узлы могут одновременно выполнить одну задачу и перезаписать результаты друг друга. Настройте на всех узлах общее хранилище в памяти (Stalwart Keep или Redis) и координатор."
+      ],
+      "pointers": {
+        "ee": [
+          "/enums/EventType/73/explanation"
+        ],
+        "oss": [
+          "/enums/EventType/67/explanation"
+        ]
+      }
+    },
+    {
+      "slot": "enum/EventType/jmap.too-many-changes/label",
+      "previous": null,
+      "current": [
+        "Too many JMAP query changes",
+        "Слишком много изменений в результатах запроса JMAP"
+      ],
+      "pointers": {
+        "ee": [
+          "/enums/EventType/266/label"
+        ],
+        "oss": [
+          "/enums/EventType/260/label"
+        ]
+      }
+    },
+    {
+      "slot": "enum/EventType/jmap.too-many-changes/explanation",
+      "previous": null,
+      "current": [
+        "A JMAP queryChanges request found more changes than its maxChanges argument allows; the client may retry with a higher value or discard its cached query results.",
+        "Число изменений в результатах запроса JMAP queryChanges превысило maxChanges. Клиент может повторить запрос с большим значением maxChanges или сбросить кеш результатов запроса."
+      ],
+      "pointers": {
+        "ee": [
+          "/enums/EventType/266/explanation"
+        ],
+        "oss": [
+          "/enums/EventType/260/explanation"
+        ]
+      }
+    },
+    {
+      "slot": "enum/MetricType/auth.credentials-required/label",
+      "previous": null,
+      "current": [
+        "Credentials required",
+        "Требуются учётные данные"
+      ],
+      "pointers": {
+        "ee": [
+          "/enums/MetricType/23/label"
+        ],
+        "oss": [
+          "/enums/MetricType/15/label"
+        ]
+      }
+    },
+    {
+      "slot": "enum/Permission/calendarLinkPublish/label",
+      "previous": null,
+      "current": [
+        "Calendar: Publish calendars as read-only links; without it, no calendar link of the account works",
+        "Публикация календарей для чтения по ссылке. Без этого разрешения ссылки на календари учётной записи не работают."
+      ],
+      "pointers": {
+        "ee": [
+          "/enums/Permission/16/label"
+        ],
+        "oss": [
+          "/enums/Permission/15/label"
+        ]
+      }
+    },
+    {
+      "slot": "enum/Permission/sysCalendarLinkGet/label",
+      "previous": null,
+      "current": [
+        "Calendar links Management: Get calendar links",
+        "Просмотр ссылок на календари"
+      ],
+      "pointers": {
+        "ee": [
+          "/enums/Permission/331/label"
+        ],
+        "oss": [
+          "/enums/Permission/313/label"
+        ]
+      }
+    },
+    {
+      "slot": "enum/Permission/sysCalendarLinkCreate/label",
+      "previous": null,
+      "current": [
+        "Calendar links Management: Create calendar links",
+        "Создание ссылок на календари"
+      ],
+      "pointers": {
+        "ee": [
+          "/enums/Permission/332/label"
+        ],
+        "oss": [
+          "/enums/Permission/314/label"
+        ]
+      }
+    },
+    {
+      "slot": "enum/Permission/sysCalendarLinkUpdate/label",
+      "previous": null,
+      "current": [
+        "Calendar links Management: Update calendar links",
+        "Изменение ссылок на календари"
+      ],
+      "pointers": {
+        "ee": [
+          "/enums/Permission/333/label"
+        ],
+        "oss": [
+          "/enums/Permission/315/label"
+        ]
+      }
+    },
+    {
+      "slot": "enum/Permission/sysCalendarLinkDestroy/label",
+      "previous": null,
+      "current": [
+        "Calendar links Management: Destroy calendar links",
+        "Удаление ссылок на календари"
+      ],
+      "pointers": {
+        "ee": [
+          "/enums/Permission/334/label"
+        ],
+        "oss": [
+          "/enums/Permission/316/label"
+        ]
+      }
+    },
+    {
+      "slot": "enum/Permission/sysCalendarLinkQuery/label",
+      "previous": null,
+      "current": [
+        "Calendar links Management: Query calendar links",
+        "Поиск ссылок на календари"
+      ],
+      "pointers": {
+        "ee": [
+          "/enums/Permission/335/label"
+        ],
+        "oss": [
+          "/enums/Permission/317/label"
+        ]
+      }
+    },
+    {
+      "slot": "enum/StorageQuota/maxCalendarLinks/label",
+      "previous": null,
+      "current": [
+        "Maximum number of calendar links",
+        "Максимум ссылок на календари"
+      ],
+      "pointers": {
+        "ee": [
+          "/enums/StorageQuota/22/label"
+        ],
+        "oss": [
+          "/enums/StorageQuota/22/label"
+        ]
+      }
+    },
+    {
+      "slot": "enum/TlsKeyExchangeGroup/x25519mlkem768/label",
+      "previous": null,
+      "current": [
+        "X25519MLKEM768 (post-quantum hybrid)",
+        "X25519MLKEM768 (постквантовая гибридная группа)"
+      ],
+      "pointers": {
+        "ee": [
+          "/enums/TlsKeyExchangeGroup/0/label"
+        ],
+        "oss": [
+          "/enums/TlsKeyExchangeGroup/0/label"
+        ]
+      }
+    },
+    {
+      "slot": "enum/TlsKeyExchangeGroup/secp384r1/label",
+      "previous": null,
+      "current": [
+        "SECP384R1 (P-384)",
+        "SECP384R1 (P-384)"
+      ],
+      "pointers": {
+        "ee": [
+          "/enums/TlsKeyExchangeGroup/1/label"
+        ],
+        "oss": [
+          "/enums/TlsKeyExchangeGroup/1/label"
+        ]
+      }
+    },
+    {
+      "slot": "enum/TlsKeyExchangeGroup/x25519/label",
+      "previous": null,
+      "current": [
+        "X25519",
+        "X25519"
+      ],
+      "pointers": {
+        "ee": [
+          "/enums/TlsKeyExchangeGroup/2/label"
+        ],
+        "oss": [
+          "/enums/TlsKeyExchangeGroup/2/label"
+        ]
+      }
+    },
+    {
+      "slot": "enum/TlsKeyExchangeGroup/secp256r1/label",
+      "previous": null,
+      "current": [
+        "SECP256R1 (P-256)",
+        "SECP256R1 (P-256)"
+      ],
+      "pointers": {
+        "ee": [
+          "/enums/TlsKeyExchangeGroup/3/label"
+        ],
+        "oss": [
+          "/enums/TlsKeyExchangeGroup/3/label"
+        ]
+      }
+    },
+    {
+      "slot": "field/x:ReportSettings/outboundReportSubmitter/description",
+      "previous": [
+        "Report submitter address or leave empty to use the default hostname",
+        "Адрес отправителя отчёта; оставьте поле пустым, чтобы использовать имя узла по умолчанию"
+      ],
+      "current": [
+        "Domain name that identifies this server as the submitter of DMARC and TLS aggregate reports. When a TLS report has no contact address, `postmaster` at this domain is used",
+        "Домен, от имени которого сервер отправляет сводные отчёты DMARC и TLS. Если для отчётов TLS не задан контактный адрес, используется адрес `postmaster` в этом домене."
+      ],
+      "pointers": {
+        "ee": [
+          "/fields/x:ReportSettings/properties/outboundReportSubmitter/description"
+        ],
+        "oss": [
+          "/fields/x:ReportSettings/properties/outboundReportSubmitter/description"
+        ]
+      }
+    },
+    {
+      "slot": "field/x:TlsReportSettings/contactInfo/description",
+      "previous": [
+        "Contact information to be included in the report",
+        "Контактные данные, включаемые в отчёт"
+      ],
+      "current": [
+        "Contact email address included in the report, on the same domain as the report submitter. When it is not set, `postmaster` at the report submitter is used",
+        "Контактный адрес электронной почты для отчёта. Он должен быть в домене отправителя отчёта. Если адрес не задан, используется адрес `postmaster` в этом домене."
+      ],
+      "pointers": {
+        "ee": [
+          "/fields/x:TlsReportSettings/properties/contactInfo/description"
+        ],
+        "oss": [
+          "/fields/x:TlsReportSettings/properties/contactInfo/description"
+        ]
+      }
+    },
+    {
+      "slot": "form/x:Calendar/section/section-1",
+      "previous": [
+        "Default Names",
+        "Имена по умолчанию"
+      ],
+      "current": [
+        "Calendar Links",
+        "Ссылки на календари"
+      ],
+      "pointers": {
+        "ee": [
+          "/forms/x:Calendar/sections/1/title"
+        ],
+        "oss": [
+          "/forms/x:Calendar/sections/1/title"
+        ]
+      }
+    },
+    {
+      "slot": "form/x:Calendar/section/section-2",
+      "previous": [
+        "Default Quotas",
+        "Квоты по умолчанию"
+      ],
+      "current": [
+        "Default Names",
+        "Имена по умолчанию"
+      ],
+      "pointers": {
+        "ee": [
+          "/forms/x:Calendar/sections/2/title"
+        ],
+        "oss": [
+          "/forms/x:Calendar/sections/2/title"
+        ]
+      }
+    },
+    {
+      "slot": "form/x:Calendar/section/section-3",
+      "previous": [
+        "Rate Limiting",
+        "Ограничение частоты запросов"
+      ],
+      "current": [
+        "Default Quotas",
+        "Квоты по умолчанию"
+      ],
+      "pointers": {
+        "ee": [
+          "/forms/x:Calendar/sections/3/title"
+        ],
+        "oss": [
+          "/forms/x:Calendar/sections/3/title"
+        ]
+      }
+    },
+    {
+      "slot": "form/x:Domain/section/section-7",
+      "previous": [
+        "Details",
+        "Сведения"
+      ],
+      "current": [
+        "OpenPGP",
+        "OpenPGP"
+      ],
+      "pointers": {
+        "ee": [
+          "/forms/x:Domain/sections/7/title"
+        ],
+        "oss": [
+          "/forms/x:Domain/sections/7/title"
+        ]
+      }
+    },
+    {
+      "slot": "form/x:Domain/section/section-8",
+      "previous": [
+        "Branding",
+        "Оформление"
+      ],
+      "current": [
+        "Details",
+        "Сведения"
+      ],
+      "pointers": {
+        "ee": [
+          "/forms/x:Domain/sections/8/title"
+        ],
+        "oss": [
+          "/forms/x:Domain/sections/8/title"
+        ]
+      }
+    },
+    {
+      "slot": "form/x:PublicKey/section/section-2",
+      "previous": [
+        "Compatibility",
+        "Совместимость"
+      ],
+      "current": [
+        "Publishing",
+        "Публикация"
+      ],
+      "pointers": {
+        "ee": [
+          "/forms/x:PublicKey/sections/2/title"
+        ],
+        "oss": [
+          "/forms/x:PublicKey/sections/2/title"
+        ]
+      }
+    }
+  ]
+}
