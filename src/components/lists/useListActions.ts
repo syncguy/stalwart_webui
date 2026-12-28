@@ -73,11 +73,13 @@ export function useListActions(objectName: string | undefined): ListActions {
     outcome?: (updated: Readonly<Record<string, unknown>> | null) => string,
     notice?: (failure: JmapSetError) => string | null,
   ): Promise<boolean> => {
-    setError(null);
     if (!accountId || !isCurrentContext() || !id) return false;
+    setError(null);
     try {
       if (action.type === 'delete') {
-        const outcome = destroyedOutcome(await setMutation.mutateAsync({ destroy: [id], accountId }));
+        const response = await setMutation.mutateAsync({ destroy: [id], accountId });
+        if (!isCurrentContext()) return false;
+        const outcome = destroyedOutcome(response);
         const failure = outcome.failed[id];
         if (failure) {
           setError(friendlySetError(failure));
@@ -91,6 +93,9 @@ export function useListActions(objectName: string | undefined): ListActions {
         return true;
       }
       const response = await setMutation.mutateAsync({ update: { [id]: action.properties }, accountId });
+      // The mutation has already settled and invalidated its cache. Publish only
+      // into the account context that initiated the action; never repeat it.
+      if (!isCurrentContext()) return false;
       const result = updatedOutcome(response);
       const failure = Object.hasOwn(result.failed, id) ? result.failed[id] : undefined;
       const info = failure ? notice?.(failure) : null;
@@ -124,14 +129,14 @@ export function useListActions(objectName: string | undefined): ListActions {
       reportOutcome({ succeeded: [id], failed: {} }, 'update');
       return true;
     } catch (err) {
-      setError(errorMessage(err));
+      if (isCurrentContext()) setError(errorMessage(err));
       return false;
     }
   };
 
   const runMassAction = async (action: RunnableMassAction, target: MassActionTarget): Promise<boolean> => {
-    setError(null);
     if (!accountId || !isCurrentContext() || (!target.allMatching && !target.ids.length)) return false;
+    setError(null);
     const bulkTarget: BulkTarget = target.allMatching
       ? { query: { filter: target.filter, sort: target.sort } }
       : { ids: target.ids };
@@ -140,10 +145,11 @@ export function useListActions(objectName: string | undefined): ListActions {
         action.type === 'delete'
           ? await bulkMutation.mutateAsync({ ...bulkTarget, action: 'destroy', accountId })
           : await bulkMutation.mutateAsync({ ...bulkTarget, action: 'update', patch: action.properties, accountId });
+      if (!isCurrentContext()) return false;
       reportOutcome(outcome, action.type === 'delete' ? 'delete' : 'update');
       return Object.keys(outcome.failed).length === 0;
     } catch (err) {
-      setError(errorMessage(err));
+      if (isCurrentContext()) setError(errorMessage(err));
       return false;
     }
   };

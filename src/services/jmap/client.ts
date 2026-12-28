@@ -113,9 +113,12 @@ export function jmapApiPath(apiUrl: string | null): string {
 }
 
 export function methodResult<T = JmapObject>(responses: JmapMethodResponse[], callId: string, methodName: string): T {
-  const entry = responses.find((r) => r[2] === callId);
+  // Implicit method responses can share the originating call ID. Only the
+  // requested method (or its error) can confirm this operation.
+  const entry = responses.find((r) => r[2] === callId && (r[0] === methodName || r[0] === 'error'));
   if (!entry) {
-    throw new JmapProtocolError(`JMAP response for ${methodName} (call ${callId}) is missing`);
+    const detail = responses.some((r) => r[2] === callId) ? 'has an unexpected method name' : 'is missing';
+    throw new JmapProtocolError(`JMAP response for ${methodName} (call ${callId}) ${detail}`);
   }
   if (entry[0] === 'error') {
     throw new JmapMethodError(methodName, callId, entry[1]);
@@ -242,7 +245,16 @@ export async function jmapSet(
     const failed = upload.notCreated ? Object.values(upload.notCreated)[0] : undefined;
     if (failed) throw new JmapMethodError('Blob/upload', 'blob', failed);
   }
-  return methodResult<JmapSetResponse>(responses, 'set', methodName);
+  const result = methodResult<JmapSetResponse>(responses, 'set', methodName);
+  if (!result || typeof result !== 'object' || Array.isArray(result)) {
+    throw new JmapProtocolError(`JMAP response for ${methodName} (call set) is not an object`);
+  }
+  // Some existing callers support replies omitting accountId. If explicitly
+  // returned, it must identify the actual account captured before the request.
+  if (Object.hasOwn(result, 'accountId') && result.accountId !== accountId) {
+    throw new JmapProtocolError(`JMAP response for ${methodName} (call set) has a mismatched accountId`);
+  }
+  return result;
 }
 
 export async function jmapQueryAndGet(

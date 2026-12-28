@@ -15,6 +15,7 @@ on:
       - 'scripts/data/webuiRu-1.3.1-*'
       - 'scripts/data/webuiRu-1.3.2-*'
       - 'scripts/data/webuiRu-1.4.0-*'
+      - 'scripts/data/webuiRu-browser-tools/**'
       - 'scripts/generate-locale-coverage.mjs'
       - 'scripts/check-coverage-inventory.mjs'
       - 'scripts/check-webuiRu-stage49*.mjs'
@@ -384,13 +385,6 @@ jobs:
         env:
           NODE_OPTIONS: '--import=./scripts/lib/offline-guard.mjs'
         run: node scripts/check-webuiRu-current-calendar-link.mjs
-      - name: Upload draft migration evidence only (not a WebUI package)
-        uses: actions/upload-artifact@v4
-        with:
-          name: webui-ru-current-migration-${{ github.sha }}
-          path: .artifacts/webuiRu-current-migration/
-          if-no-files-found: error
-          retention-days: 7
       - name: Isolate historical runtime files before current source checks
         shell: bash
         run: |
@@ -421,3 +415,23 @@ jobs:
         run: npm run typecheck
       - name: ESLint check (candidate, no build)
         run: npm run lint
+      - name: Verify focused Save ordering in real Chromium (mocked JMAP)
+        shell: bash
+        run: |
+          set -euo pipefail
+          BROWSER_TOOLS="$(mktemp -d "$RUNNER_TEMP/webuiRu-browser-XXXXXX")"
+          trap 'rm -rf -- "$BROWSER_TOOLS"' EXIT
+          cp scripts/data/webuiRu-browser-tools/{package.json,package-lock.json} "$BROWSER_TOOLS/"
+          npm ci --prefix "$BROWSER_TOOLS" --ignore-scripts --no-audit --no-fund
+          cmp scripts/data/webuiRu-browser-tools/package-lock.json "$BROWSER_TOOLS/package-lock.json"
+          export WEBUI_RU_PLAYWRIGHT="$BROWSER_TOOLS/node_modules/playwright-core/index.mjs"
+          export WEBUI_RU_CHROMIUM="$(cd "$BROWSER_TOOLS" && node --input-type=module -e 'import chromium from "@sparticuz/chromium"; console.log(await chromium.executablePath())')"
+          node scripts/check-webuiRu-current-save-browser.mjs
+          git diff --exit-code -- package.json package-lock.json
+      - name: Upload draft migration evidence only (not a WebUI package)
+        uses: actions/upload-artifact@v4
+        with:
+          name: webui-ru-current-migration-${{ github.sha }}
+          path: .artifacts/webuiRu-current-migration/
+          if-no-files-found: error
+          retention-days: 7

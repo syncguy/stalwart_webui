@@ -17,37 +17,59 @@ const catalogue = json('src/i18n/schema/webuiRu-current.json');
 const manifest = json('scripts/data/webuiRu-1.4.0-schema-manifest.json');
 
 function load(file, imports = {}) {
-  const compiled = ts.transpileModule(read(file), { fileName: file, reportDiagnostics: true,
+  const source = read(file).replaceAll('import.meta.env.DEV', 'false').replaceAll('import.meta.env.VITE_ACCESS_TOKEN', 'undefined');
+  const compiled = ts.transpileModule(source, { fileName: file, reportDiagnostics: true,
     compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022,
       jsx: ts.JsxEmit.ReactJSX, esModuleInterop: true } });
   assert.deepEqual((compiled.diagnostics ?? []).filter(d => d.category === ts.DiagnosticCategory.Error), [], file);
   const exports = {};
-  vm.runInNewContext(compiled.outputText, { exports, DOMException, Error, URL, require(name) {
+  vm.runInNewContext(compiled.outputText, { exports, DOMException, Error, URL, performance, require(name) {
     assert.ok(Object.hasOwn(imports, name), file + ': unexpected import ' + name);
     return imports[name];
   } }, { filename: file, timeout: 5000 });
   return exports;
 }
 
-let language = 'en', schema, hash, list, resolved, response, transportError;
-let states, cursor, requests, toasts, invalidations;
+let language = 'en', edition, schema, hash, list, resolved, response, transportError, responseEnvelope, gate;
+let states, cursor, requests, toasts, invalidations, stateWrites, granted, item;
 const id = 'i1', objectName = 'x:CalendarLink', label = 'Fixture calendar';
-const item = { id, name: label };
-const auth = { activeAccountId: 'A', bookingAccountId: null, maxObjectsInSet: 10 };
-const useAuthStore = Object.assign(s => s(auth), { getState: () => auth });
-const useSchemaStore = s => s({ schema, schemaHash: hash, viewToSection: { [objectName]: 'Scheduling' } });
-const stores = { useAuthStore };
+const accountRecords = { A: { name:'Fixture A', isPersonal:true, hasManagement:true }, B: { name:'Fixture B', isPersonal:true, hasManagement:true } };
+// Execute production auth transitions, with an isolated in-memory store instead
+// of browser persistence. Actual source resolves management and booking accounts.
+const stores = load('src/stores/authStore.ts', {
+  zustand: { create: () => initialize => {
+    let state;
+    const get = () => state;
+    const set = patch => { state = { ...state, ...patch }; };
+    state = initialize(set,get);
+    return Object.assign(selector => selector(state), { getState:get });
+  } },
+  'zustand/middleware': { persist: initialize => initialize },
+});
+const { useAuthStore } = stores;
+const getSchemaState = () => ({ schema, schemaHash: hash, viewToSection: { [objectName]: 'Scheduling' } });
+const useSchemaStore = Object.assign(selector => selector(getSchemaState()), { getState:getSchemaState });
 const schemaStore = { useSchemaStore };
-const client = {
-  resolveAccountId: () => auth.activeAccountId,
-  getAccountId: () => auth.activeAccountId,
-  jmapQueryAll: fatal,
-  async jmapSet(object, params, options) {
-    requests.push({ object, params: plain(params), options: plain(options) });
-    if (transportError) throw transportError;
-    return response;
-  },
-};
+const schemaResolver = load('src/lib/schemaResolver.ts');
+const permissions = load('src/lib/permissions.ts', { '@/lib/schemaResolver':schemaResolver });
+const permissionHooks = load('src/hooks/usePermissions.ts', {
+  '@/stores/accountStore': { useAccountStore: selector => selector({permissions:granted}), selectIsCommunity: () => edition === 'oss' },
+  '@/stores/schemaStore':schemaStore, '@/stores/authStore':stores, '@/lib/permissions':permissions,
+});
+const bookingObjects = load('src/features/booking/accountObjects.ts');
+const api = { apiFetch:fatal, getApiBaseUrl:fatal, async apiFetchJson(url, options) {
+  assert.equal(url,'/jmap');
+  assert.equal(options.method,'POST');
+  const request = JSON.parse(options.body);
+  assert.ok(request.using.includes('urn:stalwart:jmap'));
+  requests.push(...request.methodCalls);
+  if (gate) await gate.promise;
+  if (transportError) throw transportError;
+  if (responseEnvelope) return { methodResponses:responseEnvelope };
+  assert.equal(request.methodCalls.length,1);
+  const [method,,callId] = request.methodCalls[0];
+  return { methodResponses:[[method,response,callId]] };
+} };
 const tr = (key, fallback, args = {}) => {
   const value = key.split('.').reduce((obj, part) => obj?.[part], locales[language]);
   return (value ?? fallback).replace(/{{\s*([^{}]+?)\s*}}/g, (match, part) => String(args[part] ?? match));
@@ -59,12 +81,18 @@ const react = {
   useState(initial) {
     const index = cursor++;
     if (!Object.hasOwn(states, index)) states[index] = initial;
-    return [states[index], next => { states[index] = next; }];
+    const ownedState = states;
+    return [ownedState[index], next => { ownedState[index] = next; stateWrites.push({index,next}); }];
   },
 };
 const element = (type, props, key) => ({ type, props: props ?? {}, key });
 const jsx = { jsx: element, jsxs: element, Fragment: 'Fragment' };
 const errors = load('src/services/errors.ts');
+const client = load('src/services/jmap/client.ts', {
+  '@/lib/schemaResolver':schemaResolver, '@/features/booking/accountObjects':bookingObjects,
+  '@/stores/schemaStore':schemaStore, '@/stores/authStore':stores, '@/services/api':api,
+  '@/i18n/schemaIdentity':load('src/i18n/schemaIdentity.ts'), '@/services/errors':errors, '@/lib/debug':{logJmapExchange:()=>{}},
+});
 const jmapErrors = load('src/lib/jmapErrors.ts', {
   '@/services/errors': errors, '@/i18n': { __esModule: true, default: i18n },
 });
@@ -101,12 +129,12 @@ const current = load('src/i18n/webuiRuCurrentText.ts', {
 const schemaText = load('src/hooks/useSchemaText.ts', {
   react, 'react-i18next': translation, '@/i18n/webuiRuCurrentText': current, '@/stores/schemaStore': schemaStore,
 });
-const recordRights = { recordRights: () => ({ mayUpdate: true, mayDestroy: true, mayReply: false }) };
+const embeddedSchema = load('src/lib/embeddedSchema.ts', {'@/lib/jmapUtils':load('src/lib/jmapUtils.ts')});
+const recordRights = load('src/lib/recordRights.ts', {'@/lib/embeddedSchema':embeddedSchema,'@/lib/schemaResolver':schemaResolver});
 const extensions = {
   itemActionIsReply: () => false, itemActionVisible: () => true,
   itemActionDialog: () => null, itemActionPrompt: () => null,
 };
-const schemaResolver = { resolveObject: () => null, getDisplayProperty: () => 'name' };
 const listActions = load('src/components/lists/listActions.ts', {
   '@/lib/recordRights': recordRights, '@/extensions/itemActions': extensions,
   '@/lib/schemaResolver': schemaResolver, './listUrlState': { filteredListSearch: fatal },
@@ -124,15 +152,15 @@ const dynamicList = load('src/components/lists/DynamicList.tsx', {
   '@/components/ui/button': { Button: 'Button' },
   '@/components/common/ConfirmDialog': { ConfirmDialog: 'ConfirmDialog' },
   '@/components/common/EnterpriseUpsell': { EnterpriseUpsell: 'EnterpriseUpsell' },
-  '@/hooks/usePermissions': { useIsCommunity: () => false, usePermissionCheckers: () => ({ hasObjectPermission: () => true }) },
+  '@/hooks/usePermissions': permissionHooks,
   '@/hooks/useResolvedView': { useResolvedView: () => resolved },
   '@/lib/destroyContents': { withDestroyContentsNotice: s => s }, '@/lib/layout': { layoutViewFor: fatal },
-  '@/lib/permissions': { canAccessView: () => true }, '@/lib/schemaResolver': schemaResolver,
+  '@/lib/permissions': permissions, '@/lib/schemaResolver': schemaResolver,
   '@/stores/schemaStore': schemaStore, '@/stores/authStore': stores, '@/services/jmap/client': client,
   '@/hooks/useSchemaText': schemaText, '@/extensions/itemActions': extensions,
   '@/extensions/listCells': { hasSeveralOwners: () => false, ownerColumnFor: () => null },
   '@/extensions/listViews': { listViewsFor: () => [], TABLE_VIEW: 'table', DELEGATED_ACCOUNT_PICKER: null },
-  '@/features/booking/accountObjects': { BOOKING_ACCOUNT_OBJECTS: new Set() }, '@/lib/utils': { cn: fatal },
+  '@/features/booking/accountObjects': bookingObjects, '@/lib/utils': { cn: fatal },
   '@/lib/recordRights': recordRights, './FilterBar': { FilterBar: 'FilterBar' }, './ListTable': { ListTable: 'ListTable' },
   './ListStates': { ListError: 'ListError', ListMessage: 'ListMessage', ListSpinner: 'ListSpinner' },
   './DelegationRefusal': { DelegationRefusal: 'DelegationRefusal' }, './refusal': { RefusalReporter: 'RefusalReporter' },
@@ -156,9 +184,25 @@ function find(node, predicate) {
   }
   return undefined;
 }
-function reset(reply, error = null) {
-  response = reply; transportError = error; states = []; cursor = 0;
-  requests = []; toasts = []; invalidations = [];
+function reset(reply, error = null, envelope = null) {
+  response = reply; transportError = error; responseEnvelope = envelope; gate = null; states = []; cursor = 0;
+  requests = []; toasts = []; invalidations = []; stateWrites = [];
+  useAuthStore.getState().setSession(accountRecords,'A','/jmap',500,10);
+  useAuthStore.getState().switchAccount('A');
+  useAuthStore.getState().setBookingAccount(null);
+  const prefix = resolved.object.permissionPrefix;
+  granted = ['Get','Query','Create','Update','Destroy'].map(action=>prefix+action);
+  item = {id,name:label};
+}
+function deferAnswer() {
+  let release;
+  const promise = new Promise(resolve => { release=resolve; });
+  gate = {promise,release};
+}
+function switchToB() {
+  useAuthStore.getState().switchAccount('B');
+  // Model the account-scoped list remount without mounting a real DOM.
+  states=[];
 }
 function render() {
   cursor = 0;
@@ -167,7 +211,7 @@ function render() {
   return inner.type(inner.props);
 }
 function assertRequest() {
-  assert.deepEqual(requests, [{ object: objectName, params: { update: { i1: { regenerate: true } } }, options: { accountId: 'A' } }]);
+  assert.deepEqual(requests, [['x:CalendarLink/set',{accountId:'A',update:{i1:{regenerate:true}}},'set']]);
   assert.ok(invalidations.some(key => JSON.stringify(key) === JSON.stringify(['jmap', objectName, 'list'])), 'List invalidation remains enabled');
 }
 function assertOutcome(success, failureExpected) {
@@ -183,16 +227,59 @@ function assertOutcome(success, failureExpected) {
     if (failureExpected) assert.equal(error, failureExpected);
   }
 }
-let cases = 0;
-const passed = [];
+function openConfirm(actionKey, raw, shown, warning) {
+  const view = render();
+  const table = find(view, e => e.type === 'ListTable');
+  assert.ok(table?.props.renderRowActions);
+  const row = table.props.renderRowActions(item,id,label);
+  const rawEntry = row.props.actions.find(a => a.key === actionKey);
+  assert.ok(rawEntry);
+  assert.equal(rawEntry.action.label,raw.label,'Raw identity remains unchanged');
+  const menu = row.type(row.props);
+  const menuItem = find(menu,e=>e.type==='DropdownMenuItem' && e.props.children===shown);
+  assert.ok(menuItem,'Localized action menu label');
+  menuItem.props.onSelect();
+  assert.equal(requests.length,0,'No mutation before confirmation');
+  const dialog = find(render(),e=>e.type==='ConfirmDialog');
+  assert.equal(dialog.props.open,true);
+  assert.equal(dialog.props.confirmLabel,shown);
+  assert.ok(dialog.props.description.includes(label) && dialog.props.description.includes(warning),'Warning and item context');
+  return dialog;
+}
+function assertNoPublication(writeCount) {
+  assert.equal(stateWrites.length,writeCount,'Stale response must not change error state');
+  assert.equal(toasts.length,0,'Stale response must not notify current account');
+  assert.equal(find(render(),e=>e.type==='ListError'),undefined);
+}
+function assertNoRegenerate(actionKey) {
+  const table = find(render(),e=>e.type==='ListTable');
+  const row = table.props.renderRowActions?.(item,id,label);
+  assert.ok(!row || !row.props.actions.some(a=>a.key===actionKey),'Regenerate must not be available');
+  assert.equal(requests.length,0);
+}
+let cases=0;
+const passed=[];
+const expectedScenarios=[
+  'confirmed-null','confirmed-object','confirmed-target-with-extra-id','missing-map','null-map','empty-map','other-id',
+  'inherited-id','forbidden','conflicting-success-and-error','malformed-conflict','transport-failure',
+  'account-match','wrong-account','null-account','wrong-method','missing-call','method-error','implicit-before-exact',
+  'implicit-after-exact','nonobject-response','denied-update','denied-row-update','changed-before-confirm',
+  'stale-success','stale-rejection','stale-transport','stale-method-error',
+];
+const expectedTriples=['enterprise','oss'].flatMap(edition=>['en','ru'].flatMap(language=>expectedScenarios.map(scenario=>({edition,language,scenario}))));
+function pass(scenario) { passed.push({edition,language,scenario}); cases++; }
 const rejected = { type: 'forbidden' };
 for (const pin of manifest.schemas) {
   schema = JSON.parse(gunzipSync(Buffer.from(read(pin.fixture).trim(), 'base64')).toString('utf8'));
+  edition=pin.edition;
   hash = pin.schemaHash;
   assert.equal(hash, catalogue.hashes[pin.edition === 'enterprise' ? 'ee' : 'oss']);
   list = schema.lists[objectName];
   assert.ok(list, 'CalendarLink list in ' + pin.edition);
-  resolved = { object: { objectName, objectType: { type: 'object' }, permissionPrefix: 'calendarLink' }, list, resolvedSchema: {} };
+  resolved=schemaResolver.resolveView(schema,objectName);
+  assert.equal(resolved.object.permissionPrefix,'sysCalendarLink');
+  assert.ok(schema.enums.Permission.some(permission=>permission.name==='sysCalendarLinkUpdate'),'Actual schema Update permission');
+  assert.equal(resolved.list,list);
   const raw = list.itemActions.find(a => a.type === 'setProperty' && a.properties.regenerate === true);
   assert.equal(raw.label, 'Replace Address');
   assert.deepEqual(raw.properties, { regenerate: true });
@@ -218,46 +305,75 @@ for (const pin of manifest.schemas) {
       ['forbidden', { notUpdated: { i1: rejected } }, false, forbidden],
       ['conflicting-success-and-error', { updated: { i1: null }, notUpdated: { i1: rejected } }, false, forbidden],
       ['malformed-conflict', { updated: { i1: null }, notUpdated: { i1: null } }, false, uncertain],
+      ['account-match',{accountId:'A',updated:{i1:null}},true],
+      ['wrong-account',{accountId:'B',updated:{i1:null}},false,'JMAP response for x:CalendarLink/set (call set) has a mismatched accountId'],
+      ['null-account',{accountId:null,updated:{i1:null}},false,'JMAP response for x:CalendarLink/set (call set) has a mismatched accountId'],
+      ['wrong-method',{},false,'JMAP response for x:CalendarLink/set (call set) has an unexpected method name',[['x:Calendar/set',{accountId:'A',updated:{i1:null}},'set']]],
+      ['missing-call',{},false,'JMAP response for x:CalendarLink/set (call set) is missing',[['x:CalendarLink/set',{accountId:'A',updated:{i1:null}},'wrong']]],
+      ['method-error',{},false,tr('jmapErrors.forbidden',''),[['error',{type:'forbidden'},'set']]],
+      ['implicit-before-exact',{},true,undefined,[['x:Calendar/set',{accountId:'A',updated:{i2:null}},'set'],['x:CalendarLink/set',{accountId:'A',updated:{i1:null}},'set']]],
+      ['implicit-after-exact',{},true,undefined,[['x:CalendarLink/set',{accountId:'A',updated:{i1:null}},'set'],['x:Calendar/set',{accountId:'A',updated:{i2:null}},'set']]],
+      ['nonobject-response',null,false,'JMAP response for x:CalendarLink/set (call set) is not an object'],
     ];
-    for (const [name, reply, success, expected] of scenarios) {
-      reset(reply);
-      // Follow the real list -> row menu -> confirmation callback; synthetic JSX
-      // structures are inspected without mounting a real DOM.
-      const view = render();
-      const table = find(view, e => e.type === 'ListTable');
-      assert.ok(table?.props.renderRowActions);
-      const row = table.props.renderRowActions(item, id, label);
-      const rawEntry = row.props.actions.find(a => a.key === actionKey);
-      assert.ok(rawEntry);
-      assert.equal(rawEntry.action.label, raw.label, 'Raw identity remains unchanged');
-      const menu = row.type(row.props);
-      const menuItem = find(menu, e => e.type === 'DropdownMenuItem' && e.props.children === shown);
-      assert.ok(menuItem, 'Localized action menu label');
-      menuItem.props.onSelect();
-      assert.equal(requests.length, 0, 'No mutation before confirmation');
-      const dialog = find(render(), e => e.type === 'ConfirmDialog');
-      assert.equal(dialog.props.open,true);
-      assert.equal(dialog.props.confirmLabel,shown);
-      assert.ok(dialog.props.description.includes(label) && dialog.props.description.includes(warning), 'Warning and item context');
+    for (const [name,reply,success,expected,envelope] of scenarios) {
+      reset(reply,null,envelope);
+      const dialog=openConfirm(actionKey,raw,shown,warning);
       await dialog.props.onConfirm();
       assertRequest();
       assertOutcome(success,expected);
-      // Assert the Boolean outcome directly as well (UI confirmation handler has
-      // no return contract, and an absent error alone would miss false success).
-      reset(reply);
-      const result = await actions.useListActions(objectName).runItemAction(raw,id,shown);
-      assert.equal(result,success, pin.edition + '/' + lang + '/' + name);
+      reset(reply,null,envelope);
+      const result=await actions.useListActions(objectName).runItemAction(raw,id,shown);
+      assert.equal(result,success,edition+'/'+lang+'/'+name);
       assertRequest();
-      assert.equal(toasts.filter(t => t.variant === 'success').length, success ? 1 : 0);
-      passed.push({ edition: pin.edition, language: lang, scenario: name });
-      cases++;
+      assert.equal(toasts.filter(t=>t.variant==='success').length,success?1:0);
+      pass(name);
     }
-    reset({}, new Error('Fixture transport failure'));
-    assert.equal(await actions.useListActions(objectName).runItemAction(raw,id,shown), false);
-    assertRequest();
-    assert.equal(toasts.length,0);
-    passed.push({ edition: pin.edition, language: lang, scenario: 'transport-failure' });
-    cases++;
+    reset({},new Error('Fixture transport failure'));
+    assert.equal(await actions.useListActions(objectName).runItemAction(raw,id,shown),false);
+    assertRequest(); assert.equal(toasts.length,0); pass('transport-failure');
+
+    reset({});
+    granted=granted.filter(permission=>permission!=='sysCalendarLinkUpdate');
+    assertNoRegenerate(actionKey); pass('denied-update');
+    reset({});
+    item={...item,myRights:{mayUpdate:false,mayDestroy:true}};
+    assertNoRegenerate(actionKey); pass('denied-row-update');
+
+    reset({updated:{i1:null}});
+    const before=openConfirm(actionKey,raw,shown,warning);
+    switchToB();
+    const beforeWrites=stateWrites.length;
+    await before.props.onConfirm();
+    assert.equal(requests.length,0);
+    assertNoPublication(beforeWrites); pass('changed-before-confirm');
+
+    for(const [name,reply,error,envelope] of [
+      ['stale-success',{updated:{i1:null}},null,null],
+      ['stale-rejection',{notUpdated:{i1:rejected}},null,null],
+      ['stale-transport',{},new Error('Fixture transport failure'),null],
+      ['stale-method-error',{},null,[['error',{type:'forbidden'},'set']]],
+    ]) {
+      reset(reply,error,envelope);
+      const dialog=openConfirm(actionKey,raw,shown,warning);
+      deferAnswer();
+      const pending=dialog.props.onConfirm();
+      assert.equal(requests.length,1,'Original A request is in flight');
+      switchToB();
+      const writeCount=stateWrites.length;
+      gate.release();
+      await pending;
+      assertRequest(); assertNoPublication(writeCount);
+
+      reset(reply,error,envelope);
+      deferAnswer();
+      const direct=actions.useListActions(objectName).runItemAction(raw,id,shown);
+      assert.equal(requests.length,1);
+      switchToB();
+      const directWrites=stateWrites.length;
+      gate.release();
+      assert.equal(await direct,false,'Stale action returns false');
+      assertRequest(); assertNoPublication(directWrites); pass(name);
+    }
   }
 }
 // Preserve accepted Poll reminder notice, successful update outcome, deletion and
@@ -275,12 +391,47 @@ assert.equal(await actions.useListActions(objectName).runItemAction({type:'delet
 assert.equal(toasts[0].variant,'success');
 reset({updated:{i1:null}});
 assert.equal(await actions.useListActions(objectName).runMassAction({type:'setProperty',properties:{foo:true},label:'Update'}, {ids:[id],allMatching:false,filter:undefined,sort:undefined}),true);
-assert.deepEqual(requests,[{object:objectName,params:{update:{i1:{foo:true}}},options:{accountId:'A'}}]);
+assert.deepEqual(requests,[['x:CalendarLink/set',{accountId:'A',update:{i1:{foo:true}}},'set']]);
 assert.equal(toasts[0].variant,'success');
-assert.equal(cases, passed.length);
+const controls=['poll-notice','poll-outcome','delete','mass-update'];
+let staleCallbacks=0;
+// Direct shared-hook controls: delayed Poll notice/outcome, delete and mass
+// results must not reach the newly selected account either.
+for (const [name,reply,run] of [
+  ['stale-poll-notice',{notUpdated:{i1:{type:'pollAllAnswered'}}},()=>actions.useListActions('x:Poll').runItemAction(poll,id,'Remind',undefined,()=>{staleCallbacks++; return 'Stale notice';})],
+  ['stale-poll-outcome',{updated:{i1:{remindedCount:2}}},()=>actions.useListActions('x:Poll').runItemAction(poll,id,'Remind',()=>{staleCallbacks++; return 'Stale outcome';})],
+  ['stale-delete',{destroyed:[id]},()=>actions.useListActions(objectName).runItemAction({type:'delete',label:'Delete'},id,'Delete')],
+  ['stale-mass',{updated:{i1:null}},()=>actions.useListActions(objectName).runMassAction({type:'setProperty',properties:{foo:true},label:'Update'},{ids:[id],allMatching:false,filter:undefined,sort:undefined})],
+]) {
+  reset(reply); deferAnswer(); const pending=run();
+  for(let step=0;step<10&&requests.length===0;step++) await Promise.resolve();
+  assert.equal(requests.length,1,name+' original request in flight');
+  switchToB(); const writeCount=stateWrites.length; gate.release();
+  assert.equal(await pending,false,name); assert.equal(requests.length,1,name);
+  assert.equal(requests[0][1].accountId,'A',name);
+  assert.ok(invalidations.length>0,name+' cache invalidation');
+  assertNoPublication(writeCount); assert.equal(staleCallbacks,0,'No stale callback'); controls.push(name);
+}
+// Verify protocol error types and ordinary method errors without relying on a
+// translated message or hook Boolean, including no retry of the mutation.
+for (const [name,envelope,errorType] of [
+  ['wrong-method-type',[['x:Calendar/set',{updated:{i1:null}},'set']],errors.JmapProtocolError],
+  ['wrong-account-type',[['x:CalendarLink/set',{accountId:'B',updated:{i1:null}},'set']],errors.JmapProtocolError],
+  ['method-error-type',[['error',{type:'forbidden'},'set']],errors.JmapMethodError],
+]) {
+  reset({},null,envelope);
+  await assert.rejects(client.jmapSet(objectName,{update:{i1:{regenerate:true}}},{accountId:'A'}),errorType);
+  assert.equal(requests.length,1);
+  controls.push(name);
+}
+const key = tuple=>JSON.stringify([tuple.edition,tuple.language,tuple.scenario]);
+const actualKeys=passed.map(key),expectedKeys=expectedTriples.map(key);
+assert.equal(cases,expectedTriples.length,'Exact independent case count');
+assert.equal(new Set(actualKeys).size,actualKeys.length,'Duplicate scenario triple');
+assert.deepEqual(actualKeys.sort(),expectedKeys.sort(),'Exact independent EE/OSS × RU/EN tuples');
 const evidence = { status:'CALENDAR_LINK_ACTIONS_OFFLINE_PASS', cases, passed,
-  previousControls:['poll-notice','poll-outcome','delete','mass-update'],
+  previousControls:controls.slice(0,4), additionalControls:controls.slice(4),
   limitations:'Synthetic JSX/state and JMAP transport; DOM, real ACL, URL readback and server behavior NOT TESTED.' };
 fs.mkdirSync('.artifacts/webuiRu-current-migration',{recursive:true});
 fs.writeFileSync('.artifacts/webuiRu-current-migration/calendar-link-summary.json',JSON.stringify(evidence,null,2)+String.fromCharCode(10));
-console.log('PASS 1.4.0 calendar-link '+cases+' EE/OSS × RU/EN cases; actual production menu/confirmation/action code, synthetic JMAP and JSX. Preserved poll notice/outcome, delete and mass update. DOM, real ACL, URL readback and server behavior NOT TESTED.');
+console.log('PASS 1.4.0 calendar-link '+cases+' unique EE/OSS × RU/EN cases; '+controls.length+' shared/protocol controls, actual production menu/confirmation/action/JMAP/permissions; synthetic transport and JSX. DOM, real ACL, URL readback and server behavior NOT TESTED.');
